@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Extension of {@link UnivariateVectorFunction} representing a differentiable univariate vectorial function.
@@ -31,6 +32,7 @@ public interface DifferentiableUnivariateVectorFunction
      *
      * @return  the derivative function
      */
+    @Pure
     UnivariateVectorFunction derivative();
 
 }

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Extension of {@link MultivariateFunction} representing a differentiable
@@ -39,6 +40,7 @@ public interface DifferentiableMultivariateFunction extends MultivariateFunction
      * derivative is computed
      * @return the partial derivative function with respect to k<sup>th</sup> point coordinate
      */
+    @Impure
     MultivariateFunction partialDerivative(int k);
 
     /**
@@ -48,6 +50,7 @@ public interface DifferentiableMultivariateFunction extends MultivariateFunction
      * which will compute only the specified component.</p>
      * @return the gradient function
      */
+    @Impure
     MultivariateVectorFunction gradient();
 
 }

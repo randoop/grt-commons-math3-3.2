@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -64,6 +66,7 @@ class NestedLoops {
      * loop by itself, the outermost loops are in the root tree child
      * nodes.</p>
      */
+    @SideEffectFree
     public NestedLoops() {
         surrounded = new ArrayList<NestedLoops>();
     }
@@ -73,6 +76,7 @@ class NestedLoops {
      * @param loop boundary loop (will be reversed in place if needed)
      * @exception MathIllegalArgumentException if an outline has an open boundary loop
      */
+    @Impure
     private NestedLoops(final Vector2D[] loop) throws MathIllegalArgumentException {
 
         if (loop[0] == null) {
@@ -110,6 +114,7 @@ class NestedLoops {
      * @exception MathIllegalArgumentException if an outline has crossing
      * boundary loops or open boundary loops
      */
+    @Impure
     public void add(final Vector2D[] bLoop) throws MathIllegalArgumentException {
         add(new NestedLoops(bLoop));
     }
@@ -119,6 +124,7 @@ class NestedLoops {
      * @exception MathIllegalArgumentException if an outline has boundary
      * loops that cross each other
      */
+    @Impure
     private void add(final NestedLoops node) throws MathIllegalArgumentException {
 
         // check if we can go deeper in the tree
@@ -155,6 +161,7 @@ class NestedLoops {
      * provided through the {@link #add(Vector2D[]) add} method if
      * they are mis-oriented</p>
      */
+    @Impure
     public void correctOrientation() {
         for (NestedLoops child : surrounded) {
             child.setClockWise(true);
@@ -165,6 +172,7 @@ class NestedLoops {
      * @param clockwise if true, the loop should be set to clockwise
      * orientation
      */
+    @Impure
     private void setClockWise(final boolean clockwise) {
 
         if (originalIsClockwise ^ clockwise) {

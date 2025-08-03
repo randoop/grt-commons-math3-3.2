@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.util.FastMath;
@@ -85,6 +88,7 @@ public class SingularValueDecomposition {
      *
      * @param matrix Matrix to decompose.
      */
+    @Impure
     public SingularValueDecomposition(final RealMatrix matrix) {
         final double[][] A;
 
@@ -493,6 +497,7 @@ public class SingularValueDecomposition {
      * @return the U matrix
      * @see #getUT()
      */
+    @Pure
     public RealMatrix getU() {
         // return the cached matrix
         return cachedU;
@@ -505,6 +510,7 @@ public class SingularValueDecomposition {
      * @return the U matrix (or null if decomposed matrix is singular)
      * @see #getU()
      */
+    @Impure
     public RealMatrix getUT() {
         if (cachedUt == null) {
             cachedUt = getU().transpose();
@@ -519,6 +525,7 @@ public class SingularValueDecomposition {
      * non-increasing order, for compatibility with Jama.</p>
      * @return the &Sigma; matrix
      */
+    @Impure
     public RealMatrix getS() {
         if (cachedS == null) {
             // cache the matrix for subsequent calls
@@ -533,6 +540,7 @@ public class SingularValueDecomposition {
      * compatibility with Jama.</p>
      * @return the diagonal elements of the &Sigma; matrix
      */
+    @SideEffectFree
     public double[] getSingularValues() {
         return singularValues.clone();
     }
@@ -543,6 +551,7 @@ public class SingularValueDecomposition {
      * @return the V matrix (or null if decomposed matrix is singular)
      * @see #getVT()
      */
+    @Pure
     public RealMatrix getV() {
         // return the cached matrix
         return cachedV;
@@ -554,6 +563,7 @@ public class SingularValueDecomposition {
      * @return the V matrix (or null if decomposed matrix is singular)
      * @see #getV()
      */
+    @Impure
     public RealMatrix getVT() {
         if (cachedVt == null) {
             cachedVt = getV().transpose();
@@ -573,6 +583,7 @@ public class SingularValueDecomposition {
      * @exception IllegalArgumentException if minSingularValue is larger than
      * the largest singular value, meaning all singular values are ignored
      */
+    @Impure
     public RealMatrix getCovariance(final double minSingularValue) {
         // get the number of singular values to consider
         final int p = singularValues.length;
@@ -590,6 +601,7 @@ public class SingularValueDecomposition {
         final double[][] data = new double[dimension][p];
         getVT().walkInOptimizedOrder(new DefaultRealMatrixPreservingVisitor() {
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void visit(final int row, final int column,
                     final double value) {
@@ -608,6 +620,7 @@ public class SingularValueDecomposition {
      * (i.e. the traditional euclidian norm).</p>
      * @return norm
      */
+    @Pure
     public double getNorm() {
         return singularValues[0];
     }
@@ -616,6 +629,7 @@ public class SingularValueDecomposition {
      * Return the condition number of the matrix.
      * @return condition number of the matrix
      */
+    @Pure
     public double getConditionNumber() {
         return singularValues[0] / singularValues[n - 1];
     }
@@ -627,6 +641,7 @@ public class SingularValueDecomposition {
      *
      * @return the inverse of the condition number.
      */
+    @Pure
     public double getInverseConditionNumber() {
         return singularValues[n - 1] / singularValues[0];
     }
@@ -639,6 +654,7 @@ public class SingularValueDecomposition {
      * is the least significant bit of the largest singular value.</p>
      * @return effective numerical matrix rank
      */
+    @Pure
     public int getRank() {
         int r = 0;
         for (int i = 0; i < singularValues.length; i++) {
@@ -653,6 +669,7 @@ public class SingularValueDecomposition {
      * Get a solver for finding the A &times; X = B solution in least square sense.
      * @return a solver
      */
+    @Impure
     public DecompositionSolver getSolver() {
         return new Solver(singularValues, getUT(), getV(), getRank() == m, tol);
     }
@@ -673,6 +690,7 @@ public class SingularValueDecomposition {
          * @param nonSingular Singularity indicator.
          * @param tol tolerance for singular values
          */
+        @Impure
         private Solver(final double[] singularValues, final RealMatrix uT,
                        final RealMatrix v, final boolean nonSingular, final double tol) {
             final double[][] suT = uT.getData();
@@ -703,6 +721,7 @@ public class SingularValueDecomposition {
          * @throws org.apache.commons.math3.exception.DimensionMismatchException
          * if the matrices dimensions do not match.
          */
+        @Impure
         public RealVector solve(final RealVector b) {
             return pseudoInverse.operate(b);
         }
@@ -719,6 +738,7 @@ public class SingularValueDecomposition {
          * @throws org.apache.commons.math3.exception.DimensionMismatchException
          * if the matrices dimensions do not match.
          */
+        @Impure
         public RealMatrix solve(final RealMatrix b) {
             return pseudoInverse.multiply(b);
         }
@@ -728,6 +748,7 @@ public class SingularValueDecomposition {
          *
          * @return {@code true} if the decomposed matrix is non-singular.
          */
+        @Pure
         public boolean isNonSingular() {
             return nonSingular;
         }
@@ -737,6 +758,7 @@ public class SingularValueDecomposition {
          *
          * @return the inverse matrix.
          */
+        @Pure
         public RealMatrix getInverse() {
             return pseudoInverse;
         }

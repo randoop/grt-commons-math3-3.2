@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -69,6 +71,7 @@ public class BaseMultivariateMultiStartOptimizer<FUNC extends MultivariateFuncti
      * is {@code null}.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     protected BaseMultivariateMultiStartOptimizer(final BaseMultivariateOptimizer<FUNC> optimizer,
                                                       final int starts,
                                                       final RandomVectorGenerator generator) {
@@ -111,6 +114,7 @@ public class BaseMultivariateMultiStartOptimizer<FUNC extends MultivariateFuncti
      * #optimize(int,MultivariateFunction,GoalType,double[]) optimize}
      * has not been called.
      */
+    @Impure
     public PointValuePair[] getOptima() {
         if (optima == null) {
             throw new MathIllegalStateException(LocalizedFormats.NO_OPTIMUM_COMPUTED_YET);
@@ -119,16 +123,19 @@ public class BaseMultivariateMultiStartOptimizer<FUNC extends MultivariateFuncti
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getMaxEvaluations() {
         return maxEvaluations;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getEvaluations() {
         return totalEvaluations;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public ConvergenceChecker<PointValuePair> getConvergenceChecker() {
         return optimizer.getConvergenceChecker();
     }
@@ -136,6 +143,7 @@ public class BaseMultivariateMultiStartOptimizer<FUNC extends MultivariateFuncti
     /**
      * {@inheritDoc}
      */
+    @Impure
     public PointValuePair optimize(int maxEval, final FUNC f,
                                        final GoalType goal,
                                        double[] startPoint) {
@@ -174,8 +182,10 @@ public class BaseMultivariateMultiStartOptimizer<FUNC extends MultivariateFuncti
      *
      * @param goal Goal type.
      */
+    @Impure
     private void sortPairs(final GoalType goal) {
         Arrays.sort(optima, new Comparator<PointValuePair>() {
+                @Impure
                 public int compare(final PointValuePair o1,
                                    final PointValuePair o2) {
                     if (o1 == null) {

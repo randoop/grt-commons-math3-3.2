@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
@@ -38,6 +39,7 @@ public interface UnivariateDifferentiableFunction extends UnivariateFunction {
      * @exception DimensionMismatchException if t is inconsistent with the
      * function's free parameters or order
      */
+    @Impure
     DerivativeStructure value(DerivativeStructure t)
         throws DimensionMismatchException;
 

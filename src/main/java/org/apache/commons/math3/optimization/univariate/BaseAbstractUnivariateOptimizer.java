@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.Incrementor;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -54,16 +57,19 @@ public abstract class BaseAbstractUnivariateOptimizer
     /**
      * @param checker Convergence checking procedure.
      */
+    @SideEffectFree
     protected BaseAbstractUnivariateOptimizer(ConvergenceChecker<UnivariatePointValuePair> checker) {
         this.checker = checker;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
@@ -71,24 +77,28 @@ public abstract class BaseAbstractUnivariateOptimizer
     /**
      * @return the optimization type.
      */
+    @Pure
     public GoalType getGoalType() {
         return goal;
     }
     /**
      * @return the lower end of the search interval.
      */
+    @Pure
     public double getMin() {
         return searchMin;
     }
     /**
      * @return the higher end of the search interval.
      */
+    @Pure
     public double getMax() {
         return searchMax;
     }
     /**
      * @return the initial guess.
      */
+    @Pure
     public double getStartValue() {
         return searchStart;
     }
@@ -101,6 +111,7 @@ public abstract class BaseAbstractUnivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of evaluations
      * is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(double point) {
         try {
             evaluations.incrementCount();
@@ -111,6 +122,7 @@ public abstract class BaseAbstractUnivariateOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     public UnivariatePointValuePair optimize(int maxEval, UnivariateFunction f,
                                              GoalType goalType,
                                              double min, double max,
@@ -137,6 +149,7 @@ public abstract class BaseAbstractUnivariateOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     public UnivariatePointValuePair optimize(int maxEval,
                                              UnivariateFunction f,
                                              GoalType goalType,
@@ -147,6 +160,7 @@ public abstract class BaseAbstractUnivariateOptimizer
     /**
      * {@inheritDoc}
      */
+    @Pure
     public ConvergenceChecker<UnivariatePointValuePair> getConvergenceChecker() {
         return checker;
     }
@@ -159,5 +173,6 @@ public abstract class BaseAbstractUnivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of evaluations
      * is exceeded.
      */
+    @Impure
     protected abstract UnivariatePointValuePair doOptimize();
 }

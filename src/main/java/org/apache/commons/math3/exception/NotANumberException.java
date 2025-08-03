@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
 /**
@@ -31,6 +32,7 @@ public class NotANumberException extends MathIllegalNumberException {
     /**
      * Construct the exception.
      */
+    @Impure
     public NotANumberException() {
         super(LocalizedFormats.NAN_NOT_ALLOWED, Double.NaN);
     }

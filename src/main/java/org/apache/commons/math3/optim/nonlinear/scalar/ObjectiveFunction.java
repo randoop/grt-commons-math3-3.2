@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.optim.OptimizationData;
 
@@ -32,6 +34,7 @@ public class ObjectiveFunction implements OptimizationData {
     /**
      * @param f Function to be optimized.
      */
+    @SideEffectFree
     public ObjectiveFunction(MultivariateFunction f) {
         function = f;
     }
@@ -41,6 +44,7 @@ public class ObjectiveFunction implements OptimizationData {
      *
      * @return the objective function.
      */
+    @Pure
     public MultivariateFunction getObjectiveFunction() {
         return function;
     }

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MultiDimensionMismatchException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +39,7 @@ public class MatrixDimensionMismatchException extends MultiDimensionMismatchExce
      * @param expectedRowDim Expected row dimension.
      * @param expectedColDim Expected column dimension.
      */
+    @Impure
     public MatrixDimensionMismatchException(int wrongRowDim,
                                             int wrongColDim,
                                             int expectedRowDim,
@@ -50,24 +52,28 @@ public class MatrixDimensionMismatchException extends MultiDimensionMismatchExce
     /**
      * @return the expected row dimension.
      */
+    @Impure
     public int getWrongRowDimension() {
         return getWrongDimension(0);
     }
     /**
      * @return the expected row dimension.
      */
+    @Impure
     public int getExpectedRowDimension() {
         return getExpectedDimension(0);
     }
     /**
      * @return the wrong column dimension.
      */
+    @Impure
     public int getWrongColumnDimension() {
         return getWrongDimension(1);
     }
     /**
      * @return the expected column dimension.
      */
+    @Impure
     public int getExpectedColumnDimension() {
         return getExpectedDimension(1);
     }

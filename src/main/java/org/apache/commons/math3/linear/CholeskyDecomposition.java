@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.util.FastMath;
 
@@ -81,6 +84,7 @@ public class CholeskyDecomposition {
      * @see #DEFAULT_RELATIVE_SYMMETRY_THRESHOLD
      * @see #DEFAULT_ABSOLUTE_POSITIVITY_THRESHOLD
      */
+    @Impure
     public CholeskyDecomposition(final RealMatrix matrix) {
         this(matrix, DEFAULT_RELATIVE_SYMMETRY_THRESHOLD,
              DEFAULT_ABSOLUTE_POSITIVITY_THRESHOLD);
@@ -101,6 +105,7 @@ public class CholeskyDecomposition {
      * @see #DEFAULT_RELATIVE_SYMMETRY_THRESHOLD
      * @see #DEFAULT_ABSOLUTE_POSITIVITY_THRESHOLD
      */
+    @Impure
     public CholeskyDecomposition(final RealMatrix matrix,
                                      final double relativeSymmetryThreshold,
                                      final double absolutePositivityThreshold) {
@@ -160,6 +165,7 @@ public class CholeskyDecomposition {
      * <p>L is an lower-triangular matrix</p>
      * @return the L matrix
      */
+    @Impure
     public RealMatrix getL() {
         if (cachedL == null) {
             cachedL = getLT().transpose();
@@ -172,6 +178,7 @@ public class CholeskyDecomposition {
      * <p>L<sup>T</sup> is an upper-triangular matrix</p>
      * @return the transpose of the matrix L of the decomposition
      */
+    @Impure
     public RealMatrix getLT() {
 
         if (cachedLT == null) {
@@ -186,6 +193,7 @@ public class CholeskyDecomposition {
      * Return the determinant of the matrix
      * @return determinant of the matrix
      */
+    @Pure
     public double getDeterminant() {
         double determinant = 1.0;
         for (int i = 0; i < lTData.length; ++i) {
@@ -199,6 +207,8 @@ public class CholeskyDecomposition {
      * Get a solver for finding the A &times; X = B solution in least square sense.
      * @return a solver
      */
+    @SideEffectFree
+    @Impure
     public DecompositionSolver getSolver() {
         return new Solver(lTData);
     }
@@ -212,17 +222,20 @@ public class CholeskyDecomposition {
          * Build a solver from decomposed matrix.
          * @param lTData row-oriented storage for L<sup>T</sup> matrix data
          */
+        @SideEffectFree
         private Solver(final double[][] lTData) {
             this.lTData = lTData;
         }
 
         /** {@inheritDoc} */
+        @Pure
         public boolean isNonSingular() {
             // if we get this far, the matrix was positive definite, hence non-singular
             return true;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealVector solve(final RealVector b) {
             final int m = lTData.length;
             if (b.getDimension() != m) {
@@ -254,6 +267,7 @@ public class CholeskyDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix solve(RealMatrix b) {
             final int m = lTData.length;
             if (b.getRowDimension() != m) {
@@ -300,6 +314,7 @@ public class CholeskyDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix getInverse() {
             return solve(MatrixUtils.createRealIdentityMatrix(lTData.length));
         }

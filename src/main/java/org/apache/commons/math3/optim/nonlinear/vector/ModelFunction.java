@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 import org.apache.commons.math3.optim.OptimizationData;
 
@@ -32,6 +34,7 @@ public class ModelFunction implements OptimizationData {
     /**
      * @param m Model function to be optimized.
      */
+    @SideEffectFree
     public ModelFunction(MultivariateVectorFunction m) {
         model = m;
     }
@@ -41,6 +44,7 @@ public class ModelFunction implements OptimizationData {
      *
      * @return the model function.
      */
+    @Pure
     public MultivariateVectorFunction getModelFunction() {
         return model;
     }

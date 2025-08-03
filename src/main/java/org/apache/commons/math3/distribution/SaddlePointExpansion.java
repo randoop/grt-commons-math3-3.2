@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.special.Gamma;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.MathUtils;
@@ -85,6 +87,7 @@ final class SaddlePointExpansion {
     /**
      * Default constructor.
      */
+    @SideEffectFree
     private SaddlePointExpansion() {
         super();
     }
@@ -104,6 +107,7 @@ final class SaddlePointExpansion {
      * @param z the value.
      * @return the Striling's series error.
      */
+    @Impure
     static double getStirlingError(double z) {
         double ret;
         if (z < 15.0) {
@@ -142,6 +146,7 @@ final class SaddlePointExpansion {
      * @param mu the average.
      * @return a part of the deviance.
      */
+    @Impure
     static double getDeviancePart(double x, double mu) {
         double ret;
         if (FastMath.abs(x - mu) < 0.1 * (x + mu)) {
@@ -175,6 +180,7 @@ final class SaddlePointExpansion {
      * @param q the probability of failure (1 - p).
      * @return log(p(x)).
      */
+    @Impure
     static double logBinomialProbability(int x, int n, double p, double q) {
         double ret;
         if (x == 0) {

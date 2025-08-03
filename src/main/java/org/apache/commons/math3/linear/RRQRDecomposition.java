@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.FastMath;
 
 
@@ -65,6 +67,7 @@ public class RRQRDecomposition extends QRDecomposition {
      *
      * @see #RRQRDecomposition(RealMatrix, double)
      */
+    @Impure
     public RRQRDecomposition(RealMatrix matrix) {
         this(matrix, 0d);
     }
@@ -76,6 +79,7 @@ public class RRQRDecomposition extends QRDecomposition {
      * @param threshold Singularity threshold.
      * @see #RRQRDecomposition(RealMatrix)
      */
+    @Impure
     public RRQRDecomposition(RealMatrix matrix,  double threshold) {
         super(matrix, threshold);
     }
@@ -83,6 +87,7 @@ public class RRQRDecomposition extends QRDecomposition {
     /** Decompose matrix.
      * @param qrt transposed matrix
      */
+    @Impure
     protected void decompose(double[][] qrt) {
         p = new int[qrt.length];
         for (int i = 0; i < p.length; i++) {
@@ -95,6 +100,7 @@ public class RRQRDecomposition extends QRDecomposition {
      * @param minor minor index
      * @param qrt transposed matrix
      */
+    @Impure
     protected void performHouseholderReflection(int minor, double[][] qrt) {
 
         double l2NormSquaredMax = 0;
@@ -132,6 +138,7 @@ public class RRQRDecomposition extends QRDecomposition {
      *
      * @return a permutation matrix.
      */
+    @Impure
     public RealMatrix getP() {
         if (cachedP == null) {
             int n = p.length;
@@ -162,6 +169,7 @@ public class RRQRDecomposition extends QRDecomposition {
      * @param dropThreshold threshold triggering rank computation
      * @return effective numerical matrix rank
      */
+    @Impure
     public int getRank(final double dropThreshold) {
         RealMatrix r    = getR();
         int rows        = r.getRowDimension();
@@ -184,6 +192,7 @@ public class RRQRDecomposition extends QRDecomposition {
      * Get a solver for finding the A &times; X = B solution in least square sense.
      * @return a solver
      */
+    @Impure
     public DecompositionSolver getSolver() {
         return new Solver(super.getSolver(), this.getP());
     }
@@ -203,27 +212,32 @@ public class RRQRDecomposition extends QRDecomposition {
          * @param upper upper level solver.
          * @param p permutation matrix
          */
+        @SideEffectFree
         private Solver(final DecompositionSolver upper, final RealMatrix p) {
             this.upper = upper;
             this.p     = p;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public boolean isNonSingular() {
             return upper.isNonSingular();
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealVector solve(RealVector b) {
             return p.operate(upper.solve(b));
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix solve(RealMatrix b) {
             return p.multiply(upper.solve(b));
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix getInverse() {
             return solve(MatrixUtils.createRealIdentityMatrix(p.getRowDimension()));
         }

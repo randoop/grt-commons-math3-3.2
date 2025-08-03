@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.NumberFormat;
 
 import org.apache.commons.math3.exception.MathArithmeticException;
@@ -62,6 +65,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param x abscissa
      * @see #getX()
      */
+    @SideEffectFree
     public Vector1D(double x) {
         this.x = x;
     }
@@ -72,6 +76,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @SideEffectFree
     public Vector1D(double a, Vector1D u) {
         this.x = a * u.x;
     }
@@ -84,6 +89,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @SideEffectFree
     public Vector1D(double a1, Vector1D u1, double a2, Vector1D u2) {
         this.x = a1 * u1.x + a2 * u2.x;
     }
@@ -98,6 +104,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @SideEffectFree
     public Vector1D(double a1, Vector1D u1, double a2, Vector1D u2,
                    double a3, Vector1D u3) {
         this.x = a1 * u1.x + a2 * u2.x + a3 * u3.x;
@@ -115,6 +122,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @SideEffectFree
     public Vector1D(double a1, Vector1D u1, double a2, Vector1D u2,
                    double a3, Vector1D u3, double a4, Vector1D u4) {
         this.x = a1 * u1.x + a2 * u2.x + a3 * u3.x + a4 * u4.x;
@@ -124,65 +132,82 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @return abscissa of the vector
      * @see #Vector1D(double)
      */
+    @Pure
     public double getX() {
         return x;
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public Space getSpace() {
         return Euclidean1D.getInstance();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Vector1D getZero() {
         return ZERO;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm1() {
         return FastMath.abs(x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm() {
         return FastMath.abs(x);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getNormSq() {
         return x * x;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNormInf() {
         return FastMath.abs(x);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D add(Vector<Euclidean1D> v) {
         Vector1D v1 = (Vector1D) v;
         return new Vector1D(x + v1.getX());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D add(double factor, Vector<Euclidean1D> v) {
         Vector1D v1 = (Vector1D) v;
         return new Vector1D(x + factor * v1.getX());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D subtract(Vector<Euclidean1D> p) {
         Vector1D p3 = (Vector1D) p;
         return new Vector1D(x - p3.x);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D subtract(double factor, Vector<Euclidean1D> v) {
         Vector1D v1 = (Vector1D) v;
         return new Vector1D(x - factor * v1.getX());
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector1D normalize() throws MathArithmeticException {
         double s = getNorm();
         if (s == 0) {
@@ -191,26 +216,34 @@ public class Vector1D implements Vector<Euclidean1D> {
         return scalarMultiply(1 / s);
     }
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D negate() {
         return new Vector1D(-x);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D scalarMultiply(double a) {
         return new Vector1D(a * x);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isNaN() {
         return Double.isNaN(x);
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public boolean isInfinite() {
         return !isNaN() && Double.isInfinite(x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance1(Vector<Euclidean1D> p) {
         Vector1D p3 = (Vector1D) p;
         final double dx = FastMath.abs(p3.x - x);
@@ -218,6 +251,7 @@ public class Vector1D implements Vector<Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance(Vector<Euclidean1D> p) {
         Vector1D p3 = (Vector1D) p;
         final double dx = p3.x - x;
@@ -225,6 +259,7 @@ public class Vector1D implements Vector<Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distanceInf(Vector<Euclidean1D> p) {
         Vector1D p3 = (Vector1D) p;
         final double dx = FastMath.abs(p3.x - x);
@@ -232,6 +267,7 @@ public class Vector1D implements Vector<Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double distanceSq(Vector<Euclidean1D> p) {
         Vector1D p3 = (Vector1D) p;
         final double dx = p3.x - x;
@@ -239,6 +275,7 @@ public class Vector1D implements Vector<Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double dotProduct(final Vector<Euclidean1D> v) {
         final Vector1D v1 = (Vector1D) v;
         return x * v1.x;
@@ -252,6 +289,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param p2 second vector
      * @return the distance between p1 and p2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static double distance(Vector1D p1, Vector1D p2) {
         return p1.distance(p2);
     }
@@ -264,6 +302,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param p2 second vector
      * @return the distance between p1 and p2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static double distanceInf(Vector1D p1, Vector1D p2) {
         return p1.distanceInf(p2);
     }
@@ -276,6 +315,8 @@ public class Vector1D implements Vector<Euclidean1D> {
      * @param p2 second vector
      * @return the square of the distance between p1 and p2
      */
+    @Pure
+    @Impure
     public static double distanceSq(Vector1D p1, Vector1D p2) {
         return p1.distanceSq(p2);
     }
@@ -299,6 +340,8 @@ public class Vector1D implements Vector<Euclidean1D> {
      *         not equal to this Vector1D instance
      *
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object other) {
 
@@ -324,6 +367,7 @@ public class Vector1D implements Vector<Euclidean1D> {
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN()) {
@@ -335,12 +379,14 @@ public class Vector1D implements Vector<Euclidean1D> {
     /** Get a string representation of this vector.
      * @return a string representation of this vector
      */
+    @Impure
     @Override
     public String toString() {
         return Vector1DFormat.getInstance().format(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public String toString(final NumberFormat format) {
         return new Vector1DFormat(format).format(this);
     }

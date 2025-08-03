@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Interface defining a visitor for matrix entries.
@@ -35,6 +38,7 @@ public interface RealMatrixChangingVisitor {
      * @param startColumn Initial column index
      * @param endColumn Final column index (inclusive)
      */
+    @SideEffectFree
     void start(int rows, int columns,
                int startRow, int endRow, int startColumn, int endColumn);
 
@@ -45,6 +49,7 @@ public interface RealMatrixChangingVisitor {
      * @param value current value of the entry
      * @return the new value to be set for the entry
      */
+    @Impure
     double visit(int row, int column, double value);
 
     /**
@@ -52,5 +57,6 @@ public interface RealMatrixChangingVisitor {
      * <p>This method is called once after all entries of the matrix have been visited.</p>
      * @return the value that the <code>walkInXxxOrder</code> must return
      */
+    @Pure
     double end();
 }

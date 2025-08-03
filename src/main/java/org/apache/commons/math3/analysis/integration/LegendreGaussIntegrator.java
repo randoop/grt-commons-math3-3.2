@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -134,6 +135,7 @@ public class LegendreGaussIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooSmallException if maximal number of iterations
      * is lesser than or equal to the minimal number of iterations
      */
+    @Impure
     public LegendreGaussIntegrator(final int n,
                                    final double relativeAccuracy,
                                    final double absoluteAccuracy,
@@ -173,6 +175,7 @@ public class LegendreGaussIntegrator extends BaseAbstractUnivariateIntegrator {
      * @param absoluteAccuracy absolute accuracy of the result
      * @exception MathIllegalArgumentException if number of points is out of [2; 5]
      */
+    @Impure
     public LegendreGaussIntegrator(final int n,
                                    final double relativeAccuracy,
                                    final double absoluteAccuracy)
@@ -192,6 +195,7 @@ public class LegendreGaussIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooSmallException if maximal number of iterations
      * is lesser than or equal to the minimal number of iterations
      */
+    @Impure
     public LegendreGaussIntegrator(final int n,
                                    final int minimalIterationCount,
                                    final int maximalIterationCount)
@@ -201,6 +205,7 @@ public class LegendreGaussIntegrator extends BaseAbstractUnivariateIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected double doIntegrate()
         throws MathIllegalArgumentException, TooManyEvaluationsException, MaxCountExceededException {
@@ -242,6 +247,7 @@ public class LegendreGaussIntegrator extends BaseAbstractUnivariateIntegrator {
      * @throws TooManyEvaluationsException if the maximum number of evaluations
      * is exceeded.
      */
+    @Impure
     private double stage(final int n)
         throws TooManyEvaluationsException {
 

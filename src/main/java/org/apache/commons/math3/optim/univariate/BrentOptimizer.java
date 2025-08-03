@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.Precision;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -75,6 +77,7 @@ public class BrentOptimizer extends UnivariateOptimizer {
      * @throws NotStrictlyPositiveException if {@code abs <= 0}.
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      */
+    @Impure
     public BrentOptimizer(double rel,
                           double abs,
                           ConvergenceChecker<UnivariatePointValuePair> checker) {
@@ -105,12 +108,14 @@ public class BrentOptimizer extends UnivariateOptimizer {
      * @throws NotStrictlyPositiveException if {@code abs <= 0}.
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      */
+    @Impure
     public BrentOptimizer(double rel,
                           double abs) {
         this(rel, abs, null);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected UnivariatePointValuePair doOptimize() {
         final boolean isMinim = getGoalType() == GoalType.MINIMIZE;
@@ -296,6 +301,8 @@ public class BrentOptimizer extends UnivariateOptimizer {
      * both {@code null}. When {@code a} and {@code b} have the same function
      * value, {@code a} is returned.
      */
+    @Pure
+    @Impure
     private UnivariatePointValuePair best(UnivariatePointValuePair a,
                                           UnivariatePointValuePair b,
                                           boolean isMinim) {

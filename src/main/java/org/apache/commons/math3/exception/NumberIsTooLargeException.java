@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -44,6 +46,7 @@ public class NumberIsTooLargeException extends MathIllegalNumberException {
      * @param max Maximum.
      * @param boundIsAllowed if true the maximum is included in the allowed range.
      */
+    @Impure
     public NumberIsTooLargeException(Number wrong,
                                      Number max,
                                      boolean boundIsAllowed) {
@@ -60,6 +63,7 @@ public class NumberIsTooLargeException extends MathIllegalNumberException {
      * @param max Maximum.
      * @param boundIsAllowed if true the maximum is included in the allowed range.
      */
+    @Impure
     public NumberIsTooLargeException(Localizable specific,
                                      Number wrong,
                                      Number max,
@@ -73,6 +77,7 @@ public class NumberIsTooLargeException extends MathIllegalNumberException {
     /**
      * @return {@code true} if the maximum is included in the allowed range.
      */
+    @Pure
     public boolean getBoundIsAllowed() {
         return boundIsAllowed;
     }
@@ -80,6 +85,7 @@ public class NumberIsTooLargeException extends MathIllegalNumberException {
     /**
      * @return the maximum.
      */
+    @Pure
     public Number getMax() {
         return max;
     }

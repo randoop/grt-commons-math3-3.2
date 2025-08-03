@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.BivariateFunction;
 
 /**
@@ -27,6 +28,7 @@ import org.apache.commons.math3.analysis.BivariateFunction;
  */
 public class Add implements BivariateFunction {
     /** {@inheritDoc} */
+    @Pure
     public double value(double x, double y) {
         return x + y;
     }

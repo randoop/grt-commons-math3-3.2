@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.genetics;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Individual in a population. Chromosomes are compared based on their fitness.
@@ -39,6 +41,7 @@ public abstract class Chromosome implements Comparable<Chromosome>,Fitness {
      *
      * @return the fitness
      */
+    @Impure
     public double getFitness() {
         if (this.fitness == NO_FITNESS) {
             // no cache - compute the fitness
@@ -58,6 +61,7 @@ public abstract class Chromosome implements Comparable<Chromosome>,Fitness {
      *   <li>0 if the two chromosomes have the same fitness</li>
      * </ul>
      */
+    @Impure
     public int compareTo(final Chromosome another) {
         return ((Double)this.getFitness()).compareTo(another.getFitness());
     }
@@ -69,6 +73,8 @@ public abstract class Chromosome implements Comparable<Chromosome>,Fitness {
      * @param another chromosome to compare
      * @return true if <code>another</code> is equivalent to this chromosome
      */
+    @Pure
+    @Impure
     protected boolean isSame(final Chromosome another) {
         return false;
     }
@@ -80,6 +86,8 @@ public abstract class Chromosome implements Comparable<Chromosome>,Fitness {
      * @param population Population to search
      * @return Chromosome with the same representation, or <code>null</code> if no such chromosome exists.
      */
+    @Pure
+    @Impure
     protected Chromosome findSameChromosome(final Population population) {
         for (Chromosome anotherChr : population) {
             if (this.isSame(anotherChr)) {
@@ -95,6 +103,7 @@ public abstract class Chromosome implements Comparable<Chromosome>,Fitness {
      *
      * @param population Population to search
      */
+    @Impure
     public void searchForFitnessUpdate(final Population population) {
         Chromosome sameChromosome = findSameChromosome(population);
         if (sameChromosome != null) {

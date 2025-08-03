@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.clustering;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -72,6 +75,8 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * </p>
      * @param random random generator to use for choosing initial centers
      */
+    @SideEffectFree
+    @Impure
     public KMeansPlusPlusClusterer(final Random random) {
         this(random, EmptyClusterStrategy.LARGEST_VARIANCE);
     }
@@ -82,6 +87,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * may appear during algorithm iterations
      * @since 2.2
      */
+    @SideEffectFree
     public KMeansPlusPlusClusterer(final Random random, final EmptyClusterStrategy emptyStrategy) {
         this.random        = random;
         this.emptyStrategy = emptyStrategy;
@@ -101,6 +107,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @throws ConvergenceException if an empty cluster is encountered and the
      * {@link #emptyStrategy} is set to {@code ERROR}
      */
+    @Impure
     public List<Cluster<T>> cluster(final Collection<T> points, final int k,
                                     int numTrials, int maxIterationsPerTrial)
         throws MathIllegalArgumentException, ConvergenceException {
@@ -157,6 +164,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @throws ConvergenceException if an empty cluster is encountered and the
      * {@link #emptyStrategy} is set to {@code ERROR}
      */
+    @Impure
     public List<Cluster<T>> cluster(final Collection<T> points, final int k,
                                     final int maxIterations)
         throws MathIllegalArgumentException, ConvergenceException {
@@ -225,6 +233,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @param assignments points assignments to clusters
      * @return the number of points assigned to different clusters as the iteration before
      */
+    @Impure
     private static <T extends Clusterable<T>> int
         assignPointsToClusters(final List<Cluster<T>> clusters, final Collection<T> points,
                                final int[] assignments) {
@@ -253,6 +262,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @param random random generator to use
      * @return the initial centers
      */
+    @Impure
     private static <T extends Clusterable<T>> List<Cluster<T>>
         chooseInitialCenters(final Collection<T> points, final int k, final Random random) {
 
@@ -380,6 +390,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @return a random point from the selected cluster
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getPointFromLargestVarianceCluster(final Collection<Cluster<T>> clusters)
     throws ConvergenceException {
 
@@ -423,6 +434,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @return a random point from the selected cluster
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getPointFromLargestNumberCluster(final Collection<Cluster<T>> clusters) throws ConvergenceException {
 
         int maxNumber = 0;
@@ -458,6 +470,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @return point farthest to its cluster center
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getFarthestPoint(final Collection<Cluster<T>> clusters) throws ConvergenceException {
 
         double maxDistance = Double.NEGATIVE_INFINITY;
@@ -496,6 +509,8 @@ public class KMeansPlusPlusClusterer<T extends Clusterable<T>> {
      * @param point the point to find the nearest {@link Cluster} for
      * @return the index of the nearest {@link Cluster} to the given point
      */
+    @Pure
+    @Impure
     private static <T extends Clusterable<T>> int
         getNearestCluster(final Collection<Cluster<T>> clusters, final T point) {
         double minDistance = Double.MAX_VALUE;

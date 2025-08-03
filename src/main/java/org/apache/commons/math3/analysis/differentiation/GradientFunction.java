@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 
 /** Class representing the gradient of a multivariate function.
@@ -34,11 +36,13 @@ public class GradientFunction implements MultivariateVectorFunction {
     /** Simple constructor.
      * @param f underlying real-valued function
      */
+    @SideEffectFree
     public GradientFunction(final MultivariateDifferentiableFunction f) {
         this.f = f;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] value(double[] point) {
 
         // set up parameters

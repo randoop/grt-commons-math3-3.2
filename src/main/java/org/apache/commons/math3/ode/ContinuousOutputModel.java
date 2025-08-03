@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -111,6 +114,7 @@ public class ContinuousOutputModel
   /** Simple constructor.
    * Build an empty continuous output model.
    */
+  @SideEffectFree
   public ContinuousOutputModel() {
     steps = new ArrayList<StepInterpolator>();
     initialTime = Double.NaN;
@@ -127,6 +131,7 @@ public class ContinuousOutputModel
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * during step finalization
    */
+  @Impure
   public void append(final ContinuousOutputModel model)
     throws MathIllegalArgumentException, MaxCountExceededException {
 
@@ -170,6 +175,7 @@ public class ContinuousOutputModel
   }
 
   /** {@inheritDoc} */
+  @Impure
   public void init(double t0, double[] y0, double t) {
     initialTime = Double.NaN;
     finalTime   = Double.NaN;
@@ -186,6 +192,7 @@ public class ContinuousOutputModel
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * during step finalization
    */
+  @Impure
   public void handleStep(final StepInterpolator interpolator, final boolean isLast)
       throws MaxCountExceededException {
 
@@ -207,6 +214,7 @@ public class ContinuousOutputModel
    * Get the initial integration time.
    * @return initial integration time
    */
+  @Pure
   public double getInitialTime() {
     return initialTime;
   }
@@ -215,6 +223,7 @@ public class ContinuousOutputModel
    * Get the final integration time.
    * @return final integration time
    */
+  @Pure
   public double getFinalTime() {
     return finalTime;
   }
@@ -225,6 +234,8 @@ public class ContinuousOutputModel
    * the final integration time.
    * @return interpolation point time
    */
+  @Pure
+  @Impure
   public double getInterpolatedTime() {
     return steps.get(index).getInterpolatedTime();
   }
@@ -241,6 +252,7 @@ public class ContinuousOutputModel
    * near the interval endpoints.</p>
    * @param time time of the interpolated point
    */
+  @Impure
   public void setInterpolatedTime(final double time) {
 
       // initialize the search with the complete steps table
@@ -335,6 +347,7 @@ public class ContinuousOutputModel
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * @see #getInterpolatedSecondaryState(int)
    */
+  @Impure
   public double[] getInterpolatedState() throws MaxCountExceededException {
     return steps.get(index).getInterpolatedState();
   }
@@ -349,6 +362,7 @@ public class ContinuousOutputModel
    * @since 3.2
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   public double[] getInterpolatedSecondaryState(final int secondaryStateIndex)
     throws MaxCountExceededException {
     return steps.get(index).getInterpolatedSecondaryState(secondaryStateIndex);
@@ -361,6 +375,8 @@ public class ContinuousOutputModel
    * the interval, and +1 if it is after the interval, according to
    * the interval direction
    */
+  @Pure
+  @Impure
   private int locatePoint(final double time, final StepInterpolator interval) {
     if (forward) {
       if (time < interval.getPreviousTime()) {

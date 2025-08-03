@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.exception.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Set;
@@ -61,6 +64,7 @@ public class ExceptionContext implements Serializable {
     /** Simple constructor.
      * @param throwable the exception this context refers too
      */
+    @Impure
     public ExceptionContext(final Throwable throwable) {
         this.throwable = throwable;
         msgPatterns    = new ArrayList<Localizable>();
@@ -71,6 +75,7 @@ public class ExceptionContext implements Serializable {
     /** Get a reference to the exception to which the context relates.
      * @return a reference to the exception to which the context relates
      */
+    @Pure
     public Throwable getThrowable() {
         return throwable;
     }
@@ -82,6 +87,7 @@ public class ExceptionContext implements Serializable {
      * @param arguments Values for replacing the placeholders in the message
      * pattern.
      */
+    @Impure
     public void addMessage(Localizable pattern,
                            Object ... arguments) {
         msgPatterns.add(pattern);
@@ -96,6 +102,7 @@ public class ExceptionContext implements Serializable {
      * @param key Context key (not null).
      * @param value Context value.
      */
+    @Impure
     public void setValue(String key, Object value) {
         context.put(key, value);
     }
@@ -106,6 +113,7 @@ public class ExceptionContext implements Serializable {
      * @param key Context key.
      * @return the context value or {@code null} if the key does not exist.
      */
+    @Pure
     public Object getValue(String key) {
         return context.get(key);
     }
@@ -115,6 +123,7 @@ public class ExceptionContext implements Serializable {
      *
      * @return the set of keys.
      */
+    @SideEffectFree
     public Set<String> getKeys() {
         return context.keySet();
     }
@@ -124,6 +133,7 @@ public class ExceptionContext implements Serializable {
      *
      * @return the message.
      */
+    @Impure
     public String getMessage() {
         return getMessage(Locale.US);
     }
@@ -133,6 +143,7 @@ public class ExceptionContext implements Serializable {
      *
      * @return the localized message.
      */
+    @Impure
     public String getLocalizedMessage() {
         return getMessage(Locale.getDefault());
     }
@@ -143,6 +154,7 @@ public class ExceptionContext implements Serializable {
      * @param locale Locale in which the message should be translated.
      * @return the localized message.
      */
+    @Impure
     public String getMessage(final Locale locale) {
         return buildMessage(locale, ": ");
     }
@@ -154,6 +166,7 @@ public class ExceptionContext implements Serializable {
      * @param separator Separator inserted between the message parts.
      * @return the localized message.
      */
+    @Impure
     public String getMessage(final Locale locale,
                              final String separator) {
         return buildMessage(locale, separator);
@@ -166,6 +179,7 @@ public class ExceptionContext implements Serializable {
      * @param separator Message separator.
      * @return a localized message string.
      */
+    @Impure
     private String buildMessage(Locale locale,
                                 String separator) {
         final StringBuilder sb = new StringBuilder();
@@ -192,6 +206,7 @@ public class ExceptionContext implements Serializable {
      * @param out Stream.
      * @throws IOException This should never happen.
      */
+    @Impure
     private void writeObject(ObjectOutputStream out)
         throws IOException {
         out.writeObject(throwable);
@@ -205,6 +220,7 @@ public class ExceptionContext implements Serializable {
      * @throws IOException This should never happen.
      * @throws ClassNotFoundException This should never happen.
      */
+    @Impure
     private void readObject(ObjectInputStream in)
         throws IOException,
                ClassNotFoundException {
@@ -219,6 +235,7 @@ public class ExceptionContext implements Serializable {
      * @param out Stream.
      * @throws IOException This should never happen.
      */
+    @Impure
     private void serializeMessages(ObjectOutputStream out)
         throws IOException {
         // Step 1.
@@ -252,6 +269,7 @@ public class ExceptionContext implements Serializable {
      * @throws IOException This should never happen.
      * @throws ClassNotFoundException This should never happen.
      */
+    @Impure
     private void deSerializeMessages(ObjectInputStream in)
         throws IOException,
                ClassNotFoundException {
@@ -281,6 +299,7 @@ public class ExceptionContext implements Serializable {
      * @param out Stream.
      * @throws IOException This should never happen.
      */
+    @Impure
     private void serializeContext(ObjectOutputStream out)
         throws IOException {
         // Step 1.
@@ -307,6 +326,7 @@ public class ExceptionContext implements Serializable {
      * @throws IOException This should never happen.
      * @throws ClassNotFoundException This should never happen.
      */
+    @Impure
     private void deSerializeContext(ObjectInputStream in)
         throws IOException,
                ClassNotFoundException {
@@ -329,6 +349,7 @@ public class ExceptionContext implements Serializable {
      * interface.
      * @return a string that mentions which class could not be serialized.
      */
+    @Pure
     private String nonSerializableReplacement(Object obj) {
         return "[Object could not be serialized: " + obj.getClass().getName() + "]";
     }

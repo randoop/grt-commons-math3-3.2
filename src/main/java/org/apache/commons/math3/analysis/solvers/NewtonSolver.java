@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -38,6 +40,8 @@ public class NewtonSolver extends AbstractDifferentiableUnivariateSolver {
     /**
      * Construct a solver.
      */
+    @SideEffectFree
+    @Impure
     public NewtonSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -46,6 +50,8 @@ public class NewtonSolver extends AbstractDifferentiableUnivariateSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public NewtonSolver(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -63,6 +69,7 @@ public class NewtonSolver extends AbstractDifferentiableUnivariateSolver {
      * @throws org.apache.commons.math3.exception.NumberIsTooLargeException
      * if {@code min >= max}.
      */
+    @Impure
     @Override
     public double solve(int maxEval, final DifferentiableUnivariateFunction f,
                         final double min, final double max)
@@ -73,6 +80,7 @@ public class NewtonSolver extends AbstractDifferentiableUnivariateSolver {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws TooManyEvaluationsException {

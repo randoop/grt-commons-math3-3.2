@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -46,6 +49,7 @@ public class EquationsMapper implements Serializable {
      * @param firstIndex index of the first equation element in complete state arrays
      * @param dimension dimension of the secondary state parameters
      */
+    @SideEffectFree
     public EquationsMapper(final int firstIndex, final int dimension) {
         this.firstIndex = firstIndex;
         this.dimension  = dimension;
@@ -54,6 +58,7 @@ public class EquationsMapper implements Serializable {
     /** Get the index of the first equation element in complete state arrays.
      * @return index of the first equation element in complete state arrays
      */
+    @Pure
     public int getFirstIndex() {
         return firstIndex;
     }
@@ -61,6 +66,7 @@ public class EquationsMapper implements Serializable {
     /** Get the dimension of the secondary state parameters.
      * @return dimension of the secondary state parameters
      */
+    @Pure
     public int getDimension() {
         return dimension;
     }
@@ -72,6 +78,7 @@ public class EquationsMapper implements Serializable {
      * @throws DimensionMismatchException if the dimension of the equation data does not
      * match the mapper dimension
      */
+    @Impure
     public void extractEquationData(double[] complete, double[] equationData)
         throws DimensionMismatchException {
         if (equationData.length != dimension) {
@@ -87,6 +94,7 @@ public class EquationsMapper implements Serializable {
      * @throws DimensionMismatchException if the dimension of the equation data does not
      * match the mapper dimension
      */
+    @Impure
     public void insertEquationData(double[] equationData, double[] complete)
         throws DimensionMismatchException {
         if (equationData.length != dimension) {

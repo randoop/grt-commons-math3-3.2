@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.RealFieldElement;
@@ -73,6 +77,8 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Build an instance with all values and derivatives set to 0.
      * @param compiler compiler to use for computation
      */
+    @SideEffectFree
+    @Impure
     private DerivativeStructure(final DSCompiler compiler) {
         this.compiler = compiler;
         this.data     = new double[compiler.getSize()];
@@ -83,6 +89,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @param order derivation order
      * @throws NumberIsTooLargeException if order is too large
      */
+    @Impure
     public DerivativeStructure(final int parameters, final int order)
         throws NumberIsTooLargeException {
         this(DSCompiler.getCompiler(parameters, order));
@@ -95,6 +102,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @throws NumberIsTooLargeException if order is too large
      * @see #DerivativeStructure(int, int, int, double)
      */
+    @Impure
     public DerivativeStructure(final int parameters, final int order, final double value)
         throws NumberIsTooLargeException {
         this(parameters, order);
@@ -113,6 +121,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception NumberIsTooLargeException if {@code index >= parameters}.
      * @see #DerivativeStructure(int, int, double)
      */
+    @Impure
     public DerivativeStructure(final int parameters, final int order,
                                final int index, final double value)
         throws NumberIsTooLargeException {
@@ -137,6 +146,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @param ds2 second base (unscaled) derivative structure
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Impure
     public DerivativeStructure(final double a1, final DerivativeStructure ds1,
                                final double a2, final DerivativeStructure ds2)
         throws DimensionMismatchException {
@@ -155,6 +165,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @param ds3 third base (unscaled) derivative structure
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Impure
     public DerivativeStructure(final double a1, final DerivativeStructure ds1,
                                final double a2, final DerivativeStructure ds2,
                                final double a3, final DerivativeStructure ds3)
@@ -177,6 +188,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @param ds4 fourth base (unscaled) derivative structure
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Impure
     public DerivativeStructure(final double a1, final DerivativeStructure ds1,
                                final double a2, final DerivativeStructure ds2,
                                final double a3, final DerivativeStructure ds3,
@@ -201,6 +213,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @throws NumberIsTooLargeException if order is too large
      * @see #getAllDerivatives()
      */
+    @Impure
     public DerivativeStructure(final int parameters, final int order, final double ... derivatives)
         throws DimensionMismatchException, NumberIsTooLargeException {
         this(parameters, order);
@@ -213,6 +226,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Copy constructor.
      * @param ds instance to copy
      */
+    @SideEffectFree
     private DerivativeStructure(final DerivativeStructure ds) {
         this.compiler = ds.compiler;
         this.data     = ds.data.clone();
@@ -221,6 +235,8 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Get the number of free parameters.
      * @return number of free parameters
      */
+    @Pure
+    @Impure
     public int getFreeParameters() {
         return compiler.getFreeParameters();
     }
@@ -228,6 +244,8 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Get the derivation order.
      * @return derivation order
      */
+    @Pure
+    @Impure
     public int getOrder() {
         return compiler.getOrder();
     }
@@ -235,6 +253,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Pure
     public double getReal() {
         return data[0];
     }
@@ -243,6 +262,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @return value part of the derivative structure
      * @see #getPartialDerivative(int...)
      */
+    @Pure
     public double getValue() {
         return data[0];
     }
@@ -257,6 +277,8 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception NumberIsTooLargeException if sum of derivation orders is larger
      * than the instance limits
      */
+    @Deterministic
+    @Impure
     public double getPartialDerivative(final int ... orders)
         throws DimensionMismatchException, NumberIsTooLargeException {
         return data[compiler.getPartialDerivativeIndex(orders)];
@@ -266,6 +288,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @return a fresh copy of partial derivatives, in an array sorted according to
      * {@link DSCompiler#getPartialDerivativeIndex(int...)}
      */
+    @SideEffectFree
     public double[] getAllDerivatives() {
         return data.clone();
     }
@@ -273,6 +296,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure add(final double a) {
         final DerivativeStructure ds = new DerivativeStructure(this);
         ds.data[0] += a;
@@ -283,6 +307,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception DimensionMismatchException if number of free parameters
      * or orders do not match
      */
+    @Impure
     public DerivativeStructure add(final DerivativeStructure a)
         throws DimensionMismatchException {
         compiler.checkCompatibility(a.compiler);
@@ -294,6 +319,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure subtract(final double a) {
         return add(-a);
     }
@@ -302,6 +328,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception DimensionMismatchException if number of free parameters
      * or orders do not match
      */
+    @Impure
     public DerivativeStructure subtract(final DerivativeStructure a)
         throws DimensionMismatchException {
         compiler.checkCompatibility(a.compiler);
@@ -311,6 +338,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public DerivativeStructure multiply(final int n) {
         return multiply((double) n);
     }
@@ -318,6 +346,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure multiply(final double a) {
         final DerivativeStructure ds = new DerivativeStructure(this);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -330,6 +359,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception DimensionMismatchException if number of free parameters
      * or orders do not match
      */
+    @Impure
     public DerivativeStructure multiply(final DerivativeStructure a)
         throws DimensionMismatchException {
         compiler.checkCompatibility(a.compiler);
@@ -341,6 +371,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure divide(final double a) {
         final DerivativeStructure ds = new DerivativeStructure(this);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -353,6 +384,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception DimensionMismatchException if number of free parameters
      * or orders do not match
      */
+    @Impure
     public DerivativeStructure divide(final DerivativeStructure a)
         throws DimensionMismatchException {
         compiler.checkCompatibility(a.compiler);
@@ -362,6 +394,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public DerivativeStructure remainder(final double a) {
         final DerivativeStructure ds = new DerivativeStructure(this);
         ds.data[0] = FastMath.IEEEremainder(ds.data[0], a);
@@ -373,6 +406,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure remainder(final DerivativeStructure a)
         throws DimensionMismatchException {
         compiler.checkCompatibility(a.compiler);
@@ -382,6 +416,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public DerivativeStructure negate() {
         final DerivativeStructure ds = new DerivativeStructure(compiler);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -393,6 +428,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure abs() {
         if (Double.doubleToLongBits(data[0]) < 0) {
             // we use the bits representation to also handle -0.0
@@ -405,6 +441,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure ceil() {
         return new DerivativeStructure(compiler.getFreeParameters(),
                                        compiler.getOrder(),
@@ -414,6 +451,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure floor() {
         return new DerivativeStructure(compiler.getFreeParameters(),
                                        compiler.getOrder(),
@@ -423,6 +461,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure rint() {
         return new DerivativeStructure(compiler.getFreeParameters(),
                                        compiler.getOrder(),
@@ -430,6 +469,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long round() {
         return FastMath.round(data[0]);
     }
@@ -437,6 +477,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure signum() {
         return new DerivativeStructure(compiler.getFreeParameters(),
                                        compiler.getOrder(),
@@ -446,6 +487,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure copySign(final DerivativeStructure sign){
         long m = Double.doubleToLongBits(data[0]);
         long s = Double.doubleToLongBits(sign.data[0]);
@@ -458,6 +500,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure copySign(final double sign) {
         long m = Double.doubleToLongBits(data[0]);
         long s = Double.doubleToLongBits(sign);
@@ -475,6 +518,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * </p>
      * @return exponent for instance in IEEE754 representation, without bias
      */
+    @Impure
     public int getExponent() {
         return FastMath.getExponent(data[0]);
     }
@@ -482,6 +526,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure scalb(final int n) {
         final DerivativeStructure ds = new DerivativeStructure(compiler);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -495,6 +540,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure hypot(final DerivativeStructure y)
         throws DimensionMismatchException {
 
@@ -556,6 +602,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public static DerivativeStructure hypot(final DerivativeStructure x, final DerivativeStructure y)
         throws DimensionMismatchException {
         return x.hypot(y);
@@ -569,6 +616,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @exception DimensionMismatchException if the number of derivatives
      * in the array is not equal to {@link #getOrder() order} + 1
      */
+    @Impure
     public DerivativeStructure compose(final double ... f)
         throws DimensionMismatchException {
         if (f.length != getOrder() + 1) {
@@ -580,6 +628,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public DerivativeStructure reciprocal() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.pow(data, 0, -1, result.data, 0);
@@ -589,6 +638,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure sqrt() {
         return rootN(2);
     }
@@ -596,6 +646,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure cbrt() {
         return rootN(3);
     }
@@ -603,6 +654,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure rootN(final int n) {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.rootN(data, 0, n, result.data, 0);
@@ -610,20 +662,24 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Field<DerivativeStructure> getField() {
         return new Field<DerivativeStructure>() {
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure getZero() {
                 return new DerivativeStructure(compiler.getFreeParameters(), compiler.getOrder(), 0.0);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure getOne() {
                 return new DerivativeStructure(compiler.getFreeParameters(), compiler.getOrder(), 1.0);
             }
 
             /** {@inheritDoc} */
+            @Pure
             public Class<? extends FieldElement<DerivativeStructure>> getRuntimeClass() {
                 return DerivativeStructure.class;
             }
@@ -634,6 +690,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure pow(final double p) {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.pow(data, 0, p, result.data, 0);
@@ -643,6 +700,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure pow(final int n) {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.pow(data, 0, n, result.data, 0);
@@ -654,6 +712,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure pow(final DerivativeStructure e)
         throws DimensionMismatchException {
         compiler.checkCompatibility(e.compiler);
@@ -665,6 +724,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure exp() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.exp(data, 0, result.data, 0);
@@ -674,6 +734,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure expm1() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.expm1(data, 0, result.data, 0);
@@ -683,6 +744,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure log() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.log(data, 0, result.data, 0);
@@ -692,6 +754,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure log1p() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.log1p(data, 0, result.data, 0);
@@ -701,6 +764,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Base 10 logarithm.
      * @return base 10 logarithm of the instance
      */
+    @Impure
     public DerivativeStructure log10() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.log10(data, 0, result.data, 0);
@@ -710,6 +774,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure cos() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.cos(data, 0, result.data, 0);
@@ -719,6 +784,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure sin() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.sin(data, 0, result.data, 0);
@@ -728,6 +794,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure tan() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.tan(data, 0, result.data, 0);
@@ -737,6 +804,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure acos() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.acos(data, 0, result.data, 0);
@@ -746,6 +814,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure asin() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.asin(data, 0, result.data, 0);
@@ -755,6 +824,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure atan() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.atan(data, 0, result.data, 0);
@@ -764,6 +834,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure atan2(final DerivativeStructure x)
         throws DimensionMismatchException {
         compiler.checkCompatibility(x.compiler);
@@ -780,6 +851,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public static DerivativeStructure atan2(final DerivativeStructure y, final DerivativeStructure x)
         throws DimensionMismatchException {
         return y.atan2(x);
@@ -788,6 +860,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure cosh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.cosh(data, 0, result.data, 0);
@@ -797,6 +870,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure sinh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.sinh(data, 0, result.data, 0);
@@ -806,6 +880,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure tanh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.tanh(data, 0, result.data, 0);
@@ -815,6 +890,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure acosh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.acosh(data, 0, result.data, 0);
@@ -824,6 +900,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure asinh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.asinh(data, 0, result.data, 0);
@@ -833,6 +910,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure atanh() {
         final DerivativeStructure result = new DerivativeStructure(compiler);
         compiler.atanh(data, 0, result.data, 0);
@@ -842,6 +920,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Convert radians to degrees, with error of less than 0.5 ULP
      *  @return instance converted into degrees
      */
+    @Impure
     public DerivativeStructure toDegrees() {
         final DerivativeStructure ds = new DerivativeStructure(compiler);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -853,6 +932,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
     /** Convert degrees to radians, with error of less than 0.5 ULP
      *  @return instance converted into radians
      */
+    @Impure
     public DerivativeStructure toRadians() {
         final DerivativeStructure ds = new DerivativeStructure(compiler);
         for (int i = 0; i < ds.data.length; ++i) {
@@ -866,6 +946,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @return value of the Taylor expansion at x + &Delta;x, y + &Delta;y, ...
      * @throws MathArithmeticException if factorials becomes too large
      */
+    @Impure
     public double taylor(final double ... delta) throws MathArithmeticException {
         return compiler.taylor(data, 0, delta);
     }
@@ -875,6 +956,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final DerivativeStructure[] a, final DerivativeStructure[] b)
         throws DimensionMismatchException {
 
@@ -907,6 +989,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final double[] a, final DerivativeStructure[] b)
         throws DimensionMismatchException {
 
@@ -935,6 +1018,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final DerivativeStructure a1, final DerivativeStructure b1,
                                                  final DerivativeStructure a2, final DerivativeStructure b2)
         throws DimensionMismatchException {
@@ -958,6 +1042,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final double a1, final DerivativeStructure b1,
                                                  final double a2, final DerivativeStructure b2)
         throws DimensionMismatchException {
@@ -981,6 +1066,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final DerivativeStructure a1, final DerivativeStructure b1,
                                                  final DerivativeStructure a2, final DerivativeStructure b2,
                                                  final DerivativeStructure a3, final DerivativeStructure b3)
@@ -1006,6 +1092,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final double a1, final DerivativeStructure b1,
                                                  final double a2, final DerivativeStructure b2,
                                                  final double a3, final DerivativeStructure b3)
@@ -1031,6 +1118,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final DerivativeStructure a1, final DerivativeStructure b1,
                                                  final DerivativeStructure a2, final DerivativeStructure b2,
                                                  final DerivativeStructure a3, final DerivativeStructure b3,
@@ -1058,6 +1146,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * or orders do not match
      * @since 3.2
      */
+    @Impure
     public DerivativeStructure linearCombination(final double a1, final DerivativeStructure b1,
                                                  final double a2, final DerivativeStructure b2,
                                                  final double a3, final DerivativeStructure b3,
@@ -1090,6 +1179,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @return true if two derivative structures are equal
      * @since 3.2
      */
+    @Impure
     @Override
     public boolean equals(Object other) {
 
@@ -1113,6 +1203,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * @return a hash code value for this object
      * @since 3.2
      */
+    @Impure
     @Override
     public int hashCode() {
         return 227 + 229 * getFreeParameters() + 233 * getOrder() + 239 * MathUtils.hash(data);
@@ -1122,6 +1213,8 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
      * Replace the instance with a data transfer object for serialization.
      * @return data transfer object that will be serialized
      */
+    @SideEffectFree
+    @Impure
     private Object writeReplace() {
         return new DataTransferObject(compiler.getFreeParameters(), compiler.getOrder(), data);
     }
@@ -1152,6 +1245,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
          * @param order derivation order
          * @param data partial derivatives
          */
+        @SideEffectFree
         public DataTransferObject(final int variables, final int order, final double[] data) {
             this.variables = variables;
             this.order     = order;
@@ -1161,6 +1255,7 @@ public class DerivativeStructure implements RealFieldElement<DerivativeStructure
         /** Replace the deserialized data transfer object with a {@link DerivativeStructure}.
          * @return replacement {@link DerivativeStructure}
          */
+        @Impure
         private Object readResolve() {
             return new DerivativeStructure(variables, order, data);
         }

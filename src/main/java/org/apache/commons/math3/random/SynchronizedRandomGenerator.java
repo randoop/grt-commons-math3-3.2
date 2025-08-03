@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Any {@link RandomGenerator} implementation can be thread-safe if it
@@ -39,6 +41,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
      * To ensure thread-safety, the wrapped generator <em>must</em>
      * not be used directly.
      */
+    @SideEffectFree
     public SynchronizedRandomGenerator(RandomGenerator rng) {
         wrapped = rng;
     }
@@ -46,6 +49,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized void setSeed(int seed) {
         wrapped.setSeed(seed);
     }
@@ -53,6 +57,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized void setSeed(int[] seed) {
         wrapped.setSeed(seed);
     }
@@ -60,6 +65,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized void setSeed(long seed) {
         wrapped.setSeed(seed);
     }
@@ -67,6 +73,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized void nextBytes(byte[] bytes) {
         wrapped.nextBytes(bytes);
     }
@@ -74,6 +81,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized int nextInt() {
         return wrapped.nextInt();
     }
@@ -81,6 +89,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized int nextInt(int n) {
         return wrapped.nextInt(n);
     }
@@ -88,6 +97,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized long nextLong() {
         return wrapped.nextLong();
     }
@@ -95,6 +105,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized boolean nextBoolean() {
         return wrapped.nextBoolean();
     }
@@ -102,6 +113,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized float nextFloat() {
         return wrapped.nextFloat();
     }
@@ -109,6 +121,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized double nextDouble() {
         return wrapped.nextDouble();
     }
@@ -116,6 +129,7 @@ public class SynchronizedRandomGenerator implements RandomGenerator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public synchronized double nextGaussian() {
         return wrapped.nextGaussian();
     }

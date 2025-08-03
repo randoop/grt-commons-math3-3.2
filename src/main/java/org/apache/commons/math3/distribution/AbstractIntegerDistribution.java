@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathInternalError;
@@ -57,6 +59,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * @deprecated As of 3.1, to be removed in 4.0. Please use
      * {@link #AbstractIntegerDistribution(RandomGenerator)} instead.
      */
+    @SideEffectFree
     @Deprecated
     protected AbstractIntegerDistribution() {
         // Legacy users are only allowed to access the deprecated "randomData".
@@ -68,6 +71,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * @param rng Random number generator.
      * @since 3.1
      */
+    @SideEffectFree
     protected AbstractIntegerDistribution(RandomGenerator rng) {
         random = rng;
     }
@@ -78,6 +82,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * The default implementation uses the identity
      * <p>{@code P(x0 < X <= x1) = P(X <= x1) - P(X <= x0)}</p>
      */
+    @Impure
     public double cumulativeProbability(int x0, int x1) throws NumberIsTooLargeException {
         if (x1 < x0) {
             throw new NumberIsTooLargeException(LocalizedFormats.LOWER_ENDPOINT_ABOVE_UPPER_ENDPOINT,
@@ -97,6 +102,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      *     {@code 0 < p < 1}.</li>
      * </ul>
      */
+    @Impure
     public int inverseCumulativeProbability(final double p) throws OutOfRangeException {
         if (p < 0.0 || p > 1.0) {
             throw new OutOfRangeException(p, 0, 1);
@@ -154,6 +160,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * @param upper a value satisfying {@code p <= cumulativeProbability(upper)}
      * @return the smallest {@code p}-quantile of this distribution
      */
+    @Impure
     protected int solveInverseCumulativeProbability(final double p, int lower, int upper) {
         while (lower + 1 < upper) {
             int xm = (lower + upper) / 2;
@@ -177,6 +184,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void reseedRandomGenerator(long seed) {
         random.setSeed(seed);
         randomData.reSeed(seed);
@@ -189,6 +197,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * <a href="http://en.wikipedia.org/wiki/Inverse_transform_sampling">
      * inversion method</a>.
      */
+    @Impure
     public int sample() {
         return inverseCumulativeProbability(random.nextDouble());
     }
@@ -199,6 +208,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * The default implementation generates the sample by calling
      * {@link #sample()} in a loop.
      */
+    @Impure
     public int[] sample(int sampleSize) {
         if (sampleSize <= 0) {
             throw new NotStrictlyPositiveException(
@@ -222,6 +232,7 @@ public abstract class AbstractIntegerDistribution implements IntegerDistribution
      * @return the cumulative probability
      * @throws MathInternalError if the cumulative probability is {@code NaN}
      */
+    @Impure
     private double checkedCumulativeProbability(int argument)
         throws MathInternalError {
         double result = Double.NaN;

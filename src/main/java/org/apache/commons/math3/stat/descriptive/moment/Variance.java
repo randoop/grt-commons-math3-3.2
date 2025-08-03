@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -95,6 +98,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * Constructs a Variance with default (true) <code>isBiasCorrected</code>
      * property.
      */
+    @Impure
     public Variance() {
         moment = new SecondMoment();
     }
@@ -109,6 +113,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @param m2 the SecondMoment (Third or Fourth moments work
      * here as well.)
      */
+    @Impure
     public Variance(final SecondMoment m2) {
         incMoment = false;
         this.moment = m2;
@@ -122,6 +127,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * bias will be corrected and is equivalent to using the argumentless
      * constructor
      */
+    @Impure
     public Variance(boolean isBiasCorrected) {
         moment = new SecondMoment();
         this.isBiasCorrected = isBiasCorrected;
@@ -136,6 +142,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @param m2 the SecondMoment (Third or Fourth moments work
      * here as well.)
      */
+    @Impure
     public Variance(boolean isBiasCorrected, SecondMoment m2) {
         incMoment = false;
         this.moment = m2;
@@ -149,6 +156,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @param original the {@code Variance} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Variance(Variance original) throws NullArgumentException {
         copy(original, this);
     }
@@ -166,6 +174,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * create a Variance, this method does nothing. In that case, the
      * SecondMoment should be incremented directly.</p>
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (incMoment) {
@@ -176,6 +185,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
             if (moment.n == 0) {
@@ -194,6 +204,8 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public long getN() {
         return moment.getN();
     }
@@ -201,6 +213,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         if (incMoment) {
@@ -224,6 +237,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @return the variance of the values or Double.NaN if length = 0
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     @Override
     public double evaluate(final double[] values) throws MathIllegalArgumentException {
         if (values == null) {
@@ -252,6 +266,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -313,6 +328,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights,
                            final int begin, final int length) throws MathIllegalArgumentException {
 
@@ -369,6 +385,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights)
     throws MathIllegalArgumentException {
         return evaluate(values, weights, 0, values.length);
@@ -400,6 +417,8 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double mean,
             final int begin, final int length) throws MathIllegalArgumentException {
 
@@ -453,6 +472,8 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @return the variance of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double mean) throws MathIllegalArgumentException {
         return evaluate(values, mean, 0, values.length);
     }
@@ -502,6 +523,8 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double[] weights,
     final double mean, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -577,6 +600,8 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double[] weights, final double mean)
     throws MathIllegalArgumentException {
         return evaluate(values, weights, mean, 0, values.length);
@@ -585,6 +610,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * @return Returns the isBiasCorrected.
      */
+    @Pure
     public boolean isBiasCorrected() {
         return isBiasCorrected;
     }
@@ -592,6 +618,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * @param biasCorrected The isBiasCorrected to set.
      */
+    @Impure
     public void setBiasCorrected(boolean biasCorrected) {
         this.isBiasCorrected = biasCorrected;
     }
@@ -599,6 +626,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Variance copy() {
         Variance result = new Variance();
@@ -615,6 +643,7 @@ public class Variance extends AbstractStorelessUnivariateStatistic implements Se
      * @param dest Variance to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Variance source, Variance dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.ode.sampling;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * This class is a step handler that does nothing.
@@ -40,17 +42,20 @@ public class DummyStepHandler implements StepHandler {
      * The constructor is private to prevent users from creating
      * instances (Singleton design-pattern).
      */
+    @SideEffectFree
     private DummyStepHandler() {
     }
 
     /** Get the only instance.
      * @return the only instance
      */
+    @Pure
     public static DummyStepHandler getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public void init(double t0, double[] y0, double t) {
     }
 
@@ -66,6 +71,7 @@ public class DummyStepHandler implements StepHandler {
      * copy.
      * @param isLast true if the step is the last one
      */
+    @SideEffectFree
     public void handleStep(final StepInterpolator interpolator, final boolean isLast) {
     }
 
@@ -82,6 +88,7 @@ public class DummyStepHandler implements StepHandler {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

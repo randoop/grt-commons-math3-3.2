@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.ode;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 
 /** This class converts second order differential equations to first
@@ -75,6 +78,8 @@ public class FirstOrderConverter implements FirstOrderDifferentialEquations {
    * Build a converter around a second order equations set.
    * @param equations second order equations set to convert
    */
+  @SideEffectFree
+  @Impure
   public FirstOrderConverter (final SecondOrderDifferentialEquations equations) {
       this.equations = equations;
       dimension      = equations.getDimension();
@@ -88,6 +93,7 @@ public class FirstOrderConverter implements FirstOrderDifferentialEquations {
    * dimension of the underlying second order problem.</p>
    * @return dimension of the problem
    */
+  @Pure
   public int getDimension() {
     return 2 * dimension;
   }
@@ -97,6 +103,8 @@ public class FirstOrderConverter implements FirstOrderDifferentialEquations {
    * @param y array containing the current value of the state vector
    * @param yDot placeholder array where to put the time derivative of the state vector
    */
+  @SideEffectFree
+  @Impure
   public void computeDerivatives(final double t, final double[] y, final double[] yDot) {
 
     // split the state vector in two

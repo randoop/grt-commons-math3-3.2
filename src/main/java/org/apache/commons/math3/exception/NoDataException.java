@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -33,6 +34,7 @@ public class NoDataException extends MathIllegalArgumentException {
     /**
      * Construct the exception.
      */
+    @Impure
     public NoDataException() {
         this(LocalizedFormats.NO_DATA);
     }
@@ -41,6 +43,7 @@ public class NoDataException extends MathIllegalArgumentException {
      *
      * @param specific Contextual information on what caused the exception.
      */
+    @Impure
     public NoDataException(Localizable specific) {
         super(specific);
     }

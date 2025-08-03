@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.UnivariateFunction;
@@ -68,6 +70,8 @@ public class Sinc implements UnivariateDifferentiableFunction, DifferentiableUni
     /**
      * The sinc function, {@code sin(x) / x}.
      */
+    @SideEffectFree
+    @Impure
     public Sinc() {
         this(false);
     }
@@ -78,11 +82,13 @@ public class Sinc implements UnivariateDifferentiableFunction, DifferentiableUni
      * @param normalized If {@code true}, the function is
      * <code> sin(&pi;x) / &pi;x</code>, otherwise {@code sin(x) / x}.
      */
+    @SideEffectFree
     public Sinc(boolean normalized) {
         this.normalized = normalized;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(final double x) {
         final double scaledX = normalized ? FastMath.PI * x : x;
         if (FastMath.abs(scaledX) <= SHORTCUT) {
@@ -98,6 +104,7 @@ public class Sinc implements UnivariateDifferentiableFunction, DifferentiableUni
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -106,6 +113,7 @@ public class Sinc implements UnivariateDifferentiableFunction, DifferentiableUni
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws DimensionMismatchException {
 

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +39,7 @@ public class NonPositiveDefiniteOperatorException
     private static final long serialVersionUID = 917034489420549847L;
 
     /** Creates a new instance of this class. */
+    @Impure
     public NonPositiveDefiniteOperatorException() {
         super(LocalizedFormats.NON_POSITIVE_DEFINITE_OPERATOR);
     }

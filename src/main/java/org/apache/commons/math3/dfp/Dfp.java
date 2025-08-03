@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.dfp;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.RealFieldElement;
@@ -180,6 +183,8 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Makes an instance with a value of zero.
      * @param field field to which this instance belongs
      */
+    @SideEffectFree
+    @Impure
     protected Dfp(final DfpField field) {
         mant = new int[field.getRadixDigits()];
         sign = 1;
@@ -192,6 +197,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param field field to which this instance belongs
      * @param x value to convert to an instance
      */
+    @Impure
     protected Dfp(final DfpField field, byte x) {
         this(field, (long) x);
     }
@@ -200,6 +206,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param field field to which this instance belongs
      * @param x value to convert to an instance
      */
+    @Impure
     protected Dfp(final DfpField field, int x) {
         this(field, (long) x);
     }
@@ -208,6 +215,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param field field to which this instance belongs
      * @param x value to convert to an instance
      */
+    @Impure
     protected Dfp(final DfpField field, long x) {
 
         // initialize as if 0
@@ -255,6 +263,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param field field to which this instance belongs
      * @param x value to convert to an instance
      */
+    @Impure
     protected Dfp(final DfpField field, double x) {
 
         // initialize as if 0
@@ -321,6 +330,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Copy constructor.
      * @param d instance to copy
      */
+    @SideEffectFree
     public Dfp(final Dfp d) {
         mant  = d.mant.clone();
         sign  = d.sign;
@@ -333,6 +343,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param field field to which this instance belongs
      * @param s string representation of the instance
      */
+    @Impure
     protected Dfp(final DfpField field, final String s) {
 
         // initialize as if 0
@@ -540,6 +551,8 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param nans code of the value, must be one of {@link #INFINITE},
      * {@link #SNAN},  {@link #QNAN}
      */
+    @SideEffectFree
+    @Impure
     protected Dfp(final DfpField field, final byte sign, final byte nans) {
         this.field = field;
         this.mant    = new int[field.getRadixDigits()];
@@ -552,6 +565,8 @@ public class Dfp implements RealFieldElement<Dfp> {
      * Use this internally in preference to constructors to facilitate subclasses
      * @return a new instance with a value of 0
      */
+    @SideEffectFree
+    @Impure
     public Dfp newInstance() {
         return new Dfp(getField());
     }
@@ -560,6 +575,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x value to convert to an instance
      * @return a new instance with value x
      */
+    @Impure
     public Dfp newInstance(final byte x) {
         return new Dfp(getField(), x);
     }
@@ -568,6 +584,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x value to convert to an instance
      * @return a new instance with value x
      */
+    @Impure
     public Dfp newInstance(final int x) {
         return new Dfp(getField(), x);
     }
@@ -576,6 +593,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x value to convert to an instance
      * @return a new instance with value x
      */
+    @Impure
     public Dfp newInstance(final long x) {
         return new Dfp(getField(), x);
     }
@@ -584,6 +602,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x value to convert to an instance
      * @return a new instance with value x
      */
+    @Impure
     public Dfp newInstance(final double x) {
         return new Dfp(getField(), x);
     }
@@ -593,6 +612,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param d instance to copy
      * @return a new instance with the same value as d
      */
+    @Impure
     public Dfp newInstance(final Dfp d) {
 
         // make sure we don't mix number with different precision
@@ -612,6 +632,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param s string representation of the instance
      * @return a new instance parsed from specified string
      */
+    @Impure
     public Dfp newInstance(final String s) {
         return new Dfp(field, s);
     }
@@ -622,6 +643,8 @@ public class Dfp implements RealFieldElement<Dfp> {
      * {@link #SNAN},  {@link #QNAN}
      * @return a new instance with a non-finite value
      */
+    @SideEffectFree
+    @Impure
     public Dfp newInstance(final byte sig, final byte code) {
         return field.newDfp(sig, code);
     }
@@ -633,6 +656,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * </p>
      * @return {@link org.apache.commons.math3.Field Field} (really a {@link DfpField}) to which the instance belongs
      */
+    @Pure
     public DfpField getField() {
         return field;
     }
@@ -640,6 +664,8 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Get the number of radix digits of the instance.
      * @return number of radix digits
      */
+    @Pure
+    @Impure
     public int getRadixDigits() {
         return field.getRadixDigits();
     }
@@ -647,6 +673,8 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Get the constant 0.
      * @return a Dfp with value zero
      */
+    @Pure
+    @Impure
     public Dfp getZero() {
         return field.getZero();
     }
@@ -654,6 +682,8 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Get the constant 1.
      * @return a Dfp with value one
      */
+    @Pure
+    @Impure
     public Dfp getOne() {
         return field.getOne();
     }
@@ -661,12 +691,15 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Get the constant 2.
      * @return a Dfp with value two
      */
+    @Pure
+    @Impure
     public Dfp getTwo() {
         return field.getTwo();
     }
 
     /** Shift the mantissa left, and adjust the exponent to compensate.
      */
+    @Impure
     protected void shiftLeft() {
         for (int i = mant.length - 1; i > 0; i--) {
             mant[i] = mant[i-1];
@@ -679,6 +712,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      uses shiftRight() */
     /** Shift the mantissa right, and adjust the exponent to compensate.
      */
+    @Impure
     protected void shiftRight() {
         for (int i = 0; i < mant.length - 1; i++) {
             mant[i] = mant[i+1];
@@ -695,6 +729,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @param e desired exponent
      *  @return last digit destroyed by shifting right
      */
+    @Impure
     protected int align(int e) {
         int lostdigit = 0;
         boolean inexact = false;
@@ -752,6 +787,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x number to check instance against
      * @return true if instance is less than x and neither are NaN, false otherwise
      */
+    @Impure
     public boolean lessThan(final Dfp x) {
 
         // make sure we don't mix number with different precision
@@ -777,6 +813,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x number to check instance against
      * @return true if instance is greater than x and neither are NaN, false otherwise
      */
+    @Impure
     public boolean greaterThan(final Dfp x) {
 
         // make sure we don't mix number with different precision
@@ -801,6 +838,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is less than or equal to 0.
      * @return true if instance is not NaN and less than or equal to 0, false otherwise
      */
+    @Impure
     public boolean negativeOrNull() {
 
         if (isNaN()) {
@@ -816,6 +854,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is strictly less than 0.
      * @return true if instance is not NaN and less than or equal to 0, false otherwise
      */
+    @Impure
     public boolean strictlyNegative() {
 
         if (isNaN()) {
@@ -831,6 +870,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is greater than or equal to 0.
      * @return true if instance is not NaN and greater than or equal to 0, false otherwise
      */
+    @Impure
     public boolean positiveOrNull() {
 
         if (isNaN()) {
@@ -846,6 +886,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is strictly greater than 0.
      * @return true if instance is not NaN and greater than or equal to 0, false otherwise
      */
+    @Impure
     public boolean strictlyPositive() {
 
         if (isNaN()) {
@@ -862,6 +903,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return absolute value of instance
      * @since 3.2
      */
+    @Impure
     public Dfp abs() {
         Dfp result = newInstance(this);
         result.sign = 1;
@@ -871,6 +913,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is infinite.
      * @return true if instance is infinite
      */
+    @Pure
     public boolean isInfinite() {
         return nans == INFINITE;
     }
@@ -878,6 +921,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is not a number.
      * @return true if instance is not a number
      */
+    @Pure
     public boolean isNaN() {
         return (nans == QNAN) || (nans == SNAN);
     }
@@ -885,6 +929,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Check if instance is equal to zero.
      * @return true if instance is equal to zero
      */
+    @Impure
     public boolean isZero() {
 
         if (isNaN()) {
@@ -901,6 +946,8 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param other object to check instance against
      * @return true if instance is equal to x and neither are NaN, false otherwise
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(final Object other) {
 
@@ -921,6 +968,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * Gets a hashCode for the instance.
      * @return a hash code value for this object
      */
+    @Pure
     @Override
     public int hashCode() {
         return 17 + (sign << 8) + (nans << 16) + exp + Arrays.hashCode(mant);
@@ -930,6 +978,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x number to check instance against
      * @return true if instance is not equal to x and neither are NaN, false otherwise
      */
+    @Impure
     public boolean unequal(final Dfp x) {
         if (isNaN() || x.isNaN() || field.getRadixDigits() != x.field.getRadixDigits()) {
             return false;
@@ -944,6 +993,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return -1 if a<b, 1 if a>b and 0 if a==b
      *  Note this method does not properly handle NaNs or numbers with different precision.
      */
+    @Pure
     private static int compare(final Dfp a, final Dfp b) {
         // Ignore the sign of zero
         if (a.mant[a.mant.length - 1] == 0 && b.mant[b.mant.length - 1] == 0 &&
@@ -1004,6 +1054,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @return rounded value
      * @since 3.2
      */
+    @Impure
     public Dfp rint() {
         return trunc(DfpField.RoundingMode.ROUND_HALF_EVEN);
     }
@@ -1013,6 +1064,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @return rounded value
      * @since 3.2
      */
+    @Impure
     public Dfp floor() {
         return trunc(DfpField.RoundingMode.ROUND_FLOOR);
     }
@@ -1022,6 +1074,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @return rounded value
      * @since 3.2
      */
+    @Impure
     public Dfp ceil() {
         return trunc(DfpField.RoundingMode.ROUND_CEIL);
     }
@@ -1031,6 +1084,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return this less n &times; d, where n is the integer closest to this/d
      * @since 3.2
      */
+    @Impure
     public Dfp remainder(final Dfp d) {
 
         final Dfp result = this.subtract(this.divide(d).rint().multiply(d));
@@ -1048,6 +1102,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param rmode rounding mode to use
      * @return truncated value
      */
+    @Impure
     protected Dfp trunc(final DfpField.RoundingMode rmode) {
         boolean changed = false;
 
@@ -1138,6 +1193,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * If greater than 2147483647, it returns 2147483647. If less than -2147483648 it returns -2147483648.
      * @return converted number
      */
+    @Impure
     public int intValue() {
         Dfp rounded;
         int result = 0;
@@ -1168,6 +1224,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  this is 10<sup>6</sup> then log10K would return 1.
      *  @return integer base 10000 logarithm
      */
+    @Pure
     public int log10K() {
         return exp - 1;
     }
@@ -1176,6 +1233,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param e desired power
      * @return 10000<sup>e</sup>
      */
+    @Impure
     public Dfp power10K(final int e) {
         Dfp d = newInstance(getOne());
         d.exp = e + 1;
@@ -1186,6 +1244,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @return integer base 10 logarithm
      * @since 3.2
      */
+    @Pure
     public int intLog10()  {
         if (mant[mant.length-1] > 1000) {
             return exp * 4 - 1;
@@ -1203,6 +1262,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param e desired power
      * @return 10<sup>e</sup>
      */
+    @Impure
     public Dfp power10(final int e) {
         Dfp d = newInstance(getOne());
 
@@ -1234,6 +1294,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @param extra ???
      *  @return ???
      */
+    @Impure
     protected int complement(int extra) {
 
         extra = RADIX-extra;
@@ -1256,6 +1317,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x number to add
      * @return sum of this and x
      */
+    @Impure
     public Dfp add(final Dfp x) {
 
         // make sure we don't mix number with different precision
@@ -1404,6 +1466,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Returns a number that is this number with the sign bit reversed.
      * @return the opposite of this
      */
+    @Impure
     public Dfp negate() {
         Dfp result = newInstance(this);
         result.sign = (byte) - result.sign;
@@ -1414,6 +1477,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x number to subtract
      * @return difference of this and a
      */
+    @Impure
     public Dfp subtract(final Dfp x) {
         return add(x.negate());
     }
@@ -1422,6 +1486,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param n ???
      * @return the IEEE flag if an exception occurred
      */
+    @Impure
     protected int round(int n) {
         boolean inc = false;
         switch (field.getRoundingMode()) {
@@ -1501,6 +1566,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x multiplicand
      * @return product of this and x
      */
+    @Impure
     public Dfp multiply(final Dfp x) {
 
         // make sure we don't mix number with different precision
@@ -1607,6 +1673,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x multiplicand
      * @return product of this and x
      */
+    @Impure
     public Dfp multiply(final int x) {
         if (x >= 0 && x < RADIX) {
             return multiplyFast(x);
@@ -1620,6 +1687,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x multiplicand
      * @return product of this and x
      */
+    @Impure
     private Dfp multiplyFast(final int x) {
         Dfp result = newInstance(this);
 
@@ -1682,6 +1750,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param divisor divisor
      * @return quotient of this by divisor
      */
+    @Impure
     public Dfp divide(Dfp divisor) {
         int dividend[]; // current status of the dividend
         int quotient[]; // quotient
@@ -1897,6 +1966,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param divisor divisor
      * @return quotient of this by divisor
      */
+    @Impure
     public Dfp divide(int divisor) {
 
         // Handle special cases
@@ -1958,6 +2028,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Dfp reciprocal() {
         return field.getOne().divide(this);
     }
@@ -1966,6 +2037,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return square root of the instance
      * @since 3.2
      */
+    @Impure
     public Dfp sqrt() {
 
         // check for unusual cases
@@ -2062,6 +2134,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Get a string representation of the instance.
      * @return string representation of the instance
      */
+    @Impure
     @Override
     public String toString() {
         if (nans != FINITE) {
@@ -2084,6 +2157,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Convert an instance to a string using scientific notation.
      * @return string representation of the instance in scientific notation
      */
+    @Impure
     protected String dfp2sci() {
         char rawdigits[]    = new char[mant.length * 4];
         char outputbuffer[] = new char[mant.length * 4 + 20];
@@ -2165,6 +2239,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Convert an instance to a string using normal notation.
      * @return string representation of the instance in normal notation
      */
+    @Impure
     protected String dfp2string() {
         char buffer[] = new char[mant.length*4 + 20];
         int p = 1;
@@ -2242,6 +2317,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @param result - the result computed prior to the trap
      *  @return The suggested return value from the trap handler
      */
+    @Impure
     public Dfp dotrap(int type, String what, Dfp oper, Dfp result) {
         Dfp def = result;
 
@@ -2312,6 +2388,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      *                   IEEE 854, if any
      *  @return the value that should be return by the operation triggering the trap
      */
+    @Pure
     protected Dfp trap(int type, String what, Dfp oper, Dfp def, Dfp result) {
         return def;
     }
@@ -2319,6 +2396,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** Returns the type - one of FINITE, INFINITE, SNAN, QNAN.
      * @return type of the number
      */
+    @Pure
     public int classify() {
         return nans;
     }
@@ -2329,6 +2407,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param y number to get the sign from
      * @return a number with the value of x and the sign of y
      */
+    @Impure
     public static Dfp copysign(final Dfp x, final Dfp y) {
         Dfp result = x.newInstance(x);
         result.sign = y.sign;
@@ -2340,6 +2419,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @param x direction where to look at
      * @return closest number next to instance in the direction of x
      */
+    @Impure
     public Dfp nextAfter(final Dfp x) {
 
         // make sure we don't mix number with different precision
@@ -2412,6 +2492,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return a double approximating the instance
      * @see #toSplitDouble()
      */
+    @Impure
     public double toDouble() {
 
         if (isInfinite()) {
@@ -2502,6 +2583,7 @@ public class Dfp implements RealFieldElement<Dfp> {
      * @return an array of two doubles which sum represent the instance
      * @see #toDouble()
      */
+    @Impure
     public double[] toSplitDouble() {
         double split[] = new double[2];
         long mask = 0xffffffffc0000000L;
@@ -2515,6 +2597,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public double getReal() {
         return toDouble();
     }
@@ -2522,6 +2605,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp add(final double a) {
         return add(newInstance(a));
     }
@@ -2529,6 +2613,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp subtract(final double a) {
         return subtract(newInstance(a));
     }
@@ -2536,6 +2621,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp multiply(final double a) {
         return multiply(newInstance(a));
     }
@@ -2543,6 +2629,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp divide(final double a) {
         return divide(newInstance(a));
     }
@@ -2550,6 +2637,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp remainder(final double a) {
         return remainder(newInstance(a));
     }
@@ -2557,6 +2645,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public long round() {
         return FastMath.round(toDouble());
     }
@@ -2564,6 +2653,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp signum() {
         if (isNaN() || isZero()) {
             return this;
@@ -2575,6 +2665,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp copySign(final Dfp s) {
         if ((sign >= 0 && s.sign >= 0) || (sign < 0 && s.sign < 0)) { // Sign is currently OK
             return this;
@@ -2585,6 +2676,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp copySign(final double s) {
         long sb = Double.doubleToLongBits(s);
         if ((sign >= 0 && sb >= 0) || (sign < 0 && sb < 0)) { // Sign is currently OK
@@ -2596,6 +2688,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp scalb(final int n) {
         return multiply(DfpMath.pow(getTwo(), n));
     }
@@ -2603,6 +2696,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp hypot(final Dfp y) {
         return multiply(this).add(y.multiply(y)).sqrt();
     }
@@ -2610,6 +2704,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp cbrt() {
         return rootN(3);
     }
@@ -2617,6 +2712,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp rootN(final int n) {
         return (sign >= 0) ?
                DfpMath.pow(this, getOne().divide(n)) :
@@ -2626,6 +2722,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp pow(final double p) {
         return DfpMath.pow(this, newInstance(p));
     }
@@ -2633,6 +2730,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp pow(final int n) {
         return DfpMath.pow(this, n);
     }
@@ -2640,6 +2738,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp pow(final Dfp e) {
         return DfpMath.pow(this, e);
     }
@@ -2647,6 +2746,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp exp() {
         return DfpMath.exp(this);
     }
@@ -2654,6 +2754,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp expm1() {
         return DfpMath.exp(this).subtract(getOne());
     }
@@ -2661,6 +2762,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp log() {
         return DfpMath.log(this);
     }
@@ -2668,6 +2770,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp log1p() {
         return DfpMath.log(this.add(getOne()));
     }
@@ -2678,6 +2781,8 @@ public class Dfp implements RealFieldElement<Dfp> {
      *  @deprecated as of 3.2, replaced by {@link #intLog10()}, in 4.0 the return type
      *  will be changed to Dfp
      */
+    @Pure
+    @Impure
     @Deprecated
     public int log10()  {
         return intLog10();
@@ -2694,6 +2799,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp cos() {
         return DfpMath.cos(this);
     }
@@ -2701,6 +2807,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp sin() {
         return DfpMath.sin(this);
     }
@@ -2708,6 +2815,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp tan() {
         return DfpMath.tan(this);
     }
@@ -2715,6 +2823,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp acos() {
         return DfpMath.acos(this);
     }
@@ -2722,6 +2831,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp asin() {
         return DfpMath.asin(this);
     }
@@ -2729,6 +2839,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp atan() {
         return DfpMath.atan(this);
     }
@@ -2736,6 +2847,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp atan2(final Dfp x)
         throws DimensionMismatchException {
 
@@ -2761,6 +2873,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp cosh() {
         return DfpMath.exp(this).add(DfpMath.exp(negate())).divide(2);
     }
@@ -2768,6 +2881,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp sinh() {
         return DfpMath.exp(this).subtract(DfpMath.exp(negate())).divide(2);
     }
@@ -2775,6 +2889,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp tanh() {
         final Dfp ePlus  = DfpMath.exp(this);
         final Dfp eMinus = DfpMath.exp(negate());
@@ -2784,6 +2899,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp acosh() {
         return multiply(this).subtract(getOne()).sqrt().add(this).log();
     }
@@ -2791,6 +2907,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp asinh() {
         return multiply(this).add(getOne()).sqrt().add(this).log();
     }
@@ -2798,6 +2915,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp atanh() {
         return getOne().add(this).divide(getOne().subtract(this)).log().divide(2);
     }
@@ -2805,6 +2923,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final Dfp[] a, final Dfp[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -2820,6 +2939,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final double[] a, final Dfp[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -2835,6 +2955,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final Dfp a1, final Dfp b1, final Dfp a2, final Dfp b2) {
         return a1.multiply(b1).add(a2.multiply(b2));
     }
@@ -2842,6 +2963,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final double a1, final Dfp b1, final double a2, final Dfp b2) {
         return b1.multiply(a1).add(b2.multiply(a2));
     }
@@ -2849,6 +2971,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final Dfp a1, final Dfp b1,
                                  final Dfp a2, final Dfp b2,
                                  final Dfp a3, final Dfp b3) {
@@ -2858,6 +2981,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final double a1, final Dfp b1,
                                  final double a2, final Dfp b2,
                                  final double a3, final Dfp b3) {
@@ -2867,6 +2991,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final Dfp a1, final Dfp b1, final Dfp a2, final Dfp b2,
                                  final Dfp a3, final Dfp b3, final Dfp a4, final Dfp b4) {
         return a1.multiply(b1).add(a2.multiply(b2)).add(a3.multiply(b3)).add(a4.multiply(b4));
@@ -2875,6 +3000,7 @@ public class Dfp implements RealFieldElement<Dfp> {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     public Dfp linearCombination(final double a1, final Dfp b1, final double a2, final Dfp b2,
                                  final double a3, final Dfp b3, final double a4, final Dfp b4) {
         return b1.multiply(a1).add(b2.multiply(a2)).add(b3.multiply(a3)).add(b4.multiply(a4));

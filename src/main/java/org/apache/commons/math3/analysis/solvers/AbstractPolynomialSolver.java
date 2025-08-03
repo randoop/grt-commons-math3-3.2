@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunction;
 
 /**
@@ -36,6 +38,8 @@ public abstract class AbstractPolynomialSolver
      *
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractPolynomialSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -45,6 +49,8 @@ public abstract class AbstractPolynomialSolver
      * @param relativeAccuracy Maximum relative error.
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractPolynomialSolver(final double relativeAccuracy,
                                        final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -56,6 +62,8 @@ public abstract class AbstractPolynomialSolver
      * @param absoluteAccuracy Maximum absolute error.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractPolynomialSolver(final double relativeAccuracy,
                                        final double absoluteAccuracy,
                                        final double functionValueAccuracy) {
@@ -65,6 +73,7 @@ public abstract class AbstractPolynomialSolver
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void setup(int maxEval, PolynomialFunction f,
                              double min, double max, double startValue) {
@@ -75,6 +84,8 @@ public abstract class AbstractPolynomialSolver
     /**
      * @return the coefficients of the polynomial function.
      */
+    @SideEffectFree
+    @Impure
     protected double[] getCoefficients() {
         return polynomialFunction.getCoefficients();
     }

@@ -17,6 +17,10 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.exception.MathArithmeticException;
@@ -44,6 +48,7 @@ public final class MathUtils {
     /**
      * Class contains only static methods.
      */
+    @SideEffectFree
     private MathUtils() {}
 
 
@@ -53,6 +58,7 @@ public final class MathUtils {
      * @param value the value to be hashed
      * @return the hash code
      */
+    @Impure
     public static int hash(double value) {
         return new Double(value).hashCode();
     }
@@ -64,6 +70,7 @@ public final class MathUtils {
      * @return the hash code
      * @since 1.2
      */
+    @Pure
     public static int hash(double[] value) {
         return Arrays.hashCode(value);
     }
@@ -87,6 +94,8 @@ public final class MathUtils {
      * @return a-2k&pi; with integer k and center-&pi; &lt;= a-2k&pi; &lt;= center+&pi;
      * @since 1.2
      */
+     @Pure
+     @Impure
      public static double normalizeAngle(double a, double center) {
          return a - TWO_PI * FastMath.floor((a + FastMath.PI - center) / TWO_PI);
      }
@@ -107,6 +116,8 @@ public final class MathUtils {
      * @return the value, within the interval {@code [0 |period|)},
      * that corresponds to {@code a}.
      */
+    @Pure
+    @Impure
     public static double reduce(double a,
                                 double period,
                                 double offset) {
@@ -124,6 +135,7 @@ public final class MathUtils {
      * @throws MathArithmeticException if {@code magnitude == Byte.MIN_VALUE}
      * and {@code sign >= 0}.
      */
+    @Deterministic
     public static byte copySign(byte magnitude, byte sign)
         throws MathArithmeticException {
         if ((magnitude >= 0 && sign >= 0) ||
@@ -147,6 +159,7 @@ public final class MathUtils {
      * @throws MathArithmeticException if {@code magnitude == Short.MIN_VALUE}
      * and {@code sign >= 0}.
      */
+    @Deterministic
     public static short copySign(short magnitude, short sign)
             throws MathArithmeticException {
         if ((magnitude >= 0 && sign >= 0) ||
@@ -170,6 +183,7 @@ public final class MathUtils {
      * @throws MathArithmeticException if {@code magnitude == Integer.MIN_VALUE}
      * and {@code sign >= 0}.
      */
+    @Deterministic
     public static int copySign(int magnitude, int sign)
             throws MathArithmeticException {
         if ((magnitude >= 0 && sign >= 0) ||
@@ -193,6 +207,7 @@ public final class MathUtils {
      * @throws MathArithmeticException if {@code magnitude == Long.MIN_VALUE}
      * and {@code sign >= 0}.
      */
+    @Deterministic
     public static long copySign(long magnitude, long sign)
         throws MathArithmeticException {
         if ((magnitude >= 0 && sign >= 0) ||
@@ -212,6 +227,7 @@ public final class MathUtils {
      * @throws NotFiniteNumberException if {@code x} is not a
      * finite real number.
      */
+    @Impure
     public static void checkFinite(final double x)
         throws NotFiniteNumberException {
         if (Double.isInfinite(x) || Double.isNaN(x)) {
@@ -226,6 +242,7 @@ public final class MathUtils {
      * @throws NotFiniteNumberException if any values of the array is not a
      * finite real number.
      */
+    @Impure
     public static void checkFinite(final double[] val)
         throws NotFiniteNumberException {
         for (int i = 0; i < val.length; i++) {
@@ -244,6 +261,7 @@ public final class MathUtils {
      * @param args Arguments to replace the placeholders in {@code pattern}.
      * @throws NullArgumentException if {@code o} is {@code null}.
      */
+    @Impure
     public static void checkNotNull(Object o,
                                     Localizable pattern,
                                     Object ... args)
@@ -259,6 +277,7 @@ public final class MathUtils {
      * @param o Object to be checked.
      * @throws NullArgumentException if {@code o} is {@code null}.
      */
+    @Impure
     public static void checkNotNull(Object o)
         throws NullArgumentException {
         if (o == null) {

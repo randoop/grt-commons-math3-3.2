@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.complex.Complex;
 import org.apache.commons.math3.complex.ComplexUtils;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunction;
@@ -51,6 +53,8 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
     /**
      * Construct a solver with default accuracy (1e-6).
      */
+    @SideEffectFree
+    @Impure
     public LaguerreSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -59,6 +63,8 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public LaguerreSolver(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -68,6 +74,8 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public LaguerreSolver(double relativeAccuracy,
                           double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -79,6 +87,8 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      * @param absoluteAccuracy Absolute accuracy.
      * @param functionValueAccuracy Function value accuracy.
      */
+    @SideEffectFree
+    @Impure
     public LaguerreSolver(double relativeAccuracy,
                           double absoluteAccuracy,
                           double functionValueAccuracy) {
@@ -88,6 +98,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public double doSolve()
         throws TooManyEvaluationsException,
@@ -151,6 +162,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      * @deprecated This method should not be part of the public API: It will
      * be made private in version 4.0.
      */
+    @Impure
     @Deprecated
     public double laguerre(double lo, double hi,
                            double fLo, double fHi) {
@@ -190,6 +202,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      * @throws NoDataException if the {@code coefficients} array is empty.
      * @since 3.1
      */
+    @Impure
     public Complex[] solveAllComplex(double[] coefficients,
                                      double initial)
         throws NullArgumentException,
@@ -220,6 +233,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
      * @throws NoDataException if the {@code coefficients} array is empty.
      * @since 3.1
      */
+    @Impure
     public Complex solveComplex(double[] coefficients,
                                 double initial)
         throws NullArgumentException,
@@ -247,6 +261,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
          * @param z Complex root.
          * @return {@code true} if z is a real zero.
          */
+        @Impure
         public boolean isRoot(double min, double max, Complex z) {
             if (isSequence(min, z.getReal(), max)) {
                 double tolerance = FastMath.max(getRelativeAccuracy() * z.abs(), getAbsoluteAccuracy());
@@ -269,6 +284,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
          * {@code null}.
          * @throws NoDataException if the {@code coefficients} array is empty.
          */
+        @Impure
         public Complex[] solveAll(Complex coefficients[], Complex initial)
             throws NullArgumentException,
                    NoDataException,
@@ -318,6 +334,7 @@ public class LaguerreSolver extends AbstractPolynomialSolver {
          * {@code null}.
          * @throws NoDataException if the {@code coefficients} array is empty.
          */
+        @Impure
         public Complex solve(Complex coefficients[], Complex initial)
             throws NullArgumentException,
                    NoDataException,

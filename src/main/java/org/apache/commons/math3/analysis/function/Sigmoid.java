@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -49,6 +51,8 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
      * Usual sigmoid function, where the lower asymptote is 0 and the higher
      * asymptote is 1.
      */
+    @SideEffectFree
+    @Impure
     public Sigmoid() {
         this(0, 1);
     }
@@ -59,6 +63,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
      * @param lo Lower asymptote.
      * @param hi Higher asymptote.
      */
+    @SideEffectFree
     public Sigmoid(double lo,
                    double hi) {
         this.lo = lo;
@@ -68,12 +73,14 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return value(x, lo, hi);
     }
@@ -97,6 +104,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         public double value(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -117,6 +125,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         public double[] gradient(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -137,6 +146,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         private void validateParameters(double[] param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -155,6 +165,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
      * @param hi Higher asymptote.
      * @return the value of the sigmoid function at {@code x}.
      */
+    @Impure
     private static double value(double x,
                                 double lo,
                                 double hi) {
@@ -164,6 +175,7 @@ public class Sigmoid implements UnivariateDifferentiableFunction, Differentiable
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws DimensionMismatchException {
 

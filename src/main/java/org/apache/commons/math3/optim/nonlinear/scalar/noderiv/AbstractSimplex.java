@@ -17,6 +17,10 @@
 
 package org.apache.commons.math3.optim.nonlinear.scalar.noderiv;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -61,6 +65,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      *
      * @param n Dimension of the simplex.
      */
+    @Impure
     protected AbstractSimplex(int n) {
         this(n, 1d);
     }
@@ -71,6 +76,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @param n Dimension of the simplex.
      * @param sideLength Length of the sides of the hypercube.
      */
+    @Impure
     protected AbstractSimplex(int n,
                               double sideLength) {
         this(createHypercubeSteps(n, sideLength));
@@ -94,6 +100,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @throws NullArgumentException if {@code steps} is {@code null}.
      * @throws ZeroException if one of the steps is zero.
      */
+    @Impure
     protected AbstractSimplex(final double[] steps) {
         if (steps == null) {
             throw new NullArgumentException();
@@ -129,6 +136,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * in the reference simplex.
      * @throws IllegalArgumentException if one of its vertices is duplicated.
      */
+    @Impure
     protected AbstractSimplex(final double[][] referenceSimplex) {
         if (referenceSimplex.length <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.SIMPLEX_NEED_ONE_POINT,
@@ -179,6 +187,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      *
      * @return the dimension of the simplex.
      */
+    @Pure
     public int getDimension() {
         return dimension;
     }
@@ -190,6 +199,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      *
      * @return the size of the simplex.
      */
+    @Pure
     public int getSize() {
         return simplex.length;
     }
@@ -203,6 +213,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException
      * if the algorithm fails to converge.
      */
+    @Impure
     public abstract void iterate(final MultivariateFunction evaluationFunction,
                                  final Comparator<PointValuePair> comparator);
 
@@ -213,6 +224,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @throws DimensionMismatchException if the start point does not match
      * simplex dimension.
      */
+    @Impure
     public void build(final double[] startPoint) {
         if (dimension != startPoint.length) {
             throw new DimensionMismatchException(dimension, startPoint.length);
@@ -241,6 +253,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException
      * if the maximal number of evaluations is exceeded.
      */
+    @Impure
     public void evaluate(final MultivariateFunction evaluationFunction,
                          final Comparator<PointValuePair> comparator) {
         // Evaluate the objective function at all non-evaluated simplex points.
@@ -263,6 +276,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @param comparator Comparator to use for sorting the simplex vertices
      * from best to worst.
      */
+    @Impure
     protected void replaceWorstPoint(PointValuePair pointValuePair,
                                      final Comparator<PointValuePair> comparator) {
         for (int i = 0; i < dimension; i++) {
@@ -280,6 +294,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      *
      * @return all the simplex points.
      */
+    @SideEffectFree
     public PointValuePair[] getPoints() {
         final PointValuePair[] copy = new PointValuePair[simplex.length];
         System.arraycopy(simplex, 0, copy, 0, simplex.length);
@@ -292,6 +307,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @param index Location.
      * @return the point at location {@code index}.
      */
+    @Deterministic
     public PointValuePair getPoint(int index) {
         if (index < 0 ||
             index >= simplex.length) {
@@ -307,6 +323,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @param index Location.
      * @param point New value.
      */
+    @Impure
     protected void setPoint(int index, PointValuePair point) {
         if (index < 0 ||
             index >= simplex.length) {
@@ -321,6 +338,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      *
      * @param points New Points.
      */
+    @Impure
     protected void setPoints(PointValuePair[] points) {
         if (points.length != simplex.length) {
             throw new DimensionMismatchException(points.length, simplex.length);
@@ -335,6 +353,7 @@ public abstract class AbstractSimplex implements OptimizationData {
      * @param sideLength Length of the sides of the hypercube.
      * @return the steps.
      */
+    @Impure
     private static double[] createHypercubeSteps(int n,
                                                  double sideLength) {
         final double[] steps = new double[n];

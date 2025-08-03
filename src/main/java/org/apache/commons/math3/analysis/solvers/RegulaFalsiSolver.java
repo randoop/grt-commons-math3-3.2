@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.analysis.solvers;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Implements the <em>Regula Falsi</em> or <em>False position</em> method for
@@ -56,6 +58,8 @@ package org.apache.commons.math3.analysis.solvers;
 public class RegulaFalsiSolver extends BaseSecantSolver {
 
     /** Construct a solver with default accuracy (1e-6). */
+    @SideEffectFree
+    @Impure
     public RegulaFalsiSolver() {
         super(DEFAULT_ABSOLUTE_ACCURACY, Method.REGULA_FALSI);
     }
@@ -65,6 +69,8 @@ public class RegulaFalsiSolver extends BaseSecantSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public RegulaFalsiSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy, Method.REGULA_FALSI);
     }
@@ -75,6 +81,8 @@ public class RegulaFalsiSolver extends BaseSecantSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public RegulaFalsiSolver(final double relativeAccuracy,
                              final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy, Method.REGULA_FALSI);
@@ -87,6 +95,8 @@ public class RegulaFalsiSolver extends BaseSecantSolver {
      * @param absoluteAccuracy Absolute accuracy.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     public RegulaFalsiSolver(final double relativeAccuracy,
                              final double absoluteAccuracy,
                              final double functionValueAccuracy) {

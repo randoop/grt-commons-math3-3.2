@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -81,6 +83,7 @@ public class FastSineTransformer implements RealTransformer, Serializable {
      *
      * @param normalization the type of normalization to be applied to the transformed data
      */
+    @SideEffectFree
     public FastSineTransformer(final DstNormalization normalization) {
         this.normalization = normalization;
     }
@@ -93,6 +96,7 @@ public class FastSineTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the length of the data array is
      *   not a power of two, or the first element of the data array is not zero
      */
+    @Impure
     public double[] transform(final double[] f, final TransformType type) {
         if (normalization == DstNormalization.ORTHOGONAL_DST_I) {
             final double s = FastMath.sqrt(2.0 / f.length);
@@ -116,6 +120,7 @@ public class FastSineTransformer implements RealTransformer, Serializable {
      *   if the number of sample points is negative
      * @throws MathIllegalArgumentException if the number of sample points is not a power of two
      */
+    @Impure
     public double[] transform(final UnivariateFunction f,
         final double min, final double max, final int n,
         final TransformType type) {
@@ -134,6 +139,7 @@ public class FastSineTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the length of the data array is
      *   not a power of two, or the first element of the data array is not zero
      */
+    @Impure
     protected double[] fst(double[] f) throws MathIllegalArgumentException {
 
         final double[] transformed = new double[f.length];

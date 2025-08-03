@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.filter;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.linear.RealMatrix;
 
 /**
@@ -30,6 +31,7 @@ public interface MeasurementModel {
      *
      * @return the measurement matrix
      */
+    @Pure
     RealMatrix getMeasurementMatrix();
 
     /**
@@ -41,5 +43,6 @@ public interface MeasurementModel {
      * @see KalmanFilter#correct(double[])
      * @see KalmanFilter#correct(org.apache.commons.math3.linear.RealVector)
      */
+    @Pure
     RealMatrix getMeasurementNoise();
 }

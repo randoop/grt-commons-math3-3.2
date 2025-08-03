@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.sampling;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Externalizable;
 
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -52,12 +54,14 @@ public interface StepInterpolator extends Externalizable {
    * Get the previous grid point time.
    * @return previous grid point time
    */
+  @Pure
   double getPreviousTime();
 
   /**
    * Get the current grid point time.
    * @return current grid point time
    */
+  @Pure
   double getCurrentTime();
 
   /**
@@ -66,6 +70,7 @@ public interface StepInterpolator extends Externalizable {
    * the current grid point time.
    * @return interpolation point time
    */
+  @Pure
   double getInterpolatedTime();
 
   /**
@@ -80,6 +85,7 @@ public interface StepInterpolator extends Externalizable {
    * created using {@link #copy()}.</p>
    * @param time time of the interpolated point
    */
+  @Impure
   void setInterpolatedTime(double time);
 
   /**
@@ -91,6 +97,7 @@ public interface StepInterpolator extends Externalizable {
    * @see #getInterpolatedDerivatives()
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   double[] getInterpolatedState() throws MaxCountExceededException;
 
   /**
@@ -103,6 +110,7 @@ public interface StepInterpolator extends Externalizable {
    * @since 2.0
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   double[] getInterpolatedDerivatives() throws MaxCountExceededException;
 
   /** Get the interpolated secondary state corresponding to the secondary equations.
@@ -121,6 +129,7 @@ public interface StepInterpolator extends Externalizable {
    * @since 3.0
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   double[] getInterpolatedSecondaryState(int index) throws MaxCountExceededException;
 
   /** Get the interpolated secondary derivatives corresponding to the secondary equations.
@@ -139,6 +148,7 @@ public interface StepInterpolator extends Externalizable {
    * @since 3.0
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   double[] getInterpolatedSecondaryDerivatives(int index) throws MaxCountExceededException;
 
   /** Check if the natural integration direction is forward.
@@ -150,6 +160,7 @@ public interface StepInterpolator extends Externalizable {
    * @return true if the integration variable (time) increases during
    * integration
    */
+  @Pure
   boolean isForward();
 
   /** Copy the instance.
@@ -161,6 +172,7 @@ public interface StepInterpolator extends Externalizable {
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * during step finalization
    */
+   @Impure
    StepInterpolator copy() throws MaxCountExceededException;
 
 }

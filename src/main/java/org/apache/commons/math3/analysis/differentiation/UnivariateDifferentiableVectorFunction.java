@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateVectorFunction;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
@@ -36,6 +37,7 @@ public interface UnivariateDifferentiableVectorFunction
      * satisfy the function's constraints (argument out of bound, or unsupported
      * derivative order for example)
      */
+    @Impure
     DerivativeStructure[] value(DerivativeStructure x) throws MathIllegalArgumentException;
 
 }

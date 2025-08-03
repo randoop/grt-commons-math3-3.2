@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 
@@ -42,6 +43,7 @@ public interface ParameterJacobianProvider extends Parameterizable {
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      * @exception UnknownParameterException if the parameter is not supported
      */
+    @Impure
     void computeParameterJacobian(double t, double[] y, double[] yDot,
                                   String paramName, double[] dFdP)
         throws DimensionMismatchException, MaxCountExceededException, UnknownParameterException;

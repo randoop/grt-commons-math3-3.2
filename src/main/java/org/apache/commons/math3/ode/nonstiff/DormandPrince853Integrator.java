@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.FastMath;
 
 
@@ -214,6 +216,7 @@ public class DormandPrince853Integrator extends EmbeddedRungeKuttaIntegrator {
    * @param scalAbsoluteTolerance allowed absolute error
    * @param scalRelativeTolerance allowed relative error
    */
+  @Impure
   public DormandPrince853Integrator(final double minStep, final double maxStep,
                                     final double scalAbsoluteTolerance,
                                     final double scalRelativeTolerance) {
@@ -233,6 +236,7 @@ public class DormandPrince853Integrator extends EmbeddedRungeKuttaIntegrator {
    * @param vecAbsoluteTolerance allowed absolute error
    * @param vecRelativeTolerance allowed relative error
    */
+  @Impure
   public DormandPrince853Integrator(final double minStep, final double maxStep,
                                     final double[] vecAbsoluteTolerance,
                                     final double[] vecRelativeTolerance) {
@@ -242,12 +246,14 @@ public class DormandPrince853Integrator extends EmbeddedRungeKuttaIntegrator {
   }
 
   /** {@inheritDoc} */
+  @Pure
   @Override
   public int getOrder() {
     return 8;
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected double estimateError(final double[][] yDotK,
                                  final double[] y0, final double[] y1,

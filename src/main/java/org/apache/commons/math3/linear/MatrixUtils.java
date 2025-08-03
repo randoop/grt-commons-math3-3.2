@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -60,6 +62,7 @@ public class MatrixUtils {
     /**
      * Private constructor.
      */
+    @SideEffectFree
     private MatrixUtils() {
         super();
     }
@@ -77,6 +80,7 @@ public class MatrixUtils {
      * @return  RealMatrix with specified dimensions
      * @see #createRealMatrix(double[][])
      */
+    @Impure
     public static RealMatrix createRealMatrix(final int rows, final int columns) {
         return (rows * columns <= 4096) ?
                 new Array2DRowRealMatrix(rows, columns) : new BlockRealMatrix(rows, columns);
@@ -97,6 +101,7 @@ public class MatrixUtils {
      * @see #createFieldMatrix(FieldElement[][])
      * @since 2.0
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T> createFieldMatrix(final Field<T> field,
                                                                                final int rows,
                                                                                final int columns) {
@@ -124,6 +129,7 @@ public class MatrixUtils {
      * @throws DimensionMismatchException if {@code data} is not rectangular.
      * @see #createRealMatrix(int, int)
      */
+    @Impure
     public static RealMatrix createRealMatrix(double[][] data)
         throws NullArgumentException, DimensionMismatchException,
         NoDataException {
@@ -154,6 +160,7 @@ public class MatrixUtils {
      * @see #createFieldMatrix(Field, int, int)
      * @since 2.0
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T> createFieldMatrix(T[][] data)
         throws DimensionMismatchException, NoDataException, NullArgumentException {
         if (data == null ||
@@ -172,6 +179,7 @@ public class MatrixUtils {
      * @throws IllegalArgumentException if dimension is not positive
      * @since 1.1
      */
+    @Impure
     public static RealMatrix createRealIdentityMatrix(int dimension) {
         final RealMatrix m = createRealMatrix(dimension, dimension);
         for (int i = 0; i < dimension; ++i) {
@@ -190,6 +198,7 @@ public class MatrixUtils {
      * @throws IllegalArgumentException if dimension is not positive
      * @since 2.0
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T>
         createFieldIdentityMatrix(final Field<T> field, final int dimension) {
         final T zero = field.getZero();
@@ -211,6 +220,7 @@ public class MatrixUtils {
      * @return diagonal matrix
      * @since 2.0
      */
+    @Impure
     public static RealMatrix createRealDiagonalMatrix(final double[] diagonal) {
         final RealMatrix m = createRealMatrix(diagonal.length, diagonal.length);
         for (int i = 0; i < diagonal.length; ++i) {
@@ -228,6 +238,7 @@ public class MatrixUtils {
      * @return diagonal matrix
      * @since 2.0
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T>
         createFieldDiagonalMatrix(final T[] diagonal) {
         final FieldMatrix<T> m =
@@ -246,6 +257,7 @@ public class MatrixUtils {
      * @throws NoDataException if {@code data} is empty.
      * @throws NullArgumentException if {@code data} is {@code null}.
      */
+    @Impure
     public static RealVector createRealVector(double[] data)
         throws NoDataException, NullArgumentException {
         if (data == null) {
@@ -264,6 +276,7 @@ public class MatrixUtils {
      * @throws NullArgumentException if {@code data} is {@code null}.
      * @throws ZeroException if {@code data} has 0 elements
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldVector<T> createFieldVector(final T[] data)
         throws NoDataException, NullArgumentException, ZeroException {
         if (data == null) {
@@ -284,6 +297,7 @@ public class MatrixUtils {
      * @throws NoDataException if {@code rowData} is empty.
      * @throws NullArgumentException if {@code rowData} is {@code null}.
      */
+    @Impure
     public static RealMatrix createRowRealMatrix(double[] rowData)
         throws NoDataException, NullArgumentException {
         if (rowData == null) {
@@ -307,6 +321,7 @@ public class MatrixUtils {
      * @throws NoDataException if {@code rowData} is empty.
      * @throws NullArgumentException if {@code rowData} is {@code null}.
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T>
         createRowFieldMatrix(final T[] rowData)
         throws NoDataException, NullArgumentException {
@@ -333,6 +348,7 @@ public class MatrixUtils {
      * @throws NoDataException if {@code columnData} is empty.
      * @throws NullArgumentException if {@code columnData} is {@code null}.
      */
+    @Impure
     public static RealMatrix createColumnRealMatrix(double[] columnData)
         throws NoDataException, NullArgumentException {
         if (columnData == null) {
@@ -356,6 +372,7 @@ public class MatrixUtils {
      * @throws NoDataException if {@code data} is empty.
      * @throws NullArgumentException if {@code columnData} is {@code null}.
      */
+    @Impure
     public static <T extends FieldElement<T>> FieldMatrix<T>
         createColumnFieldMatrix(final T[] columnData)
         throws NoDataException, NullArgumentException {
@@ -384,6 +401,7 @@ public class MatrixUtils {
      * @throws NonSquareMatrixException if the matrix is not square.
      * @throws NonSymmetricMatrixException if the matrix is not symmetric.
      */
+    @Impure
     private static boolean isSymmetricInternal(RealMatrix matrix,
                                                double relativeTolerance,
                                                boolean raiseException) {
@@ -421,6 +439,7 @@ public class MatrixUtils {
      * @throws NonSymmetricMatrixException if the matrix is not symmetric.
      * @since 3.1
      */
+    @Impure
     public static void checkSymmetric(RealMatrix matrix,
                                       double eps) {
         isSymmetricInternal(matrix, eps, true);
@@ -434,6 +453,7 @@ public class MatrixUtils {
      * @return {@code true} if {@code matrix} is symmetric.
      * @since 3.1
      */
+    @Impure
     public static boolean isSymmetric(RealMatrix matrix,
                                       double eps) {
         return isSymmetricInternal(matrix, eps, false);
@@ -448,6 +468,7 @@ public class MatrixUtils {
      * @throws OutOfRangeException if {@code row} or {@code column} is not
      * a valid index.
      */
+    @Impure
     public static void checkMatrixIndex(final AnyMatrix m,
                                         final int row, final int column)
         throws OutOfRangeException {
@@ -462,6 +483,7 @@ public class MatrixUtils {
      * @param row Row index to check.
      * @throws OutOfRangeException if {@code row} is not a valid index.
      */
+    @Impure
     public static void checkRowIndex(final AnyMatrix m, final int row)
         throws OutOfRangeException {
         if (row < 0 ||
@@ -478,6 +500,7 @@ public class MatrixUtils {
      * @param column Column index to check.
      * @throws OutOfRangeException if {@code column} is not a valid index.
      */
+    @Impure
     public static void checkColumnIndex(final AnyMatrix m, final int column)
         throws OutOfRangeException {
         if (column < 0 || column >= m.getColumnDimension()) {
@@ -499,6 +522,7 @@ public class MatrixUtils {
      * @throws NumberIsTooSmallException if {@code endRow < startRow} or
      * {@code endColumn < startColumn}.
      */
+    @Impure
     public static void checkSubMatrixIndex(final AnyMatrix m,
                                            final int startRow, final int endRow,
                                            final int startColumn, final int endColumn)
@@ -533,6 +557,7 @@ public class MatrixUtils {
      * length).
      * @throws OutOfRangeException if row or column selections are not valid.
      */
+    @Impure
     public static void checkSubMatrixIndex(final AnyMatrix m,
                                            final int[] selectedRows,
                                            final int[] selectedColumns)
@@ -566,6 +591,7 @@ public class MatrixUtils {
      * @throws MatrixDimensionMismatchException if the matrices are not addition
      * compatible.
      */
+    @Impure
     public static void checkAdditionCompatible(final AnyMatrix left, final AnyMatrix right)
         throws MatrixDimensionMismatchException {
         if ((left.getRowDimension()    != right.getRowDimension()) ||
@@ -583,6 +609,7 @@ public class MatrixUtils {
      * @throws MatrixDimensionMismatchException if the matrices are not addition
      * compatible.
      */
+    @Impure
     public static void checkSubtractionCompatible(final AnyMatrix left, final AnyMatrix right)
         throws MatrixDimensionMismatchException {
         if ((left.getRowDimension()    != right.getRowDimension()) ||
@@ -600,6 +627,7 @@ public class MatrixUtils {
      * @throws DimensionMismatchException if matrices are not multiplication
      * compatible.
      */
+    @Impure
     public static void checkMultiplicationCompatible(final AnyMatrix left, final AnyMatrix right)
         throws DimensionMismatchException {
 
@@ -614,6 +642,7 @@ public class MatrixUtils {
      * @param m Matrix to convert.
      * @return the converted matrix.
      */
+    @Impure
     public static Array2DRowRealMatrix fractionMatrixToRealMatrix(final FieldMatrix<Fraction> m) {
         final FractionMatrixConverter converter = new FractionMatrixConverter();
         m.walkInOptimizedOrder(converter);
@@ -625,11 +654,14 @@ public class MatrixUtils {
         /** Converted array. */
         private double[][] data;
         /** Simple constructor. */
+        @SideEffectFree
+        @Impure
         public FractionMatrixConverter() {
             super(Fraction.ZERO);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void start(int rows, int columns,
                           int startRow, int endRow, int startColumn, int endColumn) {
@@ -637,6 +669,7 @@ public class MatrixUtils {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void visit(int row, int column, Fraction value) {
             data[row][column] = value.doubleValue();
@@ -647,6 +680,7 @@ public class MatrixUtils {
          *
          * @return the converted matrix.
          */
+        @Impure
         Array2DRowRealMatrix getConvertedMatrix() {
             return new Array2DRowRealMatrix(data, false);
         }
@@ -659,6 +693,7 @@ public class MatrixUtils {
      * @param m Matrix to convert.
      * @return the converted matrix.
      */
+    @Impure
     public static Array2DRowRealMatrix bigFractionMatrixToRealMatrix(final FieldMatrix<BigFraction> m) {
         final BigFractionMatrixConverter converter = new BigFractionMatrixConverter();
         m.walkInOptimizedOrder(converter);
@@ -670,11 +705,14 @@ public class MatrixUtils {
         /** Converted array. */
         private double[][] data;
         /** Simple constructor. */
+        @SideEffectFree
+        @Impure
         public BigFractionMatrixConverter() {
             super(BigFraction.ZERO);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void start(int rows, int columns,
                           int startRow, int endRow, int startColumn, int endColumn) {
@@ -682,6 +720,7 @@ public class MatrixUtils {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void visit(int row, int column, BigFraction value) {
             data[row][column] = value.doubleValue();
@@ -692,6 +731,7 @@ public class MatrixUtils {
          *
          * @return the converted matrix.
          */
+        @Impure
         Array2DRowRealMatrix getConvertedMatrix() {
             return new Array2DRowRealMatrix(data, false);
         }
@@ -737,6 +777,7 @@ public class MatrixUtils {
      * @exception IOException if object cannot be written to stream
      * @see #deserializeRealVector(Object, String, ObjectInputStream)
      */
+    @Impure
     public static void serializeRealVector(final RealVector vector,
                                            final ObjectOutputStream oos)
         throws IOException {
@@ -764,6 +805,7 @@ public class MatrixUtils {
      * @exception IOException if object cannot be read from the stream
      * @see #serializeRealVector(RealVector, ObjectOutputStream)
      */
+    @Impure
     public static void deserializeRealVector(final Object instance,
                                              final String fieldName,
                                              final ObjectInputStream ois)
@@ -838,6 +880,7 @@ public class MatrixUtils {
      * @exception IOException if object cannot be written to stream
      * @see #deserializeRealMatrix(Object, String, ObjectInputStream)
      */
+    @Impure
     public static void serializeRealMatrix(final RealMatrix matrix,
                                            final ObjectOutputStream oos)
         throws IOException {
@@ -869,6 +912,7 @@ public class MatrixUtils {
      * @exception IOException if object cannot be read from the stream
      * @see #serializeRealMatrix(RealMatrix, ObjectOutputStream)
      */
+    @Impure
     public static void deserializeRealMatrix(final Object instance,
                                              final String fieldName,
                                              final ObjectInputStream ois)
@@ -924,6 +968,7 @@ public class MatrixUtils {
      * @throws MathArithmeticException if the absolute value of one of the diagonal
      * coefficient of {@code rm} is lower than {@link Precision#SAFE_MIN}
      */
+    @Impure
     public static void solveLowerTriangularSystem(RealMatrix rm, RealVector b)
         throws DimensionMismatchException, MathArithmeticException,
         NonSquareMatrixException {
@@ -969,6 +1014,7 @@ public class MatrixUtils {
      * @throws MathArithmeticException if the absolute value of one of the diagonal
      * coefficient of {@code rm} is lower than {@link Precision#SAFE_MIN}
      */
+    @Impure
     public static void solveUpperTriangularSystem(RealMatrix rm, RealVector b)
         throws DimensionMismatchException, MathArithmeticException,
         NonSquareMatrixException {
@@ -1007,6 +1053,7 @@ public class MatrixUtils {
      * @return the inverse of {@code m}.
      * @throws NonSquareMatrixException if {@code m} is not square.
      */
+    @Impure
     public static RealMatrix blockInverse(RealMatrix m,
                                           int splitIndex) {
         final int n = m.getRowDimension();

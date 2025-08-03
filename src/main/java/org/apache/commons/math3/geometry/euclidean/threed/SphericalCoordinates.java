@@ -17,6 +17,9 @@
 package org.apache.commons.math3.geometry.euclidean.threed;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.util.FastMath;
@@ -82,6 +85,7 @@ public class SphericalCoordinates implements Serializable {
     /** Build a spherical coordinates transformer from Cartesian coordinates.
      * @param v Cartesian coordinates
      */
+    @Impure
     public SphericalCoordinates(final Vector3D v) {
 
         // Cartesian coordinates
@@ -99,6 +103,7 @@ public class SphericalCoordinates implements Serializable {
      * @param theta azimuthal angle in x-y plane
      * @param phi polar (co-latitude) angle
      */
+    @Impure
     public SphericalCoordinates(final double r, final double theta, final double phi) {
 
         final double cosTheta = FastMath.cos(theta);
@@ -121,6 +126,7 @@ public class SphericalCoordinates implements Serializable {
     /** Get the Cartesian coordinates.
      * @return Cartesian coordinates
      */
+    @Pure
     public Vector3D getCartesian() {
         return v;
     }
@@ -130,6 +136,7 @@ public class SphericalCoordinates implements Serializable {
      * @see #getTheta()
      * @see #getPhi()
      */
+    @Pure
     public double getR() {
         return r;
     }
@@ -139,6 +146,7 @@ public class SphericalCoordinates implements Serializable {
      * @see #getR()
      * @see #getPhi()
      */
+    @Pure
     public double getTheta() {
         return theta;
     }
@@ -148,6 +156,7 @@ public class SphericalCoordinates implements Serializable {
      * @see #getR()
      * @see #getTheta()
      */
+    @Pure
     public double getPhi() {
         return phi;
     }
@@ -159,6 +168,7 @@ public class SphericalCoordinates implements Serializable {
      * @return gradient with respect to Cartesian coordinates
      * {df/dx, df/dy, df/dz}
      */
+    @Impure
     public double[] toCartesianGradient(final double[] sGradient) {
 
         // lazy evaluation of Jacobian
@@ -192,6 +202,7 @@ public class SphericalCoordinates implements Serializable {
      *  {d<sup>2</sup>f/dxdy, d<sup>2</sup>f/dy<sup>2</sup>, d<sup>2</sup>f/dydz},
      *  {d<sup>2</sup>f/dxdz, d<sup>2</sup>f/dydz, d<sup>2</sup>f/dz<sup>2</sup>}}
      */
+    @Impure
     public double[][] toCartesianHessian(final double[][] sHessian, final double[] sGradient) {
 
         computeJacobian();
@@ -242,6 +253,7 @@ public class SphericalCoordinates implements Serializable {
 
     /** Lazy evaluation of (r, &theta;, &phi;) Jacobian.
      */
+    @Impure
     private void computeJacobian() {
         if (jacobian == null) {
 
@@ -275,6 +287,7 @@ public class SphericalCoordinates implements Serializable {
 
     /** Lazy evaluation of Hessians.
      */
+    @Impure
     private void computeHessians() {
 
         if (rHessian == null) {
@@ -348,6 +361,8 @@ public class SphericalCoordinates implements Serializable {
      * Replace the instance with a data transfer object for serialization.
      * @return data transfer object that will be serialized
      */
+    @SideEffectFree
+    @Impure
     private Object writeReplace() {
         return new DataTransferObject(v.getX(), v.getY(), v.getZ());
     }
@@ -378,6 +393,7 @@ public class SphericalCoordinates implements Serializable {
          * @param y ordinate
          * @param z height
          */
+        @SideEffectFree
         public DataTransferObject(final double x, final double y, final double z) {
             this.x = x;
             this.y = y;
@@ -387,6 +403,7 @@ public class SphericalCoordinates implements Serializable {
         /** Replace the deserialized data transfer object with a {@link SphericalCoordinates}.
          * @return replacement {@link SphericalCoordinates}
          */
+        @Impure
         private Object readResolve() {
             return new SphericalCoordinates(new Vector3D(x, y, z));
         }

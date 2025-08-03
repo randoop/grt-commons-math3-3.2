@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 
@@ -53,6 +54,7 @@ public interface SecondOrderIntegrator extends ODEIntegrator {
    * @throws MathIllegalArgumentException if integration parameters are wrong (typically
    * too small integration span)
    */
+  @SideEffectFree
   void integrate(SecondOrderDifferentialEquations equations,
                  double t0, double[] y0, double[] yDot0,
                  double t, double[] y, double[] yDot)

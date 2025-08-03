@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -103,6 +105,7 @@ public class ConjugateGradient
      * @param check {@code true} if positive definiteness of both matrix and
      * preconditioner should be checked
      */
+    @Impure
     public ConjugateGradient(final int maxIterations, final double delta,
                              final boolean check) {
         super(maxIterations);
@@ -120,6 +123,7 @@ public class ConjugateGradient
      * preconditioner should be checked
      * @throws NullArgumentException if {@code manager} is {@code null}
      */
+    @Impure
     public ConjugateGradient(final IterationManager manager,
                              final double delta, final boolean check)
         throws NullArgumentException {
@@ -134,6 +138,7 @@ public class ConjugateGradient
      *
      * @return {@code true} if the tests are to be performed
      */
+    @Pure
     public final boolean getCheck() {
         return check;
     }
@@ -144,6 +149,7 @@ public class ConjugateGradient
      * @throws NonPositiveDefiniteOperatorException if {@code a} or {@code m} is
      * not positive definite
      */
+    @Impure
     @Override
     public RealVector solveInPlace(final RealLinearOperator a,
                                    final RealLinearOperator m,

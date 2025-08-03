@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -44,6 +46,7 @@ public class DefaultTransformer implements NumberTransformer, Serializable {
      * cannot successfully be transformed
      * @see <a href="http://commons.apache.org/collections/api-release/org/apache/commons/collections/Transformer.html">Commons Collections Transformer</a>
      */
+    @Impure
     public double transform(Object o)
         throws NullArgumentException, MathIllegalArgumentException {
 
@@ -64,6 +67,7 @@ public class DefaultTransformer implements NumberTransformer, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -73,6 +77,7 @@ public class DefaultTransformer implements NumberTransformer, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         // some arbitrary number ...

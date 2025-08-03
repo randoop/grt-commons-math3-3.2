@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.Pair;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -63,6 +65,8 @@ public class SimplePointChecker<PAIR extends Pair<double[], ? extends Object>>
      * @param relativeThreshold relative tolerance threshold
      * @param absoluteThreshold absolute tolerance threshold
      */
+    @SideEffectFree
+    @Impure
     public SimplePointChecker(final double relativeThreshold,
                               final double absoluteThreshold) {
         super(relativeThreshold, absoluteThreshold);
@@ -82,6 +86,7 @@ public class SimplePointChecker<PAIR extends Pair<double[], ? extends Object>>
      *
      * @since 3.1
      */
+    @Impure
     public SimplePointChecker(final double relativeThreshold,
                               final double absoluteThreshold,
                               final int maxIter) {
@@ -109,6 +114,7 @@ public class SimplePointChecker<PAIR extends Pair<double[], ? extends Object>>
      * @param current Best point in the current iteration.
      * @return {@code true} if the arguments satify the convergence criterion.
      */
+    @Impure
     @Override
     public boolean converged(final int iteration,
                              final PAIR previous,

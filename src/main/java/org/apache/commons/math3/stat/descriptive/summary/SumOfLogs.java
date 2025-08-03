@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.summary;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -62,6 +64,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * Create a SumOfLogs instance
      */
+    @Impure
     public SumOfLogs() {
        value = 0d;
        n = 0;
@@ -74,6 +77,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
      * @param original the {@code SumOfLogs} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public SumOfLogs(SumOfLogs original) throws NullArgumentException {
         copy(original, this);
     }
@@ -81,6 +85,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         value += FastMath.log(d);
@@ -90,6 +95,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return value;
@@ -98,6 +104,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * {@inheritDoc}
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -105,6 +112,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         value = 0d;
@@ -128,6 +136,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -144,6 +153,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public SumOfLogs copy() {
         SumOfLogs result = new SumOfLogs();
@@ -160,6 +170,7 @@ public class SumOfLogs extends AbstractStorelessUnivariateStatistic implements S
      * @param dest SumOfLogs to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(SumOfLogs source, SumOfLogs dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

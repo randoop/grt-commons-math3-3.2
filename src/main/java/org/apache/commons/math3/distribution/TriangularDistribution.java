@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.OutOfRangeException;
@@ -56,6 +58,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * @throws NumberIsTooLargeException if {@code a >= b} or if {@code c > b}.
      * @throws NumberIsTooSmallException if {@code c < a}.
      */
+    @Impure
     public TriangularDistribution(double a, double c, double b)
         throws NumberIsTooLargeException, NumberIsTooSmallException {
         this(new Well19937c(), a, c, b);
@@ -72,6 +75,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * @throws NumberIsTooSmallException if {@code c < a}.
      * @since 3.1
      */
+    @Impure
     public TriangularDistribution(RandomGenerator rng,
                                   double a,
                                   double c,
@@ -104,6 +108,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      *
      * @return the mode {@code c} of this distribution
      */
+    @Pure
     public double getMode() {
         return c;
     }
@@ -121,6 +126,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * implementation returns {@code max(ulp(a), ulp(b)}.
      * </p>
      */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -138,6 +144,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * <li>{@code 0} otherwise.
      * </ul>
      */
+    @Pure
     public double density(double x) {
         if (x < a) {
             return 0;
@@ -171,6 +178,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * <li>{@code 1} if {@code x > b}.</li>
      * </ul>
      */
+    @Pure
     public double cumulativeProbability(double x)  {
         if (x < a) {
             return 0;
@@ -197,6 +205,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * For lower limit {@code a}, upper limit {@code b}, and mode {@code c},
      * the mean is {@code (a + b + c) / 3}.
      */
+    @Pure
     public double getNumericalMean() {
         return (a + b + c) / 3;
     }
@@ -207,6 +216,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      * For lower limit {@code a}, upper limit {@code b}, and mode {@code c},
      * the variance is {@code (a^2 + b^2 + c^2 - a * b - a * c - b * c) / 18}.
      */
+    @Pure
     public double getNumericalVariance() {
         return (a * a + b * b + c * c - a * b - a * c - b * c) / 18;
     }
@@ -219,6 +229,7 @@ public class TriangularDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support
      */
+    @Pure
     public double getSupportLowerBound() {
         return a;
     }
@@ -231,16 +242,19 @@ public class TriangularDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support
      */
+    @Pure
     public double getSupportUpperBound() {
         return b;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return true;
     }
@@ -252,10 +266,12 @@ public class TriangularDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
 
+    @Impure
     @Override
     public double inverseCumulativeProbability(double p)
         throws OutOfRangeException {

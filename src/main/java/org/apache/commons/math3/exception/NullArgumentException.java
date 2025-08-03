@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -37,6 +38,7 @@ public class NullArgumentException extends MathIllegalArgumentException {
     /**
      * Default constructor.
      */
+    @Impure
     public NullArgumentException() {
         this(LocalizedFormats.NULL_NOT_ALLOWED);
     }
@@ -45,6 +47,7 @@ public class NullArgumentException extends MathIllegalArgumentException {
      * the error.
      * @param arguments Values for replacing the placeholders in {@code pattern}.
      */
+    @Impure
     public NullArgumentException(Localizable pattern,
                                  Object ... arguments) {
         super(pattern, arguments);

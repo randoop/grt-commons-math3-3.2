@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
 /**
@@ -31,5 +32,6 @@ public interface SelectionPolicy {
      * @return the selected chromosomes.
      * @throws MathIllegalArgumentException if the population is not compatible with this {@link SelectionPolicy}
      */
+    @Impure
     ChromosomePair select(Population population) throws MathIllegalArgumentException;
 }

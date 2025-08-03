@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
@@ -58,6 +59,7 @@ public class MultiStartMultivariateVectorOptimizer
      * is {@code null}.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     public MultiStartMultivariateVectorOptimizer(final MultivariateVectorOptimizer optimizer,
                                                  final int starts,
                                                  final RandomVectorGenerator generator)
@@ -70,6 +72,7 @@ public class MultiStartMultivariateVectorOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public PointVectorValuePair[] getOptima() {
         Collections.sort(optima, getPairComparator());
@@ -79,6 +82,7 @@ public class MultiStartMultivariateVectorOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void store(PointVectorValuePair optimum) {
         optima.add(optimum);
@@ -87,6 +91,7 @@ public class MultiStartMultivariateVectorOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void clear() {
         optima.clear();
@@ -95,11 +100,13 @@ public class MultiStartMultivariateVectorOptimizer
     /**
      * @return a comparator for sorting the optima.
      */
+    @Impure
     private Comparator<PointVectorValuePair> getPairComparator() {
         return new Comparator<PointVectorValuePair>() {
             private final RealVector target = new ArrayRealVector(optimizer.getTarget(), false);
             private final RealMatrix weight = optimizer.getWeight();
 
+            @Impure
             public int compare(final PointVectorValuePair o1,
                                final PointVectorValuePair o2) {
                 if (o1 == null) {
@@ -111,6 +118,7 @@ public class MultiStartMultivariateVectorOptimizer
                                       weightedResidual(o2));
             }
 
+            @Impure
             private double weightedResidual(final PointVectorValuePair pv) {
                 final RealVector v = new ArrayRealVector(pv.getValueRef(), false);
                 final RealVector r = target.subtract(v);

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.distribution.ChiSquaredDistribution;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -74,6 +76,7 @@ public class GTest {
      * @throws DimensionMismatchException if the array lengths do not match or
      * are less than 2.
      */
+    @Impure
     public double g(final double[] expected, final long[] observed)
             throws NotPositiveException, NotStrictlyPositiveException,
             DimensionMismatchException {
@@ -149,6 +152,7 @@ public class GTest {
      * @throws MaxCountExceededException if an error occurs computing the
      * p-value.
      */
+    @Impure
     public double gTest(final double[] expected, final long[] observed)
             throws NotPositiveException, NotStrictlyPositiveException,
             DimensionMismatchException, MaxCountExceededException {
@@ -180,6 +184,7 @@ public class GTest {
      * @throws MaxCountExceededException if an error occurs computing the
      * p-value.
      */
+    @Impure
     public double gTestIntrinsic(final double[] expected, final long[] observed)
             throws NotPositiveException, NotStrictlyPositiveException,
             DimensionMismatchException, MaxCountExceededException {
@@ -234,6 +239,7 @@ public class GTest {
      * @throws OutOfRangeException if alpha is not strictly greater than zero
      * and less than or equal to 0.5
      */
+    @Impure
     public boolean gTest(final double[] expected, final long[] observed,
             final double alpha)
             throws NotPositiveException, NotStrictlyPositiveException,
@@ -258,6 +264,7 @@ public class GTest {
      * @return Shannon Entropy of the given Matrix
      *
      */
+    @Pure
     private double entropy(final long[][] k) {
         double h = 0d;
         double sum_k = 0d;
@@ -288,6 +295,7 @@ public class GTest {
      * @return Shannon Entropy of the given Vector
      *
      */
+    @Pure
     private double entropy(final long[] k) {
         double h = 0d;
         double sum_k = 0d;
@@ -345,6 +353,7 @@ public class GTest {
      * {@code observed1} or {@code observed2} are zero, or if the count
      * at the same index is zero for both arrays.
      */
+    @Impure
     public double gDataSetsComparison(final long[] observed1, final long[] observed2)
             throws DimensionMismatchException, NotPositiveException, ZeroException {
 
@@ -418,6 +427,7 @@ public class GTest {
      * @return root log-likelihood ratio
      *
      */
+    @Impure
     public double rootLogLikelihoodRatio(final long k11, long k12,
             final long k21, final long k22) {
         final double llr = gDataSetsComparison(
@@ -469,6 +479,7 @@ public class GTest {
      * @throws MaxCountExceededException if an error occurs computing the
      * p-value.
      */
+    @Impure
     public double gTestDataSetsComparison(final long[] observed1,
             final long[] observed2)
             throws DimensionMismatchException, NotPositiveException, ZeroException,
@@ -521,6 +532,7 @@ public class GTest {
      * (0, 0.5]
      * @throws MaxCountExceededException if an error occurs performing the test
      */
+    @Impure
     public boolean gTestDataSetsComparison(
             final long[] observed1,
             final long[] observed2,

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.util;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Utility class for loading tabulated data used by {@link FastMath}.
@@ -6131,6 +6132,7 @@ class FastMathLiteralArrays {
     /**
      * Class contains only static methods.
      */
+    @SideEffectFree
     private FastMathLiteralArrays() {}
 
     /**
@@ -6138,6 +6140,7 @@ class FastMathLiteralArrays {
      *
      * @return a clone of the data array.
      */
+    @SideEffectFree
     static double[] loadExpIntA() {
         return EXP_INT_A.clone();
     }
@@ -6146,6 +6149,7 @@ class FastMathLiteralArrays {
      *
      * @return a clone of the data array.
      */
+    @SideEffectFree
     static double[] loadExpIntB() {
         return EXP_INT_B.clone();
     }
@@ -6154,6 +6158,7 @@ class FastMathLiteralArrays {
      *
      * @return a clone of the data array.
      */
+    @SideEffectFree
     static double[] loadExpFracA() {
         return EXP_FRAC_A.clone();
     }
@@ -6162,6 +6167,7 @@ class FastMathLiteralArrays {
      *
      * @return a clone of the data array.
      */
+    @SideEffectFree
     static double[] loadExpFracB() {
         return EXP_FRAC_B.clone();
     }
@@ -6170,6 +6176,7 @@ class FastMathLiteralArrays {
      *
      * @return a clone of the data array.
      */
+    @SideEffectFree
     static double[][] loadLnMant() {
         return LN_MANT.clone();
     }

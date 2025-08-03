@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.optimization.BaseOptimizer;
 import org.apache.commons.math3.optimization.GoalType;
@@ -57,6 +58,7 @@ public interface BaseUnivariateOptimizer<FUNC extends UnivariateFunction>
      * @throws IllegalArgumentException if {@code min > max} or the endpoints
      * do not satisfy the requirements specified by the optimizer.
      */
+    @Impure
     UnivariatePointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                           double min, double max);
 
@@ -81,6 +83,7 @@ public interface BaseUnivariateOptimizer<FUNC extends UnivariateFunction>
      * @throws org.apache.commons.math3.exception.NullArgumentException if any
      * argument is {@code null}.
      */
+    @Impure
     UnivariatePointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                           double min, double max,
                                           double startValue);

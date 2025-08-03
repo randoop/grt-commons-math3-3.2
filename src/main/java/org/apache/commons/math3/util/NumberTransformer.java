@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
 /**
@@ -35,5 +36,6 @@ public interface NumberTransformer {
      * @return the double value of the Object.
      * @throws MathIllegalArgumentException if the Object can not be transformed into a Double.
      */
+    @Impure
     double transform(Object o) throws MathIllegalArgumentException;
 }

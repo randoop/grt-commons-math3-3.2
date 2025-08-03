@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.ExceptionContext;
@@ -40,6 +42,7 @@ public class MathArithmeticException extends ArithmeticException
     /**
      * Default constructor.
      */
+    @Impure
     public MathArithmeticException() {
         context = new ExceptionContext(this);
         context.addMessage(LocalizedFormats.ARITHMETIC_EXCEPTION);
@@ -52,6 +55,7 @@ public class MathArithmeticException extends ArithmeticException
      * the error.
      * @param args Arguments.
      */
+    @Impure
     public MathArithmeticException(Localizable pattern,
                                    Object ... args) {
         context = new ExceptionContext(this);
@@ -59,17 +63,20 @@ public class MathArithmeticException extends ArithmeticException
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ExceptionContext getContext() {
         return context;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getMessage() {
         return context.getMessage();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getLocalizedMessage() {
         return context.getLocalizedMessage();

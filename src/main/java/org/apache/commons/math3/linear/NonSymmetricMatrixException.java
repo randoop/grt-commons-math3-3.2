@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -42,6 +44,7 @@ public class NonSymmetricMatrixException extends MathIllegalArgumentException {
      * @param column Column index.
      * @param threshold Relative symmetry threshold.
      */
+    @Impure
     public NonSymmetricMatrixException(int row,
                                        int column,
                                        double threshold) {
@@ -54,18 +57,21 @@ public class NonSymmetricMatrixException extends MathIllegalArgumentException {
     /**
      * @return the row index of the entry.
      */
+    @Pure
     public int getRow() {
         return row;
     }
     /**
      * @return the column index of the entry.
      */
+    @Pure
     public int getColumn() {
         return column;
     }
     /**
      * @return the relative symmetry threshold.
      */
+    @Pure
     public double getThreshold() {
         return threshold;
     }

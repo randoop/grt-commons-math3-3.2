@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -122,6 +123,7 @@ public class MultivariateFunctionPenaltyAdapter implements MultivariateFunction 
      * scales are not consistent, either according to dimension or to bounadary
      * values
      */
+    @Impure
     public MultivariateFunctionPenaltyAdapter(final MultivariateFunction bounded,
                                                   final double[] lower, final double[] upper,
                                                   final double offset, final double[] scale) {
@@ -161,6 +163,7 @@ public class MultivariateFunctionPenaltyAdapter implements MultivariateFunction 
      * @param point unbounded point
      * @return either underlying function value or penalty function value
      */
+    @Impure
     public double value(double[] point) {
 
         for (int i = 0; i < scale.length; ++i) {

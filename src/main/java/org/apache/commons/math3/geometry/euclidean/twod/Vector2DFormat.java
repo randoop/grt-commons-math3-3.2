@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -48,6 +50,7 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * <p>The instance uses the default prefix, suffix and separator:
      * "{", "}", and "; " and the default number format for components.</p>
      */
+    @Impure
     public Vector2DFormat() {
         super(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR,
               CompositeFormat.getDefaultNumberFormat());
@@ -57,6 +60,8 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * Create an instance with a custom number format for components.
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     public Vector2DFormat(final NumberFormat format) {
         super(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR, format);
     }
@@ -67,6 +72,7 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * @param suffix suffix to use instead of the default "}"
      * @param separator separator to use instead of the default "; "
      */
+    @Impure
     public Vector2DFormat(final String prefix, final String suffix,
                          final String separator) {
         super(prefix, suffix, separator, CompositeFormat.getDefaultNumberFormat());
@@ -80,6 +86,8 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * @param separator separator to use instead of the default "; "
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     public Vector2DFormat(final String prefix, final String suffix,
                          final String separator, final NumberFormat format) {
         super(prefix, suffix, separator, format);
@@ -89,6 +97,7 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * Returns the default 2D vector format for the current locale.
      * @return the default 2D vector format.
      */
+    @Impure
     public static Vector2DFormat getInstance() {
         return getInstance(Locale.getDefault());
     }
@@ -98,11 +107,13 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
      * @param locale the specific locale used by the format.
      * @return the 2D vector format specific to the given locale.
      */
+    @Impure
     public static Vector2DFormat getInstance(final Locale locale) {
         return new Vector2DFormat(CompositeFormat.getDefaultNumberFormat(locale));
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public StringBuffer format(final Vector<Euclidean2D> vector, final StringBuffer toAppendTo,
                                final FieldPosition pos) {
@@ -111,6 +122,7 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Vector2D parse(final String source) throws MathParseException {
         ParsePosition parsePosition = new ParsePosition(0);
@@ -124,6 +136,7 @@ public class Vector2DFormat extends VectorFormat<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Vector2D parse(final String source, final ParsePosition pos) {
         final double[] coordinates = parseCoordinates(2, source, pos);

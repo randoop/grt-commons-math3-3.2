@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 import org.apache.commons.math3.optim.ConvergenceChecker;
 import org.apache.commons.math3.optim.OptimizationData;
@@ -40,6 +41,7 @@ public abstract class GradientMultivariateOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected GradientMultivariateOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -50,6 +52,7 @@ public abstract class GradientMultivariateOptimizer
      * @param params Point at which the gradient must be evaluated.
      * @return the gradient at the specified point.
      */
+    @Impure
     protected double[] computeObjectiveGradient(final double[] params) {
         return gradient.value(params);
     }
@@ -67,6 +70,7 @@ public abstract class GradientMultivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations (of the objective function) is exceeded.
      */
+    @Impure
     @Override
     public PointValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException {
@@ -84,6 +88,7 @@ public abstract class GradientMultivariateOptimizer
      *  <li>{@link ObjectiveFunctionGradient}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.

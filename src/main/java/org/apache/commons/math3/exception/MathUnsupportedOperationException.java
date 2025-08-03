@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.ExceptionContext;
@@ -40,6 +42,7 @@ public class MathUnsupportedOperationException extends UnsupportedOperationExcep
     /**
      * Default constructor.
      */
+    @Impure
     public MathUnsupportedOperationException() {
         this(LocalizedFormats.UNSUPPORTED_OPERATION);
     }
@@ -48,6 +51,7 @@ public class MathUnsupportedOperationException extends UnsupportedOperationExcep
      * the error.
      * @param args Arguments.
      */
+    @Impure
     public MathUnsupportedOperationException(Localizable pattern,
                                              Object ... args) {
         context = new ExceptionContext(this);
@@ -55,17 +59,20 @@ public class MathUnsupportedOperationException extends UnsupportedOperationExcep
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ExceptionContext getContext() {
         return context;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getMessage() {
         return context.getMessage();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getLocalizedMessage() {
         return context.getLocalizedMessage();

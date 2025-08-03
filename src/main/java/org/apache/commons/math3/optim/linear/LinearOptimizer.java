@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Collection;
 import java.util.Collections;
 import org.apache.commons.math3.exception.TooManyIterationsException;
@@ -48,6 +51,7 @@ public abstract class LinearOptimizer
      * Simple constructor with default settings.
      *
      */
+    @Impure
     protected LinearOptimizer() {
         super(null); // No convergence checker.
     }
@@ -55,6 +59,7 @@ public abstract class LinearOptimizer
     /**
      * @return {@code true} if the variables are restricted to non-negative values.
      */
+    @Pure
     protected boolean isRestrictedToNonNegative() {
         return nonNegative;
     }
@@ -62,6 +67,7 @@ public abstract class LinearOptimizer
     /**
      * @return the optimization type.
      */
+    @Pure
     protected LinearObjectiveFunction getFunction() {
         return function;
     }
@@ -69,6 +75,7 @@ public abstract class LinearOptimizer
     /**
      * @return the optimization type.
      */
+    @SideEffectFree
     protected Collection<LinearConstraint> getConstraints() {
         return Collections.unmodifiableCollection(linearConstraints);
     }
@@ -88,6 +95,7 @@ public abstract class LinearOptimizer
      * @throws TooManyIterationsException if the maximal number of
      * iterations is exceeded.
      */
+    @Impure
     @Override
     public PointValuePair optimize(OptimizationData... optData)
         throws TooManyIterationsException {
@@ -107,6 +115,7 @@ public abstract class LinearOptimizer
      *  <li>{@link NonNegativeConstraint}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +44,7 @@ public class TournamentSelection implements SelectionPolicy {
      *
      * @param arity how many chromosomes will be drawn to the tournament
      */
+    @SideEffectFree
     public TournamentSelection(final int arity) {
         this.arity = arity;
     }
@@ -55,6 +59,7 @@ public class TournamentSelection implements SelectionPolicy {
      * @return the selected chromosomes.
      * @throws MathIllegalArgumentException if the tournament arity is bigger than the population size
      */
+    @Impure
     public ChromosomePair select(final Population population) throws MathIllegalArgumentException {
         return new ChromosomePair(tournament((ListPopulation) population),
                                   tournament((ListPopulation) population));
@@ -68,6 +73,7 @@ public class TournamentSelection implements SelectionPolicy {
      * @return the selected chromosome.
      * @throws MathIllegalArgumentException if the tournament arity is bigger than the population size
      */
+    @Impure
     private Chromosome tournament(final ListPopulation population) throws MathIllegalArgumentException {
         if (population.getPopulationSize() < this.arity) {
             throw new MathIllegalArgumentException(LocalizedFormats.TOO_LARGE_TOURNAMENT_ARITY,
@@ -75,6 +81,7 @@ public class TournamentSelection implements SelectionPolicy {
         }
         // auxiliary population
         ListPopulation tournamentPopulation = new ListPopulation(this.arity) {
+            @Pure
             public Population nextGeneration() {
                 // not useful here
                 return null;
@@ -99,6 +106,7 @@ public class TournamentSelection implements SelectionPolicy {
      *
      * @return arity of the tournament
      */
+    @Pure
     public int getArity() {
         return arity;
     }
@@ -108,6 +116,7 @@ public class TournamentSelection implements SelectionPolicy {
      *
      * @param arity arity of the tournament
      */
+    @Impure
     public void setArity(final int arity) {
         this.arity = arity;
     }

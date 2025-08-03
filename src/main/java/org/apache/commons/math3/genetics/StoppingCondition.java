@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.genetics;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Algorithm used to determine when to stop evolution.
@@ -30,5 +31,6 @@ public interface StoppingCondition {
      * @return <code>true</code> if this stopping condition is met by the given population,
      *   <code>false</code> otherwise.
      */
+    @Impure
     boolean isSatisfied(Population population);
 }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.random.RandomGenerator;
 import org.apache.commons.math3.random.Well19937c;
 
@@ -44,6 +46,7 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @param degreesOfFreedom Degrees of freedom.
      */
+    @Impure
     public ChiSquaredDistribution(double degreesOfFreedom) {
         this(degreesOfFreedom, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
     }
@@ -58,6 +61,7 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      * {@link #DEFAULT_INVERSE_ABSOLUTE_ACCURACY}).
      * @since 2.1
      */
+    @Impure
     public ChiSquaredDistribution(double degreesOfFreedom,
                                   double inverseCumAccuracy) {
         this(new Well19937c(), degreesOfFreedom, inverseCumAccuracy);
@@ -74,6 +78,7 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      * {@link #DEFAULT_INVERSE_ABSOLUTE_ACCURACY}).
      * @since 3.1
      */
+    @Impure
     public ChiSquaredDistribution(RandomGenerator rng,
                                   double degreesOfFreedom,
                                   double inverseCumAccuracy) {
@@ -88,21 +93,26 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @return the degrees of freedom.
      */
+    @Pure
+    @Impure
     public double getDegreesOfFreedom() {
         return gamma.getShape() * 2.0;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         return gamma.density(x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(double x)  {
         return gamma.cumulativeProbability(x);
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -113,6 +123,8 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * For {@code k} degrees of freedom, the mean is {@code k}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         return getDegreesOfFreedom();
     }
@@ -122,6 +134,8 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @return {@code 2 * k}, where {@code k} is the number of degrees of freedom.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         return 2 * getDegreesOfFreedom();
     }
@@ -134,6 +148,7 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @return zero.
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -146,16 +161,19 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @return {@code Double.POSITIVE_INFINITY}.
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -167,6 +185,7 @@ public class ChiSquaredDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

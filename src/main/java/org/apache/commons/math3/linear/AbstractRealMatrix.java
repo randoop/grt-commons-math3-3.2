@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -53,6 +55,7 @@ public abstract class AbstractRealMatrix
     /**
      * Creates a matrix with no data
      */
+    @Impure
     protected AbstractRealMatrix() {}
 
     /**
@@ -62,6 +65,7 @@ public abstract class AbstractRealMatrix
      * @param columnDimension  the number of columns in the new matrix
      * @throws NotStrictlyPositiveException if row or column dimension is not positive
      */
+    @Impure
     protected AbstractRealMatrix(final int rowDimension,
         final int columnDimension)
         throws NotStrictlyPositiveException {
@@ -74,6 +78,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix add(RealMatrix m)
         throws MatrixDimensionMismatchException {
         MatrixUtils.checkAdditionCompatible(this, m);
@@ -91,6 +96,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix subtract(final RealMatrix m)
         throws MatrixDimensionMismatchException {
         MatrixUtils.checkSubtractionCompatible(this, m);
@@ -108,6 +114,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix scalarAdd(final double d) {
         final int rowCount    = getRowDimension();
         final int columnCount = getColumnDimension();
@@ -122,6 +129,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix scalarMultiply(final double d) {
         final int rowCount    = getRowDimension();
         final int columnCount = getColumnDimension();
@@ -136,6 +144,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix multiply(final RealMatrix m)
         throws DimensionMismatchException {
         MatrixUtils.checkMultiplicationCompatible(this, m);
@@ -158,12 +167,14 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix preMultiply(final RealMatrix m)
         throws DimensionMismatchException {
         return m.multiply(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix power(final int p)
         throws NotPositiveException, NonSquareMatrixException {
         if (p < 0) {
@@ -224,6 +235,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[][] getData() {
         final double[][] data = new double[getRowDimension()][getColumnDimension()];
 
@@ -238,6 +250,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm() {
         return walkInColumnOrder(new RealMatrixPreservingVisitor() {
 
@@ -251,6 +264,7 @@ public abstract class AbstractRealMatrix
             private double maxColSum;
 
             /** {@inheritDoc} */
+            @Impure
             public void start(final int rows, final int columns,
                               final int startRow, final int endRow,
                               final int startColumn, final int endColumn) {
@@ -260,6 +274,7 @@ public abstract class AbstractRealMatrix
             }
 
             /** {@inheritDoc} */
+            @Impure
             public void visit(final int row, final int column, final double value) {
                 columnSum += FastMath.abs(value);
                 if (row == endRow) {
@@ -269,6 +284,7 @@ public abstract class AbstractRealMatrix
             }
 
             /** {@inheritDoc} */
+            @Pure
             public double end() {
                 return maxColSum;
             }
@@ -276,6 +292,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getFrobeniusNorm() {
         return walkInOptimizedOrder(new RealMatrixPreservingVisitor() {
 
@@ -283,6 +300,7 @@ public abstract class AbstractRealMatrix
             private double sum;
 
             /** {@inheritDoc} */
+            @Impure
             public void start(final int rows, final int columns,
                               final int startRow, final int endRow,
                               final int startColumn, final int endColumn) {
@@ -290,11 +308,13 @@ public abstract class AbstractRealMatrix
             }
 
             /** {@inheritDoc} */
+            @Impure
             public void visit(final int row, final int column, final double value) {
                 sum += value * value;
             }
 
             /** {@inheritDoc} */
+            @Impure
             public double end() {
                 return FastMath.sqrt(sum);
             }
@@ -302,6 +322,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix getSubMatrix(final int startRow, final int endRow,
                                    final int startColumn, final int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException {
@@ -319,6 +340,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix getSubMatrix(final int[] selectedRows,
                                    final int[] selectedColumns)
         throws NullArgumentException, NoDataException, OutOfRangeException {
@@ -329,6 +351,7 @@ public abstract class AbstractRealMatrix
         subMatrix.walkInOptimizedOrder(new DefaultRealMatrixChangingVisitor() {
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double visit(final int row, final int column, final double value) {
                 return getEntry(selectedRows[row], selectedColumns[column]);
@@ -340,6 +363,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void copySubMatrix(final int startRow, final int endRow,
                               final int startColumn, final int endColumn,
                               final double[][] destination)
@@ -369,6 +393,7 @@ public abstract class AbstractRealMatrix
             private int startColumn;
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void start(final int rows, final int columns,
                               final int startRow, final int endRow,
@@ -378,6 +403,7 @@ public abstract class AbstractRealMatrix
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void visit(final int row, final int column, final double value) {
                 destination[row - startRow][column - startColumn] = value;
@@ -387,6 +413,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void copySubMatrix(int[] selectedRows, int[] selectedColumns,
                               double[][] destination)
         throws OutOfRangeException, NullArgumentException, NoDataException,
@@ -412,6 +439,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSubMatrix(final double[][] subMatrix, final int row, final int column)
         throws NoDataException, OutOfRangeException,
         DimensionMismatchException, NullArgumentException {
@@ -445,6 +473,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix getRowMatrix(final int row) throws OutOfRangeException {
         MatrixUtils.checkRowIndex(this, row);
         final int nCols = getColumnDimension();
@@ -457,6 +486,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRowMatrix(final int row, final RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkRowIndex(this, row);
@@ -473,6 +503,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix getColumnMatrix(final int column)
         throws OutOfRangeException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -486,6 +517,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumnMatrix(final int column, final RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -502,12 +534,14 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealVector getRowVector(final int row)
         throws OutOfRangeException {
         return new ArrayRealVector(getRow(row), false);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRowVector(final int row, final RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkRowIndex(this, row);
@@ -522,12 +556,14 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealVector getColumnVector(final int column)
         throws OutOfRangeException {
         return new ArrayRealVector(getColumn(column), false);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumnVector(final int column, final RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -542,6 +578,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] getRow(final int row) throws OutOfRangeException {
         MatrixUtils.checkRowIndex(this, row);
         final int nCols = getColumnDimension();
@@ -554,6 +591,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRow(final int row, final double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkRowIndex(this, row);
@@ -567,6 +605,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] getColumn(final int column) throws OutOfRangeException {
         MatrixUtils.checkColumnIndex(this, column);
         final int nRows = getRowDimension();
@@ -579,6 +618,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumn(final int column, final double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -592,6 +632,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void addToEntry(int row, int column, double increment)
         throws OutOfRangeException {
         MatrixUtils.checkMatrixIndex(this, row, column);
@@ -599,6 +640,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void multiplyEntry(int row, int column, double factor)
         throws OutOfRangeException {
         MatrixUtils.checkMatrixIndex(this, row, column);
@@ -606,6 +648,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealMatrix transpose() {
         final int nRows = getRowDimension();
         final int nCols = getColumnDimension();
@@ -613,6 +656,7 @@ public abstract class AbstractRealMatrix
         walkInOptimizedOrder(new DefaultRealMatrixPreservingVisitor() {
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void visit(final int row, final int column, final double value) {
                 out.setEntry(column, row, value);
@@ -624,6 +668,8 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public boolean isSquare() {
         return getColumnDimension() == getRowDimension();
     }
@@ -633,6 +679,7 @@ public abstract class AbstractRealMatrix
      *
      * @return the number of rows.
      */
+    @Pure
     @Override
     public abstract int getRowDimension();
 
@@ -641,10 +688,12 @@ public abstract class AbstractRealMatrix
      *
      * @return the number of columns.
      */
+    @Pure
     @Override
     public abstract int getColumnDimension();
 
     /** {@inheritDoc} */
+    @Impure
     public double getTrace() throws NonSquareMatrixException {
         final int nRows = getRowDimension();
         final int nCols = getColumnDimension();
@@ -659,6 +708,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] operate(final double[] v)
         throws DimensionMismatchException {
         final int nRows = getRowDimension();
@@ -680,6 +730,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector operate(final RealVector v)
         throws DimensionMismatchException {
@@ -706,6 +757,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] preMultiply(final double[] v) throws DimensionMismatchException {
 
         final int nRows = getRowDimension();
@@ -727,6 +779,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public RealVector preMultiply(final RealVector v) throws DimensionMismatchException {
         try {
             return new ArrayRealVector(preMultiply(((ArrayRealVector) v).getDataRef()), false);
@@ -752,6 +805,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -767,6 +821,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -780,6 +835,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor,
                                  final int startRow, final int endRow,
                                  final int startColumn, final int endColumn)
@@ -798,6 +854,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor,
                                  final int startRow, final int endRow,
                                  final int startColumn, final int endColumn)
@@ -814,6 +871,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInColumnOrder(final RealMatrixChangingVisitor visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -829,6 +887,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInColumnOrder(final RealMatrixPreservingVisitor visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -842,6 +901,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInColumnOrder(final RealMatrixChangingVisitor visitor,
                                     final int startRow, final int endRow,
                                     final int startColumn, final int endColumn)
@@ -860,6 +920,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInColumnOrder(final RealMatrixPreservingVisitor visitor,
                                     final int startRow, final int endRow,
                                     final int startColumn, final int endColumn)
@@ -876,16 +937,19 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInOptimizedOrder(final RealMatrixChangingVisitor visitor) {
         return walkInRowOrder(visitor);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInOptimizedOrder(final RealMatrixPreservingVisitor visitor) {
         return walkInRowOrder(visitor);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInOptimizedOrder(final RealMatrixChangingVisitor visitor,
                                        final int startRow, final int endRow,
                                        final int startColumn,
@@ -895,6 +959,7 @@ public abstract class AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double walkInOptimizedOrder(final RealMatrixPreservingVisitor visitor,
                                        final int startRow, final int endRow,
                                        final int startColumn,
@@ -907,6 +972,7 @@ public abstract class AbstractRealMatrix
      * Get a string representation for this matrix.
      * @return a string representation for this matrix
      */
+    @Impure
     @Override
     public String toString() {
         final StringBuilder res = new StringBuilder();
@@ -925,6 +991,7 @@ public abstract class AbstractRealMatrix
      * @param object the object to test equality against.
      * @return true if object equals this
      */
+    @Impure
     @Override
     public boolean equals(final Object object) {
         if (object == this ) {
@@ -954,6 +1021,7 @@ public abstract class AbstractRealMatrix
      *
      * @return hashcode for matrix
      */
+    @Impure
     @Override
     public int hashCode() {
         int ret = 7;
@@ -977,17 +1045,21 @@ public abstract class AbstractRealMatrix
      */
 
     /** {@inheritDoc} */
+    @Impure
     public abstract RealMatrix createMatrix(int rowDimension, int columnDimension)
         throws NotStrictlyPositiveException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract RealMatrix copy();
 
     /** {@inheritDoc} */
+    @Impure
     public abstract double getEntry(int row, int column)
         throws OutOfRangeException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void setEntry(int row, int column, double value)
         throws OutOfRangeException;
 }

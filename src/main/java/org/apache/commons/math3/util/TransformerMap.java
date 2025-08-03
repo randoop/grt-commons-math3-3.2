@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashMap;
@@ -49,6 +52,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
     /**
      * Build a map containing only the default transformer.
      */
+    @Impure
     public TransformerMap() {
         map = new HashMap<Class<?>, NumberTransformer>();
         defaultTransformer = new DefaultTransformer();
@@ -59,6 +63,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * @param key Class to check
      * @return true|false
      */
+    @Pure
     public boolean containsClass(Class<?> key) {
         return map.containsKey(key);
     }
@@ -68,6 +73,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * @param value NumberTransformer to check
      * @return true|false
      */
+    @Pure
     public boolean containsTransformer(NumberTransformer value) {
         return map.containsValue(value);
     }
@@ -78,6 +84,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * @param key The Class of the object
      * @return the mapped NumberTransformer or null.
      */
+    @Pure
     public NumberTransformer getTransformer(Class<?> key) {
         return map.get(key);
     }
@@ -90,6 +97,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * @param transformer The NumberTransformer
      * @return the replaced transformer if one is present
      */
+    @Impure
     public NumberTransformer putTransformer(Class<?> key, NumberTransformer transformer) {
         return map.put(key, transformer);
     }
@@ -100,6 +108,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * @return the removed transformer if one is present or
      * null if none was present.
      */
+    @Impure
     public NumberTransformer removeTransformer(Class<?> key) {
         return map.remove(key);
     }
@@ -107,6 +116,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
     /**
      * Clears all the Class to Transformer mappings.
      */
+    @Impure
     public void clear() {
         map.clear();
     }
@@ -115,6 +125,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * Returns the Set of Classes used as keys in the map.
      * @return Set of Classes
      */
+    @SideEffectFree
     public Set<Class<?>> classes() {
         return map.keySet();
     }
@@ -124,6 +135,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * in the map.
      * @return Set of NumberTransformers
      */
+    @SideEffectFree
     public Collection<NumberTransformer> transformers() {
         return map.values();
     }
@@ -138,6 +150,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
      * transformed into a Double.
      * @see org.apache.commons.math3.util.NumberTransformer#transform(java.lang.Object)
      */
+    @Impure
     public double transform(Object o) throws MathIllegalArgumentException {
         double value = Double.NaN;
 
@@ -154,6 +167,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -178,6 +192,7 @@ public class TransformerMap implements NumberTransformer, Serializable {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     @Override
     public int hashCode() {
         int hash = defaultTransformer.hashCode();

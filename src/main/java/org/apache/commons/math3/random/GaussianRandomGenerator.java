@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * This class is a gaussian normalized random generator for scalars.
@@ -33,6 +35,7 @@ public class GaussianRandomGenerator implements NormalizedRandomGenerator {
     /** Create a new generator.
      * @param generator underlying random generator to use
      */
+    @SideEffectFree
     public GaussianRandomGenerator(final RandomGenerator generator) {
         this.generator = generator;
     }
@@ -40,6 +43,7 @@ public class GaussianRandomGenerator implements NormalizedRandomGenerator {
     /** Generate a random scalar with null mean and unit standard deviation.
      * @return a random scalar with null mean and unit standard deviation
      */
+    @Impure
     public double nextNormalizedDouble() {
         return generator.nextGaussian();
     }

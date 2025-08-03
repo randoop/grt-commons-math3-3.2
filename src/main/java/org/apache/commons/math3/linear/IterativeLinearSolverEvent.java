@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.IterationEvent;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
 
@@ -39,6 +42,7 @@ public abstract class IterativeLinearSolverEvent
      * @param iterations the number of iterations performed at the time
      * {@code this} event is created
      */
+    @Impure
     public IterativeLinearSolverEvent(final Object source, final int iterations) {
         super(source, iterations);
     }
@@ -51,6 +55,7 @@ public abstract class IterativeLinearSolverEvent
      *
      * @return the right-hand side vector, b
      */
+    @Pure
     public abstract RealVector getRightHandSideVector();
 
     /**
@@ -68,6 +73,7 @@ public abstract class IterativeLinearSolverEvent
      *
      * @return the norm of the residual, ||r||
      */
+    @Pure
     public abstract double getNormOfResidual();
 
     /**
@@ -89,6 +95,7 @@ public abstract class IterativeLinearSolverEvent
      *
      * @return the updated residual, r
      */
+    @Deterministic
     public RealVector getResidual() {
         throw new MathUnsupportedOperationException();
     }
@@ -101,6 +108,7 @@ public abstract class IterativeLinearSolverEvent
      *
      * @return the solution, x
      */
+    @Pure
     public abstract RealVector getSolution();
 
     /**
@@ -110,6 +118,7 @@ public abstract class IterativeLinearSolverEvent
      * @return {@code false} if {@link #getResidual()} throws a
      * {@link MathUnsupportedOperationException}
      */
+    @Pure
     public boolean providesResidual() {
         return false;
     }

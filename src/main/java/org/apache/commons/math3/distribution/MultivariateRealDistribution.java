@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 
 /**
@@ -40,6 +42,7 @@ public interface MultivariateRealDistribution {
      * @param x Point at which the PDF is evaluated.
      * @return the value of the probability density function at point {@code x}.
      */
+    @Impure
     double density(double[] x);
 
     /**
@@ -47,6 +50,7 @@ public interface MultivariateRealDistribution {
      *
      * @param seed Seed with which to initialize the random number generator.
      */
+    @Impure
     void reseedRandomGenerator(long seed);
 
     /**
@@ -56,6 +60,7 @@ public interface MultivariateRealDistribution {
      *
      * @return the number of variables.
      */
+    @Pure
     int getDimension();
 
     /**
@@ -63,6 +68,7 @@ public interface MultivariateRealDistribution {
      *
      * @return a random value vector.
      */
+    @Impure
     double[] sample();
 
     /**
@@ -75,5 +81,6 @@ public interface MultivariateRealDistribution {
      *
      * @see #sample()
      */
+    @Impure
     double[][] sample(int sampleSize) throws NotStrictlyPositiveException;
 }

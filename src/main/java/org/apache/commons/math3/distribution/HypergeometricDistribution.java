@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotPositiveException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
@@ -58,6 +60,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * @throws NumberIsTooLargeException if {@code numberOfSuccesses > populationSize},
      * or {@code sampleSize > populationSize}.
      */
+    @Impure
     public HypergeometricDistribution(int populationSize, int numberOfSuccesses, int sampleSize)
     throws NotPositiveException, NotStrictlyPositiveException, NumberIsTooLargeException {
         this(new Well19937c(), populationSize, numberOfSuccesses, sampleSize);
@@ -76,6 +79,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * or {@code sampleSize > populationSize}.
      * @since 3.1
      */
+    @Impure
     public HypergeometricDistribution(RandomGenerator rng,
                                       int populationSize,
                                       int numberOfSuccesses,
@@ -111,6 +115,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(int x) {
         double ret;
 
@@ -135,6 +140,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * @return a two element array containing the lower and upper bounds of the
      * hypergeometric distribution.
      */
+    @Impure
     private int[] getDomain(int n, int m, int k) {
         return new int[] { getLowerDomain(n, m, k), getUpperDomain(m, k) };
     }
@@ -148,6 +154,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * @param k Sample size.
      * @return the lowest domain value of the hypergeometric distribution.
      */
+    @Impure
     private int getLowerDomain(int n, int m, int k) {
         return FastMath.max(0, m - (n - k));
     }
@@ -157,6 +164,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return the number of successes.
      */
+    @Pure
     public int getNumberOfSuccesses() {
         return numberOfSuccesses;
     }
@@ -166,6 +174,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return the population size.
      */
+    @Pure
     public int getPopulationSize() {
         return populationSize;
     }
@@ -175,6 +184,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return the sample size.
      */
+    @Pure
     public int getSampleSize() {
         return sampleSize;
     }
@@ -187,11 +197,13 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * @param k Sample size.
      * @return the highest domain value of the hypergeometric distribution.
      */
+    @Impure
     private int getUpperDomain(int m, int k) {
         return FastMath.min(k, m);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double probability(int x) {
         double ret;
 
@@ -221,6 +233,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * @return the upper tail CDF for this distribution.
      * @since 1.1
      */
+    @Impure
     public double upperCumulativeProbability(int x) {
         double ret;
 
@@ -249,6 +262,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * 0 indicates summing from x1 to x0).
      * @return {@code P(x0 <= X <= x1)}.
      */
+    @Impure
     private double innerCumulativeProbability(int x0, int x1, int dx) {
         double ret = probability(x0);
         while (x0 != x1) {
@@ -264,6 +278,8 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * For population size {@code N}, number of successes {@code m}, and sample
      * size {@code n}, the mean is {@code n * m / N}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();
     }
@@ -275,6 +291,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      * size {@code n}, the variance is
      * {@code [n * m * (N - n) * (N - m)] / [N^2 * (N - 1)]}.
      */
+    @Impure
     public double getNumericalVariance() {
         if (!numericalVarianceIsCalculated) {
             numericalVariance = calculateNumericalVariance();
@@ -288,6 +305,8 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return the variance of this distribution
      */
+    @Pure
+    @Impure
     protected double calculateNumericalVariance() {
         final double N = getPopulationSize();
         final double m = getNumberOfSuccesses();
@@ -304,6 +323,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support
      */
+    @Impure
     public int getSupportLowerBound() {
         return FastMath.max(0,
                             getSampleSize() + getNumberOfSuccesses() - getPopulationSize());
@@ -317,6 +337,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return upper bound of the support
      */
+    @Impure
     public int getSupportUpperBound() {
         return FastMath.min(getNumberOfSuccesses(), getSampleSize());
     }
@@ -328,6 +349,7 @@ public class HypergeometricDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

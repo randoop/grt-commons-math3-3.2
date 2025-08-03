@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathArithmeticException;
@@ -132,6 +135,7 @@ public class Rotation implements Serializable {
    * not to be normalized, a normalization preprocessing step is performed
    * before using them
    */
+  @Impure
   public Rotation(double q0, double q1, double q2, double q3,
                   boolean needsNormalization) {
 
@@ -172,6 +176,7 @@ public class Rotation implements Serializable {
    * @param angle rotation angle.
    * @exception MathIllegalArgumentException if the axis norm is zero
    */
+  @Impure
   public Rotation(Vector3D axis, double angle) throws MathIllegalArgumentException {
 
     double norm = axis.getNorm();
@@ -219,6 +224,7 @@ public class Rotation implements Serializable {
    * orthogonal matrix is negative
 
    */
+  @Impure
   public Rotation(double[][] m, double threshold)
     throws NotARotationMatrixException {
 
@@ -270,6 +276,7 @@ public class Rotation implements Serializable {
    * @exception MathArithmeticException if the norm of one of the vectors is zero,
    * or if one of the pair is degenerated (i.e. the vectors of the pair are colinear)
    */
+  @Impure
   public Rotation(Vector3D u1, Vector3D u2, Vector3D v1, Vector3D v2)
       throws MathArithmeticException {
 
@@ -325,6 +332,7 @@ public class Rotation implements Serializable {
    * @param v desired image of u by the rotation
    * @exception MathArithmeticException if the norm of one of the vectors is zero
    */
+  @Impure
   public Rotation(Vector3D u, Vector3D v) throws MathArithmeticException {
 
     double normProduct = u.getNorm() * v.getNorm();
@@ -374,6 +382,7 @@ public class Rotation implements Serializable {
    * @param alpha2 angle of the second elementary rotation
    * @param alpha3 angle of the third elementary rotation
    */
+  @Impure
   public Rotation(RotationOrder order,
                   double alpha1, double alpha2, double alpha3) {
       Rotation r1 = new Rotation(order.getA1(), alpha1);
@@ -390,6 +399,7 @@ public class Rotation implements Serializable {
    * @param ort orthogonal rotation matrix
    * @return quaternion corresponding to the matrix
    */
+  @Impure
   private static double[] mat2quat(final double[][] ort) {
 
       final double[] quat = new double[4];
@@ -454,6 +464,7 @@ public class Rotation implements Serializable {
    * @return a new rotation whose effect is the reverse of the effect
    * of the instance
    */
+  @Impure
   public Rotation revert() {
     return new Rotation(-q0, q1, q2, q3, false);
   }
@@ -461,6 +472,7 @@ public class Rotation implements Serializable {
   /** Get the scalar coordinate of the quaternion.
    * @return scalar coordinate of the quaternion
    */
+  @Pure
   public double getQ0() {
     return q0;
   }
@@ -468,6 +480,7 @@ public class Rotation implements Serializable {
   /** Get the first coordinate of the vectorial part of the quaternion.
    * @return first coordinate of the vectorial part of the quaternion
    */
+  @Pure
   public double getQ1() {
     return q1;
   }
@@ -475,6 +488,7 @@ public class Rotation implements Serializable {
   /** Get the second coordinate of the vectorial part of the quaternion.
    * @return second coordinate of the vectorial part of the quaternion
    */
+  @Pure
   public double getQ2() {
     return q2;
   }
@@ -482,6 +496,7 @@ public class Rotation implements Serializable {
   /** Get the third coordinate of the vectorial part of the quaternion.
    * @return third coordinate of the vectorial part of the quaternion
    */
+  @Pure
   public double getQ3() {
     return q3;
   }
@@ -490,6 +505,7 @@ public class Rotation implements Serializable {
    * @return normalized axis of the rotation
    * @see #Rotation(Vector3D, double)
    */
+  @Impure
   public Vector3D getAxis() {
     double squaredSine = q1 * q1 + q2 * q2 + q3 * q3;
     if (squaredSine == 0) {
@@ -506,6 +522,7 @@ public class Rotation implements Serializable {
    * @return angle of the rotation (between 0 and &pi;)
    * @see #Rotation(Vector3D, double)
    */
+  @Impure
   public double getAngle() {
     if ((q0 < -0.1) || (q0 > 0.1)) {
       return 2 * FastMath.asin(FastMath.sqrt(q1 * q1 + q2 * q2 + q3 * q3));
@@ -550,6 +567,7 @@ public class Rotation implements Serializable {
    * @exception CardanEulerSingularityException if the rotation is
    * singular with respect to the angles set specified
    */
+  @Impure
   public double[] getAngles(RotationOrder order)
     throws CardanEulerSingularityException {
 
@@ -776,6 +794,7 @@ public class Rotation implements Serializable {
   /** Get the 3X3 matrix corresponding to the instance
    * @return the matrix corresponding to the instance
    */
+  @Impure
   public double[][] getMatrix() {
 
     // products
@@ -816,6 +835,8 @@ public class Rotation implements Serializable {
    * @param u vector to apply the rotation to
    * @return a new vector which is the image of u by the rotation
    */
+  @SideEffectFree
+  @Impure
   public Vector3D applyTo(Vector3D u) {
 
     double x = u.getX();
@@ -835,6 +856,7 @@ public class Rotation implements Serializable {
    * @param out an array with three items to put result to (it can be the same
    * array as in)
    */
+  @Impure
   public void applyTo(final double[] in, final double[] out) {
 
       final double x = in[0];
@@ -853,6 +875,8 @@ public class Rotation implements Serializable {
    * @param u vector to apply the inverse of the rotation to
    * @return a new vector which such that u is its image by the rotation
    */
+  @SideEffectFree
+  @Impure
   public Vector3D applyInverseTo(Vector3D u) {
 
     double x = u.getX();
@@ -873,6 +897,7 @@ public class Rotation implements Serializable {
    * @param out an array with three items to put result to (it can be the same
    * array as in)
    */
+  @Impure
   public void applyInverseTo(final double[] in, final double[] out) {
 
       final double x = in[0];
@@ -897,6 +922,7 @@ public class Rotation implements Serializable {
    * @param r rotation to apply the rotation to
    * @return a new rotation which is the composition of r by the instance
    */
+  @Impure
   public Rotation applyTo(Rotation r) {
     return new Rotation(r.q0 * q0 - (r.q1 * q1 + r.q2 * q2 + r.q3 * q3),
                         r.q1 * q0 + r.q0 * q1 + (r.q2 * q3 - r.q3 * q2),
@@ -916,6 +942,7 @@ public class Rotation implements Serializable {
    * @return a new rotation which is the composition of r by the inverse
    * of the instance
    */
+  @Impure
   public Rotation applyInverseTo(Rotation r) {
     return new Rotation(-r.q0 * q0 - (r.q1 * q1 + r.q2 * q2 + r.q3 * q3),
                         -r.q1 * q0 + r.q0 * q1 + (r.q2 * q3 - r.q3 * q2),
@@ -934,6 +961,7 @@ public class Rotation implements Serializable {
    * @exception NotARotationMatrixException if the matrix cannot be
    * orthogonalized with the given threshold after 10 iterations
    */
+  @Impure
   private double[][] orthogonalizeMatrix(double[][] m, double threshold)
     throws NotARotationMatrixException {
     double[] m0 = m[0];
@@ -1047,6 +1075,7 @@ public class Rotation implements Serializable {
    * @param r2 second rotation
    * @return <i>distance</i> between r1 and r2
    */
+  @Impure
   public static double distance(Rotation r1, Rotation r2) {
       return r1.applyInverseTo(r2).getAngle();
   }

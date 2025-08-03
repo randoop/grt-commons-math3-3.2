@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.EventObject;
 
 /**
@@ -39,6 +41,7 @@ public class IterationEvent extends EventObject {
      * @param iterations the number of iterations performed at the time
      * {@code this} event is created
      */
+    @Impure
     public IterationEvent(final Object source, final int iterations) {
         super(source);
         this.iterations = iterations;
@@ -50,6 +53,7 @@ public class IterationEvent extends EventObject {
      *
      * @return the number of iterations performed
      */
+    @Pure
     public int getIterations() {
         return iterations;
     }

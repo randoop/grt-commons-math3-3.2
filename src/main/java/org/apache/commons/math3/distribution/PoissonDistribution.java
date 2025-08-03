@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.special.Gamma;
@@ -70,6 +72,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @param p the Poisson mean
      * @throws NotStrictlyPositiveException if {@code p <= 0}.
      */
+    @Impure
     public PoissonDistribution(double p) throws NotStrictlyPositiveException {
         this(p, DEFAULT_EPSILON, DEFAULT_MAX_ITERATIONS);
     }
@@ -85,6 +88,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @throws NotStrictlyPositiveException if {@code p <= 0}.
      * @since 2.1
      */
+    @Impure
     public PoissonDistribution(double p, double epsilon, int maxIterations)
     throws NotStrictlyPositiveException {
         this(new Well19937c(), p, epsilon, maxIterations);
@@ -102,6 +106,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @throws NotStrictlyPositiveException if {@code p <= 0}.
      * @since 3.1
      */
+    @Impure
     public PoissonDistribution(RandomGenerator rng,
                                double p,
                                double epsilon,
@@ -132,6 +137,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @throws NotStrictlyPositiveException if {@code p <= 0}.
      * @since 2.1
      */
+    @Impure
     public PoissonDistribution(double p, double epsilon)
     throws NotStrictlyPositiveException {
         this(p, epsilon, DEFAULT_MAX_ITERATIONS);
@@ -146,6 +152,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * probabilities.
      * @since 2.1
      */
+    @Impure
     public PoissonDistribution(double p, int maxIterations) {
         this(p, DEFAULT_EPSILON, maxIterations);
     }
@@ -155,11 +162,13 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      *
      * @return the mean for the distribution.
      */
+    @Pure
     public double getMean() {
         return mean;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double probability(int x) {
         double ret;
         if (x < 0 || x == Integer.MAX_VALUE) {
@@ -175,6 +184,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(int x) {
         if (x < 0) {
             return 0;
@@ -197,6 +207,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @return the distribution function value calculated using a normal
      * approximation.
      */
+    @Impure
     public double normalApproximateProbability(int x)  {
         // calculate the probability using half-correction
         return normal.cumulativeProbability(x + 0.5);
@@ -207,6 +218,8 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      *
      * For mean parameter {@code p}, the mean is {@code p}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         return getMean();
     }
@@ -216,6 +229,8 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      *
      * For mean parameter {@code p}, the variance is {@code p}.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         return getMean();
     }
@@ -227,6 +242,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public int getSupportLowerBound() {
         return 0;
     }
@@ -241,6 +257,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @return upper bound of the support (always {@code Integer.MAX_VALUE} for
      * positive infinity)
      */
+    @Pure
     public int getSupportUpperBound() {
         return Integer.MAX_VALUE;
     }
@@ -252,6 +269,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
@@ -278,6 +296,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @return a random value.
      * @since 2.2
      */
+    @Impure
     @Override
     public int sample() {
         return (int) FastMath.min(nextPoisson(mean), Integer.MAX_VALUE);
@@ -287,6 +306,7 @@ public class PoissonDistribution extends AbstractIntegerDistribution {
      * @param meanPoisson Mean of the Poisson distribution.
      * @return the next sample.
      */
+    @Impure
     private long nextPoisson(double meanPoisson) {
         final double pivot = 40.0d;
         if (meanPoisson < pivot) {

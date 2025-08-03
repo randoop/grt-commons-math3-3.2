@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
@@ -34,11 +37,13 @@ public class Constant implements UnivariateDifferentiableFunction, Differentiabl
     /**
      * @param c Constant.
      */
+    @SideEffectFree
     public Constant(double c) {
         this.c = c;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double value(double x) {
         return c;
     }
@@ -46,6 +51,8 @@ public class Constant implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public DifferentiableUnivariateFunction derivative() {
         return new Constant(0);
@@ -54,6 +61,7 @@ public class Constant implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         return new DerivativeStructure(t.getFreeParameters(), t.getOrder(), c);
     }

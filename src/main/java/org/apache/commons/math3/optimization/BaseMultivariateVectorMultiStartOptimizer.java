@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -69,6 +71,7 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
      * is {@code null}.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     protected BaseMultivariateVectorMultiStartOptimizer(final BaseMultivariateVectorOptimizer<FUNC> optimizer,
                                                            final int starts,
                                                            final RandomVectorGenerator generator) {
@@ -112,6 +115,7 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
      * #optimize(int,MultivariateVectorFunction,double[],double[],double[]) optimize} has not been
      * called.
      */
+    @Impure
     public PointVectorValuePair[] getOptima() {
         if (optima == null) {
             throw new MathIllegalStateException(LocalizedFormats.NO_OPTIMUM_COMPUTED_YET);
@@ -120,16 +124,19 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getMaxEvaluations() {
         return maxEvaluations;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getEvaluations() {
         return totalEvaluations;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public ConvergenceChecker<PointVectorValuePair> getConvergenceChecker() {
         return optimizer.getConvergenceChecker();
     }
@@ -137,6 +144,7 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
     /**
      * {@inheritDoc}
      */
+    @Impure
     public PointVectorValuePair optimize(int maxEval, final FUNC f,
                                             double[] target, double[] weights,
                                             double[] startPoint) {
@@ -179,9 +187,11 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
      * @param target Target value for the objective functions at optimum.
      * @param weights Weights for the least-squares cost computation.
      */
+    @Impure
     private void sortPairs(final double[] target,
                            final double[] weights) {
         Arrays.sort(optima, new Comparator<PointVectorValuePair>() {
+                @Impure
                 public int compare(final PointVectorValuePair o1,
                                    final PointVectorValuePair o2) {
                     if (o1 == null) {
@@ -191,6 +201,7 @@ public class BaseMultivariateVectorMultiStartOptimizer<FUNC extends Multivariate
                     }
                     return Double.compare(weightedResidual(o1), weightedResidual(o2));
                 }
+                @Impure
                 private double weightedResidual(final PointVectorValuePair pv) {
                     final double[] value = pv.getValueRef();
                     double sum = 0;

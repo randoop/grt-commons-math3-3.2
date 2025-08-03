@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -55,6 +58,8 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * Creates a matrix with no data
      * @param field field to which the elements belong
      */
+    @SideEffectFree
+    @Impure
     public Array2DRowFieldMatrix(final Field<T> field) {
         super(field);
     }
@@ -67,6 +72,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @param columnDimension Number of columns in the new matrix.
      * @throws NotStrictlyPositiveException if row or column dimension is not positive.
      */
+    @Impure
     public Array2DRowFieldMatrix(final Field<T> field, final int rowDimension,
                                  final int columnDimension)
         throws NotStrictlyPositiveException {
@@ -87,6 +93,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws NoDataException if there are not at least one row and one column.
      * @see #Array2DRowFieldMatrix(FieldElement[][], boolean)
      */
+    @Impure
     public Array2DRowFieldMatrix(final T[][] d)
         throws DimensionMismatchException, NullArgumentException,
         NoDataException {
@@ -107,6 +114,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws NoDataException if there are not at least one row and one column.
      * @see #Array2DRowFieldMatrix(FieldElement[][], boolean)
      */
+    @Impure
     public Array2DRowFieldMatrix(final Field<T> field, final T[][] d)
         throws DimensionMismatchException, NullArgumentException,
         NoDataException {
@@ -129,6 +137,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #Array2DRowFieldMatrix(FieldElement[][])
      */
+    @Impure
     public Array2DRowFieldMatrix(final T[][] d, final boolean copyArray)
         throws DimensionMismatchException, NoDataException,
         NullArgumentException {
@@ -151,6 +160,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #Array2DRowFieldMatrix(FieldElement[][])
      */
+    @Impure
     public Array2DRowFieldMatrix(final Field<T> field, final T[][] d, final boolean copyArray)
         throws DimensionMismatchException, NoDataException, NullArgumentException {
         super(field);
@@ -183,6 +193,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @param v Column vector holding data for new matrix.
      * @throws NoDataException if v is empty
      */
+    @Impure
     public Array2DRowFieldMatrix(final T[] v) throws NoDataException {
         this(extractField(v), v);
     }
@@ -195,6 +206,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @param field Field to which the elements belong.
      * @param v Column vector holding data for new matrix.
      */
+    @Impure
     public Array2DRowFieldMatrix(final Field<T> field, final T[] v) {
         super(field);
         final int nRows = v.length;
@@ -205,6 +217,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> createMatrix(final int rowDimension,
                                        final int columnDimension)
@@ -213,6 +226,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> copy() {
         return new Array2DRowFieldMatrix<T>(getField(), copyOut(), false);
@@ -226,6 +240,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as this matrix.
      */
+    @Impure
     public Array2DRowFieldMatrix<T> add(final Array2DRowFieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -254,6 +269,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as this matrix.
      */
+    @Impure
     public Array2DRowFieldMatrix<T> subtract(final Array2DRowFieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -283,6 +299,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws DimensionMismatchException if the number of columns of this
      * matrix is not equal to the number of rows of {@code m}.
      */
+    @Impure
     public Array2DRowFieldMatrix<T> multiply(final Array2DRowFieldMatrix<T> m)
         throws DimensionMismatchException {
         // safety check
@@ -309,6 +326,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[][] getData() {
         return copyOut();
@@ -320,11 +338,13 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      *
      * @return the 2-dimensional array of entries.
      */
+    @Pure
     public T[][] getDataRef() {
         return data;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubMatrix(final T[][] subMatrix, final int row,
                              final int column)
@@ -360,6 +380,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T getEntry(final int row, final int column)
         throws OutOfRangeException {
@@ -370,6 +391,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(final int row, final int column, final T value)
         throws OutOfRangeException {
@@ -380,6 +402,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(final int row, final int column, final T increment)
         throws OutOfRangeException {
@@ -390,6 +413,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(final int row, final int column, final T factor)
         throws OutOfRangeException {
@@ -400,18 +424,21 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return (data == null) ? 0 : data.length;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return ((data == null) || (data[0] == null)) ? 0 : data[0].length;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] operate(final T[] v) throws DimensionMismatchException {
         final int nRows = this.getRowDimension();
@@ -432,6 +459,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] preMultiply(final T[] v) throws DimensionMismatchException {
         final int nRows = getRowDimension();
@@ -453,6 +481,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor) {
         final int rows    = getRowDimension();
@@ -468,6 +497,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         final int rows    = getRowDimension();
@@ -483,6 +513,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor,
                             final int startRow, final int endRow,
@@ -501,6 +532,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor,
                             final int startRow, final int endRow,
@@ -519,6 +551,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInColumnOrder(final FieldMatrixChangingVisitor<T> visitor) {
         final int rows    = getRowDimension();
@@ -534,6 +567,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInColumnOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         final int rows    = getRowDimension();
@@ -548,6 +582,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInColumnOrder(final FieldMatrixChangingVisitor<T> visitor,
                                final int startRow, final int endRow,
@@ -566,6 +601,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInColumnOrder(final FieldMatrixPreservingVisitor<T> visitor,
                                final int startRow, final int endRow,
@@ -587,6 +623,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      *
      * @return a copy of the underlying data array.
      */
+    @Impure
     private T[][] copyOut() {
         final int nRows = this.getRowDimension();
         final T[][] out = MathArrays.buildArray(getField(), nRows, getColumnDimension());
@@ -605,6 +642,7 @@ public class Array2DRowFieldMatrix<T extends FieldElement<T>>
      * @throws DimensionMismatchException if the input array is not rectangular.
      * @throws NullArgumentException if the input array is {@code null}.
      */
+    @Impure
     private void copyIn(final T[][] in)
         throws NullArgumentException, NoDataException,
         DimensionMismatchException {

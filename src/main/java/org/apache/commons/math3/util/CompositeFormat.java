@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -31,6 +33,7 @@ public class CompositeFormat {
     /**
      * Class contains only static methods.
      */
+    @SideEffectFree
     private CompositeFormat() {}
 
     /**
@@ -39,6 +42,7 @@ public class CompositeFormat {
      * maximum number of fraction digits is set to 10.
      * @return the default number format.
      */
+    @Impure
     public static NumberFormat getDefaultNumberFormat() {
         return getDefaultNumberFormat(Locale.getDefault());
     }
@@ -50,6 +54,7 @@ public class CompositeFormat {
      * @param locale the specific locale used by the format.
      * @return the default number format specific to the given locale.
      */
+    @Impure
     public static NumberFormat getDefaultNumberFormat(final Locale locale) {
         final NumberFormat nf = NumberFormat.getInstance(locale);
         nf.setMaximumFractionDigits(10);
@@ -63,6 +68,7 @@ public class CompositeFormat {
      * @param pos input/output parsing parameter.  On output, <code>pos</code>
      *        holds the index of the next non-whitespace character.
      */
+    @Impure
     public static void parseAndIgnoreWhitespace(final String source,
                                                 final ParsePosition pos) {
         parseNextCharacter(source, pos);
@@ -76,6 +82,7 @@ public class CompositeFormat {
      * @param pos input/output parsing parameter.
      * @return the first non-whitespace character.
      */
+    @Impure
     public static char parseNextCharacter(final String source,
                                           final ParsePosition pos) {
          int index = pos.getIndex();
@@ -106,6 +113,7 @@ public class CompositeFormat {
      * @param pos input/output parsing parameter.
      * @return the special number.
      */
+    @Impure
     private static Number parseNumber(final String source, final double value,
                                       final ParsePosition pos) {
         Number ret = null;
@@ -137,6 +145,7 @@ public class CompositeFormat {
      * @param pos input/output parsing parameter.
      * @return the parsed number.
      */
+    @Impure
     public static Number parseNumber(final String source, final NumberFormat format,
                                      final ParsePosition pos) {
         final int startIndex = pos.getIndex();
@@ -167,6 +176,7 @@ public class CompositeFormat {
      * @param pos input/output parsing parameter.
      * @return true if the expected string was there
      */
+    @Impure
     public static boolean parseFixedstring(final String source,
                                            final String expected,
                                            final ParsePosition pos) {
@@ -204,6 +214,7 @@ public class CompositeFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public static StringBuffer formatDouble(final double value, final NumberFormat format,
                                             final StringBuffer toAppendTo,
                                             final FieldPosition pos) {

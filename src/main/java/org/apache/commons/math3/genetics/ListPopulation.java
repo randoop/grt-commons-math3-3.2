@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -48,6 +51,7 @@ public abstract class ListPopulation implements Population {
      * @param populationLimit maximal size of the population
      * @throws NotPositiveException if the population limit is not a positive number (&lt; 1)
      */
+    @Impure
     public ListPopulation(final int populationLimit) throws NotPositiveException {
         this(Collections.<Chromosome> emptyList(), populationLimit);
     }
@@ -63,6 +67,7 @@ public abstract class ListPopulation implements Population {
      * @throws NotPositiveException if the population limit is not a positive number (&lt; 1)
      * @throws NumberIsTooLargeException if the list of chromosomes exceeds the population limit
      */
+    @Impure
     public ListPopulation(final List<Chromosome> chromosomes, final int populationLimit)
         throws NullArgumentException, NotPositiveException, NumberIsTooLargeException {
 
@@ -92,6 +97,7 @@ public abstract class ListPopulation implements Population {
      * @throws NumberIsTooLargeException if the list of chromosomes exceeds the population limit
      * @deprecated use {@link #addChromosomes(Collection)} instead
      */
+    @Impure
     @Deprecated
     public void setChromosomes(final List<Chromosome> chromosomes)
         throws NullArgumentException, NumberIsTooLargeException {
@@ -114,6 +120,7 @@ public abstract class ListPopulation implements Population {
      * adding this chromosome
      * @since 3.1
      */
+    @Impure
     public void addChromosomes(final Collection<Chromosome> chromosomeColl) throws NumberIsTooLargeException {
         if (chromosomes.size() + chromosomeColl.size() > populationLimit) {
             throw new NumberIsTooLargeException(LocalizedFormats.LIST_OF_CHROMOSOMES_BIGGER_THAN_POPULATION_SIZE,
@@ -126,6 +133,7 @@ public abstract class ListPopulation implements Population {
      * Returns an unmodifiable list of the chromosomes in this population.
      * @return the unmodifiable list of chromosomes
      */
+    @Impure
     public List<Chromosome> getChromosomes() {
         return Collections.unmodifiableList(chromosomes);
     }
@@ -135,6 +143,7 @@ public abstract class ListPopulation implements Population {
      * @return the list of chromosomes
      * @since 3.1
      */
+    @Pure
     protected List<Chromosome> getChromosomeList() {
         return chromosomes;
     }
@@ -146,6 +155,7 @@ public abstract class ListPopulation implements Population {
      * @throws NumberIsTooLargeException if the population would exceed the {@code populationLimit} after
      *   adding this chromosome
      */
+    @Impure
     public void addChromosome(final Chromosome chromosome) throws NumberIsTooLargeException {
         if (chromosomes.size() >= populationLimit) {
             throw new NumberIsTooLargeException(LocalizedFormats.LIST_OF_CHROMOSOMES_BIGGER_THAN_POPULATION_SIZE,
@@ -158,6 +168,7 @@ public abstract class ListPopulation implements Population {
      * Access the fittest chromosome in this population.
      * @return the fittest chromosome.
      */
+    @Pure
     public Chromosome getFittestChromosome() {
         // best so far
         Chromosome bestChromosome = this.chromosomes.get(0);
@@ -174,6 +185,7 @@ public abstract class ListPopulation implements Population {
      * Access the maximum population size.
      * @return the maximum population size.
      */
+    @Pure
     public int getPopulationLimit() {
         return this.populationLimit;
     }
@@ -185,6 +197,7 @@ public abstract class ListPopulation implements Population {
      * @throws NumberIsTooSmallException if the new population size is smaller than the current number
      *   of chromosomes in the population
      */
+    @Impure
     public void setPopulationLimit(final int populationLimit) throws NotPositiveException, NumberIsTooSmallException {
         if (populationLimit <= 0) {
             throw new NotPositiveException(LocalizedFormats.POPULATION_LIMIT_NOT_POSITIVE, populationLimit);
@@ -199,6 +212,7 @@ public abstract class ListPopulation implements Population {
      * Access the current population size.
      * @return the current population size.
      */
+    @Pure
     public int getPopulationSize() {
         return this.chromosomes.size();
     }
@@ -206,6 +220,7 @@ public abstract class ListPopulation implements Population {
     /**
      * {@inheritDoc}
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return this.chromosomes.toString();
@@ -217,6 +232,7 @@ public abstract class ListPopulation implements Population {
      *
      * @return chromosome iterator
      */
+    @Impure
     public Iterator<Chromosome> iterator() {
         return getChromosomes().iterator();
     }

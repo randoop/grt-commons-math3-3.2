@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.util.FastMath;
@@ -61,6 +64,7 @@ public class StatisticalSummaryValues implements Serializable,
       * @param min  the minimum value
       * @param sum  the sum of the values
      */
+    @SideEffectFree
     public StatisticalSummaryValues(double mean, double variance, long n,
         double max, double min, double sum) {
         super();
@@ -75,6 +79,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the max.
      */
+    @Pure
     public double getMax() {
         return max;
     }
@@ -82,6 +87,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the mean.
      */
+    @Pure
     public double getMean() {
         return mean;
     }
@@ -89,6 +95,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the min.
      */
+    @Pure
     public double getMin() {
         return min;
     }
@@ -96,6 +103,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the number of values.
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -103,6 +111,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the sum.
      */
+    @Pure
     public double getSum() {
         return sum;
     }
@@ -110,6 +119,8 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the standard deviation
      */
+    @Pure
+    @Impure
     public double getStandardDeviation() {
         return FastMath.sqrt(variance);
     }
@@ -117,6 +128,7 @@ public class StatisticalSummaryValues implements Serializable,
     /**
      * @return Returns the variance.
      */
+    @Pure
     public double getVariance() {
         return variance;
     }
@@ -129,6 +141,8 @@ public class StatisticalSummaryValues implements Serializable,
      * @param object the object to test equality against.
      * @return true if object equals this
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object object) {
         if (object == this ) {
@@ -151,6 +165,7 @@ public class StatisticalSummaryValues implements Serializable,
      *
      * @return hash code
      */
+    @Impure
     @Override
     public int hashCode() {
         int result = 31 + MathUtils.hash(getMax());
@@ -168,6 +183,7 @@ public class StatisticalSummaryValues implements Serializable,
      *
      * @return String with line feeds displaying statistics
      */
+    @Impure
     @Override
     public String toString() {
         StringBuffer outBuffer = new StringBuffer();

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Collection;
 import java.util.Collections;
 
@@ -75,6 +78,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
      * Simple constructor with default settings.
      * <p>The maximal number of evaluation is set to its default value.</p>
      */
+    @Impure
     protected AbstractLinearOptimizer() {
         setMaxIterations(DEFAULT_MAX_ITERATIONS);
     }
@@ -82,6 +86,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
     /**
      * @return {@code true} if the variables are restricted to non-negative values.
      */
+    @Pure
     protected boolean restrictToNonNegative() {
         return nonNegative;
     }
@@ -89,6 +94,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
     /**
      * @return the optimization type.
      */
+    @Pure
     protected GoalType getGoalType() {
         return goal;
     }
@@ -96,6 +102,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
     /**
      * @return the optimization type.
      */
+    @Pure
     protected LinearObjectiveFunction getFunction() {
         return function;
     }
@@ -103,21 +110,25 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
     /**
      * @return the optimization type.
      */
+    @SideEffectFree
     protected Collection<LinearConstraint> getConstraints() {
         return Collections.unmodifiableCollection(linearConstraints);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setMaxIterations(int maxIterations) {
         this.maxIterations = maxIterations;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getMaxIterations() {
         return maxIterations;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getIterations() {
         return iterations;
     }
@@ -126,6 +137,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
      * Increment the iterations counter by 1.
      * @exception MaxCountExceededException if the maximal number of iterations is exceeded
      */
+    @Impure
     protected void incrementIterationsCounter()
         throws MaxCountExceededException {
         if (++iterations > maxIterations) {
@@ -134,6 +146,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public PointValuePair optimize(final LinearObjectiveFunction f,
                                    final Collection<LinearConstraint> constraints,
                                    final GoalType goalType, final boolean restrictToNonNegative)
@@ -158,6 +171,7 @@ public abstract class AbstractLinearOptimizer implements LinearOptimizer {
      * @exception MathIllegalStateException if no solution fulfilling the constraints
      * can be found in the allowed number of iterations
      */
+    @Impure
     protected abstract PointValuePair doOptimize() throws MathIllegalStateException;
 
 }

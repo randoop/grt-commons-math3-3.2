@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.util.FastMath;
@@ -66,6 +67,7 @@ class SchurTransformer {
      * @param matrix matrix to transform
      * @throws NonSquareMatrixException if the matrix is not square
      */
+    @Impure
     public SchurTransformer(final RealMatrix matrix) {
         if (!matrix.isSquare()) {
             throw new NonSquareMatrixException(matrix.getRowDimension(),
@@ -89,6 +91,7 @@ class SchurTransformer {
      *
      * @return the P matrix
      */
+    @Impure
     public RealMatrix getP() {
         if (cachedP == null) {
             cachedP = MatrixUtils.createRealMatrix(matrixP);
@@ -102,6 +105,7 @@ class SchurTransformer {
      *
      * @return the transpose of the P matrix
      */
+    @Impure
     public RealMatrix getPT() {
         if (cachedPt == null) {
             cachedPt = getP().transpose();
@@ -116,6 +120,7 @@ class SchurTransformer {
      *
      * @return the T matrix
      */
+    @Impure
     public RealMatrix getT() {
         if (cachedT == null) {
             cachedT = MatrixUtils.createRealMatrix(matrixT);
@@ -129,6 +134,7 @@ class SchurTransformer {
      * Transform original matrix to Schur form.
      * @throws MaxCountExceededException if the transformation does not converge
      */
+    @Impure
     private void transform() {
         final int n = matrixT.length;
 
@@ -221,6 +227,7 @@ class SchurTransformer {
      *
      * @return the L1 norm of matrix T
      */
+    @Impure
     private double getNorm() {
         double norm = 0.0;
         for (int i = 0; i < matrixT.length; i++) {
@@ -239,6 +246,7 @@ class SchurTransformer {
      * @param norm the L1 norm of the matrix
      * @return the index of the first small sub-diagonal element
      */
+    @Impure
     private int findSmallSubDiagonalElement(final int startIdx, final double norm) {
         int l = startIdx;
         while (l > 0) {
@@ -262,6 +270,7 @@ class SchurTransformer {
      * @param iteration the current iteration
      * @param shift holder for shift information
      */
+    @Impure
     private void computeShift(final int l, final int idx, final int iteration, final ShiftInfo shift) {
         // Form shift
         shift.x = matrixT[idx][idx];
@@ -311,6 +320,7 @@ class SchurTransformer {
      * @param hVec the initial houseHolder vector
      * @return the start index for the QR step
      */
+    @Impure
     private int initQRStep(int il, final int iu, final ShiftInfo shift, double[] hVec) {
         // Look for two consecutive small sub-diagonal elements
         int im = iu - 2;
@@ -349,6 +359,7 @@ class SchurTransformer {
      * @param shift shift information holder
      * @param hVec the initial houseHolder vector
      */
+    @Impure
     private void performDoubleQRStep(final int il, final int im, final int iu,
                                      final ShiftInfo shift, final double[] hVec) {
 

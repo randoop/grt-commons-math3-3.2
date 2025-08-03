@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.text.NumberFormat;
 
@@ -92,6 +95,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @see #getY()
      * @see #getZ()
      */
+    @SideEffectFree
     public Vector3D(double x, double y, double z) {
         this.x = x;
         this.y = y;
@@ -104,6 +108,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @exception DimensionMismatchException if array does not have 3 elements
      * @see #toArray()
      */
+    @Impure
     public Vector3D(double[] v) throws DimensionMismatchException {
         if (v.length != 3) {
             throw new DimensionMismatchException(v.length, 3);
@@ -121,6 +126,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @see #getAlpha()
      * @see #getDelta()
      */
+    @Impure
     public Vector3D(double alpha, double delta) {
         double cosDelta = FastMath.cos(delta);
         this.x = FastMath.cos(alpha) * cosDelta;
@@ -134,6 +140,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @SideEffectFree
     public Vector3D(double a, Vector3D u) {
         this.x = a * u.x;
         this.y = a * u.y;
@@ -148,6 +155,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @Impure
     public Vector3D(double a1, Vector3D u1, double a2, Vector3D u2) {
         this.x = MathArrays.linearCombination(a1, u1.x, a2, u2.x);
         this.y = MathArrays.linearCombination(a1, u1.y, a2, u2.y);
@@ -164,6 +172,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @Impure
     public Vector3D(double a1, Vector3D u1, double a2, Vector3D u2,
                     double a3, Vector3D u3) {
         this.x = MathArrays.linearCombination(a1, u1.x, a2, u2.x, a3, u3.x);
@@ -183,6 +192,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @Impure
     public Vector3D(double a1, Vector3D u1, double a2, Vector3D u2,
                     double a3, Vector3D u3, double a4, Vector3D u4) {
         this.x = MathArrays.linearCombination(a1, u1.x, a2, u2.x, a3, u3.x, a4, u4.x);
@@ -194,6 +204,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return abscissa of the vector
      * @see #Vector3D(double, double, double)
      */
+    @Pure
     public double getX() {
         return x;
     }
@@ -202,6 +213,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return ordinate of the vector
      * @see #Vector3D(double, double, double)
      */
+    @Pure
     public double getY() {
         return y;
     }
@@ -210,6 +222,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return height of the vector
      * @see #Vector3D(double, double, double)
      */
+    @Pure
     public double getZ() {
         return z;
     }
@@ -218,38 +231,46 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return vector coordinates
      * @see #Vector3D(double[])
      */
+    @Pure
     public double[] toArray() {
         return new double[] { x, y, z };
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public Space getSpace() {
         return Euclidean3D.getInstance();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Vector3D getZero() {
         return ZERO;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm1() {
         return FastMath.abs(x) + FastMath.abs(y) + FastMath.abs(z);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm() {
         // there are no cancellation problems here, so we use the straightforward formula
         return FastMath.sqrt (x * x + y * y + z * z);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getNormSq() {
         // there are no cancellation problems here, so we use the straightforward formula
         return x * x + y * y + z * z;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNormInf() {
         return FastMath.max(FastMath.max(FastMath.abs(x), FastMath.abs(y)), FastMath.abs(z));
     }
@@ -258,6 +279,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return azimuth (&alpha;) of the vector, between -&pi; and +&pi;
      * @see #Vector3D(double, double)
      */
+    @Impure
     public double getAlpha() {
         return FastMath.atan2(y, x);
     }
@@ -266,33 +288,41 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return elevation (&delta;) of the vector, between -&pi;/2 and +&pi;/2
      * @see #Vector3D(double, double)
      */
+    @Impure
     public double getDelta() {
         return FastMath.asin(z / getNorm());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector3D add(final Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         return new Vector3D(x + v3.x, y + v3.y, z + v3.z);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector3D add(double factor, final Vector<Euclidean3D> v) {
         return new Vector3D(1, this, factor, (Vector3D) v);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector3D subtract(final Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         return new Vector3D(x - v3.x, y - v3.y, z - v3.z);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector3D subtract(final double factor, final Vector<Euclidean3D> v) {
         return new Vector3D(1, this, -factor, (Vector3D) v);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector3D normalize() throws MathArithmeticException {
         double s = getNorm();
         if (s == 0) {
@@ -316,6 +346,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return a new normalized vector orthogonal to the instance
      * @exception MathArithmeticException if the norm of the instance is null
      */
+    @Impure
     public Vector3D orthogonal() throws MathArithmeticException {
 
         double threshold = 0.6 * getNorm();
@@ -346,6 +377,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @return angular separation between v1 and v2
      * @exception MathArithmeticException if either vector has a null norm
      */
+    @Impure
     public static double angle(Vector3D v1, Vector3D v2) throws MathArithmeticException {
 
         double normProduct = v1.getNorm() * v2.getNorm();
@@ -370,21 +402,28 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector3D negate() {
         return new Vector3D(-x, -y, -z);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector3D scalarMultiply(double a) {
         return new Vector3D(a * x, a * y, a * z);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isNaN() {
         return Double.isNaN(x) || Double.isNaN(y) || Double.isNaN(z);
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public boolean isInfinite() {
         return !isNaN() && (Double.isInfinite(x) || Double.isInfinite(y) || Double.isInfinite(z));
     }
@@ -408,6 +447,8 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      *         not equal to this Vector3D instance
      *
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object other) {
 
@@ -433,6 +474,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN()) {
@@ -449,6 +491,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * </p>
      * @see MathArrays#linearCombination(double, double, double, double, double, double)
      */
+    @Impure
     public double dotProduct(final Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         return MathArrays.linearCombination(x, v3.x, y, v3.y, z, v3.z);
@@ -458,6 +501,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v other vector
      * @return the cross product this ^ v as a new Vector3D
      */
+    @Impure
     public Vector3D crossProduct(final Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         return new Vector3D(MathArrays.linearCombination(y, v3.z, -z, v3.y),
@@ -466,6 +510,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance1(Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         final double dx = FastMath.abs(v3.x - x);
@@ -475,6 +520,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance(Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         final double dx = v3.x - x;
@@ -484,6 +530,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distanceInf(Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         final double dx = FastMath.abs(v3.x - x);
@@ -493,6 +540,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double distanceSq(Vector<Euclidean3D> v) {
         final Vector3D v3 = (Vector3D) v;
         final double dx = v3.x - x;
@@ -506,6 +554,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the dot product v1.v2
      */
+    @Impure
     public static double dotProduct(Vector3D v1, Vector3D v2) {
         return v1.dotProduct(v2);
     }
@@ -515,6 +564,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the cross product v1 ^ v2 as a new Vector
      */
+    @Impure
     public static Vector3D crossProduct(final Vector3D v1, final Vector3D v2) {
         return v1.crossProduct(v2);
     }
@@ -527,6 +577,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the distance between v1 and v2 according to the L<sub>1</sub> norm
      */
+    @Impure
     public static double distance1(Vector3D v1, Vector3D v2) {
         return v1.distance1(v2);
     }
@@ -539,6 +590,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the distance between v1 and v2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static double distance(Vector3D v1, Vector3D v2) {
         return v1.distance(v2);
     }
@@ -551,6 +603,7 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the distance between v1 and v2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static double distanceInf(Vector3D v1, Vector3D v2) {
         return v1.distanceInf(v2);
     }
@@ -563,6 +616,8 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
      * @param v2 second vector
      * @return the square of the distance between v1 and v2
      */
+    @Pure
+    @Impure
     public static double distanceSq(Vector3D v1, Vector3D v2) {
         return v1.distanceSq(v2);
     }
@@ -570,12 +625,14 @@ public class Vector3D implements Serializable, Vector<Euclidean3D> {
     /** Get a string representation of this vector.
      * @return a string representation of this vector
      */
+    @Impure
     @Override
     public String toString() {
         return Vector3DFormat.getInstance().format(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public String toString(final NumberFormat format) {
         return new Vector3DFormat(format).format(this);
     }

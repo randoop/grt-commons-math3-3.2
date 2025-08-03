@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -37,6 +38,7 @@ public class IllConditionedOperatorException
      * @param cond An estimate of the condition number of the offending linear
      * operator.
      */
+    @Impure
     public IllConditionedOperatorException(final double cond) {
         super(LocalizedFormats.ILL_CONDITIONED_OPERATOR, cond);
     }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateMatrixFunction;
 import org.apache.commons.math3.optim.OptimizationData;
 
@@ -32,6 +34,7 @@ public class ModelFunctionJacobian implements OptimizationData {
     /**
      * @param j Jacobian of the model function to be optimized.
      */
+    @SideEffectFree
     public ModelFunctionJacobian(MultivariateMatrixFunction j) {
         jacobian = j;
     }
@@ -41,6 +44,7 @@ public class ModelFunctionJacobian implements OptimizationData {
      *
      * @return the model function Jacobian.
      */
+    @Pure
     public MultivariateMatrixFunction getModelFunctionJacobian() {
         return jacobian;
     }

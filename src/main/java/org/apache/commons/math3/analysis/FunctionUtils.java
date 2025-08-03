@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.MultivariateDifferentiableFunction;
 import org.apache.commons.math3.analysis.differentiation.MultivariateDifferentiableVectorFunction;
@@ -37,6 +39,7 @@ public class FunctionUtils {
     /**
      * Class only contains static methods.
      */
+    @SideEffectFree
     private FunctionUtils() {}
 
     /**
@@ -48,9 +51,11 @@ public class FunctionUtils {
      * @param f List of functions.
      * @return the composite function.
      */
+    @Impure
     public static UnivariateFunction compose(final UnivariateFunction ... f) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = x;
                 for (int i = f.length - 1; i >= 0; i--) {
@@ -71,10 +76,12 @@ public class FunctionUtils {
      * @return the composite function.
      * @since 3.1
      */
+    @Impure
     public static UnivariateDifferentiableFunction compose(final UnivariateDifferentiableFunction ... f) {
         return new UnivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double t) {
                 double r = t;
                 for (int i = f.length - 1; i >= 0; i--) {
@@ -84,6 +91,7 @@ public class FunctionUtils {
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure t) {
                 DerivativeStructure r = t;
                 for (int i = f.length - 1; i >= 0; i--) {
@@ -105,9 +113,11 @@ public class FunctionUtils {
      * @return the composite function.
      * @deprecated as of 3.1 replaced by {@link #compose(UnivariateDifferentiableFunction...)}
      */
+    @Impure
     public static DifferentiableUnivariateFunction compose(final DifferentiableUnivariateFunction ... f) {
         return new DifferentiableUnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = x;
                 for (int i = f.length - 1; i >= 0; i--) {
@@ -117,9 +127,11 @@ public class FunctionUtils {
             }
 
             /** {@inheritDoc} */
+            @Impure
             public UnivariateFunction derivative() {
                 return new UnivariateFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double value(double x) {
                         double p = 1;
                         double r = x;
@@ -140,9 +152,11 @@ public class FunctionUtils {
      * @param f List of functions.
      * @return a function that computes the sum of the functions.
      */
+    @Impure
     public static UnivariateFunction add(final UnivariateFunction ... f) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = f[0].value(x);
                 for (int i = 1; i < f.length; i++) {
@@ -160,10 +174,12 @@ public class FunctionUtils {
      * @return a function that computes the sum of the functions.
      * @since 3.1
      */
+    @Impure
     public static UnivariateDifferentiableFunction add(final UnivariateDifferentiableFunction ... f) {
         return new UnivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double t) {
                 double r = f[0].value(t);
                 for (int i = 1; i < f.length; i++) {
@@ -175,6 +191,7 @@ public class FunctionUtils {
             /** {@inheritDoc}
              * @throws DimensionMismatchException if functions are not consistent with each other
              */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure t)
                 throws DimensionMismatchException {
                 DerivativeStructure r = f[0].value(t);
@@ -194,10 +211,12 @@ public class FunctionUtils {
      * @return a function that computes the sum of the functions.
      * @deprecated as of 3.1 replaced by {@link #add(UnivariateDifferentiableFunction...)}
      */
+    @Impure
     @Deprecated
     public static DifferentiableUnivariateFunction add(final DifferentiableUnivariateFunction ... f) {
         return new DifferentiableUnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = f[0].value(x);
                 for (int i = 1; i < f.length; i++) {
@@ -207,9 +226,11 @@ public class FunctionUtils {
             }
 
             /** {@inheritDoc} */
+            @Impure
             public UnivariateFunction derivative() {
                 return new UnivariateFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double value(double x) {
                         double r = f[0].derivative().value(x);
                         for (int i = 1; i < f.length; i++) {
@@ -228,9 +249,11 @@ public class FunctionUtils {
      * @param f List of functions.
      * @return a function that computes the product of the functions.
      */
+    @Impure
     public static UnivariateFunction multiply(final UnivariateFunction ... f) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = f[0].value(x);
                 for (int i = 1; i < f.length; i++) {
@@ -248,10 +271,12 @@ public class FunctionUtils {
      * @return a function that computes the product of the functions.
      * @since 3.1
      */
+    @Impure
     public static UnivariateDifferentiableFunction multiply(final UnivariateDifferentiableFunction ... f) {
         return new UnivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double t) {
                 double r = f[0].value(t);
                 for (int i = 1; i < f.length; i++) {
@@ -261,6 +286,7 @@ public class FunctionUtils {
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure t) {
                 DerivativeStructure r = f[0].value(t);
                 for (int i = 1; i < f.length; i++) {
@@ -279,9 +305,11 @@ public class FunctionUtils {
      * @return a function that computes the product of the functions.
      * @deprecated as of 3.1 replaced by {@link #multiply(UnivariateDifferentiableFunction...)}
      */
+    @Impure
     public static DifferentiableUnivariateFunction multiply(final DifferentiableUnivariateFunction ... f) {
         return new DifferentiableUnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 double r = f[0].value(x);
                 for (int i = 1; i < f.length; i++) {
@@ -291,9 +319,11 @@ public class FunctionUtils {
             }
 
             /** {@inheritDoc} */
+            @Impure
             public UnivariateFunction derivative() {
                 return new UnivariateFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double value(double x) {
                         double sum = 0;
                         for (int i = 0; i < f.length; i++) {
@@ -321,11 +351,13 @@ public class FunctionUtils {
      * @param g Function.
      * @return the composite function.
      */
+    @Impure
     public static UnivariateFunction combine(final BivariateFunction combiner,
                                              final UnivariateFunction f,
                                              final UnivariateFunction g) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 return combiner.value(f.value(x), g.value(x));
             }
@@ -342,11 +374,13 @@ public class FunctionUtils {
      * @param initialValue Initial value.
      * @return a collector function.
      */
+    @Impure
     public static MultivariateFunction collector(final BivariateFunction combiner,
                                                  final UnivariateFunction f,
                                                  final double initialValue) {
         return new MultivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double[] point) {
                 double result = combiner.value(initialValue, f.value(point[0]));
                 for (int i = 1; i < point.length; i++) {
@@ -366,6 +400,7 @@ public class FunctionUtils {
      * @param initialValue Initial value.
      * @return a collector function.
      */
+    @Impure
     public static MultivariateFunction collector(final BivariateFunction combiner,
                                                  final double initialValue) {
         return collector(combiner, new Identity(), initialValue);
@@ -378,10 +413,12 @@ public class FunctionUtils {
      * @param fixed Value to which the first argument of {@code f} is set.
      * @return the unary function h(x) = f(fixed, x)
      */
+    @Impure
     public static UnivariateFunction fix1stArgument(final BivariateFunction f,
                                                     final double fixed) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 return f.value(fixed, x);
             }
@@ -394,10 +431,12 @@ public class FunctionUtils {
      * @param fixed Value to which the second argument of {@code f} is set.
      * @return the unary function h(x) = f(x, fixed)
      */
+    @Impure
     public static UnivariateFunction fix2ndArgument(final BivariateFunction f,
                                                     final double fixed) {
         return new UnivariateFunction() {
             /** {@inheritDoc} */
+            @Impure
             public double value(double x) {
                 return f.value(x, fixed);
             }
@@ -421,6 +460,7 @@ public class FunctionUtils {
      * @throws NotStrictlyPositiveException if the number of sample points
      * {@code n} is negative.
      */
+    @Impure
     public static double[] sample(UnivariateFunction f, double min, double max, int n)
        throws NumberIsTooLargeException, NotStrictlyPositiveException {
 
@@ -447,19 +487,23 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableUnivariateFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static DifferentiableUnivariateFunction toDifferentiableUnivariateFunction(final UnivariateDifferentiableFunction f) {
         return new DifferentiableUnivariateFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double x) {
                 return f.value(x);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public UnivariateFunction derivative() {
                 return new UnivariateFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double value(final double x) {
                         return f.value(new DerivativeStructure(1, 1, 0, x)).getPartialDerivative(1);
                     }
@@ -479,11 +523,13 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableUnivariateFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static UnivariateDifferentiableFunction toUnivariateDifferential(final DifferentiableUnivariateFunction f) {
         return new UnivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double x) {
                 return f.value(x);
             }
@@ -491,6 +537,7 @@ public class FunctionUtils {
             /** {@inheritDoc}
              * @exception NumberIsTooLargeException if derivation order is greater than 1
              */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure t)
                 throws NumberIsTooLargeException {
                 switch (t.getOrder()) {
@@ -523,19 +570,23 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableMultivariateFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static DifferentiableMultivariateFunction toDifferentiableMultivariateFunction(final MultivariateDifferentiableFunction f) {
         return new DifferentiableMultivariateFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double[] x) {
                 return f.value(x);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public MultivariateFunction partialDerivative(final int k) {
                 return new MultivariateFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double value(final double[] x) {
 
                         final int n = x.length;
@@ -558,9 +609,11 @@ public class FunctionUtils {
                 };
             }
 
+            @Impure
             public MultivariateVectorFunction gradient() {
                 return new MultivariateVectorFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double[] value(final double[] x) {
 
                         final int n = x.length;
@@ -602,11 +655,13 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableMultivariateFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static MultivariateDifferentiableFunction toMultivariateDifferentiableFunction(final DifferentiableMultivariateFunction f) {
         return new MultivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double[] x) {
                 return f.value(x);
             }
@@ -615,6 +670,7 @@ public class FunctionUtils {
              * @exception NumberIsTooLargeException if derivation order is higher than 1
              * @exception DimensionMismatchException if numbers of free parameters are inconsistent
              */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure[] t)
                 throws DimensionMismatchException, NumberIsTooLargeException {
 
@@ -670,18 +726,22 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableMultivariateVectorFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static DifferentiableMultivariateVectorFunction toDifferentiableMultivariateVectorFunction(final MultivariateDifferentiableVectorFunction f) {
         return new DifferentiableMultivariateVectorFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double[] value(final double[] x) {
                 return f.value(x);
             }
 
+            @Impure
             public MultivariateMatrixFunction jacobian() {
                 return new MultivariateMatrixFunction() {
                     /** {@inheritDoc} */
+                    @Impure
                     public double[][] value(final double[] x) {
 
                         final int n = x.length;
@@ -725,11 +785,13 @@ public class FunctionUtils {
      * @deprecated this conversion method is temporary in version 3.1, as the {@link
      * DifferentiableMultivariateFunction} interface itself is deprecated
      */
+    @Impure
     @Deprecated
     public static MultivariateDifferentiableVectorFunction toMultivariateDifferentiableVectorFunction(final DifferentiableMultivariateVectorFunction f) {
         return new MultivariateDifferentiableVectorFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double[] value(final double[] x) {
                 return f.value(x);
             }
@@ -738,6 +800,7 @@ public class FunctionUtils {
              * @exception NumberIsTooLargeException if derivation order is higher than 1
              * @exception DimensionMismatchException if numbers of free parameters are inconsistent
              */
+            @Impure
             public DerivativeStructure[] value(final DerivativeStructure[] t)
                 throws DimensionMismatchException, NumberIsTooLargeException {
 

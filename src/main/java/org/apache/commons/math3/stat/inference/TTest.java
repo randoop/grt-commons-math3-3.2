@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.distribution.TDistribution;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -78,6 +80,7 @@ public class TTest {
      * @throws DimensionMismatchException if the length of the arrays is not equal
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      */
+    @Impure
     public double pairedT(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NoDataException,
         DimensionMismatchException, NumberIsTooSmallException {
@@ -127,6 +130,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double pairedTTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NoDataException, DimensionMismatchException,
         NumberIsTooSmallException, MaxCountExceededException {
@@ -174,6 +178,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean pairedTTest(final double[] sample1, final double[] sample2,
                                final double alpha)
         throws NullArgumentException, NoDataException, DimensionMismatchException,
@@ -200,6 +205,7 @@ public class TTest {
      * @throws NullArgumentException if <code>observed</code> is <code>null</code>
      * @throws NumberIsTooSmallException if the length of <code>observed</code> is &lt; 2
      */
+    @Impure
     public double t(final double mu, final double[] observed)
         throws NullArgumentException, NumberIsTooSmallException {
 
@@ -227,6 +233,7 @@ public class TTest {
      * @throws NullArgumentException if <code>sampleStats</code> is <code>null</code>
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      */
+    @Impure
     public double t(final double mu, final StatisticalSummary sampleStats)
         throws NullArgumentException, NumberIsTooSmallException {
 
@@ -270,6 +277,7 @@ public class TTest {
      * @throws NullArgumentException if the arrays are <code>null</code>
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      */
+    @Impure
     public double homoscedasticT(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException {
 
@@ -311,6 +319,7 @@ public class TTest {
      * @throws NullArgumentException if the arrays are <code>null</code>
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      */
+    @Impure
     public double t(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException {
 
@@ -355,6 +364,7 @@ public class TTest {
      * @throws NullArgumentException if the sample statistics are <code>null</code>
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      */
+    @Impure
     public double t(final StatisticalSummary sampleStats1,
                     final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException {
@@ -403,6 +413,7 @@ public class TTest {
      * @throws NullArgumentException if the sample statistics are <code>null</code>
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      */
+    @Impure
     public double homoscedasticT(final StatisticalSummary sampleStats1,
                                  final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException {
@@ -442,6 +453,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the length of the array is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double tTest(final double mu, final double[] sample)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -490,6 +502,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error computing the p-value
      */
+    @Impure
     public boolean tTest(final double mu, final double[] sample, final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
         OutOfRangeException, MaxCountExceededException {
@@ -528,6 +541,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double tTest(final double mu, final StatisticalSummary sampleStats)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -576,6 +590,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean tTest(final double mu, final StatisticalSummary sampleStats,
                          final double alpha)
     throws NullArgumentException, NumberIsTooSmallException,
@@ -623,6 +638,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double tTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -670,6 +686,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the length of the arrays is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double homoscedasticTTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -737,6 +754,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean tTest(final double[] sample1, final double[] sample2,
                          final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -800,6 +818,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean homoscedasticTTest(final double[] sample1, final double[] sample2,
                                       final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -845,6 +864,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double tTest(final StatisticalSummary sampleStats1,
                         final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -892,6 +912,7 @@ public class TTest {
      * @throws NumberIsTooSmallException if the number of samples is &lt; 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double homoscedasticTTest(final StatisticalSummary sampleStats1,
                                      final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -962,6 +983,7 @@ public class TTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean tTest(final StatisticalSummary sampleStats1,
                          final StatisticalSummary sampleStats2,
                          final double alpha)
@@ -984,6 +1006,7 @@ public class TTest {
      * @param n2 second sample n
      * @return approximate degrees of freedom
      */
+    @Pure
     protected double df(double v1, double v2, double n1, double n2) {
         return (((v1 / n1) + (v2 / n2)) * ((v1 / n1) + (v2 / n2))) /
         ((v1 * v1) / (n1 * n1 * (n1 - 1d)) + (v2 * v2) /
@@ -999,6 +1022,8 @@ public class TTest {
      * @param n sample n
      * @return t test statistic
      */
+    @Pure
+    @Impure
     protected double t(final double m, final double mu,
                        final double v, final double n) {
         return (m - mu) / FastMath.sqrt(v / n);
@@ -1017,6 +1042,8 @@ public class TTest {
      * @param n2 second sample n
      * @return t test statistic
      */
+    @Pure
+    @Impure
     protected double t(final double m1, final double m2,
                        final double v1, final double v2,
                        final double n1, final double n2)  {
@@ -1035,6 +1062,8 @@ public class TTest {
      * @param n2 second sample n
      * @return t test statistic
      */
+    @Pure
+    @Impure
     protected double homoscedasticT(final double m1, final double m2,
                                     final double v1, final double v2,
                                     final double n1, final double n2)  {
@@ -1053,6 +1082,7 @@ public class TTest {
      * @throws MaxCountExceededException if an error occurs computing the p-value
      * @throws MathIllegalArgumentException if n is not greater than 1
      */
+    @Impure
     protected double tTest(final double m, final double mu,
                            final double v, final double n)
         throws MaxCountExceededException, MathIllegalArgumentException {
@@ -1080,6 +1110,7 @@ public class TTest {
      * @throws NotStrictlyPositiveException if the estimated degrees of freedom is not
      * strictly positive
      */
+    @Impure
     protected double tTest(final double m1, final double m2,
                            final double v1, final double v2,
                            final double n1, final double n2)
@@ -1109,6 +1140,7 @@ public class TTest {
      * @throws NotStrictlyPositiveException if the estimated degrees of freedom is not
      * strictly positive
      */
+    @Impure
     protected double homoscedasticTTest(double m1, double m2,
                                         double v1, double v2,
                                         double n1, double n2)
@@ -1127,6 +1159,7 @@ public class TTest {
      * @param alpha significance level
      * @throws OutOfRangeException if the significance level is out of bounds.
      */
+    @Impure
     private void checkSignificanceLevel(final double alpha)
         throws OutOfRangeException {
 
@@ -1144,6 +1177,7 @@ public class TTest {
      * @throws NullArgumentException if {@code data} is {@code null}.
      * @throws NumberIsTooSmallException if there is not enough sample data.
      */
+    @Impure
     private void checkSampleData(final double[] data)
         throws NullArgumentException, NumberIsTooSmallException {
 
@@ -1165,6 +1199,7 @@ public class TTest {
      * @throws NullArgumentException if {@code data} is {@code null}.
      * @throws NumberIsTooSmallException if there is not enough sample data.
      */
+    @Impure
     private void checkSampleData(final StatisticalSummary stat)
         throws NullArgumentException, NumberIsTooSmallException {
 

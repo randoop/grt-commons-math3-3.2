@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.NotPositiveException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -59,6 +60,7 @@ public class MicrosphereInterpolator
      * MicrosphereInterpolator(MicrosphereInterpolator.DEFAULT_MICROSPHERE_ELEMENTS,
      * MicrosphereInterpolator.DEFAULT_BRIGHTNESS_EXPONENT)}.
      */
+    @Impure
     public MicrosphereInterpolator() {
         this(DEFAULT_MICROSPHERE_ELEMENTS, DEFAULT_BRIGHTNESS_EXPONENT);
     }
@@ -70,6 +72,7 @@ public class MicrosphereInterpolator
      * @throws NotPositiveException if {@code exponent < 0}.
      * @throws NotStrictlyPositiveException if {@code elements <= 0}.
      */
+    @Impure
     public MicrosphereInterpolator(final int elements,
                                    final int exponent)
         throws NotPositiveException,
@@ -88,6 +91,7 @@ public class MicrosphereInterpolator
     /**
      * {@inheritDoc}
      */
+    @Impure
     public MultivariateFunction interpolate(final double[][] xval,
                                             final double[] yval)
         throws DimensionMismatchException,

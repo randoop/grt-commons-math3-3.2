@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ml.clustering;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -80,6 +83,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      *
      * @param k the number of clusters to split the data into
      */
+    @Impure
     public KMeansPlusPlusClusterer(final int k) {
         this(k, -1);
     }
@@ -95,6 +99,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param maxIterations the maximum number of iterations to run the algorithm for.
      *   If negative, no maximum will be used.
      */
+    @Impure
     public KMeansPlusPlusClusterer(final int k, final int maxIterations) {
         this(k, maxIterations, new EuclideanDistance());
     }
@@ -109,6 +114,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      *   If negative, no maximum will be used.
      * @param measure the distance measure to use
      */
+    @Impure
     public KMeansPlusPlusClusterer(final int k, final int maxIterations, final DistanceMeasure measure) {
         this(k, maxIterations, measure, new JDKRandomGenerator());
     }
@@ -124,6 +130,8 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param measure the distance measure to use
      * @param random random generator to use for choosing initial centers
      */
+    @SideEffectFree
+    @Impure
     public KMeansPlusPlusClusterer(final int k, final int maxIterations,
                                    final DistanceMeasure measure,
                                    final RandomGenerator random) {
@@ -140,6 +148,8 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param emptyStrategy strategy to use for handling empty clusters that
      * may appear during algorithm iterations
      */
+    @SideEffectFree
+    @Impure
     public KMeansPlusPlusClusterer(final int k, final int maxIterations,
                                    final DistanceMeasure measure,
                                    final RandomGenerator random,
@@ -155,6 +165,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * Return the number of clusters this instance will use.
      * @return the number of clusters
      */
+    @Pure
     public int getK() {
         return k;
     }
@@ -163,6 +174,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * Returns the maximum number of iterations this instance will use.
      * @return the maximum number of iterations, or -1 if no maximum is set
      */
+    @Pure
     public int getMaxIterations() {
         return maxIterations;
     }
@@ -171,6 +183,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * Returns the random generator this instance will use.
      * @return the random generator
      */
+    @Pure
     public RandomGenerator getRandomGenerator() {
         return random;
     }
@@ -179,6 +192,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * Returns the {@link EmptyClusterStrategy} used by this instance.
      * @return the {@link EmptyClusterStrategy}
      */
+    @Pure
     public EmptyClusterStrategy getEmptyClusterStrategy() {
         return emptyStrategy;
     }
@@ -193,6 +207,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @throws ConvergenceException if an empty cluster is encountered and the
      * {@link #emptyStrategy} is set to {@code ERROR}
      */
+    @Impure
     public List<CentroidCluster<T>> cluster(final Collection<T> points)
         throws MathIllegalArgumentException, ConvergenceException {
 
@@ -259,6 +274,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param assignments points assignments to clusters
      * @return the number of points assigned to different clusters as the iteration before
      */
+    @Impure
     private int assignPointsToClusters(final List<CentroidCluster<T>> clusters,
                                        final Collection<T> points,
                                        final int[] assignments) {
@@ -284,6 +300,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param points the points to choose the initial centers from
      * @return the initial centers
      */
+    @Impure
     private List<CentroidCluster<T>> chooseInitialCenters(final Collection<T> points) {
 
         // Convert to list for indexed access. Make it unmodifiable, since removal of items
@@ -410,6 +427,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @return a random point from the selected cluster
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getPointFromLargestVarianceCluster(final Collection<CentroidCluster<T>> clusters)
             throws ConvergenceException {
 
@@ -453,6 +471,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @return a random point from the selected cluster
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getPointFromLargestNumberCluster(final Collection<? extends Cluster<T>> clusters)
             throws ConvergenceException {
 
@@ -489,6 +508,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @return point farthest to its cluster center
      * @throws ConvergenceException if clusters are all empty
      */
+    @Impure
     private T getFarthestPoint(final Collection<CentroidCluster<T>> clusters) throws ConvergenceException {
 
         double maxDistance = Double.NEGATIVE_INFINITY;
@@ -526,6 +546,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param point the point to find the nearest {@link Cluster} for
      * @return the index of the nearest {@link Cluster} to the given point
      */
+    @Impure
     private int getNearestCluster(final Collection<CentroidCluster<T>> clusters, final T point) {
         double minDistance = Double.MAX_VALUE;
         int clusterIndex = 0;
@@ -548,6 +569,7 @@ public class KMeansPlusPlusClusterer<T extends Clusterable> extends Clusterer<T>
      * @param dimension the point dimension
      * @return the computed centroid for the set of points
      */
+    @Impure
     private Clusterable centroidOf(final Collection<T> points, final int dimension) {
         final double[] centroid = new double[dimension];
         for (final T p : points) {

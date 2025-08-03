@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.stat.regression;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.OutOfRangeException;
@@ -97,6 +100,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
     /**
      * Create an empty SimpleRegression instance
      */
+    @SideEffectFree
+    @Impure
     public SimpleRegression() {
         this(true);
     }
@@ -111,6 +116,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
     * @param includeIntercept whether or not to include an intercept term in
     * the regression model
     */
+    @SideEffectFree
     public SimpleRegression(boolean includeIntercept) {
         super();
         hasIntercept = includeIntercept;
@@ -129,6 +135,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @param x independent variable value
      * @param y dependent variable value
      */
+    @Impure
     public void addData(final double x,final double y) {
         if (n == 0) {
             xbar = x;
@@ -170,6 +177,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @param x independent variable value
      * @param y dependent variable value
      */
+    @Impure
     public void removeData(final double x,final double y) {
         if (n > 0) {
             if (hasIntercept) {
@@ -214,6 +222,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws ModelSpecificationException if the length of {@code data[i]} is not
      * greater than or equal to 2
      */
+    @Impure
     public void addData(final double[][] data) throws ModelSpecificationException {
         for (int i = 0; i < data.length; i++) {
             if( data[i].length < 2 ){
@@ -232,6 +241,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws ModelSpecificationException if the length of {@code x} does not equal
      * the number of independent variables in the model
      */
+    @Impure
     public void addObservation(final double[] x,final double y)
     throws ModelSpecificationException {
         if( x == null || x.length == 0 ){
@@ -250,6 +260,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws ModelSpecificationException if {@code x} is not rectangular, does not match
      * the length of {@code y} or does not contain sufficient data to estimate the model
      */
+    @Impure
     public void addObservations(final double[][] x,final double[] y) throws ModelSpecificationException {
         if ((x == null) || (y == null) || (x.length != y.length)) {
             throw new ModelSpecificationException(
@@ -286,6 +297,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @param data array of observations to be removed
      */
+    @Impure
     public void removeData(double[][] data) {
         for (int i = 0; i < data.length && n > 0; i++) {
             removeData(data[i][0], data[i][1]);
@@ -295,6 +307,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
     /**
      * Clears all data from the model.
      */
+    @Impure
     public void clear() {
         sumX = 0d;
         sumXX = 0d;
@@ -309,6 +322,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return n number of observations that have been added.
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -330,6 +344,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @param x input <code>x</code> value
      * @return predicted <code>y</code> value
      */
+    @Pure
+    @Impure
     public double predict(final double x) {
         final double b1 = getSlope();
         if (hasIntercept) {
@@ -357,6 +373,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * intercept; 0 otherwise
      * @see #SimpleRegression(boolean)
      */
+    @Pure
+    @Impure
     public double getIntercept() {
         return hasIntercept ? getIntercept(getSlope()) : 0.0;
     }
@@ -367,6 +385,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @return true if the regression includes an intercept; false otherwise
      * @see #SimpleRegression(boolean)
      */
+    @Pure
     public boolean hasIntercept() {
         return hasIntercept;
     }
@@ -387,6 +406,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
     *
     * @return the slope of the regression line
     */
+    @Pure
+    @Impure
     public double getSlope() {
         if (n < 2) {
             return Double.NaN; //not enough data
@@ -426,6 +447,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of squared errors associated with the regression model
      */
+    @Pure
+    @Impure
     public double getSumSquaredErrors() {
         return FastMath.max(0d, sumYY - sumXY * sumXY / sumXX);
     }
@@ -440,6 +463,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of squared deviations of y values
      */
+    @Pure
     public double getTotalSumSquares() {
         if (n < 2) {
             return Double.NaN;
@@ -454,6 +478,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of squared deviations of x values
      */
+    @Pure
     public double getXSumSquares() {
         if (n < 2) {
             return Double.NaN;
@@ -466,6 +491,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of cross products
      */
+    @Pure
     public double getSumOfCrossProducts() {
         return sumXY;
     }
@@ -486,6 +512,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of squared deviations of predicted y values
      */
+    @Pure
+    @Impure
     public double getRegressionSumSquares() {
         return getRegressionSumSquares(getSlope());
     }
@@ -500,6 +528,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return sum of squared deviations of y values
      */
+    @Pure
+    @Impure
     public double getMeanSquareError() {
         if (n < 3) {
             return Double.NaN;
@@ -521,6 +551,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return Pearson's r
      */
+    @Pure
+    @Impure
     public double getR() {
         double b1 = getSlope();
         double result = FastMath.sqrt(getRSquare());
@@ -544,6 +576,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return r-square
      */
+    @Pure
+    @Impure
     public double getRSquare() {
         double ssto = getTotalSumSquares();
         return (ssto - getSumSquaredErrors()) / ssto;
@@ -561,6 +595,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return standard error associated with intercept estimate
      */
+    @Pure
+    @Impure
     public double getInterceptStdErr() {
         if( !hasIntercept ){
             return Double.NaN;
@@ -580,6 +616,8 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      *
      * @return standard error associated with slope estimate
      */
+    @Pure
+    @Impure
     public double getSlopeStdErr() {
         return FastMath.sqrt(getMeanSquareError() / sumXX);
     }
@@ -606,6 +644,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @return half-width of 95% confidence interval for the slope estimate
      * @throws OutOfRangeException if the confidence interval can not be computed.
      */
+    @Impure
     public double getSlopeConfidenceInterval() throws OutOfRangeException {
         return getSlopeConfidenceInterval(0.05d);
     }
@@ -641,6 +680,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @return half-width of 95% confidence interval for the slope estimate
      * @throws OutOfRangeException if the confidence interval can not be computed.
      */
+    @Impure
     public double getSlopeConfidenceInterval(final double alpha)
     throws OutOfRangeException {
         if (n < 3) {
@@ -678,6 +718,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if the significance level can not be computed.
      */
+    @Impure
     public double getSignificance() {
         if (n < 3) {
             return Double.NaN;
@@ -698,6 +739,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
     * @param slope current slope
     * @return the intercept of the regression line
     */
+    @Pure
     private double getIntercept(final double slope) {
       if( hasIntercept){
         return (sumY - slope * sumX) / n;
@@ -711,6 +753,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @param slope regression slope estimate
      * @return sum of squared deviations of predicted y values
      */
+    @Pure
     private double getRegressionSumSquares(final double slope) {
         return slope * slope * sumXX;
     }
@@ -727,6 +770,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws NoDataException if there is not sufficient data in the model to
      * estimate the regression parameters
      */
+    @Impure
     public RegressionResults regress() throws ModelSpecificationException, NoDataException {
         if (hasIntercept) {
           if( n < 3 ){
@@ -782,6 +826,7 @@ public class SimpleRegression implements Serializable, UpdatingMultipleLinearReg
      * @throws MathIllegalArgumentException if the variablesToInclude array is null or zero length
      * @throws OutOfRangeException if a requested variable is not present in model
      */
+    @Impure
     public RegressionResults regress(int[] variablesToInclude) throws MathIllegalArgumentException{
         if( variablesToInclude == null || variablesToInclude.length == 0){
           throw new MathIllegalArgumentException(LocalizedFormats.ARRAY_ZERO_LENGTH_OR_NULL_NOT_ALLOWED);

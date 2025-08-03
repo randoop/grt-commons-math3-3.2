@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.util;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 
 
 /**
@@ -32,6 +35,7 @@ public interface DoubleArray {
      *
      * @return number of elements
      */
+    @Pure
     int getNumElements();
 
     /**
@@ -44,6 +48,7 @@ public interface DoubleArray {
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is less than
      *         zero or is greater than <code>getNumElements() - 1</code>.
      */
+    @Pure
     double getElement(int index);
 
     /**
@@ -58,6 +63,7 @@ public interface DoubleArray {
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is less than
      *         zero.
      */
+    @Impure
     void setElement(int index, double value);
 
     /**
@@ -65,6 +71,7 @@ public interface DoubleArray {
      *
      * @param value to be added to end of array
      */
+    @Impure
     void addElement(double value);
 
     /**
@@ -72,6 +79,7 @@ public interface DoubleArray {
      *
      * @param values to be added to end of array
      */
+    @Impure
     void addElements(double[] values);
 
     /**
@@ -90,6 +98,7 @@ public interface DoubleArray {
      * @return the value which has been discarded or "pushed" out of the array
      *         by this rolling insert
      */
+    @Impure
     double addElementRolling(double value);
 
     /**
@@ -101,11 +110,13 @@ public interface DoubleArray {
      *
      * @return all elements added to the array
      */
+    @SideEffectFree
     double[] getElements();
 
     /**
      * Clear the double array
      */
+    @Impure
     void clear();
 
 }

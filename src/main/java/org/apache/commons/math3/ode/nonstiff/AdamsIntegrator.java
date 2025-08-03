@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -51,6 +52,7 @@ public abstract class AdamsIntegrator extends MultistepIntegrator {
      * @param scalRelativeTolerance allowed relative error
      * @exception NumberIsTooSmallException if order is 1 or less
      */
+    @Impure
     public AdamsIntegrator(final String name, final int nSteps, final int order,
                            final double minStep, final double maxStep,
                            final double scalAbsoluteTolerance,
@@ -76,6 +78,7 @@ public abstract class AdamsIntegrator extends MultistepIntegrator {
      * @param vecRelativeTolerance allowed relative error
      * @exception IllegalArgumentException if order is 1 or less
      */
+    @Impure
     public AdamsIntegrator(final String name, final int nSteps, final int order,
                            final double minStep, final double maxStep,
                            final double[] vecAbsoluteTolerance,
@@ -87,12 +90,14 @@ public abstract class AdamsIntegrator extends MultistepIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public abstract void integrate(final ExpandableStatefulODE equations, final double t)
         throws NumberIsTooSmallException, DimensionMismatchException,
                MaxCountExceededException, NoBracketingException;
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected Array2DRowRealMatrix initializeHighOrderDerivatives(final double h, final double[] t,
                                                                   final double[][] y,
@@ -111,6 +116,7 @@ public abstract class AdamsIntegrator extends MultistepIntegrator {
      * @return updated high order derivatives
      * @see #updateHighOrderDerivativesPhase2(double[], double[], Array2DRowRealMatrix)
      */
+    @Impure
     public Array2DRowRealMatrix updateHighOrderDerivativesPhase1(final Array2DRowRealMatrix highOrder) {
         return transformer.updateHighOrderDerivativesPhase1(highOrder);
     }
@@ -128,6 +134,7 @@ public abstract class AdamsIntegrator extends MultistepIntegrator {
      * (h<sup>2</sup>/2 y'', ... h<sup>k</sup>/k! y(k))
      * @see #updateHighOrderDerivativesPhase1(Array2DRowRealMatrix)
      */
+    @Impure
     public void updateHighOrderDerivativesPhase2(final double[] start,
                                                  final double[] end,
                                                  final Array2DRowRealMatrix highOrder) {

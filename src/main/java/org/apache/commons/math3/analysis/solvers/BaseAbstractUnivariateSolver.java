@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -63,6 +66,8 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      *
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected BaseAbstractUnivariateSolver(final double absoluteAccuracy) {
         this(DEFAULT_RELATIVE_ACCURACY,
              absoluteAccuracy,
@@ -75,6 +80,8 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @param relativeAccuracy Maximum relative error.
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected BaseAbstractUnivariateSolver(final double relativeAccuracy,
                                                final double absoluteAccuracy) {
         this(relativeAccuracy,
@@ -89,6 +96,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @param absoluteAccuracy Maximum absolute error.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
     protected BaseAbstractUnivariateSolver(final double relativeAccuracy,
                                                final double absoluteAccuracy,
                                                final double functionValueAccuracy) {
@@ -98,46 +106,54 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
     /**
      * @return the lower end of the search interval.
      */
+    @Pure
     public double getMin() {
         return searchMin;
     }
     /**
      * @return the higher end of the search interval.
      */
+    @Pure
     public double getMax() {
         return searchMax;
     }
     /**
      * @return the initial guess.
      */
+    @Pure
     public double getStartValue() {
         return searchStart;
     }
     /**
      * {@inheritDoc}
      */
+    @Pure
     public double getAbsoluteAccuracy() {
         return absoluteAccuracy;
     }
     /**
      * {@inheritDoc}
      */
+    @Pure
     public double getRelativeAccuracy() {
         return relativeAccuracy;
     }
     /**
      * {@inheritDoc}
      */
+    @Pure
     public double getFunctionValueAccuracy() {
         return functionValueAccuracy;
     }
@@ -150,6 +166,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @throws TooManyEvaluationsException if the maximal number of evaluations
      * is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(double point)
         throws TooManyEvaluationsException {
         incrementEvaluationCount();
@@ -168,6 +185,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @param maxEval Maximum number of evaluations.
      * @exception NullArgumentException if f is null
      */
+    @Impure
     protected void setup(int maxEval,
                          FUNC f,
                          double min, double max,
@@ -186,6 +204,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(int maxEval, FUNC f, double min, double max, double startValue)
         throws TooManyEvaluationsException,
                NoBracketingException {
@@ -197,11 +216,13 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(int maxEval, FUNC f, double min, double max) {
         return solve(maxEval, f, min, max, min + 0.5 * (max - min));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(int maxEval, FUNC f, double startValue)
         throws TooManyEvaluationsException,
                NoBracketingException {
@@ -218,6 +239,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @throws NoBracketingException if the initial search interval does not bracket
      * a root and the solver requires it.
      */
+    @Impure
     protected abstract double doSolve()
         throws TooManyEvaluationsException, NoBracketingException;
 
@@ -229,6 +251,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @return {@code true} if the function values have opposite signs at the
      * given points.
      */
+    @Impure
     protected boolean isBracketing(final double lower,
                                    final double upper) {
         return UnivariateSolverUtils.isBracketing(function, lower, upper);
@@ -242,6 +265,8 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @param end Third number.
      * @return {@code true} if the arguments form an increasing sequence.
      */
+    @Pure
+    @Impure
     protected boolean isSequence(final double start,
                                  final double mid,
                                  final double end) {
@@ -255,6 +280,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @param upper Upper endpoint.
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     protected void verifyInterval(final double lower,
                                   final double upper)
         throws NumberIsTooLargeException {
@@ -270,6 +296,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @throws NumberIsTooLargeException if {@code lower >= initial} or
      * {@code initial >= upper}.
      */
+    @Impure
     protected void verifySequence(final double lower,
                                   final double initial,
                                   final double upper)
@@ -287,6 +314,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @throws NoBracketingException if the function has the same sign at
      * the endpoints.
      */
+    @Impure
     protected void verifyBracketing(final double lower,
                                     final double upper)
         throws NullArgumentException,
@@ -304,6 +332,7 @@ public abstract class BaseAbstractUnivariateSolver<FUNC extends UnivariateFuncti
      * @throws TooManyEvaluationsException when the allowed number of function
      * evaluations has been exhausted.
      */
+    @Impure
     protected void incrementEvaluationCount()
         throws TooManyEvaluationsException {
         try {

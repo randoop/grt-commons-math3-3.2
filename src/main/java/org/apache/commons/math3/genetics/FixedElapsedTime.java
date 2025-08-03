@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -43,6 +44,7 @@ public class FixedElapsedTime implements StoppingCondition {
      * @param maxTime maximum number of seconds generations are allowed to evolve
      * @throws NumberIsTooSmallException if the provided time is &lt; 0
      */
+    @Impure
     public FixedElapsedTime(final long maxTime) throws NumberIsTooSmallException {
         this(maxTime, TimeUnit.SECONDS);
     }
@@ -54,6 +56,7 @@ public class FixedElapsedTime implements StoppingCondition {
      * @param unit {@link TimeUnit} of the maxTime argument
      * @throws NumberIsTooSmallException if the provided time is &lt; 0
      */
+    @Impure
     public FixedElapsedTime(final long maxTime, final TimeUnit unit) throws NumberIsTooSmallException {
         if (maxTime < 0) {
             throw new NumberIsTooSmallException(maxTime, 0, true);
@@ -68,6 +71,7 @@ public class FixedElapsedTime implements StoppingCondition {
      * @param population ignored (no impact on result)
      * @return <code>true</code> IFF the maximum allowed time period has elapsed
      */
+    @Impure
     public boolean isSatisfied(final Population population) {
         if (endTime < 0) {
             endTime = System.nanoTime() + maxTimePeriod;

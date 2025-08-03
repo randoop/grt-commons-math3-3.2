@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.random.RandomGenerator;
 import org.apache.commons.math3.special.Erf;
@@ -48,6 +51,8 @@ public class LevyDistribution extends AbstractRealDistribution {
      * @param mu location
      * @param c scale parameter
      */
+    @SideEffectFree
+    @Impure
     public LevyDistribution(final RandomGenerator rng, final double mu, final double c) {
         super(rng);
         this.mu    = mu;
@@ -69,6 +74,7 @@ public class LevyDistribution extends AbstractRealDistribution {
     * returned, as in these cases the distribution is not defined.
     * </p>
     */
+    @Impure
     public double density(final double x) {
         if (x < mu) {
             return Double.NaN;
@@ -87,6 +93,7 @@ public class LevyDistribution extends AbstractRealDistribution {
      * f(x; u, c) = erfc (&radic; (c / 2 (x - u )))
      * </pre>
      */
+    @Impure
     public double cumulativeProbability(final double x) {
         if (x < mu) {
             return Double.NaN;
@@ -95,6 +102,7 @@ public class LevyDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double inverseCumulativeProbability(final double p) throws OutOfRangeException {
         if (p < 0.0 || p > 1.0) {
@@ -107,6 +115,7 @@ public class LevyDistribution extends AbstractRealDistribution {
     /** Get the scale parameter of the distribution.
      * @return scale parameter of the distribution
      */
+    @Pure
     public double getScale() {
         return c;
     }
@@ -114,31 +123,37 @@ public class LevyDistribution extends AbstractRealDistribution {
     /** Get the location parameter of the distribution.
      * @return location parameter of the distribution
      */
+    @Pure
     public double getLocation() {
         return mu;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getNumericalMean() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getNumericalVariance() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getSupportLowerBound() {
         return mu;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         // there is a division by x-mu in the computation, so density
         // is not finite at lower bound, bound must be excluded
@@ -146,12 +161,14 @@ public class LevyDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         // upper bound is infinite, so it must be excluded
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -47,6 +49,7 @@ public class ProperFractionFormat extends FractionFormat {
      * Create a proper formatting instance with the default number format for
      * the whole, numerator, and denominator.
      */
+    @Impure
     public ProperFractionFormat() {
         this(getDefaultNumberFormat());
     }
@@ -57,6 +60,7 @@ public class ProperFractionFormat extends FractionFormat {
      * @param format the custom format for the whole, numerator, and
      *        denominator.
      */
+    @Impure
     public ProperFractionFormat(NumberFormat format) {
         this(format, (NumberFormat)format.clone(), (NumberFormat)format.clone());
     }
@@ -68,6 +72,7 @@ public class ProperFractionFormat extends FractionFormat {
      * @param numeratorFormat the custom format for the numerator.
      * @param denominatorFormat the custom format for the denominator.
      */
+    @Impure
     public ProperFractionFormat(NumberFormat wholeFormat,
             NumberFormat numeratorFormat,
             NumberFormat denominatorFormat)
@@ -86,6 +91,7 @@ public class ProperFractionFormat extends FractionFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     @Override
     public StringBuffer format(Fraction fraction, StringBuffer toAppendTo,
             FieldPosition pos) {
@@ -115,6 +121,7 @@ public class ProperFractionFormat extends FractionFormat {
      * Access the whole format.
      * @return the whole format.
      */
+    @Pure
     public NumberFormat getWholeFormat() {
         return wholeFormat;
     }
@@ -131,6 +138,7 @@ public class ProperFractionFormat extends FractionFormat {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link Fraction} object.
      */
+    @Impure
     @Override
     public Fraction parse(String source, ParsePosition pos) {
         // try to parse improper fraction
@@ -223,6 +231,7 @@ public class ProperFractionFormat extends FractionFormat {
      * @param format The new whole format value.
      * @throws NullArgumentException if {@code format} is {@code null}.
      */
+    @Impure
     public void setWholeFormat(NumberFormat format) {
         if (format == null) {
             throw new NullArgumentException(LocalizedFormats.WHOLE_FORMAT);

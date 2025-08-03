@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.nonstiff;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -61,6 +62,7 @@ public class MidpointIntegrator extends RungeKuttaIntegrator {
    * Build a midpoint integrator with the given step.
    * @param step integration step
    */
+  @Impure
   public MidpointIntegrator(final double step) {
     super("midpoint", STATIC_C, STATIC_A, STATIC_B, new MidpointStepInterpolator(), step);
   }

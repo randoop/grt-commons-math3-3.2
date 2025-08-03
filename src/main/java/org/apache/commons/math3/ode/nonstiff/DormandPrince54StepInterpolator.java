@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.ode.AbstractIntegrator;
 import org.apache.commons.math3.ode.EquationsMapper;
 import org.apache.commons.math3.ode.sampling.StepInterpolator;
@@ -98,6 +99,7 @@ class DormandPrince54StepInterpolator
    * prototyping design pattern to create the step interpolators by
    * cloning an uninitialized model and latter initializing the copy.
    */
+  @Impure
   public DormandPrince54StepInterpolator() {
     super();
     v1 = null;
@@ -112,6 +114,7 @@ class DormandPrince54StepInterpolator
    * copy: its arrays are separated from the original arrays of the
    * instance
    */
+  @Impure
   public DormandPrince54StepInterpolator(final DormandPrince54StepInterpolator interpolator) {
 
     super(interpolator);
@@ -137,6 +140,7 @@ class DormandPrince54StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected StepInterpolator doCopy() {
     return new DormandPrince54StepInterpolator(this);
@@ -144,6 +148,7 @@ class DormandPrince54StepInterpolator
 
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void reinitialize(final AbstractIntegrator integrator,
                            final double[] y, final double[][] yDotK, final boolean forward,
@@ -158,6 +163,7 @@ class DormandPrince54StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void storeTime(final double t) {
     super.storeTime(t);
@@ -165,6 +171,7 @@ class DormandPrince54StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void computeInterpolatedStateAndDerivatives(final double theta,
                                           final double oneMinusThetaH) {

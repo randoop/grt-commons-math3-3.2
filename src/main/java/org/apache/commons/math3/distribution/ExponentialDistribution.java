@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -92,6 +94,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * Create an exponential distribution with the given mean.
      * @param mean mean of this distribution.
      */
+    @Impure
     public ExponentialDistribution(double mean) {
         this(mean, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
     }
@@ -106,6 +109,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code mean <= 0}.
      * @since 2.1
      */
+    @Impure
     public ExponentialDistribution(double mean, double inverseCumAccuracy) {
         this(new Well19937c(), mean, inverseCumAccuracy);
     }
@@ -121,6 +125,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code mean <= 0}.
      * @since 3.1
      */
+    @Impure
     public ExponentialDistribution(RandomGenerator rng,
                                    double mean,
                                    double inverseCumAccuracy)
@@ -139,11 +144,13 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * @return the mean.
      */
+    @Pure
     public double getMean() {
         return mean;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         if (x < 0) {
             return 0;
@@ -161,6 +168,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * Exponential Distribution</a>, equation (1).</li>
      * </ul>
      */
+    @Impure
     public double cumulativeProbability(double x)  {
         double ret;
         if (x <= 0.0) {
@@ -177,6 +185,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * Returns {@code 0} when {@code p= = 0} and
      * {@code Double.POSITIVE_INFINITY} when {@code p == 1}.
      */
+    @Impure
     @Override
     public double inverseCumulativeProbability(double p) throws OutOfRangeException {
         double ret;
@@ -203,6 +212,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      * @return a random value.
      * @since 2.2
      */
+    @Impure
     @Override
     public double sample() {
         // Step 1:
@@ -244,6 +254,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -254,6 +265,8 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * For mean parameter {@code k}, the mean is {@code k}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         return getMean();
     }
@@ -263,6 +276,8 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * For mean parameter {@code k}, the variance is {@code k^2}.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         final double m = getMean();
         return m * m;
@@ -275,6 +290,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -287,16 +303,19 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support (always Double.POSITIVE_INFINITY)
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -308,6 +327,7 @@ public class ExponentialDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Interface defining a visitor for matrix entries.
@@ -35,6 +36,7 @@ public interface RealMatrixPreservingVisitor {
      * @param startColumn Initial column index
      * @param endColumn Final column index (inclusive)
      */
+    @Impure
     void start(int rows, int columns,
                int startRow, int endRow, int startColumn, int endColumn);
 
@@ -44,6 +46,7 @@ public interface RealMatrixPreservingVisitor {
      * @param column column index of the entry
      * @param value current value of the entry
      */
+    @Impure
     void visit(int row, int column, double value);
 
     /**
@@ -51,5 +54,6 @@ public interface RealMatrixPreservingVisitor {
      * <p>This method is called once after all entries of the matrix have been visited.</p>
      * @return the value that the <code>walkInXxxOrder</code> must return
      */
+    @Impure
     double end();
 }

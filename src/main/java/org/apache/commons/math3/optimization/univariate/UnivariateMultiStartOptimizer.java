@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -71,6 +73,7 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
      * is {@code null}.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     public UnivariateMultiStartOptimizer(final BaseUnivariateOptimizer<FUNC> optimizer,
                                              final int starts,
                                              final RandomGenerator generator) {
@@ -90,16 +93,19 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
     /**
      * {@inheritDoc}
      */
+    @Impure
     public ConvergenceChecker<UnivariatePointValuePair> getConvergenceChecker() {
         return optimizer.getConvergenceChecker();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getMaxEvaluations() {
         return maxEvaluations;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getEvaluations() {
         return totalEvaluations;
     }
@@ -131,6 +137,7 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
      * #optimize(int,UnivariateFunction,GoalType,double,double) optimize}
      * has not been called.
      */
+    @Impure
     public UnivariatePointValuePair[] getOptima() {
         if (optima == null) {
             throw new MathIllegalStateException(LocalizedFormats.NO_OPTIMUM_COMPUTED_YET);
@@ -139,6 +146,7 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public UnivariatePointValuePair optimize(int maxEval, final FUNC f,
                                                  final GoalType goal,
                                                  final double min, final double max) {
@@ -146,6 +154,7 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public UnivariatePointValuePair optimize(int maxEval, final FUNC f,
                                                  final GoalType goal,
                                                  final double min, final double max,
@@ -184,8 +193,11 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
      *
      * @param goal Goal type.
      */
+    @Impure
     private void sortPairs(final GoalType goal) {
         Arrays.sort(optima, new Comparator<UnivariatePointValuePair>() {
+                @Pure
+                @Impure
                 public int compare(final UnivariatePointValuePair o1,
                                    final UnivariatePointValuePair o2) {
                     if (o1 == null) {

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -148,6 +150,7 @@ public class AdamsNordsieckTransformer {
      * @param nSteps number of steps of the multistep method
      * (excluding the one being computed)
      */
+    @Impure
     private AdamsNordsieckTransformer(final int nSteps) {
 
         // compute exact coefficients
@@ -187,6 +190,7 @@ public class AdamsNordsieckTransformer {
      * (excluding the one being computed)
      * @return Nordsieck transformer for the specified number of steps
      */
+    @Impure
     public static AdamsNordsieckTransformer getInstance(final int nSteps) {
         synchronized(CACHE) {
             AdamsNordsieckTransformer t = CACHE.get(nSteps);
@@ -203,6 +207,7 @@ public class AdamsNordsieckTransformer {
      * @return number of steps of the method
      * (excluding the one being computed)
      */
+    @Pure
     public int getNSteps() {
         return c1.length;
     }
@@ -220,6 +225,7 @@ public class AdamsNordsieckTransformer {
      * (excluding the one being computed)
      * @return P matrix
      */
+    @Impure
     private FieldMatrix<BigFraction> buildP(final int nSteps) {
 
         final BigFraction[][] pData = new BigFraction[nSteps][nSteps];
@@ -247,6 +253,7 @@ public class AdamsNordsieckTransformer {
      * @return Nordieck vector at first step (h<sup>2</sup>/2 y''<sub>n</sub>,
      * h<sup>3</sup>/6 y'''<sub>n</sub> ... h<sup>k</sup>/k! y<sup>(k)</sup><sub>n</sub>)
      */
+    @Impure
     public Array2DRowRealMatrix initializeHighOrderDerivatives(final double h, final double[] t,
                                                                final double[][] y,
                                                                final double[][] yDot) {
@@ -307,6 +314,7 @@ public class AdamsNordsieckTransformer {
      * @return updated high order derivatives
      * @see #updateHighOrderDerivativesPhase2(double[], double[], Array2DRowRealMatrix)
      */
+    @Impure
     public Array2DRowRealMatrix updateHighOrderDerivativesPhase1(final Array2DRowRealMatrix highOrder) {
         return update.multiply(highOrder);
     }
@@ -324,6 +332,7 @@ public class AdamsNordsieckTransformer {
      * (h<sup>2</sup>/2 y'', ... h<sup>k</sup>/k! y(k))
      * @see #updateHighOrderDerivativesPhase1(Array2DRowRealMatrix)
      */
+    @Impure
     public void updateHighOrderDerivativesPhase2(final double[] start,
                                                  final double[] end,
                                                  final Array2DRowRealMatrix highOrder) {

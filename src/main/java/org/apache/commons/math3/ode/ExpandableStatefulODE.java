@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,6 +73,7 @@ public class ExpandableStatefulODE {
     /** Build an expandable set from its primary ODE set.
      * @param primary the primary set of differential equations to be integrated.
      */
+    @Impure
     public ExpandableStatefulODE(final FirstOrderDifferentialEquations primary) {
         final int n          = primary.getDimension();
         this.primary         = primary;
@@ -83,6 +87,7 @@ public class ExpandableStatefulODE {
     /** Get the primary set of differential equations.
      * @return primary set of differential equations
      */
+    @Pure
     public FirstOrderDifferentialEquations getPrimary() {
         return primary;
     }
@@ -93,6 +98,8 @@ public class ExpandableStatefulODE {
      * </p>
      * @return dimension of the complete set of equations
      */
+    @Pure
+    @Impure
     public int getTotalDimension() {
         if (components.isEmpty()) {
             // there are no secondary equations, the complete set is limited to the primary set
@@ -111,6 +118,7 @@ public class ExpandableStatefulODE {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      */
+    @Impure
     public void computeDerivatives(final double t, final double[] y, final double[] yDot)
         throws MaxCountExceededException, DimensionMismatchException {
 
@@ -134,6 +142,7 @@ public class ExpandableStatefulODE {
      * @param secondary secondary equations set
      * @return index of the secondary equation in the expanded state
      */
+    @Impure
     public int addSecondaryEquations(final SecondaryEquations secondary) {
 
         final int firstIndex;
@@ -156,6 +165,7 @@ public class ExpandableStatefulODE {
      * @return mapper for the primary set
      * @see #getSecondaryMappers()
      */
+    @Pure
     public EquationsMapper getPrimaryMapper() {
         return primaryMapper;
     }
@@ -164,6 +174,7 @@ public class ExpandableStatefulODE {
      * @return equations mappers for the secondary equations sets
      * @see #getPrimaryMapper()
      */
+    @Impure
     public EquationsMapper[] getSecondaryMappers() {
         final EquationsMapper[] mappers = new EquationsMapper[components.size()];
         for (int i = 0; i < mappers.length; ++i) {
@@ -175,6 +186,7 @@ public class ExpandableStatefulODE {
     /** Set current time.
      * @param time current time
      */
+    @Impure
     public void setTime(final double time) {
         this.time = time;
     }
@@ -182,6 +194,7 @@ public class ExpandableStatefulODE {
     /** Get current time.
      * @return current time
      */
+    @Pure
     public double getTime() {
         return time;
     }
@@ -191,6 +204,7 @@ public class ExpandableStatefulODE {
      * @throws DimensionMismatchException if the dimension of the array does not
      * match the primary set
      */
+    @Impure
     public void setPrimaryState(final double[] primaryState) throws DimensionMismatchException {
 
         // safety checks
@@ -206,6 +220,7 @@ public class ExpandableStatefulODE {
     /** Get primary part of the current state.
      * @return primary part of the current state
      */
+    @SideEffectFree
     public double[] getPrimaryState() {
         return primaryState.clone();
     }
@@ -213,6 +228,7 @@ public class ExpandableStatefulODE {
     /** Get primary part of the current state derivative.
      * @return primary part of the current state derivative
      */
+    @SideEffectFree
     public double[] getPrimaryStateDot() {
         return primaryStateDot.clone();
     }
@@ -224,6 +240,7 @@ public class ExpandableStatefulODE {
      * @throws DimensionMismatchException if the dimension of the partial state does not
      * match the selected equations set dimension
      */
+    @Impure
     public void setSecondaryState(final int index, final double[] secondaryState)
         throws DimensionMismatchException {
 
@@ -245,6 +262,7 @@ public class ExpandableStatefulODE {
      * #addSecondaryEquations(SecondaryEquations)}
      * @return secondary part of the current state
      */
+    @SideEffectFree
     public double[] getSecondaryState(final int index) {
         return components.get(index).state.clone();
     }
@@ -254,6 +272,7 @@ public class ExpandableStatefulODE {
      * #addSecondaryEquations(SecondaryEquations)}
      * @return secondary part of the current state derivative
      */
+    @SideEffectFree
     public double[] getSecondaryStateDot(final int index) {
         return components.get(index).stateDot.clone();
     }
@@ -263,6 +282,7 @@ public class ExpandableStatefulODE {
      * @throws DimensionMismatchException if the dimension of the complete state does not
      * match the complete equations sets dimension
      */
+    @Impure
     public void setCompleteState(final double[] completeState)
         throws DimensionMismatchException {
 
@@ -284,6 +304,7 @@ public class ExpandableStatefulODE {
      * @throws DimensionMismatchException if the dimension of the complete state does not
      * match the complete equations sets dimension
      */
+    @Impure
     public double[] getCompleteState() throws DimensionMismatchException {
 
         // allocate complete array
@@ -318,6 +339,8 @@ public class ExpandableStatefulODE {
          * @param equation secondary differential equation
          * @param firstIndex index to use for the first element in the complete arrays
          */
+        @SideEffectFree
+        @Impure
         public SecondaryComponent(final SecondaryEquations equation, final int firstIndex) {
             final int n   = equation.getDimension();
             this.equation = equation;

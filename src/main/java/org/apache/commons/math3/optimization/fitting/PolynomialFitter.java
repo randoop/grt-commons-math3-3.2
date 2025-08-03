@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.fitting;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunction;
 import org.apache.commons.math3.optimization.DifferentiableMultivariateVectorOptimizer;
 
@@ -47,6 +49,8 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * @deprecated Since 3.1 (to be removed in 4.0). Please use
      * {@link #PolynomialFitter(DifferentiableMultivariateVectorOptimizer)} instead.
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public PolynomialFitter(int degree, final DifferentiableMultivariateVectorOptimizer optimizer) {
         super(optimizer);
@@ -59,6 +63,8 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * @param optimizer Optimizer to use for the fitting.
      * @since 3.1
      */
+    @SideEffectFree
+    @Impure
     public PolynomialFitter(DifferentiableMultivariateVectorOptimizer optimizer) {
         super(optimizer);
         degree = -1; // To avoid compilation error until the instance variable is removed.
@@ -72,6 +78,7 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * if the algorithm failed to converge.
      * @deprecated Since 3.1 (to be removed in 4.0). Please use {@link #fit(double[])} instead.
      */
+    @Impure
     @Deprecated
     public double[] fit() {
         return fit(new PolynomialFunction.Parametric(), new double[degree + 1]);
@@ -91,6 +98,7 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * if the algorithm failed to converge.
      * @since 3.1
      */
+    @Impure
     public double[] fit(int maxEval, double[] guess) {
         return fit(maxEval, new PolynomialFunction.Parametric(), guess);
     }
@@ -106,6 +114,7 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * if the algorithm failed to converge.
      * @since 3.1
      */
+    @Impure
     public double[] fit(double[] guess) {
         return fit(new PolynomialFunction.Parametric(), guess);
     }

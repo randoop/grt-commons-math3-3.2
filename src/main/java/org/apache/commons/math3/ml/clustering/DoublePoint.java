@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ml.clustering;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -40,6 +43,7 @@ public class DoublePoint implements Clusterable, Serializable {
      *
      * @param point the n-dimensional point in double space
      */
+    @SideEffectFree
     public DoublePoint(final double[] point) {
         this.point = point;
     }
@@ -51,6 +55,7 @@ public class DoublePoint implements Clusterable, Serializable {
      *
      * @param point the n-dimensional point in integer space
      */
+    @Impure
     public DoublePoint(final int[] point) {
         this.point = new double[point.length];
         for ( int i = 0; i < point.length; i++) {
@@ -59,11 +64,13 @@ public class DoublePoint implements Clusterable, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double[] getPoint() {
         return point;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(final Object other) {
         if (!(other instanceof DoublePoint)) {
@@ -73,12 +80,14 @@ public class DoublePoint implements Clusterable, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         return Arrays.hashCode(point);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     @Override
     public String toString() {
         return Arrays.toString(point);

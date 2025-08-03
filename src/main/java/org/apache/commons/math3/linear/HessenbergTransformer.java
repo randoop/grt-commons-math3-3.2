@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.Precision;
 
@@ -57,6 +59,7 @@ class HessenbergTransformer {
      * @param matrix matrix to transform
      * @throws NonSquareMatrixException if the matrix is not square
      */
+    @Impure
     public HessenbergTransformer(final RealMatrix matrix) {
         if (!matrix.isSquare()) {
             throw new NonSquareMatrixException(matrix.getRowDimension(),
@@ -80,6 +83,7 @@ class HessenbergTransformer {
      *
      * @return the P matrix
      */
+    @Impure
     public RealMatrix getP() {
         if (cachedP == null) {
             final int n = householderVectors.length;
@@ -126,6 +130,7 @@ class HessenbergTransformer {
      *
      * @return the transpose of the P matrix
      */
+    @Impure
     public RealMatrix getPT() {
         if (cachedPt == null) {
             cachedPt = getP().transpose();
@@ -140,6 +145,7 @@ class HessenbergTransformer {
      *
      * @return the H matrix
      */
+    @Impure
     public RealMatrix getH() {
         if (cachedH == null) {
             final int m = householderVectors.length;
@@ -169,6 +175,7 @@ class HessenbergTransformer {
      *
      * @return the main diagonal elements of the B matrix
      */
+    @Pure
     double[][] getHouseholderVectorsRef() {
         return householderVectors;
     }
@@ -177,6 +184,7 @@ class HessenbergTransformer {
      * Transform original matrix to Hessenberg form.
      * <p>Transformation is done using Householder transforms.</p>
      */
+    @Impure
     private void transform() {
         final int n = householderVectors.length;
         final int high = n - 1;

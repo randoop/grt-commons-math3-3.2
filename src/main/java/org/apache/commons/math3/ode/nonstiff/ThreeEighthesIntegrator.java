@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.nonstiff;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -65,6 +66,7 @@ public class ThreeEighthesIntegrator extends RungeKuttaIntegrator {
    * Build a 3/8 integrator with the given step.
    * @param step integration step
    */
+  @Impure
   public ThreeEighthesIntegrator(final double step) {
     super("3/8", STATIC_C, STATIC_A, STATIC_B, new ThreeEighthesStepInterpolator(), step);
   }

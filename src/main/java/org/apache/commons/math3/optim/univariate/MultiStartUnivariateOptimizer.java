@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import java.util.Comparator;
 import org.apache.commons.math3.exception.MathIllegalStateException;
@@ -73,6 +75,7 @@ public class MultiStartUnivariateOptimizer
      * @param generator Random generator to use for restarts.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     public MultiStartUnivariateOptimizer(final UnivariateOptimizer optimizer,
                                          final int starts,
                                          final RandomGenerator generator) {
@@ -88,6 +91,7 @@ public class MultiStartUnivariateOptimizer
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getEvaluations() {
         return totalEvaluations;
@@ -115,6 +119,7 @@ public class MultiStartUnivariateOptimizer
      * @throws MathIllegalStateException if {@link #optimize(OptimizationData[])
      * optimize} has not been called.
      */
+    @Impure
     public UnivariatePointValuePair[] getOptima() {
         if (optima == null) {
             throw new MathIllegalStateException(LocalizedFormats.NO_OPTIMUM_COMPUTED_YET);
@@ -128,6 +133,7 @@ public class MultiStartUnivariateOptimizer
      * @throws MathIllegalStateException if {@code optData} does not contain an
      * instance of {@link MaxEval} or {@link SearchInterval}.
      */
+    @Impure
     @Override
     public UnivariatePointValuePair optimize(OptimizationData... optData) {
         // Store arguments in order to pass them to the internal optimizer.
@@ -137,6 +143,7 @@ public class MultiStartUnivariateOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected UnivariatePointValuePair doOptimize() {
         // Remove all instances of "MaxEval" and "SearchInterval" from the
@@ -209,8 +216,11 @@ public class MultiStartUnivariateOptimizer
      *
      * @param goal Goal type.
      */
+    @Impure
     private void sortPairs(final GoalType goal) {
         Arrays.sort(optima, new Comparator<UnivariatePointValuePair>() {
+                @Pure
+                @Impure
                 public int compare(final UnivariatePointValuePair o1,
                                    final UnivariatePointValuePair o2) {
                     if (o1 == null) {

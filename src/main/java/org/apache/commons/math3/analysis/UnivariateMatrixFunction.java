@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a univariate matrix function.
@@ -29,6 +30,7 @@ public interface UnivariateMatrixFunction {
      * @param x the point for which the function value should be computed
      * @return the value
      */
+    @Impure
     double[][] value(double x);
 
 }

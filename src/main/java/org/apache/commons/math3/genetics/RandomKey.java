@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -70,6 +72,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param representation list of [0,1] values representing the permutation
      * @throws InvalidRepresentationException iff the <code>representation</code> can not represent a valid chromosome
      */
+    @Impure
     public RandomKey(final List<Double> representation) throws InvalidRepresentationException {
         super(representation);
         // store the sorted representation
@@ -88,6 +91,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param representation array of [0,1] values representing the permutation
      * @throws InvalidRepresentationException iff the <code>representation</code> can not represent a valid chromosome
      */
+    @Impure
     public RandomKey(final Double[] representation) throws InvalidRepresentationException {
         this(Arrays.asList(representation));
     }
@@ -95,6 +99,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
     /**
      * {@inheritDoc}
      */
+    @Impure
     public List<T> decode(final List<T> sequence) {
         return decodeGeneric(sequence, getRepresentation(), sortedRepresentation);
     }
@@ -111,6 +116,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @throws DimensionMismatchException iff the length of the <code>sequence</code>,
      *   <code>representation</code> or <code>sortedRepr</code> lists are not equal
      */
+    @Impure
     private static <S> List<S> decodeGeneric(final List<S> sequence, List<Double> representation,
                                              final List<Double> sortedRepr)
         throws DimensionMismatchException {
@@ -145,6 +151,8 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param another chromosome to compare
      * @return true iff chromosomes encode the same permutation
      */
+    @Pure
+    @Impure
     @Override
     protected boolean isSame(final Chromosome another) {
         // type check
@@ -174,6 +182,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void checkValidity(final List<Double> chromosomeRepresentation)
         throws InvalidRepresentationException {
@@ -194,6 +203,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param l length of the permutation
      * @return representation of a random permutation
      */
+    @Impure
     public static final List<Double> randomPermutation(final int l) {
         List<Double> repr = new ArrayList<Double>(l);
         for (int i=0; i<l; i++) {
@@ -209,6 +219,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param l length of the permutation
      * @return representation of an identity permutation
      */
+    @Impure
     public static final List<Double> identityPermutation(final int l) {
         List<Double> repr = new ArrayList<Double>(l);
         for (int i=0; i<l; i++) {
@@ -230,6 +241,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param comparator how the data will be compared
      * @return list representation of the permutation corresponding to the parameters
      */
+    @Impure
     public static <S> List<Double> comparatorPermutation(final List<S> data,
                                                          final Comparator<S> comparator) {
         List<S> sortedData = new ArrayList<S>(data);
@@ -255,6 +267,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @throws MathIllegalArgumentException iff the <code>permutedData</code> and
      *   <code>originalData</code> lists contain different data
      */
+    @Impure
     public static <S> List<Double> inducedPermutation(final List<S> originalData,
                                                       final List<S> permutedData)
         throws DimensionMismatchException, MathIllegalArgumentException {
@@ -278,6 +291,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
         return Arrays.asList(res);
     }
 
+    @Impure
     @Override
     public String toString() {
         return String.format("(f=%s pi=(%s))", getFitness(), baseSeqPermutation);
@@ -289,6 +303,7 @@ public abstract class RandomKey<T> extends AbstractListChromosome<Double> implem
      * @param l length of list to generate
      * @return list of integers from 0 to l-1
      */
+    @Impure
     private static List<Integer> baseSequence(final int l) {
         List<Integer> baseSequence = new ArrayList<Integer> (l);
         for (int i=0; i<l; i++) {

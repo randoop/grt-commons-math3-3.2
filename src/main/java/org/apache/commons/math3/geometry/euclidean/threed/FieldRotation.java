@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.RealFieldElement;
@@ -73,6 +75,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * not to be normalized, a normalization preprocessing step is performed
      * before using them
      */
+    @Impure
     public FieldRotation(final T q0, final T q1, final T q2, final T q3, final boolean needsNormalization) {
 
         if (needsNormalization) {
@@ -113,6 +116,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param angle rotation angle.
      * @exception MathIllegalArgumentException if the axis norm is zero
      */
+    @Impure
     public FieldRotation(final FieldVector3D<T> axis, final T angle)
         throws MathIllegalArgumentException {
 
@@ -161,6 +165,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * orthogonal matrix is negative
 
      */
+    @Impure
     public FieldRotation(final T[][] m, final double threshold)
         throws NotARotationMatrixException {
 
@@ -214,6 +219,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @exception MathArithmeticException if the norm of one of the vectors is zero,
      * or if one of the pair is degenerated (i.e. the vectors of the pair are colinear)
      */
+    @Impure
     public FieldRotation(FieldVector3D<T> u1, FieldVector3D<T> u2, FieldVector3D<T> v1, FieldVector3D<T> v2)
         throws MathArithmeticException {
 
@@ -262,6 +268,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param v desired image of u by the rotation
      * @exception MathArithmeticException if the norm of one of the vectors is zero
      */
+    @Impure
     public FieldRotation(final FieldVector3D<T> u, final FieldVector3D<T> v) throws MathArithmeticException {
 
         final T normProduct = u.getNorm().multiply(v.getNorm());
@@ -311,6 +318,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param alpha2 angle of the second elementary rotation
      * @param alpha3 angle of the third elementary rotation
      */
+    @Impure
     public FieldRotation(final RotationOrder order, final T alpha1, final T alpha2, final T alpha3) {
         final T one = alpha1.getField().getOne();
         final FieldRotation<T> r1 = new FieldRotation<T>(new FieldVector3D<T>(one, order.getA1()), alpha1);
@@ -327,6 +335,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param ort orthogonal rotation matrix
      * @return quaternion corresponding to the matrix
      */
+    @Impure
     private T[] mat2quat(final T[][] ort) {
 
         final T[] quat = MathArrays.buildArray(ort[0][0].getField(), 4);
@@ -391,6 +400,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return a new rotation whose effect is the reverse of the effect
      * of the instance
      */
+    @Impure
     public FieldRotation<T> revert() {
         return new FieldRotation<T>(q0.negate(), q1, q2, q3, false);
     }
@@ -398,6 +408,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Get the scalar coordinate of the quaternion.
      * @return scalar coordinate of the quaternion
      */
+    @Pure
     public T getQ0() {
         return q0;
     }
@@ -405,6 +416,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Get the first coordinate of the vectorial part of the quaternion.
      * @return first coordinate of the vectorial part of the quaternion
      */
+    @Pure
     public T getQ1() {
         return q1;
     }
@@ -412,6 +424,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Get the second coordinate of the vectorial part of the quaternion.
      * @return second coordinate of the vectorial part of the quaternion
      */
+    @Pure
     public T getQ2() {
         return q2;
     }
@@ -419,6 +432,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Get the third coordinate of the vectorial part of the quaternion.
      * @return third coordinate of the vectorial part of the quaternion
      */
+    @Pure
     public T getQ3() {
         return q3;
     }
@@ -427,6 +441,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return normalized axis of the rotation
      * @see #FieldRotation(FieldVector3D, RealFieldElement)
      */
+    @Impure
     public FieldVector3D<T> getAxis() {
         final T squaredSine = q1.multiply(q1).add(q2.multiply(q2)).add(q3.multiply(q3));
         if (squaredSine.getReal() == 0) {
@@ -444,6 +459,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return angle of the rotation (between 0 and &pi;)
      * @see #FieldRotation(FieldVector3D, RealFieldElement)
      */
+    @Impure
     public T getAngle() {
         if ((q0.getReal() < -0.1) || (q0.getReal() > 0.1)) {
             return q1.multiply(q1).add(q2.multiply(q2)).add(q3.multiply(q3)).sqrt().asin().multiply(2);
@@ -488,6 +504,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @exception CardanEulerSingularityException if the rotation is
      * singular with respect to the angles set specified
      */
+    @Impure
     public T[] getAngles(final RotationOrder order)
         throws CardanEulerSingularityException {
 
@@ -693,6 +710,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param a2 third array element
      * @return new array
      */
+    @Impure
     private T[] buildArray(final T a0, final T a1, final T a2) {
         final T[] array = MathArrays.buildArray(a0.getField(), 3);
         array[0] = a0;
@@ -707,6 +725,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param z height
      * @return a constant vector
      */
+    @Impure
     private FieldVector3D<T> vector(final double x, final double y, final double z) {
         final T zero = q0.getField().getZero();
         return new FieldVector3D<T>(zero.add(x), zero.add(y), zero.add(z));
@@ -715,6 +734,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Get the 3X3 matrix corresponding to the instance
      * @return the matrix corresponding to the instance
      */
+    @Impure
     public T[][] getMatrix() {
 
         // products
@@ -751,6 +771,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
     /** Convert to a constant vector without derivatives.
      * @return a constant vector
      */
+    @Impure
     public Rotation toRotation() {
         return new Rotation(q0.getReal(), q1.getReal(), q2.getReal(), q3.getReal(), false);
     }
@@ -759,6 +780,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param u vector to apply the rotation to
      * @return a new vector which is the image of u by the rotation
      */
+    @Impure
     public FieldVector3D<T> applyTo(final FieldVector3D<T> u) {
 
         final T x = u.getX();
@@ -777,6 +799,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param u vector to apply the rotation to
      * @return a new vector which is the image of u by the rotation
      */
+    @Impure
     public FieldVector3D<T> applyTo(final Vector3D u) {
 
         final double x = u.getX();
@@ -796,6 +819,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param out an array with three items to put result to (it can be the same
      * array as in)
      */
+    @Impure
     public void applyTo(final T[] in, final T[] out) {
 
         final T x = in[0];
@@ -814,6 +838,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param in an array with three items which stores vector to rotate
      * @param out an array with three items to put result to
      */
+    @Impure
     public void applyTo(final double[] in, final T[] out) {
 
         final double x = in[0];
@@ -834,6 +859,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return a new vector which is the image of u by the rotation
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldVector3D<T> applyTo(final Rotation r, final FieldVector3D<T> u) {
 
         final T x = u.getX();
@@ -852,6 +878,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param u vector to apply the inverse of the rotation to
      * @return a new vector which such that u is its image by the rotation
      */
+    @Impure
     public FieldVector3D<T> applyInverseTo(final FieldVector3D<T> u) {
 
         final T x = u.getX();
@@ -871,6 +898,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param u vector to apply the inverse of the rotation to
      * @return a new vector which such that u is its image by the rotation
      */
+    @Impure
     public FieldVector3D<T> applyInverseTo(final Vector3D u) {
 
         final double x = u.getX();
@@ -891,6 +919,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param out an array with three items to put result to (it can be the same
      * array as in)
      */
+    @Impure
     public void applyInverseTo(final T[] in, final T[] out) {
 
         final T x = in[0];
@@ -910,6 +939,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param in an array with three items which stores vector to rotate
      * @param out an array with three items to put result to
      */
+    @Impure
     public void applyInverseTo(final double[] in, final T[] out) {
 
         final double x = in[0];
@@ -931,6 +961,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return a new vector which such that u is its image by the rotation
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldVector3D<T> applyInverseTo(final Rotation r, final FieldVector3D<T> u) {
 
         final T x = u.getX();
@@ -955,6 +986,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param r rotation to apply the rotation to
      * @return a new rotation which is the composition of r by the instance
      */
+    @Impure
     public FieldRotation<T> applyTo(final FieldRotation<T> r) {
         return new FieldRotation<T>(r.q0.multiply(q0).subtract(r.q1.multiply(q1).add(r.q2.multiply(q2)).add(r.q3.multiply(q3))),
                                     r.q1.multiply(q0).add(r.q0.multiply(q1)).add(r.q2.multiply(q3).subtract(r.q3.multiply(q2))),
@@ -972,6 +1004,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param r rotation to apply the rotation to
      * @return a new rotation which is the composition of r by the instance
      */
+    @Impure
     public FieldRotation<T> applyTo(final Rotation r) {
         return new FieldRotation<T>(q0.multiply(r.getQ0()).subtract(q1.multiply(r.getQ1()).add(q2.multiply(r.getQ2())).add(q3.multiply(r.getQ3()))),
                                     q0.multiply(r.getQ1()).add(q1.multiply(r.getQ0())).add(q3.multiply(r.getQ2()).subtract(q2.multiply(r.getQ3()))),
@@ -991,6 +1024,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return a new rotation which is the composition of r by the instance
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldRotation<T> applyTo(final Rotation r1, final FieldRotation<T> rInner) {
         return new FieldRotation<T>(rInner.q0.multiply(r1.getQ0()).subtract(rInner.q1.multiply(r1.getQ1()).add(rInner.q2.multiply(r1.getQ2())).add(rInner.q3.multiply(r1.getQ3()))),
                                     rInner.q1.multiply(r1.getQ0()).add(rInner.q0.multiply(r1.getQ1())).add(rInner.q2.multiply(r1.getQ3()).subtract(rInner.q3.multiply(r1.getQ2()))),
@@ -1010,6 +1044,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return a new rotation which is the composition of r by the inverse
      * of the instance
      */
+    @Impure
     public FieldRotation<T> applyInverseTo(final FieldRotation<T> r) {
         return new FieldRotation<T>(r.q0.multiply(q0).add(r.q1.multiply(q1).add(r.q2.multiply(q2)).add(r.q3.multiply(q3))).negate(),
                                     r.q0.multiply(q1).add(r.q2.multiply(q3).subtract(r.q3.multiply(q2))).subtract(r.q1.multiply(q0)),
@@ -1029,6 +1064,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return a new rotation which is the composition of r by the inverse
      * of the instance
      */
+    @Impure
     public FieldRotation<T> applyInverseTo(final Rotation r) {
         return new FieldRotation<T>(q0.multiply(r.getQ0()).add(q1.multiply(r.getQ1()).add(q2.multiply(r.getQ2())).add(q3.multiply(r.getQ3()))).negate(),
                                     q1.multiply(r.getQ0()).add(q3.multiply(r.getQ2()).subtract(q2.multiply(r.getQ3()))).subtract(q0.multiply(r.getQ1())),
@@ -1050,6 +1086,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @return a new rotation which is the composition of r by the inverse
      * of the instance
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldRotation<T> applyInverseTo(final Rotation rOuter, final FieldRotation<T> rInner) {
         return new FieldRotation<T>(rInner.q0.multiply(rOuter.getQ0()).add(rInner.q1.multiply(rOuter.getQ1()).add(rInner.q2.multiply(rOuter.getQ2())).add(rInner.q3.multiply(rOuter.getQ3()))).negate(),
                                     rInner.q0.multiply(rOuter.getQ1()).add(rInner.q2.multiply(rOuter.getQ3()).subtract(rInner.q3.multiply(rOuter.getQ2()))).subtract(rInner.q1.multiply(rOuter.getQ0())),
@@ -1068,6 +1105,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @exception NotARotationMatrixException if the matrix cannot be
      * orthogonalized with the given threshold after 10 iterations
      */
+    @Impure
     private T[][] orthogonalizeMatrix(final T[][] m, final double threshold)
         throws NotARotationMatrixException {
 
@@ -1177,6 +1215,7 @@ public class FieldRotation<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return <i>distance</i> between r1 and r2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance(final FieldRotation<T> r1, final FieldRotation<T> r2) {
         return r1.applyInverseTo(r2).getAngle();
     }

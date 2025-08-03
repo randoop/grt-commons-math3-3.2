@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector.jacobian;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
 import org.apache.commons.math3.linear.ArrayRealVector;
@@ -49,6 +51,7 @@ public abstract class AbstractLeastSquaresOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected AbstractLeastSquaresOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
     }
@@ -61,6 +64,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @throws DimensionMismatchException if the Jacobian dimension does not
      * match problem dimension.
      */
+    @Impure
     protected RealMatrix computeWeightedJacobian(double[] params) {
         return weightMatrixSqrt.multiply(MatrixUtils.createRealMatrix(computeJacobian(params)));
     }
@@ -72,6 +76,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @return the cost.
      * @see #computeResiduals(double[])
      */
+    @Impure
     protected double computeCost(double[] residuals) {
         final ArrayRealVector r = new ArrayRealVector(residuals);
         return FastMath.sqrt(r.dotProduct(getWeight().operate(r)));
@@ -88,6 +93,7 @@ public abstract class AbstractLeastSquaresOptimizer
      *
      * @return the RMS value.
      */
+    @Impure
     public double getRMS() {
         return FastMath.sqrt(getChiSquare() / getTargetSize());
     }
@@ -98,6 +104,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * the reciprocal of the weights.
      * @return chi-square value
      */
+    @Pure
     public double getChiSquare() {
         return cost * cost;
     }
@@ -107,6 +114,7 @@ public abstract class AbstractLeastSquaresOptimizer
      *
      * @return the square-root of the weight matrix.
      */
+    @Impure
     public RealMatrix getWeightSquareRoot() {
         return weightMatrixSqrt.copy();
     }
@@ -116,6 +124,7 @@ public abstract class AbstractLeastSquaresOptimizer
      *
      * @param cost Cost value.
      */
+    @Impure
     protected void setCost(double cost) {
         this.cost = cost;
     }
@@ -136,6 +145,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @throws org.apache.commons.math3.linear.SingularMatrixException
      * if the covariance matrix cannot be computed (singular problem).
      */
+    @Impure
     public double[][] computeCovariances(double[] params,
                                          double threshold) {
         // Set up the Jacobian.
@@ -164,6 +174,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @throws org.apache.commons.math3.linear.SingularMatrixException
      * if the covariance matrix cannot be computed.
      */
+    @Impure
     public double[] computeSigma(double[] params,
                                  double covarianceSingularityThreshold) {
         final int nC = params.length;
@@ -190,6 +201,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @throws DimensionMismatchException if the initial guess, target, and weight
      * arguments have inconsistent dimensions.
      */
+    @Impure
     @Override
     public PointVectorValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException {
@@ -212,6 +224,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @throws DimensionMismatchException if {@code params} has a wrong
      * length.
      */
+    @Impure
     protected double[] computeResiduals(double[] objectiveValue) {
         final double[] target = getTarget();
         if (objectiveValue.length != target.length) {
@@ -238,6 +251,7 @@ public abstract class AbstractLeastSquaresOptimizer
      *  <li>{@link Weight}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -261,6 +275,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @param m Symmetric, positive-definite (weight) matrix.
      * @return the square-root of the weight matrix.
      */
+    @Impure
     private RealMatrix squareRoot(RealMatrix m) {
         if (m instanceof DiagonalMatrix) {
             final int dim = m.getRowDimension();

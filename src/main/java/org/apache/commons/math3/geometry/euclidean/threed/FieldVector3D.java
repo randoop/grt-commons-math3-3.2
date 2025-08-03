@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.text.NumberFormat;
 
@@ -57,6 +60,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @see #getY()
      * @see #getZ()
      */
+    @SideEffectFree
     public FieldVector3D(final T x, final T y, final T z) {
         this.x = x;
         this.y = y;
@@ -69,6 +73,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @exception DimensionMismatchException if array does not have 3 elements
      * @see #toArray()
      */
+    @Impure
     public FieldVector3D(final T[] v) throws DimensionMismatchException {
         if (v.length != 3) {
             throw new DimensionMismatchException(v.length, 3);
@@ -86,6 +91,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @see #getAlpha()
      * @see #getDelta()
      */
+    @Impure
     public FieldVector3D(final T alpha, final T delta) {
         T cosDelta = delta.cos();
         this.x = alpha.cos().multiply(cosDelta);
@@ -99,6 +105,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a, final FieldVector3D<T>u) {
         this.x = a.multiply(u.x);
         this.y = a.multiply(u.y);
@@ -111,6 +118,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a, final Vector3D u) {
         this.x = a.multiply(u.getX());
         this.y = a.multiply(u.getY());
@@ -123,6 +131,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final double a, final FieldVector3D<T> u) {
         this.x = u.x.multiply(a);
         this.y = u.y.multiply(a);
@@ -137,6 +146,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final FieldVector3D<T> u1,
                          final T a2, final FieldVector3D<T> u2) {
         final T prototype = a1;
@@ -153,6 +163,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final Vector3D u1,
                          final T a2, final Vector3D u2) {
         final T prototype = a1;
@@ -169,6 +180,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final double a1, final FieldVector3D<T> u1,
                          final double a2, final FieldVector3D<T> u2) {
         final T prototype = u1.getX();
@@ -187,6 +199,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final FieldVector3D<T> u1,
                          final T a2, final FieldVector3D<T> u2,
                          final T a3, final FieldVector3D<T> u3) {
@@ -206,6 +219,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final Vector3D u1,
                          final T a2, final Vector3D u2,
                          final T a3, final Vector3D u3) {
@@ -225,6 +239,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final double a1, final FieldVector3D<T> u1,
                          final double a2, final FieldVector3D<T> u2,
                          final double a3, final FieldVector3D<T> u3) {
@@ -246,6 +261,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final FieldVector3D<T> u1,
                          final T a2, final FieldVector3D<T> u2,
                          final T a3, final FieldVector3D<T> u3,
@@ -268,6 +284,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final T a1, final Vector3D u1,
                          final T a2, final Vector3D u2,
                          final T a3, final Vector3D u3,
@@ -290,6 +307,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @Impure
     public FieldVector3D(final double a1, final FieldVector3D<T> u1,
                          final double a2, final FieldVector3D<T> u2,
                          final double a3, final FieldVector3D<T> u3,
@@ -304,6 +322,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return abscissa of the vector
      * @see #FieldVector3D(RealFieldElement, RealFieldElement, RealFieldElement)
      */
+    @Pure
     public T getX() {
         return x;
     }
@@ -312,6 +331,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return ordinate of the vector
      * @see #FieldVector3D(RealFieldElement, RealFieldElement, RealFieldElement)
      */
+    @Pure
     public T getY() {
         return y;
     }
@@ -320,6 +340,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return height of the vector
      * @see #FieldVector3D(RealFieldElement, RealFieldElement, RealFieldElement)
      */
+    @Pure
     public T getZ() {
         return z;
     }
@@ -328,6 +349,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return vector coordinates
      * @see #FieldVector3D(RealFieldElement[])
      */
+    @Impure
     public T[] toArray() {
         final T[] array = MathArrays.buildArray(x.getField(), 3);
         array[0] = x;
@@ -339,6 +361,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Convert to a constant vector without derivatives.
      * @return a constant vector
      */
+    @Impure
     public Vector3D toVector3D() {
         return new Vector3D(x.getReal(), y.getReal(), z.getReal());
     }
@@ -346,6 +369,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get the L<sub>1</sub> norm for the vector.
      * @return L<sub>1</sub> norm for the vector
      */
+    @Impure
     public T getNorm1() {
         return x.abs().add(y.abs()).add(z.abs());
     }
@@ -353,6 +377,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get the L<sub>2</sub> norm for the vector.
      * @return Euclidean norm for the vector
      */
+    @Impure
     public T getNorm() {
         // there are no cancellation problems here, so we use the straightforward formula
         return x.multiply(x).add(y.multiply(y)).add(z.multiply(z)).sqrt();
@@ -361,6 +386,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get the square of the norm for the vector.
      * @return square of the Euclidean norm for the vector
      */
+    @Impure
     public T getNormSq() {
         // there are no cancellation problems here, so we use the straightforward formula
         return x.multiply(x).add(y.multiply(y)).add(z.multiply(z));
@@ -369,6 +395,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get the L<sub>&infin;</sub> norm for the vector.
      * @return L<sub>&infin;</sub> norm for the vector
      */
+    @Impure
     public T getNormInf() {
         final T xAbs = x.abs();
         final T yAbs = y.abs();
@@ -392,6 +419,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return azimuth (&alpha;) of the vector, between -&pi; and +&pi;
      * @see #FieldVector3D(RealFieldElement, RealFieldElement)
      */
+    @Impure
     public T getAlpha() {
         return y.atan2(x);
     }
@@ -400,6 +428,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return elevation (&delta;) of the vector, between -&pi;/2 and +&pi;/2
      * @see #FieldVector3D(RealFieldElement, RealFieldElement)
      */
+    @Impure
     public T getDelta() {
         return z.divide(getNorm()).asin();
     }
@@ -408,6 +437,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final FieldVector3D<T> v) {
         return new FieldVector3D<T>(x.add(v.x), y.add(v.y), z.add(v.z));
     }
@@ -416,6 +446,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final Vector3D v) {
         return new FieldVector3D<T>(x.add(v.getX()), y.add(v.getY()), z.add(v.getZ()));
     }
@@ -425,6 +456,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final T factor, final FieldVector3D<T> v) {
         return new FieldVector3D<T>(x.getField().getOne(), this, factor, v);
     }
@@ -434,6 +466,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final T factor, final Vector3D v) {
         return new FieldVector3D<T>(x.add(factor.multiply(v.getX())),
                                     y.add(factor.multiply(v.getY())),
@@ -445,6 +478,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final double factor, final FieldVector3D<T> v) {
         return new FieldVector3D<T>(1.0, this, factor, v);
     }
@@ -454,6 +488,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> add(final double factor, final Vector3D v) {
         return new FieldVector3D<T>(x.add(factor * v.getX()),
                                     y.add(factor * v.getY()),
@@ -464,6 +499,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final FieldVector3D<T> v) {
         return new FieldVector3D<T>(x.subtract(v.x), y.subtract(v.y), z.subtract(v.z));
     }
@@ -472,6 +508,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final Vector3D v) {
         return new FieldVector3D<T>(x.subtract(v.getX()), y.subtract(v.getY()), z.subtract(v.getZ()));
     }
@@ -481,6 +518,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final T factor, final FieldVector3D<T> v) {
         return new FieldVector3D<T>(x.getField().getOne(), this, factor.negate(), v);
     }
@@ -490,6 +528,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final T factor, final Vector3D v) {
         return new FieldVector3D<T>(x.subtract(factor.multiply(v.getX())),
                                     y.subtract(factor.multiply(v.getY())),
@@ -501,6 +540,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final double factor, final FieldVector3D<T> v) {
         return new FieldVector3D<T>(1.0, this, -factor, v);
     }
@@ -510,6 +550,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> subtract(final double factor, final Vector3D v) {
         return new FieldVector3D<T>(x.subtract(factor * v.getX()),
                                     y.subtract(factor * v.getY()),
@@ -520,6 +561,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return a new normalized vector
      * @exception MathArithmeticException if the norm is zero
      */
+    @Impure
     public FieldVector3D<T> normalize() throws MathArithmeticException {
         final T s = getNorm();
         if (s.getReal() == 0) {
@@ -543,6 +585,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return a new normalized vector orthogonal to the instance
      * @exception MathArithmeticException if the norm of the instance is null
      */
+    @Impure
     public FieldVector3D<T> orthogonal() throws MathArithmeticException {
 
         final double threshold = 0.6 * getNorm().getReal();
@@ -575,6 +618,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return angular separation between v1 and v2
      * @exception MathArithmeticException if either vector has a null norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T angle(final FieldVector3D<T> v1, final FieldVector3D<T> v2)
         throws MathArithmeticException {
 
@@ -611,6 +655,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return angular separation between v1 and v2
      * @exception MathArithmeticException if either vector has a null norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T angle(final FieldVector3D<T> v1, final Vector3D v2)
         throws MathArithmeticException {
 
@@ -647,6 +692,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return angular separation between v1 and v2
      * @exception MathArithmeticException if either vector has a null norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T angle(final Vector3D v1, final FieldVector3D<T> v2)
         throws MathArithmeticException {
         return angle(v2, v1);
@@ -655,6 +701,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get the opposite of the instance.
      * @return a new vector which is opposite to the instance
      */
+    @Impure
     public FieldVector3D<T> negate() {
         return new FieldVector3D<T>(x.negate(), y.negate(), z.negate());
     }
@@ -663,6 +710,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a scalar
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> scalarMultiply(final T a) {
         return new FieldVector3D<T>(x.multiply(a), y.multiply(a), z.multiply(a));
     }
@@ -671,6 +719,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param a scalar
      * @return a new vector
      */
+    @Impure
     public FieldVector3D<T> scalarMultiply(final double a) {
         return new FieldVector3D<T>(x.multiply(a), y.multiply(a), z.multiply(a));
     }
@@ -679,6 +728,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * Returns true if any coordinate of this vector is NaN; false otherwise
      * @return  true if any coordinate of this vector is NaN; false otherwise
      */
+    @Impure
     public boolean isNaN() {
         return Double.isNaN(x.getReal()) || Double.isNaN(y.getReal()) || Double.isNaN(z.getReal());
     }
@@ -689,6 +739,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @return  true if any coordinate of this vector is infinite and none are NaN;
      * false otherwise
      */
+    @Impure
     public boolean isInfinite() {
         return !isNaN() && (Double.isInfinite(x.getReal()) || Double.isInfinite(y.getReal()) || Double.isInfinite(z.getReal()));
     }
@@ -712,6 +763,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      *         not equal to this Vector3D instance
      *
      */
+    @Impure
     @Override
     public boolean equals(Object other) {
 
@@ -739,6 +791,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN()) {
@@ -757,6 +810,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the dot product this.v
      */
+    @Impure
     public T dotProduct(final FieldVector3D<T> v) {
         return x.linearCombination(x, v.x, y, v.y, z, v.z);
     }
@@ -771,6 +825,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the dot product this.v
      */
+    @Impure
     public T dotProduct(final Vector3D v) {
         return x.linearCombination(v.getX(), x, v.getY(), y, v.getZ(), z);
     }
@@ -779,6 +834,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v other vector
      * @return the cross product this ^ v as a new Vector3D
      */
+    @Impure
     public FieldVector3D<T> crossProduct(final FieldVector3D<T> v) {
         return new FieldVector3D<T>(x.linearCombination(y, v.z, z.negate(), v.y),
                                     y.linearCombination(z, v.x, x.negate(), v.z),
@@ -789,6 +845,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v other vector
      * @return the cross product this ^ v as a new Vector3D
      */
+    @Impure
     public FieldVector3D<T> crossProduct(final Vector3D v) {
         return new FieldVector3D<T>(x.linearCombination(v.getZ(), y, -v.getY(), z),
                                     y.linearCombination(v.getX(), z, -v.getZ(), x),
@@ -802,6 +859,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>1</sub> norm
      */
+    @Impure
     public T distance1(final FieldVector3D<T> v) {
         final T dx = v.x.subtract(x).abs();
         final T dy = v.y.subtract(y).abs();
@@ -816,6 +874,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>1</sub> norm
      */
+    @Impure
     public T distance1(final Vector3D v) {
         final T dx = x.subtract(v.getX()).abs();
         final T dy = y.subtract(v.getY()).abs();
@@ -830,6 +889,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>2</sub> norm
      */
+    @Impure
     public T distance(final FieldVector3D<T> v) {
         final T dx = v.x.subtract(x);
         final T dy = v.y.subtract(y);
@@ -844,6 +904,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>2</sub> norm
      */
+    @Impure
     public T distance(final Vector3D v) {
         final T dx = x.subtract(v.getX());
         final T dy = y.subtract(v.getY());
@@ -858,6 +919,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public T distanceInf(final FieldVector3D<T> v) {
         final T dx = v.x.subtract(x).abs();
         final T dy = v.y.subtract(y).abs();
@@ -884,6 +946,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public T distanceInf(final Vector3D v) {
         final T dx = x.subtract(v.getX()).abs();
         final T dy = y.subtract(v.getY()).abs();
@@ -910,6 +973,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the square of the distance between the instance and p
      */
+    @Impure
     public T distanceSq(final FieldVector3D<T> v) {
         final T dx = v.x.subtract(x);
         final T dy = v.y.subtract(y);
@@ -924,6 +988,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param v second vector
      * @return the square of the distance between the instance and p
      */
+    @Impure
     public T distanceSq(final Vector3D v) {
         final T dx = x.subtract(v.getX());
         final T dy = y.subtract(v.getY());
@@ -937,6 +1002,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the dot product v1.v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T dotProduct(final FieldVector3D<T> v1,
                                                                    final FieldVector3D<T> v2) {
         return v1.dotProduct(v2);
@@ -948,6 +1014,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the dot product v1.v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T dotProduct(final FieldVector3D<T> v1,
                                                                    final Vector3D v2) {
         return v1.dotProduct(v2);
@@ -959,6 +1026,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the dot product v1.v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T dotProduct(final Vector3D v1,
                                                                    final FieldVector3D<T> v2) {
         return v2.dotProduct(v1);
@@ -970,6 +1038,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the cross product v1 ^ v2 as a new Vector
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldVector3D<T> crossProduct(final FieldVector3D<T> v1,
                                                                                     final FieldVector3D<T> v2) {
         return v1.crossProduct(v2);
@@ -981,6 +1050,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the cross product v1 ^ v2 as a new Vector
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldVector3D<T> crossProduct(final FieldVector3D<T> v1,
                                                                                     final Vector3D v2) {
         return v1.crossProduct(v2);
@@ -992,6 +1062,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the cross product v1 ^ v2 as a new Vector
      */
+    @Impure
     public static <T extends RealFieldElement<T>> FieldVector3D<T> crossProduct(final Vector3D v1,
                                                                                     final FieldVector3D<T> v2) {
         return new FieldVector3D<T>(v2.x.linearCombination(v1.getY(), v2.z, -v1.getZ(), v2.y),
@@ -1008,6 +1079,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>1</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance1(final FieldVector3D<T> v1,
                                                                   final FieldVector3D<T> v2) {
         return v1.distance1(v2);
@@ -1022,6 +1094,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>1</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance1(final FieldVector3D<T> v1,
                                                                   final Vector3D v2) {
         return v1.distance1(v2);
@@ -1036,6 +1109,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>1</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance1(final Vector3D v1,
                                                                   final FieldVector3D<T> v2) {
         return v2.distance1(v1);
@@ -1050,6 +1124,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance(final FieldVector3D<T> v1,
                                                                  final FieldVector3D<T> v2) {
         return v1.distance(v2);
@@ -1064,6 +1139,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance(final FieldVector3D<T> v1,
                                                                  final Vector3D v2) {
         return v1.distance(v2);
@@ -1078,6 +1154,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distance(final Vector3D v1,
                                                                  final FieldVector3D<T> v2) {
         return v2.distance(v1);
@@ -1092,6 +1169,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceInf(final FieldVector3D<T> v1,
                                                                     final FieldVector3D<T> v2) {
         return v1.distanceInf(v2);
@@ -1106,6 +1184,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceInf(final FieldVector3D<T> v1,
                                                                     final Vector3D v2) {
         return v1.distanceInf(v2);
@@ -1120,6 +1199,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the distance between v1 and v2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceInf(final Vector3D v1,
                                                                     final FieldVector3D<T> v2) {
         return v2.distanceInf(v1);
@@ -1134,6 +1214,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the square of the distance between v1 and v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceSq(final FieldVector3D<T> v1,
                                                                    final FieldVector3D<T> v2) {
         return v1.distanceSq(v2);
@@ -1148,6 +1229,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the square of the distance between v1 and v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceSq(final FieldVector3D<T> v1,
                                                                    final Vector3D v2) {
         return v1.distanceSq(v2);
@@ -1162,6 +1244,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param <T> the type of the field elements
      * @return the square of the distance between v1 and v2
      */
+    @Impure
     public static <T extends RealFieldElement<T>> T distanceSq(final Vector3D v1,
                                                                    final FieldVector3D<T> v2) {
         return v2.distanceSq(v1);
@@ -1170,6 +1253,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
     /** Get a string representation of this vector.
      * @return a string representation of this vector
      */
+    @Impure
     @Override
     public String toString() {
         return Vector3DFormat.getInstance().format(toVector3D());
@@ -1179,6 +1263,7 @@ public class FieldVector3D<T extends RealFieldElement<T>> implements Serializabl
      * @param format the custom format for components
      * @return a string representation of this vector
      */
+    @Impure
     public String toString(final NumberFormat format) {
         return new Vector3DFormat(format).format(toVector3D());
     }

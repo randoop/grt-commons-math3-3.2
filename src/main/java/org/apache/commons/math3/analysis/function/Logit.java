@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.ParametricUnivariateFunction;
@@ -46,6 +48,8 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
      * Usual logit function, where the lower bound is 0 and the higher
      * bound is 1.
      */
+    @SideEffectFree
+    @Impure
     public Logit() {
         this(0, 1);
     }
@@ -56,6 +60,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
      * @param lo Lower bound of the function domain.
      * @param hi Higher bound of the function domain.
      */
+    @SideEffectFree
     public Logit(double lo,
                  double hi) {
         this.lo = lo;
@@ -63,6 +68,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x)
         throws OutOfRangeException {
         return value(x, lo, hi);
@@ -71,6 +77,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -95,6 +102,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         public double value(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -115,6 +123,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         public double[] gradient(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -136,6 +145,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 2.
          */
+        @Impure
         private void validateParameters(double[] param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -155,6 +165,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
      * @return the value of the logit function at {@code x}.
      * @throws OutOfRangeException if {@code x < lo} or {@code x > hi}.
      */
+    @Impure
     private static double value(double x,
                                 double lo,
                                 double hi)
@@ -169,6 +180,7 @@ public class Logit implements UnivariateDifferentiableFunction, DifferentiableUn
      * @since 3.1
      * @exception OutOfRangeException if parameter is outside of function domain
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws OutOfRangeException {
         final double x = t.getValue();

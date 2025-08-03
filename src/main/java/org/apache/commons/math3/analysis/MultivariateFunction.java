@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a multivariate real function.
@@ -39,5 +40,6 @@ public interface MultivariateFunction {
      * throws this exception, it is the result of argument checking of actual
      * parameters immediately passed to a method.
      */
+    @Impure
     double value(double[] point);
 }

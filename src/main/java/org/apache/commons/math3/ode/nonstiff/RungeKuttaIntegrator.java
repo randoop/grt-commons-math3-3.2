@@ -18,6 +18,7 @@
 package org.apache.commons.math3.ode.nonstiff;
 
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -78,6 +79,7 @@ public abstract class RungeKuttaIntegrator extends AbstractIntegrator {
    * @param prototype prototype of the step interpolator to use
    * @param step integration step
    */
+  @Impure
   protected RungeKuttaIntegrator(final String name,
                                  final double[] c, final double[][] a, final double[] b,
                                  final RungeKuttaStepInterpolator prototype,
@@ -91,6 +93,7 @@ public abstract class RungeKuttaIntegrator extends AbstractIntegrator {
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void integrate(final ExpandableStatefulODE equations, final double t)
       throws NumberIsTooSmallException, DimensionMismatchException,

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.DifferentiableMultivariateVectorFunction;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
@@ -124,12 +127,16 @@ public abstract class AbstractLeastSquaresOptimizer
      * org.apache.commons.math3.optimization.SimpleVectorValueChecker}.
      * @deprecated See {@link org.apache.commons.math3.optimization.SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     protected AbstractLeastSquaresOptimizer() {}
 
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractLeastSquaresOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
     }
@@ -137,6 +144,7 @@ public abstract class AbstractLeastSquaresOptimizer
     /**
      * @return the number of evaluations of the Jacobian function.
      */
+    @Pure
     public int getJacobianEvaluations() {
         return jacobianEvaluations;
     }
@@ -149,6 +157,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @deprecated As of 3.1. Please use {@link #computeWeightedJacobian(double[])}
      * instead.
      */
+    @Impure
     @Deprecated
     protected void updateJacobian() {
         final RealMatrix weightedJacobian = computeWeightedJacobian(point);
@@ -164,6 +173,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * match problem dimension.
      * @since 3.1
      */
+    @Impure
     protected RealMatrix computeWeightedJacobian(double[] params) {
         ++jacobianEvaluations;
 
@@ -200,6 +210,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * {@link #computeObjectiveValue(double[])}, {@link #computeCost(double[])}
      * and {@link #setCost(double)} instead.
      */
+    @Impure
     @Deprecated
     protected void updateResidualsAndCost() {
         objective = computeObjectiveValue(point);
@@ -221,6 +232,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @see #computeResiduals(double[])
      * @since 3.1
      */
+    @Impure
     protected double computeCost(double[] residuals) {
         final ArrayRealVector r = new ArrayRealVector(residuals);
         return FastMath.sqrt(r.dotProduct(getWeight().operate(r)));
@@ -236,6 +248,7 @@ public abstract class AbstractLeastSquaresOptimizer
      *
      * @return RMS value
      */
+    @Impure
     public double getRMS() {
         return FastMath.sqrt(getChiSquare() / rows);
     }
@@ -246,6 +259,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * the reciprocal of the weights.
      * @return chi-square value
      */
+    @Pure
     public double getChiSquare() {
         return cost * cost;
     }
@@ -256,6 +270,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @return the square-root of the weight matrix.
      * @since 3.1
      */
+    @Impure
     public RealMatrix getWeightSquareRoot() {
         return weightMatrixSqrt.copy();
     }
@@ -266,6 +281,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @param cost Cost value.
      * @since 3.1
      */
+    @Impure
     protected void setCost(double cost) {
         this.cost = cost;
     }
@@ -280,6 +296,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @deprecated As of 3.1. Please use {@link #computeCovariances(double[],double)}
      * instead.
      */
+    @Impure
     @Deprecated
     public double[][] getCovariances() {
         return getCovariances(DEFAULT_SINGULARITY_THRESHOLD);
@@ -302,6 +319,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @deprecated As of 3.1. Please use {@link #computeCovariances(double[],double)}
      * instead.
      */
+    @Impure
     @Deprecated
     public double[][] getCovariances(double threshold) {
         return computeCovariances(point, threshold);
@@ -324,6 +342,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * if the covariance matrix cannot be computed (singular problem).
      * @since 3.1
      */
+    @Impure
     public double[][] computeCovariances(double[] params,
                                          double threshold) {
         // Set up the Jacobian.
@@ -367,6 +386,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * instead. It should be emphasized that {@code guessParametersErrors} and
      * {@code computeSigma} are <em>not</em> strictly equivalent.
      */
+    @Impure
     @Deprecated
     public double[] guessParametersErrors() {
         if (rows <= cols) {
@@ -397,6 +417,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * if the covariance matrix cannot be computed.
      * @since 3.1
      */
+    @Impure
     public double[] computeSigma(double[] params,
                                  double covarianceSingularityThreshold) {
         final int nC = params.length;
@@ -414,6 +435,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * optimize(int,MultivariateDifferentiableVectorFunction,OptimizationData...)}
      * instead.
      */
+    @Impure
     @Override
     @Deprecated
     public PointVectorValuePair optimize(int maxEval,
@@ -451,6 +473,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * optimize(int,MultivariateDifferentiableVectorFunction,OptimizationData...)}
      * instead.
      */
+    @Impure
     @Deprecated
     public PointVectorValuePair optimize(final int maxEval,
                                          final MultivariateDifferentiableVectorFunction f,
@@ -487,6 +510,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @deprecated As of 3.1. Override is necessary only until this class's generic
      * argument is changed to {@code MultivariateDifferentiableVectorFunction}.
      */
+    @Impure
     @Deprecated
     protected PointVectorValuePair optimizeInternal(final int maxEval,
                                                     final MultivariateDifferentiableVectorFunction f,
@@ -497,6 +521,7 @@ public abstract class AbstractLeastSquaresOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected void setUp() {
         super.setUp();
@@ -537,6 +562,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * length.
      * @since 3.1
      */
+    @Impure
     protected double[] computeResiduals(double[] objectiveValue) {
         final double[] target = getTarget();
         if (objectiveValue.length != target.length) {
@@ -558,6 +584,7 @@ public abstract class AbstractLeastSquaresOptimizer
      * @param m Symmetric, positive-definite (weight) matrix.
      * @return the square-root of the weight matrix.
      */
+    @Impure
     private RealMatrix squareRoot(RealMatrix m) {
         if (m instanceof DiagonalMatrix) {
             final int dim = m.getRowDimension();

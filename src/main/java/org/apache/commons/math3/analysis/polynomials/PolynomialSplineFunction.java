@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.polynomials;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 
 import org.apache.commons.math3.util.MathArrays;
@@ -99,6 +102,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      * @throws NonMonotonicSequenceException if the {@code knots} array is not strictly increasing.
      *
      */
+    @Impure
     public PolynomialSplineFunction(double knots[], PolynomialFunction polynomials[])
         throws NullArgumentException, NumberIsTooSmallException,
                DimensionMismatchException, NonMonotonicSequenceException{
@@ -133,6 +137,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      * spline function (smaller than the smallest knot point or larger than the
      * largest knot point).
      */
+    @Impure
     public double value(double v) {
         if (v < knots[0] || v > knots[n]) {
             throw new OutOfRangeException(v, knots[0], knots[n]);
@@ -155,6 +160,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      *
      * @return the derivative function.
      */
+    @Impure
     public UnivariateFunction derivative() {
         return polynomialSplineDerivative();
     }
@@ -164,6 +170,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      *
      * @return the derivative function.
      */
+    @Impure
     public PolynomialSplineFunction polynomialSplineDerivative() {
         PolynomialFunction derivativePolynomials[] = new PolynomialFunction[n];
         for (int i = 0; i < n; i++) {
@@ -176,6 +183,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         final double t0 = t.getValue();
         if (t0 < knots[0] || t0 > knots[n]) {
@@ -200,6 +208,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      *
      * @return the number of spline segments.
      */
+    @Pure
     public int getN() {
         return n;
     }
@@ -211,6 +220,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      *
      * @return the interpolating polynomials.
      */
+    @SideEffectFree
     public PolynomialFunction[] getPolynomials() {
         PolynomialFunction p[] = new PolynomialFunction[n];
         System.arraycopy(polynomials, 0, p, 0, n);
@@ -224,6 +234,7 @@ public class PolynomialSplineFunction implements UnivariateDifferentiableFunctio
      *
      * @return the knot points.
      */
+    @SideEffectFree
     public double[] getKnots() {
         double out[] = new double[n + 1];
         System.arraycopy(knots, 0, out, 0, n + 1);

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.ExceptionContext;
@@ -41,6 +43,7 @@ public class NonPositiveDefiniteMatrixException extends NumberIsTooSmallExceptio
      * @param index Row (and column) index.
      * @param threshold Absolute positivity threshold.
      */
+    @Impure
     public NonPositiveDefiniteMatrixException(double wrong,
                                               int index,
                                               double threshold) {
@@ -56,18 +59,21 @@ public class NonPositiveDefiniteMatrixException extends NumberIsTooSmallExceptio
     /**
      * @return the row index.
      */
+    @Pure
     public int getRow() {
         return index;
     }
     /**
      * @return the column index.
      */
+    @Pure
     public int getColumn() {
         return index;
     }
     /**
      * @return the absolute positivity threshold.
      */
+    @Pure
     public double getThreshold() {
         return threshold;
     }

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathInternalError;
 import org.apache.commons.math3.geometry.Vector;
 import org.apache.commons.math3.geometry.Space;
@@ -79,6 +82,7 @@ public class BSPTree<S extends Space> {
 
     /** Build a tree having only one root cell representing the whole space.
      */
+    @SideEffectFree
     public BSPTree() {
         cut       = null;
         plus      = null;
@@ -90,6 +94,7 @@ public class BSPTree<S extends Space> {
     /** Build a tree having only one root cell representing the whole space.
      * @param attribute attribute of the tree (may be null)
      */
+    @SideEffectFree
     public BSPTree(final Object attribute) {
         cut    = null;
         plus   = null;
@@ -111,6 +116,7 @@ public class BSPTree<S extends Space> {
      * @param attribute attribute associated with the node (may be null)
      * @see #insertCut
      */
+    @SideEffectFree
     public BSPTree(final SubHyperplane<S> cut, final BSPTree<S> plus, final BSPTree<S> minus,
                    final Object attribute) {
         this.cut       = cut;
@@ -145,6 +151,7 @@ public class BSPTree<S extends Space> {
      * the cell now has two leaf child nodes)
      * @see #BSPTree(SubHyperplane, BSPTree, BSPTree, Object)
      */
+    @Impure
     public boolean insertCut(final Hyperplane<S> hyperplane) {
 
         if (cut != null) {
@@ -176,6 +183,7 @@ public class BSPTree<S extends Space> {
      * objects).</p>
      * @return a new tree, copy of the instance
      */
+    @Impure
     public BSPTree<S> copySelf() {
 
         if (cut == null) {
@@ -190,6 +198,7 @@ public class BSPTree<S extends Space> {
     /** Get the cut sub-hyperplane.
      * @return cut sub-hyperplane, null if this is a leaf tree
      */
+    @Pure
     public SubHyperplane<S> getCut() {
         return cut;
     }
@@ -198,6 +207,7 @@ public class BSPTree<S extends Space> {
      * @return tree on the plus side of the cut hyperplane, null if this
      * is a leaf tree
      */
+    @Pure
     public BSPTree<S> getPlus() {
         return plus;
     }
@@ -206,6 +216,7 @@ public class BSPTree<S extends Space> {
      * @return tree on the minus side of the cut hyperplane, null if this
      * is a leaf tree
      */
+    @Pure
     public BSPTree<S> getMinus() {
         return minus;
     }
@@ -213,6 +224,7 @@ public class BSPTree<S extends Space> {
     /** Get the parent node.
      * @return parent node, null if the node has no parents
      */
+    @Pure
     public BSPTree<S> getParent() {
         return parent;
     }
@@ -221,6 +233,7 @@ public class BSPTree<S extends Space> {
      * @param attribute attribute to associate with the node
      * @see #getAttribute
      */
+    @Impure
     public void setAttribute(final Object attribute) {
         this.attribute = attribute;
     }
@@ -231,6 +244,7 @@ public class BSPTree<S extends Space> {
      * setAttribute} method
      * @see #setAttribute
      */
+    @Pure
     public Object getAttribute() {
         return attribute;
     }
@@ -238,6 +252,7 @@ public class BSPTree<S extends Space> {
     /** Visit the BSP tree nodes.
      * @param visitor object visiting the tree nodes
      */
+    @Impure
     public void visit(final BSPTreeVisitor<S> visitor) {
         if (cut == null) {
             visitor.visitLeafNode(this);
@@ -288,6 +303,7 @@ public class BSPTree<S extends Space> {
      * @return a new sub-hyperplane, guaranteed to have no part outside
      * of the instance cell
      */
+    @Impure
     private SubHyperplane<S> fitToCell(final SubHyperplane<S> sub) {
         SubHyperplane<S> s = sub;
         for (BSPTree<S> tree = this; tree.parent != null; tree = tree.parent) {
@@ -307,6 +323,7 @@ public class BSPTree<S extends Space> {
      * @param point point to check
      * @return the tree cell to which the point belongs (can be
      */
+    @Impure
     public BSPTree<S> getCell(final Vector<S> point) {
 
         if (cut == null) {
@@ -332,6 +349,7 @@ public class BSPTree<S extends Space> {
      * <p>The condensation operation is not recursive, it must be called
      * explicitely from leaves to root.</p>
      */
+    @Impure
     private void condense() {
         if ((cut != null) && (plus.cut == null) && (minus.cut == null) &&
             (((plus.attribute == null) && (minus.attribute == null)) ||
@@ -361,6 +379,7 @@ public class BSPTree<S extends Space> {
      * tree</code>, this value can be ignored if parentTree is not null
      * since all connections have already been established
      */
+    @Impure
     public BSPTree<S> merge(final BSPTree<S> tree, final LeafMerger<S> leafMerger) {
         return merge(tree, leafMerger, null, false);
     }
@@ -380,6 +399,7 @@ public class BSPTree<S extends Space> {
      * tree</code>, this value can be ignored if parentTree is not null
      * since all connections have already been established
      */
+    @Impure
     private BSPTree<S> merge(final BSPTree<S> tree, final LeafMerger<S> leafMerger,
                              final BSPTree<S> parentTree, final boolean isPlusChild) {
         if (cut == null) {
@@ -461,6 +481,7 @@ public class BSPTree<S extends Space> {
          * @return the BSP tree resulting from the merging (may be one of
          * the arguments)
          */
+        @Impure
         BSPTree<S> merge(BSPTree<S> leaf, BSPTree<S> tree, BSPTree<S> parentTree,
                          boolean isPlusChild, boolean leafFromInstance);
 
@@ -484,6 +505,7 @@ public class BSPTree<S extends Space> {
      * sub-hyperplane, the two parts of the split instance as its two
      * sub-trees and a null parent
      */
+    @Impure
     public BSPTree<S> split(final SubHyperplane<S> sub) {
 
         if (cut == null) {
@@ -561,6 +583,7 @@ public class BSPTree<S extends Space> {
      * parentTree is null
      * @see LeafMerger
      */
+    @Impure
     public void insertInTree(final BSPTree<S> parentTree, final boolean isPlusChild) {
 
         // set up parent/child links
@@ -610,6 +633,7 @@ public class BSPTree<S extends Space> {
      * parts on the plus side remain.</p>
      * @param hyperplane chopping hyperplane
      */
+    @Impure
     private void chopOffMinus(final Hyperplane<S> hyperplane) {
         if (cut != null) {
             cut = cut.split(hyperplane).getPlus();
@@ -624,6 +648,7 @@ public class BSPTree<S extends Space> {
      * parts on the minus side remain.</p>
      * @param hyperplane chopping hyperplane
      */
+    @Impure
     private void chopOffPlus(final Hyperplane<S> hyperplane) {
         if (cut != null) {
             cut = cut.split(hyperplane).getMinus();

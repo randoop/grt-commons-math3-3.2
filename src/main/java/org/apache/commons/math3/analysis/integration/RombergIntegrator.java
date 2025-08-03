@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
@@ -55,6 +56,7 @@ public class RombergIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #ROMBERG_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public RombergIntegrator(final double relativeAccuracy,
                              final double absoluteAccuracy,
                              final int minimalIterationCount,
@@ -79,6 +81,7 @@ public class RombergIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #ROMBERG_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public RombergIntegrator(final int minimalIterationCount,
                              final int maximalIterationCount)
         throws NotStrictlyPositiveException, NumberIsTooSmallException, NumberIsTooLargeException {
@@ -93,11 +96,13 @@ public class RombergIntegrator extends BaseAbstractUnivariateIntegrator {
      * Construct a Romberg integrator with default settings
      * (max iteration count set to {@link #ROMBERG_MAX_ITERATIONS_COUNT})
      */
+    @Impure
     public RombergIntegrator() {
         super(DEFAULT_MIN_ITERATIONS_COUNT, ROMBERG_MAX_ITERATIONS_COUNT);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected double doIntegrate()
         throws TooManyEvaluationsException, MaxCountExceededException {

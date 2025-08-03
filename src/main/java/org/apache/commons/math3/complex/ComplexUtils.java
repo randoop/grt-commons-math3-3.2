@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.util.FastMath;
@@ -32,6 +34,7 @@ public class ComplexUtils {
     /**
      * Default constructor.
      */
+    @SideEffectFree
     private ComplexUtils() {}
 
     /**
@@ -59,6 +62,7 @@ public class ComplexUtils {
      * @throws MathIllegalArgumentException if {@code r} is negative.
      * @since 1.1
      */
+    @Impure
     public static Complex polar2Complex(double r, double theta) throws MathIllegalArgumentException {
         if (r < 0) {
             throw new MathIllegalArgumentException(
@@ -76,6 +80,7 @@ public class ComplexUtils {
      *
      * @since 3.1
      */
+    @Impure
     public static Complex[] convertToComplex(double[] real) {
         final Complex c[] = new Complex[real.length];
         for (int i = 0; i < real.length; i++) {

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -233,6 +236,8 @@ public class CMAESOptimizer
      * passed with the call to {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])
      * optimize} (whereas in the current code it is set to an undocumented value).
      */
+    @SideEffectFree
+    @Impure
     public CMAESOptimizer() {
         this(0);
     }
@@ -243,6 +248,8 @@ public class CMAESOptimizer
      * passed with the call to {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])
      * optimize} (whereas in the current code it is set to an undocumented value)..
      */
+    @SideEffectFree
+    @Impure
     public CMAESOptimizer(int lambda) {
         this(lambda, null, DEFAULT_MAXITERATIONS, DEFAULT_STOPFITNESS,
              DEFAULT_ISACTIVECMA, DEFAULT_DIAGONALONLY,
@@ -258,6 +265,8 @@ public class CMAESOptimizer
      * passed with the call to {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])
      * optimize}.
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public CMAESOptimizer(int lambda, double[] inputSigma) {
         this(lambda, inputSigma, DEFAULT_MAXITERATIONS, DEFAULT_STOPFITNESS,
@@ -281,6 +290,8 @@ public class CMAESOptimizer
      * @param generateStatistics Whether statistic data is collected.
      * @deprecated See {@link SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public CMAESOptimizer(int lambda, double[] inputSigma,
                           int maxIterations, double stopFitness,
@@ -310,6 +321,8 @@ public class CMAESOptimizer
      * passed with the call to {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])
      * optimize}.
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public CMAESOptimizer(int lambda, double[] inputSigma,
                           int maxIterations, double stopFitness,
@@ -343,6 +356,8 @@ public class CMAESOptimizer
      *
      * @since 3.1
      */
+    @SideEffectFree
+    @Impure
     public CMAESOptimizer(int maxIterations,
                           double stopFitness,
                           boolean isActiveCMA,
@@ -364,6 +379,7 @@ public class CMAESOptimizer
     /**
      * @return History of sigma values.
      */
+    @Pure
     public List<Double> getStatisticsSigmaHistory() {
         return statisticsSigmaHistory;
     }
@@ -371,6 +387,7 @@ public class CMAESOptimizer
     /**
      * @return History of mean matrix.
      */
+    @Pure
     public List<RealMatrix> getStatisticsMeanHistory() {
         return statisticsMeanHistory;
     }
@@ -378,6 +395,7 @@ public class CMAESOptimizer
     /**
      * @return History of fitness values.
      */
+    @Pure
     public List<Double> getStatisticsFitnessHistory() {
         return statisticsFitnessHistory;
     }
@@ -385,6 +403,7 @@ public class CMAESOptimizer
     /**
      * @return History of D matrix.
      */
+    @Pure
     public List<RealMatrix> getStatisticsDHistory() {
         return statisticsDHistory;
     }
@@ -410,6 +429,7 @@ public class CMAESOptimizer
          * @throws NotPositiveException if any of the array entries is smaller
          * than zero.
          */
+        @Impure
         public Sigma(double[] s)
             throws NotPositiveException {
             for (int i = 0; i < s.length; i++) {
@@ -424,6 +444,7 @@ public class CMAESOptimizer
         /**
          * @return the sigma values.
          */
+        @SideEffectFree
         public double[] getSigma() {
             return sigma.clone();
         }
@@ -448,6 +469,7 @@ public class CMAESOptimizer
          * @param size Population size.
          * @throws NotStrictlyPositiveException if {@code size <= 0}.
          */
+        @Impure
         public PopulationSize(int size)
             throws NotStrictlyPositiveException {
             if (size <= 0) {
@@ -459,6 +481,7 @@ public class CMAESOptimizer
         /**
          * @return the population size.
          */
+        @Pure
         public int getPopulationSize() {
             return lambda;
         }
@@ -479,6 +502,7 @@ public class CMAESOptimizer
      * @return the point/value pair giving the optimal value for objective
      * function.
      */
+    @Impure
     @Override
     protected PointValuePair optimizeInternal(int maxEval, MultivariateFunction f,
                                               GoalType goalType,
@@ -492,6 +516,7 @@ public class CMAESOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         checkParameters();
@@ -647,6 +672,7 @@ public class CMAESOptimizer
      *  <li>{@link PopulationSize}</li>
      * </ul>
      */
+    @Impure
     private void parseOptimizationData(OptimizationData... optData) {
         // The existing values (as set by the previous call) are reused if
         // not provided in the argument list.
@@ -665,6 +691,7 @@ public class CMAESOptimizer
     /**
      * Checks dimensions and values of boundaries and inputSigma if defined.
      */
+    @Impure
     private void checkParameters() {
         final double[] init = getStartPoint();
         final double[] lB = getLowerBound();
@@ -691,6 +718,7 @@ public class CMAESOptimizer
      *
      * @param guess Initial guess for the arguments of the fitness function.
      */
+    @Impure
     private void initializeCMA(double[] guess) {
         if (lambda <= 0) {
             // XXX Line below to replace the current one in 4.0 (MATH-879).
@@ -769,6 +797,7 @@ public class CMAESOptimizer
      * @param xold xmean matrix of the previous generation.
      * @return hsig flag indicating a small correction.
      */
+    @Impure
     private boolean updateEvolutionPaths(RealMatrix zmean, RealMatrix xold) {
         ps = ps.scalarMultiply(1 - cs).add(
                 B.multiply(zmean).scalarMultiply(
@@ -791,6 +820,7 @@ public class CMAESOptimizer
      * @param bestArz Fitness-sorted matrix of the gaussian random values of the
      * current offspring.
      */
+    @Impure
     private void updateCovarianceDiagonalOnly(boolean hsig,
                                               final RealMatrix bestArz) {
         // minor correction if hsig==false
@@ -822,6 +852,7 @@ public class CMAESOptimizer
      * @param arindex Indices indicating the fitness-order of the current offspring.
      * @param xold xmean matrix of the previous generation.
      */
+    @Impure
     private void updateCovariance(boolean hsig, final RealMatrix bestArx,
                                   final RealMatrix arz, final int[] arindex,
                                   final RealMatrix xold) {
@@ -888,6 +919,7 @@ public class CMAESOptimizer
      *
      * @param negccov Negative covariance factor.
      */
+    @Impure
     private void updateBD(double negccov) {
         if (ccov1 + ccovmu + negccov > 0 &&
             (iterations % 1. / (ccov1 + ccovmu + negccov) / dimension / 10.) < 1) {
@@ -925,6 +957,7 @@ public class CMAESOptimizer
      * @param vals History queue.
      * @param val Current best fitness value.
      */
+    @Impure
     private static void push(double[] vals, double val) {
         for (int i = vals.length-1; i > 0; i--) {
             vals[i] = vals[i-1];
@@ -938,6 +971,7 @@ public class CMAESOptimizer
      * @param doubles Array of values to be sorted.
      * @return a sorted array of indices pointing into doubles.
      */
+    @Impure
     private int[] sortedIndices(final double[] doubles) {
         final DoubleIndex[] dis = new DoubleIndex[doubles.length];
         for (int i = 0; i < doubles.length; i++) {
@@ -965,17 +999,20 @@ public class CMAESOptimizer
          * @param value Value to compare.
          * @param index Index into sorted array.
          */
+        @SideEffectFree
         DoubleIndex(double value, int index) {
             this.value = value;
             this.index = index;
         }
 
         /** {@inheritDoc} */
+        @Pure
         public int compareTo(DoubleIndex o) {
             return Double.compare(value, o.value);
         }
 
         /** {@inheritDoc} */
+        @Pure
         @Override
         public boolean equals(Object other) {
 
@@ -991,6 +1028,7 @@ public class CMAESOptimizer
         }
 
         /** {@inheritDoc} */
+        @Pure
         @Override
         public int hashCode() {
             long bits = Double.doubleToLongBits(value);
@@ -1014,6 +1052,7 @@ public class CMAESOptimizer
 
         /** Simple constructor.
          */
+        @SideEffectFree
         public FitnessFunction() {
             valueRange = 1;
             isRepairMode = true;
@@ -1023,6 +1062,7 @@ public class CMAESOptimizer
          * @param point Normalized objective variables.
          * @return the objective value + penalty for violated bounds.
          */
+        @Impure
         public double value(final double[] point) {
             double value;
             if (isRepairMode) {
@@ -1039,6 +1079,8 @@ public class CMAESOptimizer
          * @param x Normalized objective variables.
          * @return {@code true} if in bounds.
          */
+        @SideEffectFree
+        @Impure
         public boolean isFeasible(final double[] x) {
             final double[] lB = CMAESOptimizer.this.getLowerBound();
             final double[] uB = CMAESOptimizer.this.getUpperBound();
@@ -1057,6 +1099,7 @@ public class CMAESOptimizer
         /**
          * @param valueRange Adjusts the penalty computation.
          */
+        @Impure
         public void setValueRange(double valueRange) {
             this.valueRange = valueRange;
         }
@@ -1065,6 +1108,7 @@ public class CMAESOptimizer
          * @param x Normalized objective variables.
          * @return the repaired (i.e. all in bounds) objective variables.
          */
+        @Impure
         private double[] repair(final double[] x) {
             final double[] lB = CMAESOptimizer.this.getLowerBound();
             final double[] uB = CMAESOptimizer.this.getUpperBound();
@@ -1087,6 +1131,7 @@ public class CMAESOptimizer
          * @param repaired Repaired objective variables.
          * @return Penalty value according to the violation of the bounds.
          */
+        @Pure
         private double penalty(final double[] x, final double[] repaired) {
             double penalty = 0;
             for (int i = 0; i < x.length; i++) {
@@ -1103,6 +1148,7 @@ public class CMAESOptimizer
      * @param m Input matrix
      * @return Matrix representing the element-wise logarithm of m.
      */
+    @Impure
     private static RealMatrix log(final RealMatrix m) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1117,6 +1163,7 @@ public class CMAESOptimizer
      * @param m Input matrix.
      * @return Matrix representing the element-wise square root of m.
      */
+    @Impure
     private static RealMatrix sqrt(final RealMatrix m) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1131,6 +1178,7 @@ public class CMAESOptimizer
      * @param m Input matrix.
      * @return Matrix representing the element-wise square of m.
      */
+    @Impure
     private static RealMatrix square(final RealMatrix m) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1147,6 +1195,7 @@ public class CMAESOptimizer
      * @param n Input matrix 2.
      * @return the matrix where the elements of m and n are element-wise multiplied.
      */
+    @Impure
     private static RealMatrix times(final RealMatrix m, final RealMatrix n) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1162,6 +1211,7 @@ public class CMAESOptimizer
      * @param n Input matrix 2.
      * @return Matrix where the elements of m and n are element-wise divided.
      */
+    @Impure
     private static RealMatrix divide(final RealMatrix m, final RealMatrix n) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1177,6 +1227,7 @@ public class CMAESOptimizer
      * @param cols Columns to select.
      * @return Matrix representing the selected columns.
      */
+    @Impure
     private static RealMatrix selectColumns(final RealMatrix m, final int[] cols) {
         final double[][] d = new double[m.getRowDimension()][cols.length];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1192,6 +1243,7 @@ public class CMAESOptimizer
      * @param k Diagonal position.
      * @return Upper triangular part of matrix.
      */
+    @Impure
     private static RealMatrix triu(final RealMatrix m, int k) {
         final double[][] d = new double[m.getRowDimension()][m.getColumnDimension()];
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1206,6 +1258,7 @@ public class CMAESOptimizer
      * @param m Input matrix.
      * @return Row matrix representing the sums of the rows.
      */
+    @Impure
     private static RealMatrix sumRows(final RealMatrix m) {
         final double[][] d = new double[1][m.getColumnDimension()];
         for (int c = 0; c < m.getColumnDimension(); c++) {
@@ -1223,6 +1276,7 @@ public class CMAESOptimizer
      * @return the diagonal n-by-n matrix if m is a column matrix or the column
      * matrix representing the diagonal if m is a n-by-n matrix.
      */
+    @Impure
     private static RealMatrix diag(final RealMatrix m) {
         if (m.getColumnDimension() == 1) {
             final double[][] d = new double[m.getRowDimension()][m.getRowDimension()];
@@ -1247,6 +1301,7 @@ public class CMAESOptimizer
      * @param m2 Target matrix.
      * @param col2 Target column.
      */
+    @Impure
     private static void copyColumn(final RealMatrix m1, int col1,
                                    RealMatrix m2, int col2) {
         for (int i = 0; i < m1.getRowDimension(); i++) {
@@ -1259,6 +1314,7 @@ public class CMAESOptimizer
      * @param m Number of columns.
      * @return n-by-m matrix filled with 1.
      */
+    @Impure
     private static RealMatrix ones(int n, int m) {
         final double[][] d = new double[n][m];
         for (int r = 0; r < n; r++) {
@@ -1273,6 +1329,7 @@ public class CMAESOptimizer
      * @return n-by-m matrix of 0 values out of diagonal, and 1 values on
      * the diagonal.
      */
+    @Impure
     private static RealMatrix eye(int n, int m) {
         final double[][] d = new double[n][m];
         for (int r = 0; r < n; r++) {
@@ -1288,6 +1345,7 @@ public class CMAESOptimizer
      * @param m Number of columns.
      * @return n-by-m matrix of zero values.
      */
+    @Impure
     private static RealMatrix zeros(int n, int m) {
         return new Array2DRowRealMatrix(n, m);
     }
@@ -1298,6 +1356,7 @@ public class CMAESOptimizer
      * @param m Number of column replicates.
      * @return a matrix which replicates the input matrix in both directions.
      */
+    @Impure
     private static RealMatrix repmat(final RealMatrix mat, int n, int m) {
         final int rd = mat.getRowDimension();
         final int cd = mat.getColumnDimension();
@@ -1316,6 +1375,7 @@ public class CMAESOptimizer
      * @param step Step size.
      * @return a sequence as column matrix.
      */
+    @Impure
     private static RealMatrix sequence(double start, double end, double step) {
         final int size = (int) ((end - start) / step + 1);
         final double[][] d = new double[size][1];
@@ -1331,6 +1391,7 @@ public class CMAESOptimizer
      * @param m Input matrix.
      * @return the maximum of the matrix element values.
      */
+    @Impure
     private static double max(final RealMatrix m) {
         double max = -Double.MAX_VALUE;
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1348,6 +1409,7 @@ public class CMAESOptimizer
      * @param m Input matrix.
      * @return the minimum of the matrix element values.
      */
+    @Impure
     private static double min(final RealMatrix m) {
         double min = Double.MAX_VALUE;
         for (int r = 0; r < m.getRowDimension(); r++) {
@@ -1365,6 +1427,7 @@ public class CMAESOptimizer
      * @param m Input array.
      * @return the maximum of the array values.
      */
+    @Pure
     private static double max(final double[] m) {
         double max = -Double.MAX_VALUE;
         for (int r = 0; r < m.length; r++) {
@@ -1379,6 +1442,7 @@ public class CMAESOptimizer
      * @param m Input array.
      * @return the minimum of the array values.
      */
+    @Pure
     private static double min(final double[] m) {
         double min = Double.MAX_VALUE;
         for (int r = 0; r < m.length; r++) {
@@ -1393,6 +1457,7 @@ public class CMAESOptimizer
      * @param indices Input index array.
      * @return the inverse of the mapping defined by indices.
      */
+    @Impure
     private static int[] inverse(final int[] indices) {
         final int[] inverse = new int[indices.length];
         for (int i = 0; i < indices.length; i++) {
@@ -1405,6 +1470,7 @@ public class CMAESOptimizer
      * @param indices Input index array.
      * @return the indices in inverse order (last is first).
      */
+    @Impure
     private static int[] reverse(final int[] indices) {
         final int[] reverse = new int[indices.length];
         for (int i = 0; i < indices.length; i++) {
@@ -1417,6 +1483,7 @@ public class CMAESOptimizer
      * @param size Length of random array.
      * @return an array of Gaussian random numbers.
      */
+    @Impure
     private double[] randn(int size) {
         final double[] randn = new double[size];
         for (int i = 0; i < size; i++) {
@@ -1430,6 +1497,7 @@ public class CMAESOptimizer
      * @param popSize Population size.
      * @return a 2-dimensional matrix of Gaussian random numbers.
      */
+    @Impure
     private RealMatrix randn1(int size, int popSize) {
         final double[][] d = new double[size][popSize];
         for (int r = 0; r < size; r++) {

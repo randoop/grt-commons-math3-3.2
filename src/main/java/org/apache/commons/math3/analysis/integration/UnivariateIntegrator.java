@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -34,6 +36,7 @@ public interface UnivariateIntegrator {
      * Get the actual relative accuracy.
      * @return the accuracy
      */
+    @Pure
     double getRelativeAccuracy();
 
     /**
@@ -41,6 +44,7 @@ public interface UnivariateIntegrator {
      *
      * @return the accuracy
      */
+    @Pure
     double getAbsoluteAccuracy();
 
     /**
@@ -48,6 +52,7 @@ public interface UnivariateIntegrator {
      *
      * @return the actual min limit
      */
+    @Pure
     int getMinimalIterationCount();
 
     /**
@@ -55,6 +60,7 @@ public interface UnivariateIntegrator {
      *
      * @return the actual upper limit
      */
+    @Impure
     int getMaximalIterationCount();
 
     /**
@@ -73,6 +79,7 @@ public interface UnivariateIntegrator {
      * satisfy the requirements specified by the integrator
      * @throws NullArgumentException if {@code f} is {@code null}.
      */
+    @Impure
     double integrate(int maxEval, UnivariateFunction f, double min,
                      double max)
         throws TooManyEvaluationsException, MaxCountExceededException,
@@ -82,12 +89,14 @@ public interface UnivariateIntegrator {
      * Get the number of function evaluations of the last run of the integrator.
      * @return number of function evaluations
      */
+    @Impure
     int getEvaluations();
 
     /**
      * Get the number of iterations of the last run of the integrator.
      * @return number of iterations
      */
+    @Impure
     int getIterations();
 
 }

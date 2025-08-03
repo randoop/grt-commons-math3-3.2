@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.Incrementor;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -67,6 +70,8 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * The convergence check is set to a {@link SimpleValueChecker}.
      * @deprecated See {@link SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     protected BaseAbstractMultivariateOptimizer() {
         this(new SimpleValueChecker());
@@ -74,21 +79,25 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
     protected BaseAbstractMultivariateOptimizer(ConvergenceChecker<PointValuePair> checker) {
         this.checker = checker;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ConvergenceChecker<PointValuePair> getConvergenceChecker() {
         return checker;
     }
@@ -101,6 +110,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(double[] point) {
         try {
             evaluations.incrementCount();
@@ -117,6 +127,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])}
      * instead.
      */
+    @Impure
     @Deprecated
     public PointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                    double[] startPoint) {
@@ -138,6 +149,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * function.
      * @since 3.1
      */
+    @Impure
     public PointValuePair optimize(int maxEval,
                                    FUNC f,
                                    GoalType goalType,
@@ -165,6 +177,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])}
      * instead.
      */
+    @Impure
     @Deprecated
     protected PointValuePair optimizeInternal(int maxEval, FUNC f, GoalType goalType,
                                               double[] startPoint) {
@@ -188,6 +201,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * evaluations is exceeded.
      * @since 3.1
      */
+    @Impure
     protected PointValuePair optimizeInternal(int maxEval,
                                               FUNC f,
                                               GoalType goalType,
@@ -216,6 +230,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      *  <li>{@link SimpleBounds}</li>
      * </ul>
      */
+    @Impure
     private void parseOptimizationData(OptimizationData... optData) {
         // The existing values (as set by the previous call) are reused if
         // not provided in the argument list.
@@ -236,6 +251,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
     /**
      * @return the optimization type.
      */
+    @Pure
     public GoalType getGoalType() {
         return goal;
     }
@@ -243,6 +259,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
     /**
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getStartPoint() {
         return start == null ? null : start.clone();
     }
@@ -250,6 +267,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * @return the lower bounds.
      * @since 3.1
      */
+    @SideEffectFree
     public double[] getLowerBound() {
         return lowerBound == null ? null : lowerBound.clone();
     }
@@ -257,6 +275,7 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * @return the upper bounds.
      * @since 3.1
      */
+    @SideEffectFree
     public double[] getUpperBound() {
         return upperBound == null ? null : upperBound.clone();
     }
@@ -267,11 +286,13 @@ public abstract class BaseAbstractMultivariateOptimizer<FUNC extends Multivariat
      * @return the point/value pair giving the optimal value of the
      * objective function.
      */
+    @Impure
     protected abstract PointValuePair doOptimize();
 
     /**
      * Check parameters consistency.
      */
+    @Impure
     private void checkParameters() {
         if (start != null) {
             final int dim = start.length;

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.text.NumberFormat;
 
@@ -33,37 +36,46 @@ public interface Vector<S extends Space> extends Serializable {
     /** Get the space to which the vector belongs.
      * @return containing space
      */
+    @Pure
+    @Impure
     Space getSpace();
 
     /** Get the null vector of the vectorial space or origin point of the affine space.
      * @return null vector of the vectorial space or origin point of the affine space
      */
+    @Pure
     Vector<S> getZero();
 
     /** Get the L<sub>1</sub> norm for the vector.
      * @return L<sub>1</sub> norm for the vector
      */
+    @Impure
     double getNorm1();
 
     /** Get the L<sub>2</sub> norm for the vector.
      * @return Euclidean norm for the vector
      */
+    @Impure
     double getNorm();
 
     /** Get the square of the norm for the vector.
      * @return square of the Euclidean norm for the vector
      */
+    @Pure
     double getNormSq();
 
     /** Get the L<sub>&infin;</sub> norm for the vector.
      * @return L<sub>&infin;</sub> norm for the vector
      */
+    @Impure
     double getNormInf();
 
     /** Add a vector to the instance.
      * @param v vector to add
      * @return a new vector
      */
+    @SideEffectFree
+    @Impure
     Vector<S> add(Vector<S> v);
 
     /** Add a scaled vector to the instance.
@@ -71,12 +83,15 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v vector to add
      * @return a new vector
      */
+    @Impure
     Vector<S> add(double factor, Vector<S> v);
 
     /** Subtract a vector from the instance.
      * @param v vector to subtract
      * @return a new vector
      */
+    @SideEffectFree
+    @Impure
     Vector<S> subtract(Vector<S> v);
 
     /** Subtract a scaled vector from the instance.
@@ -84,29 +99,36 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v vector to subtract
      * @return a new vector
      */
+    @Impure
     Vector<S> subtract(double factor, Vector<S> v);
 
     /** Get the opposite of the instance.
      * @return a new vector which is opposite to the instance
      */
+    @SideEffectFree
+    @Impure
     Vector<S> negate();
 
     /** Get a normalized vector aligned with the instance.
      * @return a new normalized vector
      * @exception MathArithmeticException if the norm is zero
      */
+    @Impure
     Vector<S> normalize() throws MathArithmeticException;
 
     /** Multiply the instance by a scalar.
      * @param a scalar
      * @return a new vector
      */
+    @SideEffectFree
+    @Impure
     Vector<S> scalarMultiply(double a);
 
     /**
      * Returns true if any coordinate of this vector is NaN; false otherwise
      * @return  true if any coordinate of this vector is NaN; false otherwise
      */
+    @Pure
     boolean isNaN();
 
     /**
@@ -115,6 +137,8 @@ public interface Vector<S extends Space> extends Serializable {
      * @return  true if any coordinate of this vector is infinite and none are NaN;
      * false otherwise
      */
+    @Pure
+    @Impure
     boolean isInfinite();
 
     /** Compute the distance between the instance and another vector according to the L<sub>1</sub> norm.
@@ -124,6 +148,7 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>1</sub> norm
      */
+    @Impure
     double distance1(Vector<S> v);
 
     /** Compute the distance between the instance and another vector according to the L<sub>2</sub> norm.
@@ -133,6 +158,7 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>2</sub> norm
      */
+    @Impure
     double distance(Vector<S> v);
 
     /** Compute the distance between the instance and another vector according to the L<sub>&infin;</sub> norm.
@@ -142,6 +168,7 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v second vector
      * @return the distance between the instance and p according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     double distanceInf(Vector<S> v);
 
     /** Compute the square of the distance between the instance and another vector.
@@ -151,18 +178,21 @@ public interface Vector<S extends Space> extends Serializable {
      * @param v second vector
      * @return the square of the distance between the instance and p
      */
+    @Pure
     double distanceSq(Vector<S> v);
 
     /** Compute the dot-product of the instance and another vector.
      * @param v second vector
      * @return the dot product this.v
      */
+    @Impure
     double dotProduct(Vector<S> v);
 
     /** Get a string representation of this vector.
      * @param format the custom format for components
      * @return a string representation of this vector
      */
+    @Impure
     String toString(final NumberFormat format);
 
 }

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.ode.sampling.StepInterpolator;
 
 /**
@@ -62,6 +63,7 @@ class MidpointStepInterpolator
    * to create the step interpolators by cloning an uninitialized model
    * and later initializing the copy.
    */
+  @Impure
   public MidpointStepInterpolator() {
   }
 
@@ -70,11 +72,13 @@ class MidpointStepInterpolator
    * copy: its arrays are separated from the original arrays of the
    * instance
    */
+  @Impure
   public MidpointStepInterpolator(final MidpointStepInterpolator interpolator) {
     super(interpolator);
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected StepInterpolator doCopy() {
     return new MidpointStepInterpolator(this);
@@ -82,6 +86,7 @@ class MidpointStepInterpolator
 
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void computeInterpolatedStateAndDerivatives(final double theta,
                                           final double oneMinusThetaH) {

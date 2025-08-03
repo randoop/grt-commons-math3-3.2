@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.DifferentiableMultivariateFunction;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -52,12 +54,16 @@ public abstract class AbstractScalarDifferentiableOptimizer
      * SimpleValueChecker}.
      * @deprecated See {@link org.apache.commons.math3.optimization.SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     protected AbstractScalarDifferentiableOptimizer() {}
 
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractScalarDifferentiableOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -70,11 +76,13 @@ public abstract class AbstractScalarDifferentiableOptimizer
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException
      * if the allowed number of evaluations is exceeded.
      */
+    @Impure
     protected double[] computeObjectiveGradient(final double[] evaluationPoint) {
         return gradient.value(evaluationPoint);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair optimizeInternal(int maxEval,
                                               final DifferentiableMultivariateFunction f,
@@ -103,6 +111,7 @@ public abstract class AbstractScalarDifferentiableOptimizer
      * @throws org.apache.commons.math3.exception.NullArgumentException if
      * any argument is {@code null}.
      */
+    @Impure
     public PointValuePair optimize(final int maxEval,
                                    final MultivariateDifferentiableFunction f,
                                    final GoalType goalType,

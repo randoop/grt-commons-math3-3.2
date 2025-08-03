@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.MathUtils;
@@ -66,6 +69,7 @@ public final class Quaternion implements Serializable {
      * @param c Second vector component.
      * @param d Third vector component.
      */
+    @SideEffectFree
     public Quaternion(final double a,
                       final double b,
                       final double c,
@@ -84,6 +88,7 @@ public final class Quaternion implements Serializable {
      *
      * @throws DimensionMismatchException if the array length is not 3.
      */
+    @Impure
     public Quaternion(final double scalar,
                       final double[] v)
         throws DimensionMismatchException {
@@ -102,6 +107,7 @@ public final class Quaternion implements Serializable {
      *
      * @param v Components of the vector part of the pure quaternion.
      */
+    @Impure
     public Quaternion(final double[] v) {
         this(0, v);
     }
@@ -111,6 +117,8 @@ public final class Quaternion implements Serializable {
      *
      * @return the conjugate quaternion
      */
+    @SideEffectFree
+    @Impure
     public Quaternion getConjugate() {
         return new Quaternion(q0, -q1, -q2, -q3);
     }
@@ -122,6 +130,8 @@ public final class Quaternion implements Serializable {
      * @param q2 Second quaternion.
      * @return the product {@code q1} and {@code q2}, in that order.
      */
+    @SideEffectFree
+    @Impure
     public static Quaternion multiply(final Quaternion q1, final Quaternion q2) {
         // Components of the first quaternion.
         final double q1a = q1.getQ0();
@@ -150,6 +160,8 @@ public final class Quaternion implements Serializable {
      * @param q Quaternion.
      * @return the product of this instance with {@code q}, in that order.
      */
+    @SideEffectFree
+    @Impure
     public Quaternion multiply(final Quaternion q) {
         return multiply(this, q);
     }
@@ -161,6 +173,8 @@ public final class Quaternion implements Serializable {
      * @param q2 Quaternion.
      * @return the sum of {@code q1} and {@code q2}.
      */
+    @SideEffectFree
+    @Impure
     public static Quaternion add(final Quaternion q1,
                                  final Quaternion q2) {
         return new Quaternion(q1.getQ0() + q2.getQ0(),
@@ -175,6 +189,8 @@ public final class Quaternion implements Serializable {
      * @param q Quaternion.
      * @return the sum of this instance and {@code q}
      */
+    @SideEffectFree
+    @Impure
     public Quaternion add(final Quaternion q) {
         return add(this, q);
     }
@@ -186,6 +202,8 @@ public final class Quaternion implements Serializable {
      * @param q2 Second quaternion.
      * @return the difference between {@code q1} and {@code q2}.
      */
+    @SideEffectFree
+    @Impure
     public static Quaternion subtract(final Quaternion q1,
                                       final Quaternion q2) {
         return new Quaternion(q1.getQ0() - q2.getQ0(),
@@ -200,6 +218,8 @@ public final class Quaternion implements Serializable {
      * @param q Quaternion.
      * @return the difference between this instance and {@code q}.
      */
+    @SideEffectFree
+    @Impure
     public Quaternion subtract(final Quaternion q) {
         return subtract(this, q);
     }
@@ -211,6 +231,8 @@ public final class Quaternion implements Serializable {
      * @param q2 Quaternion.
      * @return the dot product of {@code q1} and {@code q2}.
      */
+    @Pure
+    @Impure
     public static double dotProduct(final Quaternion q1,
                                     final Quaternion q2) {
         return q1.getQ0() * q2.getQ0() +
@@ -225,6 +247,8 @@ public final class Quaternion implements Serializable {
      * @param q Quaternion.
      * @return the dot product of this instance and {@code q}.
      */
+    @Pure
+    @Impure
     public double dotProduct(final Quaternion q) {
         return dotProduct(this, q);
     }
@@ -234,6 +258,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the norm.
      */
+    @Impure
     public double getNorm() {
         return FastMath.sqrt(q0 * q0 +
                              q1 * q1 +
@@ -248,6 +273,7 @@ public final class Quaternion implements Serializable {
      * @return a normalized quaternion.
      * @throws ZeroException if the norm of the quaternion is zero.
      */
+    @Impure
     public Quaternion normalize() {
         final double norm = getNorm();
 
@@ -264,6 +290,8 @@ public final class Quaternion implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -283,6 +311,7 @@ public final class Quaternion implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int hashCode() {
         // "Effective Java" (second edition, p. 47).
@@ -303,6 +332,7 @@ public final class Quaternion implements Serializable {
      * @return {@code true} if the each of the components are equal
      * within the allowed absolute error.
      */
+    @Impure
     public boolean equals(final Quaternion q,
                           final double eps) {
         return Precision.equals(q0, q.getQ0(), eps) &&
@@ -319,6 +349,7 @@ public final class Quaternion implements Serializable {
      * @return {@code true} if the norm is 1 within the given tolerance,
      * {@code false} otherwise
      */
+    @Impure
     public boolean isUnitQuaternion(double eps) {
         return Precision.equals(getNorm(), 1d, eps);
     }
@@ -330,6 +361,7 @@ public final class Quaternion implements Serializable {
      * @param eps Tolerance (absolute error).
      * @return {@code true} if the scalar part of the quaternion is zero.
      */
+    @Impure
     public boolean isPureQuaternion(double eps) {
         return FastMath.abs(getQ0()) <= eps;
     }
@@ -339,6 +371,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the unit quaternion with positive scalar part.
      */
+    @Impure
     public Quaternion getPositivePolarForm() {
         if (getQ0() < 0) {
             final Quaternion unitQ = normalize();
@@ -360,6 +393,7 @@ public final class Quaternion implements Serializable {
      * @return the inverse.
      * @throws ZeroException if the norm (squared) of the quaternion is zero.
      */
+    @Impure
     public Quaternion getInverse() {
         final double squareNorm = q0 * q0 + q1 * q1 + q2 * q2 + q3 * q3;
         if (squareNorm < Precision.SAFE_MIN) {
@@ -377,6 +411,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the scalar part.
      */
+    @Pure
     public double getQ0() {
         return q0;
     }
@@ -387,6 +422,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the first component of the vector part.
      */
+    @Pure
     public double getQ1() {
         return q1;
     }
@@ -397,6 +433,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the second component of the vector part.
      */
+    @Pure
     public double getQ2() {
         return q2;
     }
@@ -407,6 +444,7 @@ public final class Quaternion implements Serializable {
      *
      * @return the third component of the vector part.
      */
+    @Pure
     public double getQ3() {
         return q3;
     }
@@ -417,6 +455,8 @@ public final class Quaternion implements Serializable {
      * @return the scalar part.
      * @see #getQ0()
      */
+    @Pure
+    @Impure
     public double getScalarPart() {
         return getQ0();
     }
@@ -429,6 +469,8 @@ public final class Quaternion implements Serializable {
      * @see #getQ2()
      * @see #getQ3()
      */
+    @Pure
+    @Impure
     public double[] getVectorPart() {
         return new double[] { getQ1(), getQ2(), getQ3() };
     }
@@ -439,6 +481,8 @@ public final class Quaternion implements Serializable {
      * @param alpha Scalar factor.
      * @return a scaled quaternion.
      */
+    @SideEffectFree
+    @Impure
     public Quaternion multiply(final double alpha) {
         return new Quaternion(alpha * q0,
                               alpha * q1,
@@ -449,6 +493,7 @@ public final class Quaternion implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public String toString() {
         final String sp = " ";

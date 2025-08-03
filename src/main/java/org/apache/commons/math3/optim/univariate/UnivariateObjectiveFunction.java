@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.optim.OptimizationData;
 
@@ -32,6 +34,7 @@ public class UnivariateObjectiveFunction implements OptimizationData {
     /**
      * @param f Function to be optimized.
      */
+    @SideEffectFree
     public UnivariateObjectiveFunction(UnivariateFunction f) {
         function = f;
     }
@@ -41,6 +44,7 @@ public class UnivariateObjectiveFunction implements OptimizationData {
      *
      * @return the objective function.
      */
+    @Pure
     public UnivariateFunction getObjectiveFunction() {
         return function;
     }

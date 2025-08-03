@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -56,6 +58,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
     /**
      * Create a SecondMoment instance
      */
+    @Impure
     public SecondMoment() {
         super();
         m2 = Double.NaN;
@@ -68,6 +71,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
      * @param original the {@code SecondMoment} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public SecondMoment(SecondMoment original)
     throws NullArgumentException {
         super(original);
@@ -77,6 +81,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (n < 1) {
@@ -89,6 +94,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         super.clear();
@@ -98,6 +104,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return m2;
@@ -106,6 +113,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public SecondMoment copy() {
         SecondMoment result = new SecondMoment();
@@ -122,6 +130,7 @@ public class SecondMoment extends FirstMoment implements Serializable {
      * @param dest SecondMoment to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(SecondMoment source, SecondMoment dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

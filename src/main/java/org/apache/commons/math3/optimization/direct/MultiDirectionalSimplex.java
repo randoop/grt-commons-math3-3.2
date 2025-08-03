@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Comparator;
 
 import org.apache.commons.math3.analysis.MultivariateFunction;
@@ -46,6 +47,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      *
      * @param n Dimension of the simplex.
      */
+    @Impure
     public MultiDirectionalSimplex(final int n) {
         this(n, 1d);
     }
@@ -58,6 +60,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param sideLength Length of the sides of the default (hypercube)
      * simplex. See {@link AbstractSimplex#AbstractSimplex(int,double)}.
      */
+    @Impure
     public MultiDirectionalSimplex(final int n, double sideLength) {
         this(n, sideLength, DEFAULT_KHI, DEFAULT_GAMMA);
     }
@@ -70,6 +73,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param khi Expansion coefficient.
      * @param gamma Contraction coefficient.
      */
+    @Impure
     public MultiDirectionalSimplex(final int n,
                                    final double khi, final double gamma) {
         this(n, 1d, khi, gamma);
@@ -85,6 +89,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param khi Expansion coefficient.
      * @param gamma Contraction coefficient.
      */
+    @Impure
     public MultiDirectionalSimplex(final int n, double sideLength,
                                    final double khi, final double gamma) {
         super(n, sideLength);
@@ -100,6 +105,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param steps Steps along the canonical axes representing box edges.
      * They may be negative but not zero. See
      */
+    @Impure
     public MultiDirectionalSimplex(final double[] steps) {
         this(steps, DEFAULT_KHI, DEFAULT_GAMMA);
     }
@@ -113,6 +119,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param khi Expansion coefficient.
      * @param gamma Contraction coefficient.
      */
+    @Impure
     public MultiDirectionalSimplex(final double[] steps,
                                    final double khi, final double gamma) {
         super(steps);
@@ -128,6 +135,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @param referenceSimplex Reference simplex. See
      * {@link AbstractSimplex#AbstractSimplex(double[][])}.
      */
+    @Impure
     public MultiDirectionalSimplex(final double[][] referenceSimplex) {
         this(referenceSimplex, DEFAULT_KHI, DEFAULT_GAMMA);
     }
@@ -144,6 +152,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @throws org.apache.commons.math3.exception.DimensionMismatchException
      * if there is a dimension mismatch in the reference simplex.
      */
+    @Impure
     public MultiDirectionalSimplex(final double[][] referenceSimplex,
                                    final double khi, final double gamma) {
         super(referenceSimplex);
@@ -153,6 +162,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void iterate(final MultivariateFunction evaluationFunction,
                         final Comparator<PointValuePair> comparator) {
@@ -193,6 +203,7 @@ public class MultiDirectionalSimplex extends AbstractSimplex {
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException
      * if the maximal number of evaluations is exceeded.
      */
+    @Impure
     private PointValuePair evaluateNewSimplex(final MultivariateFunction evaluationFunction,
                                                   final PointValuePair[] original,
                                                   final double coeff,

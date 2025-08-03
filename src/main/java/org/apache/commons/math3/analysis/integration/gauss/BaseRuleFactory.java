@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration.gauss;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Map;
 import java.util.TreeMap;
 import org.apache.commons.math3.util.Pair;
@@ -52,6 +53,7 @@ public abstract class BaseRuleFactory<T extends Number> {
      * @throws DimensionMismatchException if the elements of the rule pair do not
      * have the same length.
      */
+    @Impure
     public Pair<double[], double[]> getRule(int numberOfPoints)
         throws NotStrictlyPositiveException, DimensionMismatchException {
 
@@ -90,6 +92,7 @@ public abstract class BaseRuleFactory<T extends Number> {
      * @throws DimensionMismatchException if the elements of the rule pair do not
      * have the same length.
      */
+    @Impure
     protected synchronized Pair<T[], T[]> getRuleInternal(int numberOfPoints)
         throws DimensionMismatchException {
         final Pair<T[], T[]> rule = pointsAndWeights.get(numberOfPoints);
@@ -108,6 +111,7 @@ public abstract class BaseRuleFactory<T extends Number> {
      * @throws DimensionMismatchException if the elements of the pair do not
      * have the same length.
      */
+    @Impure
     protected void addRule(Pair<T[], T[]> rule) throws DimensionMismatchException {
         if (rule.getFirst().length != rule.getSecond().length) {
             throw new DimensionMismatchException(rule.getFirst().length,
@@ -125,6 +129,7 @@ public abstract class BaseRuleFactory<T extends Number> {
      * @throws DimensionMismatchException if the elements of the pair do not
      * have the same length.
      */
+    @Impure
     protected abstract Pair<T[], T[]> computeRule(int numberOfPoints)
         throws DimensionMismatchException;
 
@@ -136,6 +141,7 @@ public abstract class BaseRuleFactory<T extends Number> {
      * @param rule Points and weights.
      * @return points and weights as {@code double}s.
      */
+    @Impure
     private static <T extends Number> Pair<double[], double[]> convertToDouble(Pair<T[], T[]> rule) {
         final T[] pT = rule.getFirst();
         final T[] wT = rule.getSecond();

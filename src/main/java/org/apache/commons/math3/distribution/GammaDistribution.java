@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.special.Gamma;
@@ -89,6 +91,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code shape <= 0} or
      * {@code scale <= 0}.
      */
+    @Impure
     public GammaDistribution(double shape, double scale) throws NotStrictlyPositiveException {
         this(shape, scale, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
     }
@@ -106,6 +109,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * {@code scale <= 0}.
      * @since 2.1
      */
+    @Impure
     public GammaDistribution(double shape, double scale, double inverseCumAccuracy)
         throws NotStrictlyPositiveException {
         this(new Well19937c(), shape, scale, inverseCumAccuracy);
@@ -124,6 +128,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * {@code scale <= 0}.
      * @since 3.1
      */
+    @Impure
     public GammaDistribution(RandomGenerator rng,
                              double shape,
                              double scale,
@@ -158,6 +163,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * @deprecated as of version 3.1, {@link #getShape()} should be preferred.
      * This method will be removed in version 4.0.
      */
+    @Pure
     @Deprecated
     public double getAlpha() {
         return shape;
@@ -169,6 +175,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * @return the shape parameter
      * @since 3.1
      */
+    @Pure
     public double getShape() {
         return shape;
     }
@@ -180,6 +187,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * @deprecated as of version 3.1, {@link #getScale()} should be preferred.
      * This method will be removed in version 4.0.
      */
+    @Pure
     @Deprecated
     public double getBeta() {
         return scale;
@@ -191,11 +199,13 @@ public class GammaDistribution extends AbstractRealDistribution {
      * @return the scale parameter
      * @since 3.1
      */
+    @Pure
     public double getScale() {
         return scale;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
        /* The present method must return the value of
         *
@@ -270,6 +280,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      *  </li>
      * </ul>
      */
+    @Impure
     public double cumulativeProbability(double x) {
         double ret;
 
@@ -283,6 +294,7 @@ public class GammaDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -294,6 +306,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      * For shape parameter {@code alpha} and scale parameter {@code beta}, the
      * mean is {@code alpha * beta}.
      */
+    @Pure
     public double getNumericalMean() {
         return shape * scale;
     }
@@ -306,6 +319,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      *
      * @return {@inheritDoc}
      */
+    @Pure
     public double getNumericalVariance() {
         return shape * scale * scale;
     }
@@ -317,6 +331,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -329,16 +344,19 @@ public class GammaDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support (always Double.POSITIVE_INFINITY)
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -350,6 +368,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
@@ -369,6 +388,7 @@ public class GammaDistribution extends AbstractRealDistribution {
      *
      * @return random value sampled from the Gamma(shape, scale) distribution
      */
+    @Impure
     @Override
     public double sample()  {
         if (shape < 1) {

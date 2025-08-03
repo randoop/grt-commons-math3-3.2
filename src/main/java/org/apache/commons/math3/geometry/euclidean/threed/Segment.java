@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 
 /** Simple container for a two-points segment.
@@ -37,6 +39,7 @@ public class Segment {
      * @param end end point of the segment
      * @param line line containing the segment
      */
+    @SideEffectFree
     public Segment(final Vector3D start, final Vector3D end, final Line line) {
         this.start  = start;
         this.end    = end;
@@ -46,6 +49,7 @@ public class Segment {
     /** Get the start point of the segment.
      * @return start point of the segment
      */
+    @Pure
     public Vector3D getStart() {
         return start;
     }
@@ -53,6 +57,7 @@ public class Segment {
     /** Get the end point of the segment.
      * @return end point of the segment
      */
+    @Pure
     public Vector3D getEnd() {
         return end;
     }
@@ -60,6 +65,7 @@ public class Segment {
     /** Get the line containing the segment.
      * @return line containing the segment
      */
+    @Pure
     public Line getLine() {
         return line;
     }

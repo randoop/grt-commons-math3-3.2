@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateMatrixFunction;
 import org.apache.commons.math3.optim.ConvergenceChecker;
 import org.apache.commons.math3.optim.OptimizationData;
@@ -46,6 +47,7 @@ public abstract class JacobianMultivariateVectorOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected JacobianMultivariateVectorOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
     }
@@ -56,6 +58,7 @@ public abstract class JacobianMultivariateVectorOptimizer
      * @param params Point at which the Jacobian must be evaluated.
      * @return the Jacobian at the specified point.
      */
+    @Impure
     protected double[][] computeJacobian(final double[] params) {
         return jacobian.value(params);
     }
@@ -75,6 +78,7 @@ public abstract class JacobianMultivariateVectorOptimizer
      * @throws DimensionMismatchException if the initial guess, target, and weight
      * arguments have inconsistent dimensions.
      */
+    @Impure
     @Override
     public PointVectorValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException,
@@ -93,6 +97,7 @@ public abstract class JacobianMultivariateVectorOptimizer
      *  <li>{@link ModelFunctionJacobian}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.

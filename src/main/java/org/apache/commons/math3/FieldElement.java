@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.MathArithmeticException;
 import org.apache.commons.math3.exception.NullArgumentException;
 
@@ -34,6 +35,7 @@ public interface FieldElement<T> {
      * @return a new element representing this + a
      * @throws NullArgumentException if {@code addend} is {@code null}.
      */
+    @Pure
     T add(T a) throws NullArgumentException;
 
     /** Compute this - a.
@@ -41,12 +43,14 @@ public interface FieldElement<T> {
      * @return a new element representing this - a
      * @throws NullArgumentException if {@code a} is {@code null}.
      */
+    @Pure
     T subtract(T a) throws NullArgumentException;
 
     /**
      * Returns the additive inverse of {@code this} element.
      * @return the opposite of {@code this}.
      */
+    @Pure
     T negate();
 
     /** Compute n &times; this. Multiplication by an integer number is defined
@@ -57,6 +61,7 @@ public interface FieldElement<T> {
      * @param n Number of times {@code this} must be added to itself.
      * @return A new element representing n &times; this.
      */
+    @Pure
     T multiply(int n);
 
     /** Compute this &times; a.
@@ -64,6 +69,7 @@ public interface FieldElement<T> {
      * @return a new element representing this &times; a
      * @throws NullArgumentException if {@code a} is {@code null}.
      */
+    @Pure
     T multiply(T a) throws NullArgumentException;
 
     /** Compute this &divide; a.
@@ -72,6 +78,7 @@ public interface FieldElement<T> {
      * @throws NullArgumentException if {@code a} is {@code null}.
      * @throws MathArithmeticException if {@code a} is zero
      */
+    @Pure
     T divide(T a) throws NullArgumentException, MathArithmeticException;
 
     /**
@@ -79,10 +86,12 @@ public interface FieldElement<T> {
      * @return the inverse of {@code this}.
      * @throws MathArithmeticException if {@code this} is zero
      */
+    @Pure
     T reciprocal() throws MathArithmeticException;
 
     /** Get the {@link Field} to which the instance belongs.
      * @return {@link Field} to which the instance belongs
      */
+    @Pure
     Field<T> getField();
 }

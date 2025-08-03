@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +66,7 @@ public class NPointCrossover<T> implements CrossoverPolicy {
      * @param crossoverPoints the number of crossover points
      * @throws NotStrictlyPositiveException if the number of {@code crossoverPoints} is not strictly positive
      */
+    @Impure
     public NPointCrossover(final int crossoverPoints) throws NotStrictlyPositiveException {
         if (crossoverPoints <= 0) {
             throw new NotStrictlyPositiveException(crossoverPoints);
@@ -76,6 +79,7 @@ public class NPointCrossover<T> implements CrossoverPolicy {
      *
      * @return the number of crossover points
      */
+    @Pure
     public int getCrossoverPoints() {
         return crossoverPoints;
     }
@@ -104,6 +108,7 @@ public class NPointCrossover<T> implements CrossoverPolicy {
      *   not an instance of {@link AbstractListChromosome}
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     @SuppressWarnings("unchecked") // OK because of instanceof checks
     public ChromosomePair crossover(final Chromosome first, final Chromosome second)
         throws DimensionMismatchException, MathIllegalArgumentException {
@@ -123,6 +128,7 @@ public class NPointCrossover<T> implements CrossoverPolicy {
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      * @throws NumberIsTooLargeException if the number of crossoverPoints is too large for the actual chromosomes
      */
+    @Impure
     private ChromosomePair mate(final AbstractListChromosome<T> first,
                                 final AbstractListChromosome<T> second)
         throws DimensionMismatchException, NumberIsTooLargeException {

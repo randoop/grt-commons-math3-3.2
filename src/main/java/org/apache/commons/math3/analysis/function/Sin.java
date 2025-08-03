@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
@@ -30,6 +31,7 @@ import org.apache.commons.math3.util.FastMath;
  */
 public class Sin implements UnivariateDifferentiableFunction, DifferentiableUnivariateFunction {
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return FastMath.sin(x);
     }
@@ -37,6 +39,7 @@ public class Sin implements UnivariateDifferentiableFunction, DifferentiableUniv
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public DifferentiableUnivariateFunction derivative() {
         return new Cos();
@@ -45,6 +48,7 @@ public class Sin implements UnivariateDifferentiableFunction, DifferentiableUniv
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         return t.sin();
     }

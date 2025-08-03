@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -46,6 +48,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      * @param fLo Value at lower end of the interval.
      * @param fHi Value at higher end of the interval.
      */
+    @Impure
     public NoBracketingException(double lo, double hi,
                                  double fLo, double fHi) {
         this(LocalizedFormats.SAME_SIGN_AT_ENDPOINTS, lo, hi, fLo, fHi);
@@ -61,6 +64,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      * @param fHi Value at higher end of the interval.
      * @param args Additional arguments.
      */
+    @Impure
     public NoBracketingException(Localizable specific,
                                  double lo, double hi,
                                  double fLo, double fHi,
@@ -77,6 +81,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      *
      * @return the lower end.
      */
+    @Pure
     public double getLo() {
         return lo;
     }
@@ -85,6 +90,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      *
      * @return the higher end.
      */
+    @Pure
     public double getHi() {
         return hi;
     }
@@ -93,6 +99,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      *
      * @return the value at the lower end.
      */
+    @Pure
     public double getFLo() {
         return fLo;
     }
@@ -101,6 +108,7 @@ public class NoBracketingException extends MathIllegalArgumentException {
      *
      * @return the value at the higher end.
      */
+    @Pure
     public double getFHi() {
         return fHi;
     }

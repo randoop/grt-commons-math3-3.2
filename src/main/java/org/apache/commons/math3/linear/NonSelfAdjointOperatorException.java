@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -41,6 +42,7 @@ public class NonSelfAdjointOperatorException
     private static final long serialVersionUID = 1784999305030258247L;
 
     /** Creates a new instance of this class. */
+    @Impure
     public NonSelfAdjointOperatorException() {
         super(LocalizedFormats.NON_SELF_ADJOINT_OPERATOR);
     }

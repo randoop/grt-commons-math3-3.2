@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.fitting;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunction;
 import org.apache.commons.math3.optim.nonlinear.vector.MultivariateVectorOptimizer;
 
@@ -33,6 +35,8 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      *
      * @param optimizer Optimizer to use for the fitting.
      */
+    @SideEffectFree
+    @Impure
     public PolynomialFitter(MultivariateVectorOptimizer optimizer) {
         super(optimizer);
     }
@@ -50,6 +54,7 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * @throws org.apache.commons.math3.exception.ConvergenceException
      * if the algorithm failed to converge.
      */
+    @Impure
     public double[] fit(int maxEval, double[] guess) {
         return fit(maxEval, new PolynomialFunction.Parametric(), guess);
     }
@@ -64,6 +69,7 @@ public class PolynomialFitter extends CurveFitter<PolynomialFunction.Parametric>
      * @throws org.apache.commons.math3.exception.ConvergenceException
      * if the algorithm failed to converge.
      */
+    @Impure
     public double[] fit(double[] guess) {
         return fit(new PolynomialFunction.Parametric(), guess);
     }

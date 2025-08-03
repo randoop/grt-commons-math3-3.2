@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -75,6 +78,7 @@ public final class StatUtils {
     /**
      * Private Constructor
      */
+    @SideEffectFree
     private StatUtils() {
     }
 
@@ -90,6 +94,7 @@ public final class StatUtils {
      * is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double sum(final double[] values)
     throws MathIllegalArgumentException {
         return SUM.evaluate(values);
@@ -109,6 +114,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     public static double sum(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return SUM.evaluate(values, begin, length);
@@ -125,6 +131,7 @@ public final class StatUtils {
      * array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double sumSq(final double[] values) throws MathIllegalArgumentException {
         return SUM_OF_SQUARES.evaluate(values);
     }
@@ -143,6 +150,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double sumSq(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return SUM_OF_SQUARES.evaluate(values, begin, length);
@@ -158,6 +166,7 @@ public final class StatUtils {
      * @return the product of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double product(final double[] values)
     throws MathIllegalArgumentException {
         return PRODUCT.evaluate(values);
@@ -177,6 +186,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double product(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return PRODUCT.evaluate(values, begin, length);
@@ -196,6 +206,7 @@ public final class StatUtils {
      * the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double sumLog(final double[] values)
     throws MathIllegalArgumentException {
         return SUM_OF_LOGS.evaluate(values);
@@ -219,6 +230,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double sumLog(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return SUM_OF_LOGS.evaluate(values, begin, length);
@@ -237,6 +249,7 @@ public final class StatUtils {
      * @return the mean of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double mean(final double[] values)
     throws MathIllegalArgumentException {
         return MEAN.evaluate(values);
@@ -259,6 +272,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double mean(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return MEAN.evaluate(values, begin, length);
@@ -277,6 +291,7 @@ public final class StatUtils {
      * @return the geometric mean of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double geometricMean(final double[] values)
     throws MathIllegalArgumentException {
         return GEOMETRIC_MEAN.evaluate(values);
@@ -299,6 +314,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double geometricMean(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return GEOMETRIC_MEAN.evaluate(values, begin, length);
@@ -324,6 +340,7 @@ public final class StatUtils {
      * @return the variance of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double variance(final double[] values) throws MathIllegalArgumentException {
         return VARIANCE.evaluate(values);
     }
@@ -352,6 +369,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     public static double variance(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return VARIANCE.evaluate(values, begin, length);
@@ -387,6 +405,8 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     public static double variance(final double[] values, final double mean,
             final int begin, final int length) throws MathIllegalArgumentException {
         return VARIANCE.evaluate(values, mean, begin, length);
@@ -418,6 +438,8 @@ public final class StatUtils {
      * @return the variance of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Deterministic
+    @Impure
     public static double variance(final double[] values, final double mean)
     throws MathIllegalArgumentException {
         return VARIANCE.evaluate(values, mean);
@@ -439,6 +461,7 @@ public final class StatUtils {
      * @return the population variance of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double populationVariance(final double[] values)
     throws MathIllegalArgumentException {
         return new Variance(false).evaluate(values);
@@ -465,6 +488,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     public static double populationVariance(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return new Variance(false).evaluate(values, begin, length);
@@ -497,6 +521,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     public static double populationVariance(final double[] values, final double mean,
             final int begin, final int length) throws MathIllegalArgumentException {
         return new Variance(false).evaluate(values, mean, begin, length);
@@ -525,6 +550,7 @@ public final class StatUtils {
      * @return the population variance of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double populationVariance(final double[] values, final double mean)
     throws MathIllegalArgumentException {
         return new Variance(false).evaluate(values, mean);
@@ -547,6 +573,7 @@ public final class StatUtils {
      * @return the maximum of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double max(final double[] values) throws MathIllegalArgumentException {
         return MAX.evaluate(values);
     }
@@ -573,6 +600,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double max(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return MAX.evaluate(values, begin, length);
@@ -595,6 +623,7 @@ public final class StatUtils {
      * @return the minimum of the values or Double.NaN if the array is empty
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     public static double min(final double[] values) throws MathIllegalArgumentException {
         return MIN.evaluate(values);
     }
@@ -621,6 +650,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the array is null or the array index
      * parameters are not valid
      */
+    @Impure
     public static double min(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
         return MIN.evaluate(values, begin, length);
@@ -649,6 +679,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if <code>values</code> is null
      * or p is invalid
      */
+    @Impure
     public static double percentile(final double[] values, final double p)
     throws MathIllegalArgumentException {
             return PERCENTILE.evaluate(values,p);
@@ -681,6 +712,7 @@ public final class StatUtils {
      * @throws MathIllegalArgumentException if the parameters are not valid or the
      * input array is null
      */
+    @Impure
     public static double percentile(final double[] values, final int begin,
             final int length, final double p) throws MathIllegalArgumentException {
         return PERCENTILE.evaluate(values, begin, length, p);
@@ -697,6 +729,7 @@ public final class StatUtils {
      * (positive) length.
      * @throws NoDataException if the sample arrays are empty.
      */
+    @Deterministic
     public static double sumDifference(final double[] sample1, final double[] sample2)
     throws DimensionMismatchException, NoDataException {
         int n = sample1.length;
@@ -724,6 +757,8 @@ public final class StatUtils {
      * (positive) length.
      * @throws NoDataException if the sample arrays are empty.
      */
+    @Deterministic
+    @Impure
     public static double meanDifference(final double[] sample1, final double[] sample2)
     throws DimensionMismatchException, NoDataException{
         return sumDifference(sample1, sample2) / sample1.length;
@@ -742,6 +777,7 @@ public final class StatUtils {
      * length.
      * @throws NumberIsTooSmallException if the arrays length is less than 2.
      */
+    @Deterministic
     public static double varianceDifference(final double[] sample1,
             final double[] sample2, double meanDifference) throws DimensionMismatchException,
             NumberIsTooSmallException {
@@ -770,6 +806,7 @@ public final class StatUtils {
      * @return normalized (standardized) sample.
      * @since 2.2
      */
+    @Impure
     public static double[] normalize(final double[] sample) {
         DescriptiveStatistics stats = new DescriptiveStatistics();
 

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -76,6 +78,7 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
      * @param generator Random vector generator to use for restarts.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     public BaseMultiStartMultivariateOptimizer(final BaseMultivariateOptimizer<PAIR> optimizer,
                                                final int starts,
                                                final RandomVectorGenerator generator) {
@@ -91,6 +94,7 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getEvaluations() {
         return totalEvaluations;
@@ -119,6 +123,7 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
      *
      * @return an array containing the optima sorted from best to worst.
      */
+    @Impure
     public abstract PAIR[] getOptima();
 
     /**
@@ -127,6 +132,7 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
      * @throws MathIllegalStateException if {@code optData} does not contain an
      * instance of {@link MaxEval} or {@link InitialGuess}.
      */
+    @Impure
     @Override
     public PAIR optimize(OptimizationData... optData) {
         // Store arguments in order to pass them to the internal optimizer.
@@ -136,6 +142,7 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PAIR doOptimize() {
         // Remove all instances of "MaxEval" and "InitialGuess" from the
@@ -222,9 +229,11 @@ public abstract class BaseMultiStartMultivariateOptimizer<PAIR>
      *
      * @param optimum Result of an optimization run.
      */
+    @Impure
     protected abstract void store(PAIR optimum);
     /**
      * Method that will called in order to clear all stored optima.
      */
+    @Impure
     protected abstract void clear();
 }

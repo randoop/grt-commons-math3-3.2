@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.optim.OptimizationData;
 
 /**
@@ -32,6 +34,7 @@ public class NonNegativeConstraint implements OptimizationData {
     /**
      * @param restricted If {@code true}, all the variables must be positive.
      */
+    @SideEffectFree
     public NonNegativeConstraint(boolean restricted) {
         isRestricted = restricted;
     }
@@ -42,6 +45,7 @@ public class NonNegativeConstraint implements OptimizationData {
      *
      * @return {@code true} if all the variables must be positive.
      */
+    @Pure
     public boolean isRestrictedToNonNegative() {
         return isRestricted;
     }

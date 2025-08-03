@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -35,6 +36,7 @@ public class NotFiniteNumberException extends MathIllegalNumberException {
      * @param wrong Value that is infinite or NaN.
      * @param args Optional arguments.
      */
+    @Impure
     public NotFiniteNumberException(Number wrong,
                                     Object ... args) {
         this(LocalizedFormats.NOT_FINITE_NUMBER, wrong, args);
@@ -47,6 +49,7 @@ public class NotFiniteNumberException extends MathIllegalNumberException {
      * @param wrong Value that is infinite or NaN.
      * @param args Optional arguments.
      */
+    @Impure
     public NotFiniteNumberException(Localizable specific,
                                     Number wrong,
                                     Object ... args) {

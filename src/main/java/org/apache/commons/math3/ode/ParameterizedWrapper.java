@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -36,6 +40,7 @@ class ParameterizedWrapper implements ParameterizedODE {
     /** Simple constructor.
      * @param ode original first order differential equations
      */
+    @SideEffectFree
     public ParameterizedWrapper(final FirstOrderDifferentialEquations ode) {
         this.fode = ode;
     }
@@ -43,6 +48,7 @@ class ParameterizedWrapper implements ParameterizedODE {
     /** Get the dimension of the underlying FODE.
      * @return dimension of the underlying FODE
      */
+    @Impure
     public int getDimension() {
         return fode.getDimension();
     }
@@ -54,22 +60,27 @@ class ParameterizedWrapper implements ParameterizedODE {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      */
+    @Impure
     public void computeDerivatives(double t, double[] y, double[] yDot)
         throws MaxCountExceededException, DimensionMismatchException {
         fode.computeDerivatives(t, y, yDot);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public Collection<String> getParametersNames() {
         return new ArrayList<String>();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupported(String name) {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Deterministic
+    @Impure
     public double getParameter(String name)
         throws UnknownParameterException {
         if (!isSupported(name)) {
@@ -79,6 +90,7 @@ class ParameterizedWrapper implements ParameterizedODE {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public void setParameter(String name, double value) {
     }
 

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -40,6 +42,8 @@ public abstract class AbstractUnivariateDifferentiableSolver
      *
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractUnivariateDifferentiableSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -51,6 +55,8 @@ public abstract class AbstractUnivariateDifferentiableSolver
      * @param absoluteAccuracy Maximum absolute error.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractUnivariateDifferentiableSolver(final double relativeAccuracy,
                                                      final double absoluteAccuracy,
                                                      final double functionValueAccuracy) {
@@ -65,6 +71,7 @@ public abstract class AbstractUnivariateDifferentiableSolver
      * @throws TooManyEvaluationsException
      * if the maximal number of evaluations is exceeded.
      */
+    @Impure
     protected DerivativeStructure computeObjectiveValueAndDerivative(double point)
         throws TooManyEvaluationsException {
         incrementEvaluationCount();
@@ -74,6 +81,7 @@ public abstract class AbstractUnivariateDifferentiableSolver
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void setup(int maxEval, UnivariateDifferentiableFunction f,
                          double min, double max, double startValue) {

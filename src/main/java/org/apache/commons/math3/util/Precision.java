@@ -17,6 +17,10 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.math.BigDecimal;
 
 import org.apache.commons.math3.exception.MathArithmeticException;
@@ -80,6 +84,7 @@ public class Precision {
     /**
      * Private constructor.
      */
+    @SideEffectFree
     private Precision() {}
 
     /**
@@ -92,6 +97,8 @@ public class Precision {
      *       <li>&lt; 0 if !{@link #equals(double, double, double) equals(x, y, eps)} &amp;&amp; x &lt; y</li>
      *       <li>> 0 if !{@link #equals(double, double, double) equals(x, y, eps)} &amp;&amp; x > y</li></ul>
      */
+    @Pure
+    @Impure
     public static int compareTo(double x, double y, double eps) {
         if (equals(x, y, eps)) {
             return 0;
@@ -118,6 +125,8 @@ public class Precision {
      *       <li>&lt; 0 if !{@link #equals(double, double, int) equals(x, y, maxUlps)} &amp;&amp; x &lt; y</li>
      *       <li>> 0 if !{@link #equals(double, double, int) equals(x, y, maxUlps)} &amp;&amp; x > y</li></ul>
      */
+    @Pure
+    @Impure
     public static int compareTo(final double x, final double y, final int maxUlps) {
         if (equals(x, y, maxUlps)) {
             return 0;
@@ -135,6 +144,8 @@ public class Precision {
      * @param y second value
      * @return {@code true} if the values are equal.
      */
+    @Pure
+    @Impure
     public static boolean equals(float x, float y) {
         return equals(x, y, 1);
     }
@@ -148,6 +159,8 @@ public class Precision {
      * @return {@code true} if the values are equal or both are NaN.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(float x, float y) {
         return (Float.isNaN(x) && Float.isNaN(y)) || equals(x, y, 1);
     }
@@ -162,6 +175,8 @@ public class Precision {
      * @return {@code true} if the values are equal or within range of each other.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equals(float x, float y, float eps) {
         return equals(x, y, 1) || FastMath.abs(y - x) <= eps;
     }
@@ -177,6 +192,8 @@ public class Precision {
      * or both are NaN.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(float x, float y, float eps) {
         return equalsIncludingNaN(x, y) || (FastMath.abs(y - x) <= eps);
     }
@@ -199,6 +216,8 @@ public class Precision {
      * point values between {@code x} and {@code y}.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equals(float x, float y, int maxUlps) {
         int xInt = Float.floatToIntBits(x);
         int yInt = Float.floatToIntBits(y);
@@ -228,6 +247,8 @@ public class Precision {
      * {@code maxUlps} floating point values between {@code x} and {@code y}.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(float x, float y, int maxUlps) {
         return (Float.isNaN(x) && Float.isNaN(y)) || equals(x, y, maxUlps);
     }
@@ -240,6 +261,8 @@ public class Precision {
      * @param y second value
      * @return {@code true} if the values are equal.
      */
+    @Pure
+    @Impure
     public static boolean equals(double x, double y) {
         return equals(x, y, 1);
     }
@@ -253,6 +276,8 @@ public class Precision {
      * @return {@code true} if the values are equal or both are NaN.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(double x, double y) {
         return (Double.isNaN(x) && Double.isNaN(y)) || equals(x, y, 1);
     }
@@ -268,6 +293,8 @@ public class Precision {
      * @return {@code true} if the values are two adjacent floating point
      * numbers or they are within range of each other.
      */
+    @Pure
+    @Impure
     public static boolean equals(double x, double y, double eps) {
         return equals(x, y, 1) || FastMath.abs(y - x) <= eps;
     }
@@ -284,6 +311,8 @@ public class Precision {
      * numbers or they are within range of each other.
      * @since 3.1
      */
+    @Pure
+    @Impure
     public static boolean equalsWithRelativeTolerance(double x, double y, double eps) {
         if (equals(x, y, 1)) {
             return true;
@@ -306,6 +335,8 @@ public class Precision {
      * or both are NaN.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(double x, double y, double eps) {
         return equalsIncludingNaN(x, y) || (FastMath.abs(y - x) <= eps);
     }
@@ -327,6 +358,8 @@ public class Precision {
      * @return {@code true} if there are fewer than {@code maxUlps} floating
      * point values between {@code x} and {@code y}.
      */
+    @Pure
+    @Impure
     public static boolean equals(double x, double y, int maxUlps) {
         long xInt = Double.doubleToLongBits(x);
         long yInt = Double.doubleToLongBits(y);
@@ -356,6 +389,8 @@ public class Precision {
      * {@code maxUlps} floating point values between {@code x} and {@code y}.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(double x, double y, int maxUlps) {
         return (Double.isNaN(x) && Double.isNaN(y)) || equals(x, y, maxUlps);
     }
@@ -369,6 +404,7 @@ public class Precision {
      * @return the rounded value.
      * @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)
      */
+    @Impure
     public static double round(double x, int scale) {
         return round(x, scale, BigDecimal.ROUND_HALF_UP);
     }
@@ -390,6 +426,7 @@ public class Precision {
      * represent a valid rounding mode.
      * @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)
      */
+    @Impure
     public static double round(double x, int scale, int roundingMethod) {
         try {
             return (new BigDecimal
@@ -414,6 +451,8 @@ public class Precision {
      * @return the rounded value.
      * @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)
      */
+    @Deterministic
+    @Impure
     public static float round(float x, int scale) {
         return round(x, scale, BigDecimal.ROUND_HALF_UP);
     }
@@ -431,6 +470,8 @@ public class Precision {
      * @throws MathArithmeticException if an exact operation is required but result is not exact
      * @throws MathIllegalArgumentException if {@code roundingMethod} is not a valid rounding method.
      */
+    @Deterministic
+    @Impure
     public static float round(float x, int scale, int roundingMethod)
         throws MathArithmeticException, MathIllegalArgumentException {
         final float sign = FastMath.copySign(1f, x);
@@ -451,6 +492,8 @@ public class Precision {
      * @throws MathIllegalArgumentException if {@code roundingMethod} is not a valid rounding method.
      * @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)
      */
+    @Deterministic
+    @Impure
     private static double roundUnscaled(double unscaled,
                                         double sign,
                                         int roundingMethod)
@@ -548,6 +591,7 @@ public class Precision {
      * @return a number {@code delta} so that {@code x + delta} and {@code x}
      * differ by a representable floating number.
      */
+    @Pure
     public static double representableDelta(double x,
                                             double originalDelta) {
         return x + originalDelta - x;

@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -93,6 +96,8 @@ public class ValueServer {
     // Data generation modes ======================================
 
     /** Creates new ValueServer */
+    @SideEffectFree
+    @Impure
     public ValueServer() {
         randomData = new RandomDataImpl();
     }
@@ -105,6 +110,7 @@ public class ValueServer {
      * @since 3.0
      * @deprecated use {@link #ValueServer(RandomGenerator)}
      */
+    @SideEffectFree
     public ValueServer(RandomDataImpl randomData) {
         this.randomData = randomData;
     }
@@ -116,6 +122,8 @@ public class ValueServer {
      * @since 3.1
      * @param generator source of random data
      */
+    @SideEffectFree
+    @Impure
     public ValueServer(RandomGenerator generator) {
         this.randomData = new RandomDataImpl(generator);
     }
@@ -129,6 +137,7 @@ public class ValueServer {
      * @throws MathIllegalStateException if mode is not recognized
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     public double getNext() throws IOException, MathIllegalStateException, MathIllegalArgumentException {
         switch (mode) {
             case DIGEST_MODE: return getNextDigest();
@@ -154,6 +163,7 @@ public class ValueServer {
      * @throws MathIllegalStateException if mode is not recognized
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     public void fill(double[] values)
         throws IOException, MathIllegalStateException, MathIllegalArgumentException {
         for (int i = 0; i < values.length; i++) {
@@ -171,6 +181,7 @@ public class ValueServer {
      * @throws MathIllegalStateException if mode is not recognized
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     public double[] fill(int length)
         throws IOException, MathIllegalStateException, MathIllegalArgumentException {
         double[] out = new double[length];
@@ -194,6 +205,7 @@ public class ValueServer {
      * @throws NullArgumentException if the {@code valuesFileURL} has not been set
      * @throws ZeroException if URL contains no data
      */
+    @Impure
     public void computeDistribution() throws IOException, ZeroException, NullArgumentException {
         computeDistribution(EmpiricalDistribution.DEFAULT_BIN_COUNT);
     }
@@ -214,6 +226,7 @@ public class ValueServer {
      * @throws IOException if an error occurs reading the input file
      * @throws ZeroException if URL contains no data
      */
+    @Impure
     public void computeDistribution(int binCount) throws NullArgumentException, IOException, ZeroException {
         empiricalDistribution = new EmpiricalDistribution(binCount, randomData);
         empiricalDistribution.load(valuesFileURL);
@@ -227,6 +240,7 @@ public class ValueServer {
      *
      * @return Value of property mode.
      */
+    @Pure
     public int getMode() {
         return mode;
     }
@@ -236,6 +250,7 @@ public class ValueServer {
      *
      * @param mode New value of the data generation mode.
      */
+    @Impure
     public void setMode(int mode) {
         this.mode = mode;
     }
@@ -246,6 +261,7 @@ public class ValueServer {
      *
      * @return Values file URL.
      */
+    @Pure
     public URL getValuesFileURL() {
         return valuesFileURL;
     }
@@ -257,6 +273,7 @@ public class ValueServer {
      * @param url String representation for new valuesFileURL.
      * @throws MalformedURLException if url is not well formed
      */
+    @Impure
     public void setValuesFileURL(String url) throws MalformedURLException {
         this.valuesFileURL = new URL(url);
     }
@@ -269,6 +286,7 @@ public class ValueServer {
      *
      * @param url URL of the values file.
      */
+    @Impure
     public void setValuesFileURL(URL url) {
         this.valuesFileURL = url;
     }
@@ -278,6 +296,7 @@ public class ValueServer {
      *
      * @return EmpircalDistribution built by {@link #computeDistribution()}
      */
+    @Pure
     public EmpiricalDistribution getEmpiricalDistribution() {
         return empiricalDistribution;
     }
@@ -287,6 +306,7 @@ public class ValueServer {
      *
      * @throws IOException if an error occurs opening the file
      */
+    @Impure
     public void resetReplayFile() throws IOException {
         if (filePointer != null) {
             try {
@@ -304,6 +324,7 @@ public class ValueServer {
      *
      * @throws IOException if an error occurs closing the file
      */
+    @Impure
     public void closeReplayFile() throws IOException {
         if (filePointer != null) {
             filePointer.close();
@@ -319,6 +340,7 @@ public class ValueServer {
      *
      * @return Mean used in data generation.
      */
+    @Pure
     public double getMu() {
         return mu;
     }
@@ -330,6 +352,7 @@ public class ValueServer {
      *
      * @param mu new Mean value.
      */
+    @Impure
     public void setMu(double mu) {
         this.mu = mu;
     }
@@ -343,6 +366,7 @@ public class ValueServer {
      *
      * @return Standard deviation used when operating in {@link #GAUSSIAN_MODE}.
      */
+    @Pure
     public double getSigma() {
         return sigma;
     }
@@ -352,6 +376,7 @@ public class ValueServer {
      *
      * @param sigma New standard deviation.
      */
+    @Impure
     public void setSigma(double sigma) {
         this.sigma = sigma;
     }
@@ -362,6 +387,7 @@ public class ValueServer {
      * @param seed Value with which to reseed the {@link RandomDataImpl}
      * used to generate random data.
      */
+    @Impure
     public void reSeed(long seed) {
         randomData.reSeed(seed);
     }
@@ -379,6 +405,7 @@ public class ValueServer {
      * @return next random value from the empirical distribution digest
      * @throws MathIllegalStateException if digest has not been initialized
      */
+    @Impure
     private double getNextDigest() throws MathIllegalStateException {
         if ((empiricalDistribution == null) ||
             (empiricalDistribution.getBinStats().size() == 0)) {
@@ -406,6 +433,7 @@ public class ValueServer {
      * @throws NumberFormatException if an invalid numeric string is
      *   encountered in the file
      */
+    @Impure
     private double getNextReplay() throws IOException, MathIllegalStateException {
         String str = null;
         if (filePointer == null) {
@@ -429,6 +457,7 @@ public class ValueServer {
      * @return random uniform value
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     private double getNextUniform() throws MathIllegalArgumentException {
         return randomData.nextUniform(0, 2 * mu);
     }
@@ -439,6 +468,7 @@ public class ValueServer {
      * @return random exponential value
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     private double getNextExponential() throws MathIllegalArgumentException {
         return randomData.nextExponential(mu);
     }
@@ -450,6 +480,7 @@ public class ValueServer {
      * @return random Gaussian value
      * @throws MathIllegalArgumentException if the underlying random generator thwrows one
      */
+    @Impure
     private double getNextGaussian() throws MathIllegalArgumentException {
         return randomData.nextGaussian(mu, sigma);
     }

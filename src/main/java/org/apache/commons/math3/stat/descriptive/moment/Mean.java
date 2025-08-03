@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -77,6 +79,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
     protected boolean incMoment;
 
     /** Constructs a Mean. */
+    @Impure
     public Mean() {
         incMoment = true;
         moment = new FirstMoment();
@@ -87,6 +90,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      *
      * @param m1 the moment
      */
+    @Impure
     public Mean(final FirstMoment m1) {
         this.moment = m1;
         incMoment = false;
@@ -99,6 +103,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * @param original the {@code Mean} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Mean(Mean original) throws NullArgumentException {
         copy(original, this);
     }
@@ -109,6 +114,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * create a Mean, this method does nothing. In that case, the
      * FirstMoment should be incremented directly.</p>
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (incMoment) {
@@ -119,6 +125,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         if (incMoment) {
@@ -129,6 +136,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return moment.m1;
@@ -137,6 +145,8 @@ public class Mean extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public long getN() {
         return moment.getN();
     }
@@ -157,6 +167,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values,final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -206,6 +217,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights,
                            final int begin, final int length) throws MathIllegalArgumentException {
         if (test(values, weights, begin, length)) {
@@ -249,6 +261,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights)
     throws MathIllegalArgumentException {
         return evaluate(values, weights, 0, values.length);
@@ -257,6 +270,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Mean copy() {
         Mean result = new Mean();
@@ -274,6 +288,7 @@ public class Mean extends AbstractStorelessUnivariateStatistic
      * @param dest Mean to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Mean source, Mean dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

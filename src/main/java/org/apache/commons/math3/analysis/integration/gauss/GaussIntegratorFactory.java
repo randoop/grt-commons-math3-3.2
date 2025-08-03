@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration.gauss;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.math.BigDecimal;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -44,6 +45,7 @@ public class GaussIntegratorFactory {
      * @param numberOfPoints Order of the integration rule.
      * @return a Gauss-Legendre integrator.
      */
+    @Impure
     public GaussIntegrator legendre(int numberOfPoints) {
         return new GaussIntegrator(getRule(legendre, numberOfPoints));
     }
@@ -59,6 +61,7 @@ public class GaussIntegratorFactory {
      * @return a Gauss-Legendre integrator.
      * @throws NotStrictlyPositiveException if number of points is not positive
      */
+    @Impure
     public GaussIntegrator legendre(int numberOfPoints,
                                     double lowerBound,
                                     double upperBound)
@@ -77,6 +80,7 @@ public class GaussIntegratorFactory {
      * @return a Gauss-Legendre integrator.
      * @throws NotStrictlyPositiveException if number of points is not positive
      */
+    @Impure
     public GaussIntegrator legendreHighPrecision(int numberOfPoints)
         throws NotStrictlyPositiveException {
         return new GaussIntegrator(getRule(legendreHighPrecision, numberOfPoints));
@@ -93,6 +97,7 @@ public class GaussIntegratorFactory {
      * @return a Gauss-Legendre integrator.
      * @throws NotStrictlyPositiveException if number of points is not positive
      */
+    @Impure
     public GaussIntegrator legendreHighPrecision(int numberOfPoints,
                                                  double lowerBound,
                                                  double upperBound)
@@ -109,6 +114,7 @@ public class GaussIntegratorFactory {
      * @throws DimensionMismatchException if the elements of the rule pair do not
      * have the same length.
      */
+    @Impure
     private static Pair<double[], double[]> getRule(BaseRuleFactory<? extends Number> factory,
                                                     int numberOfPoints)
         throws NotStrictlyPositiveException, DimensionMismatchException {
@@ -125,6 +131,7 @@ public class GaussIntegratorFactory {
      * @param b Lower bound of the integration interval.
      * @return the points and weights adapted to the new interval.
      */
+    @Impure
     private static Pair<double[], double[]> transform(Pair<double[], double[]> rule,
                                                       double a,
                                                       double b) {

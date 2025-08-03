@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -47,6 +50,8 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
 
     /** Build a polygons set representing the whole real line.
      */
+    @SideEffectFree
+    @Impure
     public PolygonsSet() {
         super();
     }
@@ -60,6 +65,8 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * {@code Boolean.TRUE} and {@code Boolean.FALSE}</p>
      * @param tree inside/outside BSP tree representing the region
      */
+    @SideEffectFree
+    @Impure
     public PolygonsSet(final BSPTree<Euclidean2D> tree) {
         super(tree);
     }
@@ -84,6 +91,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param boundary collection of boundary elements, as a
      * collection of {@link SubHyperplane SubHyperplane} objects
      */
+    @Impure
     public PolygonsSet(final Collection<SubHyperplane<Euclidean2D>> boundary) {
         super(boundary);
     }
@@ -94,6 +102,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param yMin low bound along the y direction
      * @param yMax high bound along the y direction
      */
+    @Impure
     public PolygonsSet(final double xMin, final double xMax,
                        final double yMin, final double yMax) {
         super(boxBoundary(xMin, xMax, yMin, yMax));
@@ -130,6 +139,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param vertices vertices of the simple loop boundary
      * @since 3.1
      */
+    @Impure
     public PolygonsSet(final double hyperplaneThickness, final Vector2D ... vertices) {
         super(verticesToTree(hyperplaneThickness, vertices));
     }
@@ -141,6 +151,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param yMax high bound along the y direction
      * @return boundary of the box
      */
+    @Impure
     private static Line[] boxBoundary(final double xMin, final double xMax,
                                       final double yMin, final double yMax) {
         final Vector2D minMin = new Vector2D(xMin, yMin);
@@ -170,6 +181,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param vertices vertices of the simple loop boundary
      * @return the BSP tree of the input vertices
      */
+    @Impure
     private static BSPTree<Euclidean2D> verticesToTree(final double hyperplaneThickness,
                                                        final Vector2D ... vertices) {
 
@@ -230,6 +242,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @param edges list of edges to insert in the cell defined by this node
      * (excluding edges not belonging to the cell defined by this node)
      */
+    @Impure
     private static void insertEdges(final double hyperplaneThickness,
                                     final BSPTree<Euclidean2D> node,
                                     final List<Edge> edges) {
@@ -338,6 +351,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Build a non-processed vertex not owned by any node yet.
          * @param location vertex location
          */
+        @SideEffectFree
         public Vertex(final Vector2D location) {
             this.location = location;
             this.incoming = null;
@@ -348,6 +362,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get Vertex location.
          * @return vertex location
          */
+        @Pure
         public Vector2D getLocation() {
             return location;
         }
@@ -355,6 +370,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Bind a line considered to contain this vertex.
          * @param line line to bind with this vertex
          */
+        @Impure
         public void bindWith(final Line line) {
             lines.add(line);
         }
@@ -369,6 +385,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @return line bound with both the instance and another vertex, or null if the
          * two vertices do not share a line yet
          */
+        @Pure
         public Line sharedLineWith(final Vertex vertex) {
             for (final Line line1 : lines) {
                 for (final Line line2 : vertex.lines) {
@@ -387,6 +404,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * </p>
          * @param incoming incoming edge
          */
+        @Impure
         public void setIncoming(final Edge incoming) {
             this.incoming = incoming;
             bindWith(incoming.getLine());
@@ -395,6 +413,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get incoming edge.
          * @return incoming edge
          */
+        @Pure
         public Edge getIncoming() {
             return incoming;
         }
@@ -406,6 +425,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * </p>
          * @param outgoing outgoing edge
          */
+        @Impure
         public void setOutgoing(final Edge outgoing) {
             this.outgoing = outgoing;
             bindWith(outgoing.getLine());
@@ -414,6 +434,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get outgoing edge.
          * @return outgoing edge
          */
+        @Pure
         public Edge getOutgoing() {
             return outgoing;
         }
@@ -440,6 +461,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @param end end vertex
          * @param line line supporting the edge
          */
+        @Impure
         public Edge(final Vertex start, final Vertex end, final Line line) {
 
             this.start = start;
@@ -456,6 +478,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get start vertex.
          * @return start vertex
          */
+        @Pure
         public Vertex getStart() {
             return start;
         }
@@ -463,6 +486,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get end vertex.
          * @return end vertex
          */
+        @Pure
         public Vertex getEnd() {
             return end;
         }
@@ -470,6 +494,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get the line supporting this edge.
          * @return line supporting this edge
          */
+        @Pure
         public Line getLine() {
             return line;
         }
@@ -477,6 +502,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Set the node whose cut hyperplane contains this edge.
          * @param node node whose cut hyperplane contains this edge
          */
+        @Impure
         public void setNode(final BSPTree<Euclidean2D> node) {
             this.node = node;
         }
@@ -485,6 +511,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @return node whose cut hyperplane contains this edge
          * (null if edge has not yet been inserted into the BSP tree)
          */
+        @Pure
         public BSPTree<Euclidean2D> getNode() {
             return node;
         }
@@ -498,6 +525,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @param splitLine line splitting the edge in two halves
          * @return split vertex (its incoming and outgoing edges are the two halves)
          */
+        @Impure
         public Vertex split(final Line splitLine) {
             final Vertex splitVertex = new Vertex(line.intersection(splitLine));
             splitVertex.bindWith(splitLine);
@@ -511,12 +539,15 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public PolygonsSet buildNew(final BSPTree<Euclidean2D> tree) {
         return new PolygonsSet(tree);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected void computeGeometricalProperties() {
 
@@ -594,6 +625,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * loops with the open loops first (the returned value is guaranteed
      * to be non-null)
      */
+    @Impure
     public Vector2D[][] getVertices() {
         if (vertices == null) {
             if (getTree(false).getCut() == null) {
@@ -681,6 +713,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
      * @return a list of connected sub-hyperplanes starting at
      * {@code node}
      */
+    @Impure
     private List<ComparableSegment> followLoop(final AVLTree<ComparableSegment>.Node node,
                                                final AVLTree<ComparableSegment> sorted) {
 
@@ -751,6 +784,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @param end end point of the segment
          * @param line line containing the segment
          */
+        @Impure
         public ComparableSegment(final Vector2D start, final Vector2D end, final Line line) {
             super(start, end, line);
             sortingKey = (start == null) ?
@@ -767,17 +801,20 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @param dx abscissa offset from the start point
          * @param dy ordinate offset from the start point
          */
+        @Impure
         public ComparableSegment(final Vector2D start, final double dx, final double dy) {
             super(null, null, null);
             sortingKey = new OrderedTuple(start.getX() + dx, start.getY() + dy);
         }
 
         /** {@inheritDoc} */
+        @Pure
         public int compareTo(final ComparableSegment o) {
             return sortingKey.compareTo(o.sortingKey);
         }
 
         /** {@inheritDoc} */
+        @Pure
         @Override
         public boolean equals(final Object other) {
             if (this == other) {
@@ -790,6 +827,8 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         }
 
         /** {@inheritDoc} */
+        @Pure
+        @Impure
         @Override
         public int hashCode() {
             return getStart().hashCode() ^ getEnd().hashCode() ^
@@ -805,16 +844,20 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         private AVLTree<ComparableSegment> sorted;
 
         /** Simple constructor. */
+        @SideEffectFree
+        @Impure
         public SegmentsBuilder() {
             sorted = new AVLTree<ComparableSegment>();
         }
 
         /** {@inheritDoc} */
+        @Pure
         public Order visitOrder(final BSPTree<Euclidean2D> node) {
             return Order.MINUS_SUB_PLUS;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void visitInternalNode(final BSPTree<Euclidean2D> node) {
             @SuppressWarnings("unchecked")
             final BoundaryAttribute<Euclidean2D> attribute = (BoundaryAttribute<Euclidean2D>) node.getAttribute();
@@ -827,6 +870,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void visitLeafNode(final BSPTree<Euclidean2D> node) {
         }
 
@@ -834,6 +878,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
          * @param sub boundary facet
          * @param reversed if true, the facet has the inside on its plus side
          */
+        @Impure
         private void addContribution(final SubHyperplane<Euclidean2D> sub, final boolean reversed) {
             @SuppressWarnings("unchecked")
             final AbstractSubHyperplane<Euclidean2D, Euclidean1D> absSub =
@@ -856,6 +901,7 @@ public class PolygonsSet extends AbstractRegion<Euclidean2D, Euclidean1D> {
         /** Get the sorted segments.
          * @return sorted segments
          */
+        @Pure
         public AVLTree<ComparableSegment> getSorted() {
             return sorted;
         }

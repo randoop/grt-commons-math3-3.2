@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
 /**
@@ -33,6 +34,7 @@ public class TooManyIterationsException extends MaxCountExceededException {
      *
      * @param max Maximum number of evaluations.
      */
+    @Impure
     public TooManyIterationsException(Number max) {
         super(max);
         getContext().addMessage(LocalizedFormats.ITERATIONS);

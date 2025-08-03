@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Random;
 
 /**
@@ -36,6 +37,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
     /**
      * Prevent instantiation without a generator argument
      */
+    @Impure
     @SuppressWarnings("unused")
     private RandomAdaptor() { randomGenerator = null; }
 
@@ -44,6 +46,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      *
      * @param randomGenerator  the wrapped generator
      */
+    @Impure
     public RandomAdaptor(RandomGenerator randomGenerator) {
         this.randomGenerator = randomGenerator;
     }
@@ -55,6 +58,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * @param randomGenerator  wrapped RandomGenerator instance
      * @return a Random instance wrapping the RandomGenerator
      */
+    @Impure
     public static Random createAdaptor(RandomGenerator randomGenerator) {
         return new RandomAdaptor(randomGenerator);
     }
@@ -68,6 +72,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * <code>boolean</code> value from this random number generator's
      * sequence
      */
+    @Impure
     @Override
     public boolean nextBoolean() {
         return randomGenerator.nextBoolean();
@@ -81,6 +86,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * @param bytes the non-null byte array in which to put the
      * random bytes
      */
+    @Impure
     @Override
     public void nextBytes(byte[] bytes) {
         randomGenerator.nextBytes(bytes);
@@ -95,6 +101,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      *  <code>double</code> value between <code>0.0</code> and
      *  <code>1.0</code> from this random number generator's sequence
      */
+    @Impure
     @Override
     public double nextDouble() {
         return randomGenerator.nextDouble();
@@ -109,6 +116,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * value between <code>0.0</code> and <code>1.0</code> from this
      * random number generator's sequence
      */
+    @Impure
     @Override
     public float nextFloat() {
         return randomGenerator.nextFloat();
@@ -124,6 +132,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * standard deviation <code>1.0</code> from this random number
      *  generator's sequence
      */
+    @Impure
     @Override
     public double nextGaussian() {
         return randomGenerator.nextGaussian();
@@ -138,6 +147,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * @return the next pseudorandom, uniformly distributed <code>int</code>
      *  value from this random number generator's sequence
      */
+    @Impure
     @Override
     public int nextInt() {
         return randomGenerator.nextInt();
@@ -154,6 +164,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * value between 0 (inclusive) and n (exclusive).
      * @throws IllegalArgumentException  if n is not positive.
      */
+    @Impure
     @Override
     public int nextInt(int n) {
         return randomGenerator.nextInt(n);
@@ -168,12 +179,14 @@ public class RandomAdaptor extends Random implements RandomGenerator {
      * @return  the next pseudorandom, uniformly distributed <code>long</code>
      *value from this random number generator's sequence
      */
+    @Impure
     @Override
     public long nextLong() {
         return randomGenerator.nextLong();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSeed(int seed) {
         if (randomGenerator != null) {  // required to avoid NPE in constructor
             randomGenerator.setSeed(seed);
@@ -181,6 +194,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSeed(int[] seed) {
         if (randomGenerator != null) {  // required to avoid NPE in constructor
             randomGenerator.setSeed(seed);
@@ -188,6 +202,7 @@ public class RandomAdaptor extends Random implements RandomGenerator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSeed(long seed) {
         if (randomGenerator != null) {  // required to avoid NPE in constructor

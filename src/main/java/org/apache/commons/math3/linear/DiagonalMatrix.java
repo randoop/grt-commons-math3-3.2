@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -47,6 +49,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @throws NotStrictlyPositiveException if the dimension is
      * not positive.
      */
+    @Impure
     public DiagonalMatrix(final int dimension)
         throws NotStrictlyPositiveException {
         super(dimension, dimension);
@@ -60,6 +63,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      *
      * @param d Data for the new matrix.
      */
+    @Impure
     public DiagonalMatrix(final double[] d) {
         this(d, true);
     }
@@ -78,6 +82,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * otherwise it will be referenced.
      * @exception NullArgumentException if d is null
      */
+    @Impure
     public DiagonalMatrix(final double[] d, final boolean copyArray)
         throws NullArgumentException {
         MathUtils.checkNotNull(d);
@@ -89,6 +94,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      *
      * @throws DimensionMismatchException if the requested dimensions are not equal.
      */
+    @Impure
     @Override
     public RealMatrix createMatrix(final int rowDimension,
                                    final int columnDimension)
@@ -102,6 +108,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealMatrix copy() {
         return new DiagonalMatrix(data);
@@ -115,6 +122,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public DiagonalMatrix add(final DiagonalMatrix m)
         throws MatrixDimensionMismatchException {
         // Safety check.
@@ -137,6 +145,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public DiagonalMatrix subtract(final DiagonalMatrix m)
         throws MatrixDimensionMismatchException {
         MatrixUtils.checkSubtractionCompatible(this, m);
@@ -158,6 +167,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @throws DimensionMismatchException if
      * {@code columnDimension(this) != rowDimension(m)}
      */
+    @Impure
     public DiagonalMatrix multiply(final DiagonalMatrix m)
         throws DimensionMismatchException {
         MatrixUtils.checkMultiplicationCompatible(this, m);
@@ -179,6 +189,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @throws DimensionMismatchException if
      * {@code columnDimension(this) != rowDimension(m)}
      */
+    @Impure
     public RealMatrix multiply(final RealMatrix m)
         throws DimensionMismatchException {
         if (m instanceof DiagonalMatrix) {
@@ -198,6 +209,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[][] getData() {
         final int dim = getRowDimension();
@@ -215,11 +227,13 @@ public class DiagonalMatrix extends AbstractRealMatrix
      *
      * @return 1-dimensional array of entries.
      */
+    @Pure
     public double[] getDataRef() {
         return data;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(final int row, final int column)
         throws OutOfRangeException {
@@ -230,6 +244,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     /** {@inheritDoc}
      * @throws NumberIsTooLargeException if {@code row != column} and value is non-zero.
      */
+    @Impure
     @Override
     public void setEntry(final int row, final int column, final double value)
         throws OutOfRangeException, NumberIsTooLargeException {
@@ -244,6 +259,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     /** {@inheritDoc}
      * @throws NumberIsTooLargeException if {@code row != column} and increment is non-zero.
      */
+    @Impure
     @Override
     public void addToEntry(final int row,
                            final int column,
@@ -258,6 +274,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(final int row,
                               final int column,
@@ -271,18 +288,21 @@ public class DiagonalMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return data.length;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return data.length;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] operate(final double[] v)
         throws DimensionMismatchException {
@@ -290,6 +310,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] preMultiply(final double[] v)
         throws DimensionMismatchException {
@@ -300,6 +321,7 @@ public class DiagonalMatrix extends AbstractRealMatrix
      * @param value value to check
      * @exception NumberIsTooLargeException if value is not zero
      */
+    @Impure
     private void ensureZero(final double value) throws NumberIsTooLargeException {
         if (!Precision.equals(0.0, value, 1)) {
             throw new NumberIsTooLargeException(FastMath.abs(value), 0, true);

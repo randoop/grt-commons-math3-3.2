@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Collection;
@@ -38,6 +40,7 @@ public class LinearConstraintSet implements OptimizationData {
      *
      * @param constraints Constraints.
      */
+    @Impure
     public LinearConstraintSet(LinearConstraint... constraints) {
         for (LinearConstraint c : constraints) {
             linearConstraints.add(c);
@@ -49,6 +52,7 @@ public class LinearConstraintSet implements OptimizationData {
      *
      * @param constraints Constraints.
      */
+    @Impure
     public LinearConstraintSet(Collection<LinearConstraint> constraints) {
         linearConstraints.addAll(constraints);
     }
@@ -58,6 +62,7 @@ public class LinearConstraintSet implements OptimizationData {
      *
      * @return the constraints.
      */
+    @SideEffectFree
     public Collection<LinearConstraint> getConstraints() {
         return Collections.unmodifiableSet(linearConstraints);
     }

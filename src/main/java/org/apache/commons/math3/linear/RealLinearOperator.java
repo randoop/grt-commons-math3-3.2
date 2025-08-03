@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
 /**
@@ -56,6 +58,7 @@ public abstract class RealLinearOperator {
      *
      * @return the number of rows of the underlying matrix
      */
+    @Impure
     public abstract int getRowDimension();
 
     /**
@@ -63,6 +66,7 @@ public abstract class RealLinearOperator {
      *
      * @return the number of columns of the underlying matrix
      */
+    @Impure
     public abstract int getColumnDimension();
 
     /**
@@ -73,6 +77,7 @@ public abstract class RealLinearOperator {
      * @throws DimensionMismatchException if the column dimension does not match
      * the size of {@code x}
      */
+    @Impure
     public abstract RealVector operate(final RealVector x)
         throws DimensionMismatchException;
 
@@ -90,6 +95,7 @@ public abstract class RealLinearOperator {
      * @throws UnsupportedOperationException if this operation is not supported
      * by {@code this} operator
      */
+    @Pure
     public RealVector operateTranspose(final RealVector x)
         throws DimensionMismatchException, UnsupportedOperationException {
         throw new UnsupportedOperationException();
@@ -104,6 +110,7 @@ public abstract class RealLinearOperator {
      *
      * @return {@code false}
      */
+    @Pure
     public boolean isTransposable() {
         return false;
     }

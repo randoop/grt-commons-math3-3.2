@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optim.nonlinear.scalar.gradient;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * This interface represents a preconditioner for differentiable scalar
@@ -41,5 +42,6 @@ public interface Preconditioner {
      * @param r raw search direction (i.e. opposite of the gradient)
      * @return approximation of H<sup>-1</sup>r where H is the objective function hessian
      */
+    @SideEffectFree
     double[] precondition(double[] point, double[] r);
 }

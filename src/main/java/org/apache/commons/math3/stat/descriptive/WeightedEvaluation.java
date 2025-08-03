@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
 /**
@@ -37,6 +38,7 @@ public interface WeightedEvaluation {
      * do not match, weights contain NaN, negative or infinite values, or
      * weights does not include at least on positive value
      */
+    @Impure
     double evaluate(double[] values, double[] weights) throws MathIllegalArgumentException;
 
     /**
@@ -52,6 +54,7 @@ public interface WeightedEvaluation {
      * do not match, indices are invalid, weights contain NaN, negative or
      * infinite values, or weights does not include at least on positive value
      */
+    @Impure
     double evaluate(double[] values, double[] weights, int begin, int length)
     throws MathIllegalArgumentException;
 

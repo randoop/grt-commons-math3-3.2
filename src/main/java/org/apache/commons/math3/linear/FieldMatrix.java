@@ -18,6 +18,8 @@
 package org.apache.commons.math3.linear;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.Field;
 import org.apache.commons.math3.FieldElement;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -43,6 +45,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      *
      * @return the type of field elements of the matrix.
      */
+    @Pure
     Field<T> getField();
 
     /**
@@ -56,6 +59,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * positive.
      * @since 2.0
      */
+    @Impure
     FieldMatrix<T> createMatrix(final int rowDimension, final int columnDimension)
     throws NotStrictlyPositiveException;
 
@@ -64,6 +68,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      *
      * @return a copy of this matrix.
      */
+    @Impure
     FieldMatrix<T> copy();
 
     /**
@@ -74,6 +79,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this} matrix.
      */
+    @Impure
     FieldMatrix<T> add(FieldMatrix<T> m) throws MatrixDimensionMismatchException;
 
     /**
@@ -84,6 +90,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this} matrix.
      */
+    @Impure
     FieldMatrix<T> subtract(FieldMatrix<T> m) throws MatrixDimensionMismatchException;
 
      /**
@@ -92,6 +99,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @param d Value to be added to each entry.
      * @return {@code d} + {@code this}.
      */
+    @Impure
     FieldMatrix<T> scalarAdd(T d);
 
     /**
@@ -100,6 +108,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @param d Value to multiply all entries by.
      * @return {@code d} * {@code this}.
      */
+    @Impure
     FieldMatrix<T> scalarMultiply(T d);
 
     /**
@@ -111,6 +120,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * {@code this} matrix is not equal to the number of rows of matrix
      * {@code m}.
      */
+    @Impure
     FieldMatrix<T> multiply(FieldMatrix<T> m) throws DimensionMismatchException;
 
     /**
@@ -121,6 +131,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws DimensionMismatchException if the number of columns of {@code m}
      * differs from the number of rows of {@code this} matrix.
      */
+    @Impure
     FieldMatrix<T> preMultiply(FieldMatrix<T> m) throws DimensionMismatchException;
 
     /**
@@ -133,6 +144,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws NotPositiveException if {@code p < 0}
      * @throws NonSquareMatrixException if {@code this matrix} is not square
      */
+    @Impure
     FieldMatrix<T> power(final int p) throws NonSquareMatrixException,
     NotPositiveException;
 
@@ -141,6 +153,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      *
      * @return a 2-dimensional array of entries.
      */
+    @Impure
     T[][] getData();
 
     /**
@@ -156,6 +169,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * {@code endColumn < startColumn}.
      * @throws OutOfRangeException if the indices are not valid.
      */
+   @Impure
    FieldMatrix<T> getSubMatrix(int startRow, int endRow, int startColumn, int endColumn)
    throws NumberIsTooSmallException, OutOfRangeException;
 
@@ -173,6 +187,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * {@code selectedColumns} is {@code null}.
     * @throws OutOfRangeException if row or column selections are not valid.
     */
+   @Impure
    FieldMatrix<T> getSubMatrix(int[] selectedRows, int[] selectedColumns)
    throws NoDataException, NullArgumentException, OutOfRangeException;
 
@@ -193,6 +208,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @throws OutOfRangeException if the indices are not valid.
     * @exception IllegalArgumentException if the destination array is too small.
     */
+    @Impure
     void copySubMatrix(int startRow, int endRow, int startColumn, int endColumn,
                        T[][] destination)
     throws MatrixDimensionMismatchException, NumberIsTooSmallException,
@@ -214,6 +230,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
    * {@code selectedColumns} is {@code null}.
    * @throws OutOfRangeException if the indices are not valid.
    */
+  @Impure
   void copySubMatrix(int[] selectedRows, int[] selectedColumns, T[][] destination)
   throws MatrixDimensionMismatchException, NoDataException, NullArgumentException,
   OutOfRangeException;
@@ -253,6 +270,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws NullArgumentException if {@code subMatrix} is {@code null}.
      * @since 2.0
      */
+    @Impure
     void setSubMatrix(T[][] subMatrix, int row, int column)
         throws DimensionMismatchException, OutOfRangeException,
         NoDataException, NullArgumentException;
@@ -265,6 +283,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @return a row matrix.
     * @throws OutOfRangeException if the specified row index is invalid.
     */
+   @Impure
    FieldMatrix<T> getRowMatrix(int row) throws OutOfRangeException;
 
    /**
@@ -278,6 +297,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @throws MatrixDimensionMismatchException
     * if the matrix dimensions do not match one instance row.
     */
+   @Impure
    void setRowMatrix(int row, FieldMatrix<T> matrix)
    throws MatrixDimensionMismatchException, OutOfRangeException;
 
@@ -289,6 +309,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @return a column matrix.
     * @throws OutOfRangeException if the specified column index is invalid.
     */
+   @Impure
    FieldMatrix<T> getColumnMatrix(int column) throws OutOfRangeException;
 
    /**
@@ -302,6 +323,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @throws MatrixDimensionMismatchException if the matrix dimensions do
     * not match one instance column.
     */
+   @Impure
    void setColumnMatrix(int column, FieldMatrix<T> matrix)
    throws MatrixDimensionMismatchException, OutOfRangeException;
 
@@ -313,6 +335,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @return a row vector.
     * @throws OutOfRangeException if the specified row index is invalid.
     */
+   @Impure
    FieldVector<T> getRowVector(int row) throws OutOfRangeException;
 
    /**
@@ -326,6 +349,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @throws MatrixDimensionMismatchException if the vector dimension does not
     * match one instance row.
     */
+   @Impure
    void setRowVector(int row, FieldVector<T> vector)
    throws MatrixDimensionMismatchException, OutOfRangeException;
 
@@ -337,6 +361,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @return a column vector.
     * @throws OutOfRangeException if the specified column index is invalid.
     */
+   @Impure
    FieldVector<T> getColumnVector(int column) throws OutOfRangeException;
 
    /**
@@ -350,6 +375,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
     * @throws MatrixDimensionMismatchException if the vector dimension does not
     * match one instance column.
     */
+   @Impure
    void setColumnVector(int column, FieldVector<T> vector)
    throws MatrixDimensionMismatchException, OutOfRangeException;
 
@@ -360,6 +386,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return array of entries in the row.
      * @throws OutOfRangeException if the specified row index is not valid.
      */
+    @Impure
     T[] getRow(int row) throws OutOfRangeException;
 
     /**
@@ -373,6 +400,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the array size does not match
      * one instance row.
      */
+    @Impure
     void setRow(int row, T[] array) throws MatrixDimensionMismatchException,
     OutOfRangeException;
 
@@ -383,6 +411,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return array of entries in the column
      * @throws OutOfRangeException if the specified column index is not valid.
      */
+    @Impure
     T[] getColumn(int column) throws OutOfRangeException;
 
     /**
@@ -395,6 +424,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the array size does not match
      * one instance column.
      */
+    @Impure
     void setColumn(int column, T[] array) throws MatrixDimensionMismatchException,
     OutOfRangeException;
 
@@ -406,6 +436,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return matrix entry in row,column
      * @throws OutOfRangeException if the row or column index is not valid.
      */
+    @Impure
     T getEntry(int row, int column) throws OutOfRangeException;
 
     /**
@@ -417,6 +448,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid.
      * @since 2.0
      */
+    @Impure
     void setEntry(int row, int column, T value) throws OutOfRangeException;
 
     /**
@@ -429,6 +461,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid.
      * @since 2.0
      */
+    @Impure
     void addToEntry(int row, int column, T increment) throws OutOfRangeException;
 
     /**
@@ -441,6 +474,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid.
      * @since 2.0
      */
+    @Impure
     void multiplyEntry(int row, int column, T factor) throws OutOfRangeException;
 
     /**
@@ -448,6 +482,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      *
      * @return transpose matrix
      */
+    @Impure
     FieldMatrix<T> transpose();
 
     /**
@@ -457,6 +492,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return trace
      * @throws NonSquareMatrixException if the matrix is not square.
      */
+    @Impure
     T getTrace() throws NonSquareMatrixException;
 
     /**
@@ -467,6 +503,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws DimensionMismatchException if the number of columns of
      * {@code this} matrix is not equal to the size of the vector {@code v}.
      */
+    @Impure
     T[] operate(T[] v) throws DimensionMismatchException;
 
     /**
@@ -477,6 +514,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws DimensionMismatchException if the number of columns of
      * {@code this} matrix is not equal to the size of the vector {@code v}.
      */
+    @Impure
     FieldVector<T> operate(FieldVector<T> v) throws DimensionMismatchException;
 
     /**
@@ -488,6 +526,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws DimensionMismatchException if the number of rows of {@code this}
      * matrix is not equal to the size of the vector {@code v}
      */
+    @Impure
     T[] preMultiply(T[] v) throws DimensionMismatchException;
 
     /**
@@ -499,6 +538,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @throws DimensionMismatchException if the number of rows of {@code this}
      * matrix is not equal to the size of the vector {@code v}
      */
+    @Impure
     FieldVector<T> preMultiply(FieldVector<T> v) throws DimensionMismatchException;
 
     /**
@@ -521,6 +561,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInRowOrder(FieldMatrixChangingVisitor<T> visitor);
 
     /**
@@ -543,6 +584,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInRowOrder(FieldMatrixPreservingVisitor<T> visitor);
 
     /**
@@ -572,6 +614,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInRowOrder(FieldMatrixChangingVisitor<T> visitor,
                      int startRow, int endRow, int startColumn, int endColumn)
     throws OutOfRangeException, NumberIsTooSmallException;
@@ -603,6 +646,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInRowOrder(FieldMatrixPreservingVisitor<T> visitor,
                      int startRow, int endRow, int startColumn, int endColumn)
     throws OutOfRangeException, NumberIsTooSmallException;
@@ -627,6 +671,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInColumnOrder(FieldMatrixChangingVisitor<T> visitor);
 
     /**
@@ -649,6 +694,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInColumnOrder(FieldMatrixPreservingVisitor<T> visitor);
 
     /**
@@ -678,6 +724,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInColumnOrder(FieldMatrixChangingVisitor<T> visitor,
                         int startRow, int endRow, int startColumn, int endColumn)
     throws NumberIsTooSmallException, OutOfRangeException;
@@ -709,6 +756,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInColumnOrder(FieldMatrixPreservingVisitor<T> visitor,
                         int startRow, int endRow, int startColumn, int endColumn)
     throws NumberIsTooSmallException, OutOfRangeException;
@@ -732,6 +780,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInOptimizedOrder(FieldMatrixChangingVisitor<T> visitor);
 
     /**
@@ -753,6 +802,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInOptimizedOrder(FieldMatrixPreservingVisitor<T> visitor);
 
     /**
@@ -781,6 +831,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInOptimizedOrder(FieldMatrixChangingVisitor<T> visitor,
                            int startRow, int endRow, int startColumn, int endColumn)
     throws NumberIsTooSmallException, OutOfRangeException;
@@ -811,6 +862,7 @@ public interface FieldMatrix<T extends FieldElement<T>> extends AnyMatrix {
      * @return the value returned by {@link FieldMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     T walkInOptimizedOrder(FieldMatrixPreservingVisitor<T> visitor,
                            int startRow, int endRow, int startColumn, int endColumn)
     throws NumberIsTooSmallException, OutOfRangeException;

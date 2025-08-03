@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 
@@ -54,6 +55,7 @@ public interface FirstOrderDifferentialEquations {
     /** Get the dimension of the problem.
      * @return dimension of the problem
      */
+    @Impure
     int getDimension();
 
     /** Get the current time derivative of the state vector.
@@ -63,6 +65,7 @@ public interface FirstOrderDifferentialEquations {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      */
+    @Impure
     void computeDerivatives(double t, double[] y, double[] yDot)
         throws MaxCountExceededException, DimensionMismatchException;
 

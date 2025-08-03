@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -97,6 +100,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @throws NotStrictlyPositiveException if row or column dimension is not
      * positive.
      */
+    @Impure
     public BlockFieldMatrix(final Field<T> field, final int rows,
                             final int columns)
         throws NotStrictlyPositiveException {
@@ -125,6 +129,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * inconsistent with block layout.
      * @see #BlockFieldMatrix(int, int, FieldElement[][], boolean)
      */
+    @Impure
     public BlockFieldMatrix(final T[][] rawData)
         throws DimensionMismatchException {
         this(rawData.length, rawData[0].length, toBlocksLayout(rawData), false);
@@ -147,6 +152,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @see #toBlocksLayout(FieldElement[][])
      * @see #BlockFieldMatrix(FieldElement[][])
      */
+    @Impure
     public BlockFieldMatrix(final int rows, final int columns,
                             final T[][] blockData, final boolean copyArray)
         throws DimensionMismatchException, NotStrictlyPositiveException {
@@ -205,6 +211,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @see #createBlocksLayout(Field, int, int)
      * @see #BlockFieldMatrix(int, int, FieldElement[][], boolean)
      */
+    @Impure
     public static <T extends FieldElement<T>> T[][] toBlocksLayout(final T[][] rawData)
         throws DimensionMismatchException {
 
@@ -267,6 +274,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @see #toBlocksLayout(FieldElement[][])
      * @see #BlockFieldMatrix(int, int, FieldElement[][], boolean)
      */
+    @Impure
     public static <T extends FieldElement<T>> T[][] createBlocksLayout(final Field<T> field,
                                                                        final int rows, final int columns) {
         final int blockRows    = (rows    + BLOCK_SIZE - 1) / BLOCK_SIZE;
@@ -291,6 +299,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> createMatrix(final int rowDimension,
                                        final int columnDimension)
@@ -300,6 +309,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> copy() {
 
@@ -315,6 +325,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> add(final FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
@@ -365,6 +376,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}
      */
+    @Impure
     public BlockFieldMatrix<T> add(final BlockFieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
 
@@ -387,6 +399,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> subtract(final FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
@@ -437,6 +450,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}
      */
+    @Impure
     public BlockFieldMatrix<T> subtract(final BlockFieldMatrix<T> m) throws MatrixDimensionMismatchException {
         // safety check
         checkSubtractionCompatible(m);
@@ -457,6 +471,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> scalarAdd(final T d) {
         final BlockFieldMatrix<T> out = new BlockFieldMatrix<T>(getField(), rows, columns);
@@ -474,6 +489,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> scalarMultiply(final T d) {
 
@@ -492,6 +508,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> multiply(final FieldMatrix<T> m)
         throws DimensionMismatchException {
@@ -559,6 +576,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @return {@code this * m}
      * @throws DimensionMismatchException if the matrices are not compatible.
      */
+    @Impure
     public BlockFieldMatrix<T> multiply(BlockFieldMatrix<T> m)
         throws DimensionMismatchException {
 
@@ -625,6 +643,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[][] getData() {
 
@@ -654,6 +673,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> getSubMatrix(final int startRow, final int endRow,
                                        final int startColumn,
@@ -764,6 +784,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @param dstStartRow start row in the destination block
      * @param dstStartColumn start column in the destination block
      */
+    @SideEffectFree
     private void copyBlockPart(final T[] srcBlock, final int srcWidth,
                                final int srcStartRow, final int srcEndRow,
                                final int srcStartColumn, final int srcEndColumn,
@@ -780,6 +801,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubMatrix(final T[][] subMatrix, final int row,
                              final int column)
@@ -833,6 +855,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> getRowMatrix(final int row)
         throws OutOfRangeException {
@@ -864,6 +887,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRowMatrix(final int row, final FieldMatrix<T> matrix)
         throws MatrixDimensionMismatchException, OutOfRangeException {
@@ -885,6 +909,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * not match one instance row.
      * @throws OutOfRangeException if the specified row index is invalid.
      */
+    @Impure
     public void setRowMatrix(final int row, final BlockFieldMatrix<T> matrix)
         throws MatrixDimensionMismatchException, OutOfRangeException {
         checkRowIndex(row);
@@ -919,6 +944,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> getColumnMatrix(final int column)
         throws OutOfRangeException {
@@ -948,6 +974,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumnMatrix(final int column, final FieldMatrix<T> matrix)
         throws MatrixDimensionMismatchException, OutOfRangeException {
@@ -969,6 +996,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * not match one instance column.
      * @throws OutOfRangeException if the specified column index is invalid.
      */
+    @Impure
     void setColumnMatrix(final int column, final BlockFieldMatrix<T> matrix)
         throws MatrixDimensionMismatchException, OutOfRangeException {
         checkColumnIndex(column);
@@ -1001,6 +1029,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldVector<T> getRowVector(final int row)
         throws OutOfRangeException {
@@ -1022,6 +1051,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRowVector(final int row, final FieldVector<T> vector)
         throws MatrixDimensionMismatchException, OutOfRangeException {
@@ -1033,6 +1063,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldVector<T> getColumnVector(final int column)
         throws OutOfRangeException {
@@ -1056,6 +1087,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumnVector(final int column, final FieldVector<T> vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1067,6 +1099,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] getRow(final int row) throws OutOfRangeException {
         checkRowIndex(row);
@@ -1087,6 +1120,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRow(final int row, final T[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1109,6 +1143,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] getColumn(final int column) throws OutOfRangeException {
         checkColumnIndex(column);
@@ -1131,6 +1166,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumn(final int column, final T[] array)
         throws MatrixDimensionMismatchException, OutOfRangeException {
@@ -1155,6 +1191,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T getEntry(final int row, final int column)
         throws OutOfRangeException {
@@ -1170,6 +1207,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(final int row, final int column, final T value)
         throws OutOfRangeException {
@@ -1185,6 +1223,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(final int row, final int column, final T increment)
         throws OutOfRangeException {
@@ -1201,6 +1240,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(final int row, final int column, final T factor)
         throws OutOfRangeException {
@@ -1217,6 +1257,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> transpose() {
         final int nRows = getRowDimension();
@@ -1256,18 +1297,21 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return rows;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return columns;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] operate(final T[] v) throws DimensionMismatchException {
         if (v.length != columns) {
@@ -1309,6 +1353,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T[] preMultiply(final T[] v) throws DimensionMismatchException {
 
@@ -1356,6 +1401,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1380,6 +1426,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1404,6 +1451,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor,
                             final int startRow, final int endRow,
@@ -1434,6 +1482,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor,
                             final int startRow, final int endRow,
@@ -1464,6 +1513,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInOptimizedOrder(final FieldMatrixChangingVisitor<T> visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1489,6 +1539,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInOptimizedOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1514,6 +1565,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInOptimizedOrder(final FieldMatrixChangingVisitor<T> visitor,
                                   final int startRow, final int endRow,
@@ -1544,6 +1596,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T walkInOptimizedOrder(final FieldMatrixPreservingVisitor<T> visitor,
                                   final int startRow, final int endRow,
@@ -1578,6 +1631,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @param blockRow row index (in block sense) of the block
      * @return height (number of rows) of the block
      */
+    @Pure
     private int blockHeight(final int blockRow) {
         return (blockRow == blockRows - 1) ? rows - blockRow * BLOCK_SIZE : BLOCK_SIZE;
     }
@@ -1587,6 +1641,7 @@ public class BlockFieldMatrix<T extends FieldElement<T>> extends AbstractFieldMa
      * @param blockColumn column index (in block sense) of the block
      * @return width (number of columns) of the block
      */
+    @Pure
     private int blockWidth(final int blockColumn) {
         return (blockColumn == blockColumns - 1) ? columns - blockColumn * BLOCK_SIZE : BLOCK_SIZE;
     }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.optim.BaseMultivariateOptimizer;
 import org.apache.commons.math3.optim.OptimizationData;
@@ -39,6 +41,7 @@ public abstract class MultivariateOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected MultivariateOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -57,6 +60,7 @@ public abstract class MultivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations is exceeded.
      */
+    @Impure
     @Override
     public PointValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException {
@@ -75,6 +79,7 @@ public abstract class MultivariateOptimizer
      *  <li>{@link GoalType}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -97,6 +102,7 @@ public abstract class MultivariateOptimizer
     /**
      * @return the optimization type.
      */
+    @Pure
     public GoalType getGoalType() {
         return goal;
     }
@@ -111,6 +117,7 @@ public abstract class MultivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(double[] params) {
         super.incrementEvaluationCount();
         return function.value(params);

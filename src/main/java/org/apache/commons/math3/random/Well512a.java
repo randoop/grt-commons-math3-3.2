@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /** This class implements the WELL512a pseudo-random number generator
@@ -53,6 +54,7 @@ public class Well512a extends AbstractWell {
      * <p>The instance is initialized using the current time as the
      * seed.</p>
      */
+    @Impure
     public Well512a() {
         super(K, M1, M2, M3);
     }
@@ -60,6 +62,7 @@ public class Well512a extends AbstractWell {
     /** Creates a new random number generator using a single int seed.
      * @param seed the initial seed (32 bits integer)
      */
+    @Impure
     public Well512a(int seed) {
         super(K, M1, M2, M3, seed);
     }
@@ -68,6 +71,7 @@ public class Well512a extends AbstractWell {
      * @param seed the initial seed (32 bits integers array), if null
      * the seed of the generator will be related to the current time
      */
+    @Impure
     public Well512a(int[] seed) {
         super(K, M1, M2, M3, seed);
     }
@@ -75,11 +79,13 @@ public class Well512a extends AbstractWell {
     /** Creates a new random number generator using a single long seed.
      * @param seed the initial seed (64 bits integer)
      */
+    @Impure
     public Well512a(long seed) {
         super(K, M1, M2, M3, seed);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected int next(final int bits) {
 

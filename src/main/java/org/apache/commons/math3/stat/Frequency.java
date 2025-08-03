@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.Collection;
@@ -61,6 +64,7 @@ public class Frequency implements Serializable {
     /**
      * Default constructor.
      */
+    @Impure
     public Frequency() {
         freqTable = new TreeMap<Comparable<?>, Long>();
     }
@@ -70,6 +74,7 @@ public class Frequency implements Serializable {
      *
      * @param comparator Comparator used to order values
      */
+    @Impure
     @SuppressWarnings("unchecked") // TODO is the cast OK?
     public Frequency(Comparator<?> comparator) {
         freqTable = new TreeMap<Comparable<?>, Long>((Comparator<? super Comparable<?>>) comparator);
@@ -81,6 +86,7 @@ public class Frequency implements Serializable {
      *
      * @return a string representation.
      */
+    @Impure
     @Override
     public String toString() {
         NumberFormat nf = NumberFormat.getPercentInstance();
@@ -111,6 +117,7 @@ public class Frequency implements Serializable {
      * @param v the value to add.
      * @throws MathIllegalArgumentException if <code>v</code> is not comparable with previous entries
      */
+    @Impure
     public void addValue(Comparable<?> v) throws MathIllegalArgumentException {
         incrementValue(v, 1);
     }
@@ -127,6 +134,7 @@ public class Frequency implements Serializable {
      * @throws IllegalArgumentException if <code>v</code> is not comparable with previous entries
      * @since 3.1
      */
+    @Impure
     public void incrementValue(Comparable<?> v, long increment){
         Comparable<?> obj = v;
         if (v instanceof Integer) {
@@ -154,6 +162,7 @@ public class Frequency implements Serializable {
      * @throws MathIllegalArgumentException if the table contains entries not
      * comparable to Integer
      */
+    @Impure
     public void addValue(int v) throws MathIllegalArgumentException {
         addValue(Long.valueOf(v));
     }
@@ -165,6 +174,7 @@ public class Frequency implements Serializable {
      * @throws MathIllegalArgumentException if the table contains entries not
      * comparable to Long
      */
+    @Impure
     public void addValue(long v) throws MathIllegalArgumentException {
         addValue(Long.valueOf(v));
     }
@@ -176,11 +186,13 @@ public class Frequency implements Serializable {
      * @throws MathIllegalArgumentException if the table contains entries not
      * comparable to Char
      */
+    @Impure
     public void addValue(char v) throws MathIllegalArgumentException {
         addValue(Character.valueOf(v));
     }
 
     /** Clears the frequency table */
+    @Impure
     public void clear() {
         freqTable.clear();
     }
@@ -194,6 +206,7 @@ public class Frequency implements Serializable {
      *
      * @return values Iterator
      */
+    @SideEffectFree
     public Iterator<Comparable<?>> valuesIterator() {
         return freqTable.keySet().iterator();
     }
@@ -211,6 +224,7 @@ public class Frequency implements Serializable {
      * @return entry set Iterator
      * @since 3.1
      */
+    @SideEffectFree
     public Iterator<Map.Entry<Comparable<?>, Long>> entrySetIterator() {
         return freqTable.entrySet().iterator();
     }
@@ -222,6 +236,7 @@ public class Frequency implements Serializable {
      *
      * @return the total frequency count.
      */
+    @Impure
     public long getSumFreq() {
         long result = 0;
         Iterator<Long> iterator = freqTable.values().iterator();
@@ -238,6 +253,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup.
      * @return the frequency of v.
      */
+    @Impure
     public long getCount(Comparable<?> v) {
         if (v instanceof Integer) {
             return getCount(((Integer) v).longValue());
@@ -260,6 +276,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup.
      * @return the frequency of v.
      */
+    @Impure
     public long getCount(int v) {
         return getCount(Long.valueOf(v));
     }
@@ -270,6 +287,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup.
      * @return the frequency of v.
      */
+    @Impure
     public long getCount(long v) {
         return getCount(Long.valueOf(v));
     }
@@ -280,6 +298,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup.
      * @return the frequency of v.
      */
+    @Impure
     public long getCount(char v) {
         return getCount(Character.valueOf(v));
     }
@@ -290,6 +309,7 @@ public class Frequency implements Serializable {
      * @return the number of unique values that have been added to the frequency table.
      * @see #valuesIterator()
      */
+    @SideEffectFree
     public int getUniqueCount(){
         return freqTable.keySet().size();
     }
@@ -303,6 +323,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public double getPct(Comparable<?> v) {
         final long sumFreq = getSumFreq();
         if (sumFreq == 0) {
@@ -318,6 +339,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public double getPct(int v) {
         return getPct(Long.valueOf(v));
     }
@@ -329,6 +351,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public double getPct(long v) {
         return getPct(Long.valueOf(v));
     }
@@ -340,6 +363,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public double getPct(char v) {
         return getPct(Character.valueOf(v));
     }
@@ -354,6 +378,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup.
      * @return the proportion of values equal to v
      */
+    @Impure
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public long getCumFreq(Comparable<?> v) {
         if (getSumFreq() == 0) {
@@ -405,6 +430,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public long getCumFreq(int v) {
         return getCumFreq(Long.valueOf(v));
     }
@@ -417,6 +443,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public long getCumFreq(long v) {
         return getCumFreq(Long.valueOf(v));
     }
@@ -429,6 +456,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values equal to v
      */
+    @Impure
     public long getCumFreq(char v) {
         return getCumFreq(Character.valueOf(v));
     }
@@ -446,6 +474,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values less than or equal to v
      */
+    @Impure
     public double getCumPct(Comparable<?> v) {
         final long sumFreq = getSumFreq();
         if (sumFreq == 0) {
@@ -463,6 +492,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values less than or equal to v
      */
+    @Impure
     public double getCumPct(int v) {
         return getCumPct(Long.valueOf(v));
     }
@@ -476,6 +506,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values less than or equal to v
      */
+    @Impure
     public double getCumPct(long v) {
         return getCumPct(Long.valueOf(v));
     }
@@ -489,6 +520,7 @@ public class Frequency implements Serializable {
      * @param v the value to lookup
      * @return the proportion of values less than or equal to v
      */
+    @Impure
     public double getCumPct(char v) {
         return getCumPct(Character.valueOf(v));
     }
@@ -504,6 +536,7 @@ public class Frequency implements Serializable {
      * @throws NullArgumentException if {@code other} is null
      * @since 3.1
      */
+    @Impure
     public void merge(final Frequency other) throws NullArgumentException {
         MathUtils.checkNotNull(other, LocalizedFormats.NULL_NOT_ALLOWED);
 
@@ -523,6 +556,7 @@ public class Frequency implements Serializable {
      * @throws NullArgumentException if the collection is null
      * @since 3.1
      */
+    @Impure
     public void merge(final Collection<Frequency> others) throws NullArgumentException {
         MathUtils.checkNotNull(others, LocalizedFormats.NULL_NOT_ALLOWED);
 
@@ -555,6 +589,7 @@ public class Frequency implements Serializable {
          * @throws ClassCastException when <i>o1</i> is not a {@link Comparable Comparable},
          *         or when <code>((Comparable)o1).compareTo(o2)</code> does
          */
+        @Pure
         @SuppressWarnings("unchecked") // cast to (T) may throw ClassCastException, see Javadoc
         public int compare(Comparable<T> o1, Comparable<T> o2) {
             return o1.compareTo((T) o2);
@@ -562,6 +597,7 @@ public class Frequency implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -572,6 +608,7 @@ public class Frequency implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -35,17 +38,20 @@ public class Euclidean1D implements Serializable, Space {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private Euclidean1D() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static Euclidean1D getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getDimension() {
         return 1;
     }
@@ -58,6 +64,7 @@ public class Euclidean1D implements Serializable, Space {
      * @return nothing
      * @throws MathUnsupportedOperationException in all cases
      */
+    @Deterministic
     public Space getSubSpace() throws MathUnsupportedOperationException {
         throw new MathUnsupportedOperationException(LocalizedFormats.NOT_SUPPORTED_IN_DIMENSION_N, 1);
     }
@@ -75,6 +82,7 @@ public class Euclidean1D implements Serializable, Space {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

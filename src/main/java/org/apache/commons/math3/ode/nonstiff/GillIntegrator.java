@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 
 
@@ -67,6 +68,7 @@ public class GillIntegrator extends RungeKuttaIntegrator {
    * Build a fourth-order Gill integrator with the given step.
    * @param step integration step
    */
+  @Impure
   public GillIntegrator(final double step) {
     super("Gill", STATIC_C, STATIC_A, STATIC_B, new GillStepInterpolator(), step);
   }

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,6 +76,7 @@ public class OnePointCrossover<T> implements CrossoverPolicy {
      *   not an instance of {@link AbstractListChromosome}
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     @SuppressWarnings("unchecked") // OK because of instanceof checks
     public ChromosomePair crossover(final Chromosome first, final Chromosome second)
         throws DimensionMismatchException, MathIllegalArgumentException {
@@ -94,6 +96,7 @@ public class OnePointCrossover<T> implements CrossoverPolicy {
      * @return the pair of new chromosomes that resulted from the crossover.
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     private ChromosomePair crossover(final AbstractListChromosome<T> first,
                                      final AbstractListChromosome<T> second) throws DimensionMismatchException {
         final int length = first.getLength();

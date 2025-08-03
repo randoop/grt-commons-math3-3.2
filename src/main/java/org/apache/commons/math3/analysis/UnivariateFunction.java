@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a univariate real function.
@@ -78,5 +79,6 @@ public interface UnivariateFunction {
      * usually the consequence of checking the actual parameters passed to
      * the method.
      */
+    @Impure
     double value(double x);
 }

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning.utilities;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.util.FastMath;
@@ -129,6 +132,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
     /** Build an ordered T-uple from its components.
      * @param components double components of the T-uple
      */
+    @Impure
     public OrderedTuple(final double ... components) {
         this.components = components.clone();
         int msb = Integer.MIN_VALUE;
@@ -178,6 +182,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * @param minOffset minimal scale of the offset to add to all
      * components (must be greater than the MSBs of all components)
      */
+    @Impure
     private void encode(final int minOffset) {
 
         // choose an offset with some margins
@@ -244,6 +249,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * instance is greater than the object
 
      */
+    @Impure
     public int compareTo(final OrderedTuple ot) {
         if (components.length == ot.components.length) {
             if (nan) {
@@ -287,6 +293,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(final Object other) {
         if (this == other) {
@@ -299,6 +306,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         // the following constants are arbitrary small primes
@@ -323,6 +331,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
     /** Get the components array.
      * @return array containing the T-uple components
      */
+    @SideEffectFree
     public double[] getComponents() {
         return components.clone();
     }
@@ -331,6 +340,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * @param bits binary representation of the double
      * @return sign bit (zero if positive, non zero if negative)
      */
+    @Pure
     private static long sign(final long bits) {
         return bits & SIGN_MASK;
     }
@@ -339,6 +349,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * @param bits binary representation of the double
      * @return exponent
      */
+    @Pure
     private static int exponent(final long bits) {
         return ((int) ((bits & EXPONENT_MASK) >> 52)) - 1075;
     }
@@ -347,6 +358,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * @param bits binary representation of the double
      * @return mantissa
      */
+    @Pure
     private static long mantissa(final long bits) {
         return ((bits & EXPONENT_MASK) == 0) ?
                ((bits & MANTISSA_MASK) << 1) :          // subnormal number
@@ -359,6 +371,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * or 0 if {@code l} is zero
      * @see #computeLSB
      */
+    @Pure
     private static int computeMSB(final long l) {
 
         long ll = l;
@@ -385,6 +398,7 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * or 63 if {@code l} is zero
      * @see #computeMSB
      */
+    @Pure
     private static int computeLSB(final long l) {
 
         long ll = l;
@@ -411,6 +425,8 @@ public class OrderedTuple implements Comparable<OrderedTuple> {
      * @return the specified bit (either 0 or 1), after the offset has
      * been added to the double
      */
+    @Pure
+    @Impure
     private int getBit(final int i, final int k) {
         final long bits = Double.doubleToLongBits(components[i]);
         final int e = exponent(bits);

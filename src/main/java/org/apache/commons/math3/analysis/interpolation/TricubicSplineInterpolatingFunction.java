@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.TrivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
@@ -134,6 +137,7 @@ public class TricubicSplineInterpolatingFunction
      * @throws DimensionMismatchException if the various arrays do not contain the expected number of elements.
      * @throws NonMonotonicSequenceException if {@code x}, {@code y} or {@code z} are not strictly increasing.
      */
+    @Impure
     public TricubicSplineInterpolatingFunction(double[] x,
                                                double[] y,
                                                double[] z,
@@ -303,6 +307,8 @@ public class TricubicSplineInterpolatingFunction
      *
      * @throws OutOfRangeException if any of the variables is outside its interpolation range.
      */
+    @Deterministic
+    @Impure
     public double value(double x, double y, double z)
         throws OutOfRangeException {
         final int i = searchIndex(x, xval);
@@ -331,6 +337,7 @@ public class TricubicSplineInterpolatingFunction
      * @return the index in {@code val} corresponding to the interval containing {@code c}, or {@code -1}
      *   if {@code c} is out of the range defined by the end values of {@code val}.
      */
+    @Pure
     private int searchIndex(double c, double[] val) {
         if (c < val[0]) {
             return -1;
@@ -394,6 +401,7 @@ public class TricubicSplineInterpolatingFunction
      * @param beta List of function values and function partial derivatives values.
      * @return the spline coefficients.
      */
+    @Impure
     private double[] computeSplineCoefficients(double[] beta) {
         final int sz = 64;
         final double[] a = new double[sz];
@@ -426,6 +434,7 @@ class TricubicSplineFunction
     /**
      * @param aV List of spline coefficients.
      */
+    @Impure
     public TricubicSplineFunction(double[] aV) {
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
@@ -444,6 +453,7 @@ class TricubicSplineFunction
      * @throws OutOfRangeException if {@code x}, {@code y} or
      * {@code z} are not in the interval {@code [0, 1]}.
      */
+    @Deterministic
     public double value(double x, double y, double z)
         throws OutOfRangeException {
         if (x < 0 || x > 1) {

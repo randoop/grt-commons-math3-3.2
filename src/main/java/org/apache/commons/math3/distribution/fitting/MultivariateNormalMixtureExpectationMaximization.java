@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.distribution.fitting;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -82,6 +85,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      * @throws NumberIsTooSmallException if the number of columns in the data is
      *             less than 2
      */
+    @Impure
     public MultivariateNormalMixtureExpectationMaximization(double[][] data)
         throws NotStrictlyPositiveException,
                DimensionMismatchException,
@@ -128,6 +132,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      * @throws DimensionMismatchException if initialMixture mean vector and data
      *             number of columns are not equal
      */
+    @Impure
     public void fit(final MixtureMultivariateNormalDistribution initialMixture,
                     final int maxIterations,
                     final double threshold)
@@ -274,6 +279,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      * @throws NotStrictlyPositiveException if numComponents is less than one or
      *             threshold is less than Double.MIN_VALUE
      */
+    @Impure
     public void fit(MixtureMultivariateNormalDistribution initialMixture)
         throws SingularMatrixException,
                NotStrictlyPositiveException {
@@ -298,6 +304,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      * @throws DimensionMismatchException if rows of data have different numbers
      *             of columns
      */
+    @Impure
     public static MixtureMultivariateNormalDistribution estimate(final double[][] data,
                                                                  final int numComponents)
         throws NotStrictlyPositiveException,
@@ -374,6 +381,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      *
      * @return Log likelihood of data or zero of no data has been fit
      */
+    @Pure
     public double getLogLikelihood() {
         return logLikelihood;
     }
@@ -383,6 +391,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
      *
      * @return fitted model or {@code null} if no fit has been performed yet.
      */
+    @Impure
     public MixtureMultivariateNormalDistribution getFittedModel() {
         return new MixtureMultivariateNormalDistribution(fittedModel.getComponents());
     }
@@ -400,6 +409,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
          * Create a data row.
          * @param data Data to use for the row
          */
+        @SideEffectFree
         DataRow(final double[] data) {
             // Store reference.
             row = data;
@@ -416,11 +426,13 @@ public class MultivariateNormalMixtureExpectationMaximization {
          * @param other The other row
          * @return int for sorting
          */
+        @Pure
         public int compareTo(final DataRow other) {
             return mean.compareTo(other.mean);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public boolean equals(Object other) {
 
@@ -437,6 +449,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
         }
 
         /** {@inheritDoc} */
+        @Pure
         @Override
         public int hashCode() {
             return Arrays.hashCode(row);
@@ -445,6 +458,7 @@ public class MultivariateNormalMixtureExpectationMaximization {
          * Get a data row.
          * @return data row array
          */
+        @Pure
         public double[] getRow() {
             return row;
         }

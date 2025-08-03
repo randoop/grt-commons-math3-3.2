@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -58,6 +59,7 @@ public class StepFunction implements UnivariateFunction {
      * @throws DimensionMismatchException if {@code x} and {@code y} do not
      * have the same length.
      */
+    @Impure
     public StepFunction(double[] x,
                         double[] y)
         throws NullArgumentException, NoDataException,
@@ -80,6 +82,7 @@ public class StepFunction implements UnivariateFunction {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         int index = Arrays.binarySearch(abscissa, x);
         double fx = 0;

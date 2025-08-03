@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -38,27 +40,32 @@ public class BigFractionField implements Field<BigFraction>, Serializable  {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private BigFractionField() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static BigFractionField getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public BigFraction getOne() {
         return BigFraction.ONE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public BigFraction getZero() {
         return BigFraction.ZERO;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<BigFraction>> getRuntimeClass() {
         return BigFraction.class;
     }
@@ -75,6 +82,7 @@ public class BigFractionField implements Field<BigFraction>, Serializable  {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

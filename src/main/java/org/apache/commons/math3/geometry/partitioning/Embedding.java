@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Vector;
 import org.apache.commons.math3.geometry.Space;
 
@@ -49,6 +50,7 @@ public interface Embedding<S extends Space, T extends Space> {
      * the specified space point
      * @see #toSpace
      */
+    @Impure
     Vector<T> toSubSpace(Vector<S> point);
 
     /** Transform a sub-space point into a space point.
@@ -57,6 +59,7 @@ public interface Embedding<S extends Space, T extends Space> {
      * specified sub-space point
      * @see #toSubSpace
      */
+    @Impure
     Vector<S> toSpace(Vector<T> point);
 
 }

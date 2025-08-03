@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
 /**
@@ -35,6 +36,7 @@ public interface StorelessUnivariateStatistic extends UnivariateStatistic {
      * Updates the internal state of the statistic to reflect the addition of the new value.
      * @param d  the new value.
      */
+    @Impure
     void increment(double d);
 
     /**
@@ -45,6 +47,7 @@ public interface StorelessUnivariateStatistic extends UnivariateStatistic {
      * @param values  array holding the new values to add
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     void incrementAll(double[] values) throws MathIllegalArgumentException;
 
     /**
@@ -58,6 +61,7 @@ public interface StorelessUnivariateStatistic extends UnivariateStatistic {
      * @param length  the number of elements to add
      * @throws MathIllegalArgumentException if the array is null or the index
      */
+    @Impure
     void incrementAll(double[] values, int start, int length) throws MathIllegalArgumentException;
 
     /**
@@ -65,17 +69,20 @@ public interface StorelessUnivariateStatistic extends UnivariateStatistic {
      * @return value of the statistic, <code>Double.NaN</code> if it
      * has been cleared or just instantiated.
      */
+    @Impure
     double getResult();
 
     /**
      * Returns the number of values that have been added.
      * @return the number of values.
      */
+    @Impure
     long getN();
 
     /**
      * Clears the internal state of the Statistic
      */
+    @Impure
     void clear();
 
     /**
@@ -83,6 +90,7 @@ public interface StorelessUnivariateStatistic extends UnivariateStatistic {
      *
      * @return a copy of the statistic
      */
+    @Impure
     StorelessUnivariateStatistic copy();
 
 }

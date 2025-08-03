@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunctionLagrangeForm;
 import org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm;
@@ -52,6 +53,7 @@ public class DividedDifferenceInterpolator
      * @throws NonMonotonicSequenceException if {@code x} is not sorted in
      * strictly increasing order.
      */
+    @Impure
     public PolynomialFunctionNewtonForm interpolate(double x[], double y[])
         throws DimensionMismatchException,
                NumberIsTooSmallException,
@@ -96,6 +98,7 @@ public class DividedDifferenceInterpolator
      * @throws NonMonotonicSequenceException
      * if {@code x} is not sorted in strictly increasing order.
      */
+    @Impure
     protected static double[] computeDividedDifference(final double x[], final double y[])
         throws DimensionMismatchException,
                NumberIsTooSmallException,

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.fitting;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 /**
@@ -42,6 +44,7 @@ public class WeightedObservedPoint implements Serializable {
      * @param x Abscissa of the measurement.
      * @param y Ordinate of the measurement.
      */
+    @SideEffectFree
     public WeightedObservedPoint(final double weight, final double x, final double y) {
         this.weight = weight;
         this.x      = x;
@@ -53,6 +56,7 @@ public class WeightedObservedPoint implements Serializable {
      *
      * @return the weight of the measurement in the fitting process.
      */
+    @Pure
     public double getWeight() {
         return weight;
     }
@@ -62,6 +66,7 @@ public class WeightedObservedPoint implements Serializable {
      *
      * @return the abscissa of the point.
      */
+    @Pure
     public double getX() {
         return x;
     }
@@ -71,6 +76,7 @@ public class WeightedObservedPoint implements Serializable {
      *
      * @return the observed value of the function at x.
      */
+    @Pure
     public double getY() {
         return y;
     }

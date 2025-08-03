@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.ode.sampling;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** {@link StepNormalizer Step normalizer} bounds settings. They influence
  * whether the underlying fixed step size step handler is called for the first
@@ -57,6 +59,7 @@ public enum StepNormalizerBounds {
      * @param last Whether the last point should be passed to the
      * underlying fixed step size step handler.
      */
+    @Impure
     private StepNormalizerBounds(final boolean first, final boolean last) {
         this.first = first;
         this.last = last;
@@ -68,6 +71,7 @@ public enum StepNormalizerBounds {
      * @return value indicating whether the first point should be passed
      * to the underlying fixed step size step handler.
      */
+    @Pure
     public boolean firstIncluded() {
         return first;
     }
@@ -78,6 +82,7 @@ public enum StepNormalizerBounds {
      * @return value indicating whether the last point should be passed
      * to the underlying fixed step size step handler.
      */
+    @Pure
     public boolean lastIncluded() {
         return last;
     }

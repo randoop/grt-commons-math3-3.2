@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.distribution.NormalDistribution;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -43,6 +46,8 @@ public class WilcoxonSignedRankTest {
      * the average of applicable ranks. Use this unless you are very sure
      * of what you are doing.
      */
+    @SideEffectFree
+    @Impure
     public WilcoxonSignedRankTest() {
         naturalRanking = new NaturalRanking(NaNStrategy.FIXED,
                 TiesStrategy.AVERAGE);
@@ -57,6 +62,8 @@ public class WilcoxonSignedRankTest {
      * @param tiesStrategy
      *            specifies the strategy that should be used for ties
      */
+    @SideEffectFree
+    @Impure
     public WilcoxonSignedRankTest(final NaNStrategy nanStrategy,
                                   final TiesStrategy tiesStrategy) {
         naturalRanking = new NaturalRanking(nanStrategy, tiesStrategy);
@@ -72,6 +79,7 @@ public class WilcoxonSignedRankTest {
      * @throws DimensionMismatchException if {@code x} and {@code y} do not
      * have the same length.
      */
+    @Impure
     private void ensureDataConformance(final double[] x, final double[] y)
         throws NullArgumentException, NoDataException, DimensionMismatchException {
 
@@ -95,6 +103,7 @@ public class WilcoxonSignedRankTest {
      * @param y second sample
      * @return z = y - x
      */
+    @Impure
     private double[] calculateDifferences(final double[] x, final double[] y) {
 
         final double[] z = new double[x.length];
@@ -114,6 +123,7 @@ public class WilcoxonSignedRankTest {
      * @throws NullArgumentException if {@code z} is {@code null}
      * @throws NoDataException if {@code z} is zero-length.
      */
+    @Impure
     private double[] calculateAbsoluteDifferences(final double[] z)
         throws NullArgumentException, NoDataException {
 
@@ -169,6 +179,7 @@ public class WilcoxonSignedRankTest {
      * @throws DimensionMismatchException if {@code x} and {@code y} do not
      * have the same length.
      */
+    @Impure
     public double wilcoxonSignedRank(final double[] x, final double[] y)
         throws NullArgumentException, NoDataException, DimensionMismatchException {
 
@@ -205,6 +216,7 @@ public class WilcoxonSignedRankTest {
      * @param N number of subjects (corresponding to x.length)
      * @return two-sided exact p-value
      */
+    @Pure
     private double calculateExactPValue(final double Wmax, final int N) {
 
         // Total number of outcomes (equal to 2^N but a lot faster)
@@ -241,6 +253,7 @@ public class WilcoxonSignedRankTest {
      * @param N number of subjects (corresponding to x.length)
      * @return two-sided asymptotic p-value
      */
+    @Impure
     private double calculateAsymptoticPValue(final double Wmin, final int N) {
 
         final double ES = (double) (N * (N + 1)) / 4.0;
@@ -301,6 +314,7 @@ public class WilcoxonSignedRankTest {
      * @throws MaxCountExceededException if the maximum number of iterations
      * is exceeded
      */
+    @Impure
     public double wilcoxonSignedRankTest(final double[] x, final double[] y,
                                          final boolean exactPValue)
         throws NullArgumentException, NoDataException, DimensionMismatchException,

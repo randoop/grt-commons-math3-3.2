@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.ml.distance;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 
 /**
@@ -30,6 +31,7 @@ public class CanberraDistance implements DistanceMeasure {
     private static final long serialVersionUID = -6972277381587032228L;
 
     /** {@inheritDoc} */
+    @Impure
     public double compute(double[] a, double[] b) {
         double sum = 0;
         for (int i = 0; i < a.length; i++) {

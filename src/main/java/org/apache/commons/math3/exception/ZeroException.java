@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -33,6 +34,7 @@ public class ZeroException extends MathIllegalNumberException {
     /**
      * Construct the exception.
      */
+    @Impure
     public ZeroException() {
         this(LocalizedFormats.ZERO_NOT_ALLOWED);
     }
@@ -43,6 +45,7 @@ public class ZeroException extends MathIllegalNumberException {
      * @param specific Specific context pattern.
      * @param arguments Arguments.
      */
+    @Impure
     public ZeroException(Localizable specific, Object ... arguments) {
         super(specific, 0, arguments);
     }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.primes;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +40,7 @@ public class Primes {
     /**
      * Hide utility class.
      */
+    @SideEffectFree
     private Primes() {
     }
 
@@ -51,6 +54,7 @@ public class Primes {
      * @param n number to test.
      * @return true if n is prime. (All numbers &lt; 2 return false).
      */
+    @Impure
     public static boolean isPrime(int n) {
         if (n < 2) {
             return false;
@@ -71,6 +75,7 @@ public class Primes {
      * @return the smallest prime greater than or equal to n.
      * @throws MathIllegalArgumentException if n &lt; 0.
      */
+    @Impure
     public static int nextPrime(int n) {
         if (n < 0) {
             throw new MathIllegalArgumentException(LocalizedFormats.NUMBER_TOO_SMALL, n, 0);
@@ -115,6 +120,7 @@ public class Primes {
      * @return list of prime factors of n
      * @throws MathIllegalArgumentException if n &lt; 2.
      */
+    @Impure
     public static List<Integer> primeFactors(int n) {
 
         if (n < 2) {

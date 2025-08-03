@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
@@ -44,6 +46,7 @@ public abstract class BaseMultivariateOptimizer<PAIR>
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected BaseMultivariateOptimizer(ConvergenceChecker<PAIR> checker) {
         super(checker);
     }
@@ -60,6 +63,7 @@ public abstract class BaseMultivariateOptimizer<PAIR>
      * </ul>
      * @return {@inheritDoc}
      */
+    @Impure
     @Override
     public PAIR optimize(OptimizationData... optData) {
         // Perform optimization.
@@ -76,6 +80,7 @@ public abstract class BaseMultivariateOptimizer<PAIR>
      *  <li>{@link SimpleBounds}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -105,18 +110,21 @@ public abstract class BaseMultivariateOptimizer<PAIR>
      *
      * @return the initial guess, or {@code null} if not set.
      */
+    @SideEffectFree
     public double[] getStartPoint() {
         return start == null ? null : start.clone();
     }
     /**
      * @return the lower bounds, or {@code null} if not set.
      */
+    @SideEffectFree
     public double[] getLowerBound() {
         return lowerBound == null ? null : lowerBound.clone();
     }
     /**
      * @return the upper bounds, or {@code null} if not set.
      */
+    @SideEffectFree
     public double[] getUpperBound() {
         return upperBound == null ? null : upperBound.clone();
     }
@@ -124,6 +132,7 @@ public abstract class BaseMultivariateOptimizer<PAIR>
     /**
      * Check parameters consistency.
      */
+    @Impure
     private void checkParameters() {
         if (start != null) {
             final int dim = start.length;

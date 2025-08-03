@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.MathArrays;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -55,6 +57,7 @@ public class NonMonotonicSequenceException extends MathIllegalNumberException {
      * @param previous Previous value in the sequence.
      * @param index Index of the value that did not match the requirements.
      */
+    @Impure
     public NonMonotonicSequenceException(Number wrong,
                                          Number previous,
                                          int index) {
@@ -72,6 +75,7 @@ public class NonMonotonicSequenceException extends MathIllegalNumberException {
      * @param strict Whether the sequence must be strictly increasing or
      * decreasing.
      */
+    @Impure
     public NonMonotonicSequenceException(Number wrong,
                                          Number previous,
                                          int index,
@@ -95,12 +99,14 @@ public class NonMonotonicSequenceException extends MathIllegalNumberException {
     /**
      * @return the order direction.
      **/
+    @Pure
     public MathArrays.OrderDirection getDirection() {
         return direction;
     }
     /**
      * @return {@code true} is the sequence should be strictly monotonic.
      **/
+    @Pure
     public boolean getStrict() {
         return strict;
     }
@@ -109,12 +115,14 @@ public class NonMonotonicSequenceException extends MathIllegalNumberException {
      *
      * @return the current index.
      */
+    @Pure
     public int getIndex() {
         return index;
     }
     /**
      * @return the previous value.
      */
+    @Pure
     public Number getPrevious() {
         return previous;
     }

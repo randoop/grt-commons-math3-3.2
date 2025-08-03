@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.optim.AbstractConvergenceChecker;
@@ -63,6 +65,8 @@ public class SimpleUnivariateValueChecker
      * @param relativeThreshold relative tolerance threshold
      * @param absoluteThreshold absolute tolerance threshold
      */
+    @SideEffectFree
+    @Impure
     public SimpleUnivariateValueChecker(final double relativeThreshold,
                                         final double absoluteThreshold) {
         super(relativeThreshold, absoluteThreshold);
@@ -83,6 +87,7 @@ public class SimpleUnivariateValueChecker
      *
      * @since 3.1
      */
+    @Impure
     public SimpleUnivariateValueChecker(final double relativeThreshold,
                                         final double absoluteThreshold,
                                         final int maxIter) {
@@ -110,6 +115,7 @@ public class SimpleUnivariateValueChecker
      * @param current Best point in the current iteration.
      * @return {@code true} if the algorithm has converged.
      */
+    @Impure
     @Override
     public boolean converged(final int iteration,
                              final UnivariatePointValuePair previous,

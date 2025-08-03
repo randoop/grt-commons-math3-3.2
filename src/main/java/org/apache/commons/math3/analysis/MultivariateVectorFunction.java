@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a multivariate vectorial function.
@@ -30,6 +31,7 @@ public interface MultivariateVectorFunction {
      * @return function value for the given point
      * @exception IllegalArgumentException if point's dimension is wrong
      */
+    @Impure
     double[] value(double[] point)
         throws IllegalArgumentException;
 

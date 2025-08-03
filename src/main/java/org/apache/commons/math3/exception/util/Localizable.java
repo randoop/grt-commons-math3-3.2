@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.util.Locale;
 
@@ -31,6 +33,7 @@ public interface Localizable extends Serializable {
      *
      * @return the source string.
      */
+    @Pure
     String getSourceString();
 
     /**
@@ -40,5 +43,6 @@ public interface Localizable extends Serializable {
      * @return the localized string or the source string if no
      * localized version is available.
      */
+    @Impure
     String getLocalizedString(Locale locale);
 }

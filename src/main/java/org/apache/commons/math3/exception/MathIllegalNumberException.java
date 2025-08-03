@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 
 /**
@@ -40,6 +42,7 @@ public class MathIllegalNumberException extends MathIllegalArgumentException {
      * @param wrong Wrong number.
      * @param arguments Arguments.
      */
+    @Impure
     protected MathIllegalNumberException(Localizable pattern,
                                          Number wrong,
                                          Object ... arguments) {
@@ -50,6 +53,7 @@ public class MathIllegalNumberException extends MathIllegalArgumentException {
     /**
      * @return the requested value.
      */
+    @Pure
     public Number getArgument() {
         return argument;
     }

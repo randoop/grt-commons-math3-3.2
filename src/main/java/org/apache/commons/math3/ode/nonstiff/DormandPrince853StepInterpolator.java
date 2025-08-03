@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -228,6 +229,7 @@ class DormandPrince853StepInterpolator
    * prototyping design pattern to create the step interpolators by
    * cloning an uninitialized model and latter initializing the copy.
    */
+  @Impure
   public DormandPrince853StepInterpolator() {
     super();
     yDotKLast = null;
@@ -240,6 +242,7 @@ class DormandPrince853StepInterpolator
    * copy: its arrays are separated from the original arrays of the
    * instance
    */
+  @Impure
   public DormandPrince853StepInterpolator(final DormandPrince853StepInterpolator interpolator) {
 
     super(interpolator);
@@ -274,12 +277,14 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected StepInterpolator doCopy() {
     return new DormandPrince853StepInterpolator(this);
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void reinitialize(final AbstractIntegrator integrator,
                            final double[] y, final double[][] yDotK, final boolean forward,
@@ -305,6 +310,7 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void storeTime(final double t) {
     super.storeTime(t);
@@ -312,6 +318,7 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void computeInterpolatedStateAndDerivatives(final double theta,
                                           final double oneMinusThetaH)
@@ -403,6 +410,7 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void doFinalize() throws MaxCountExceededException {
 
@@ -447,6 +455,7 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void writeExternal(final ObjectOutput out)
     throws IOException {
@@ -474,6 +483,7 @@ class DormandPrince853StepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void readExternal(final ObjectInput in)
     throws IOException, ClassNotFoundException {

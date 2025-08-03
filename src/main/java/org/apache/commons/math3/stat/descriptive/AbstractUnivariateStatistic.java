@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NotPositiveException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -50,6 +54,7 @@ public abstract class AbstractUnivariateStatistic
      * @param values data array to store (may be null to remove stored data)
      * @see #evaluate()
      */
+    @Impure
     public void setData(final double[] values) {
         storedData = (values == null) ? null : values.clone();
     }
@@ -58,6 +63,7 @@ public abstract class AbstractUnivariateStatistic
      * Get a copy of the stored data array.
      * @return copy of the stored data array (may be null)
      */
+    @SideEffectFree
     public double[] getData() {
         return (storedData == null) ? null : storedData.clone();
     }
@@ -66,6 +72,7 @@ public abstract class AbstractUnivariateStatistic
      * Get a reference to the stored data array.
      * @return reference to the stored data array (may be null)
      */
+    @Pure
     protected double[] getDataRef() {
         return storedData;
     }
@@ -80,6 +87,7 @@ public abstract class AbstractUnivariateStatistic
      * are not valid
      * @see #evaluate()
      */
+    @Impure
     public void setData(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
         if (values == null) {
@@ -110,6 +118,7 @@ public abstract class AbstractUnivariateStatistic
      * @return the value of the statistic applied to the stored data
      * @throws MathIllegalArgumentException if the stored data array is null
      */
+    @Impure
     public double evaluate() throws MathIllegalArgumentException {
         return evaluate(storedData);
     }
@@ -117,6 +126,7 @@ public abstract class AbstractUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double evaluate(final double[] values) throws MathIllegalArgumentException {
         test(values, 0, 0);
         return evaluate(values, 0, values.length);
@@ -125,12 +135,14 @@ public abstract class AbstractUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException;
 
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract UnivariateStatistic copy();
 
     /**
@@ -152,6 +164,8 @@ public abstract class AbstractUnivariateStatistic
      * @return true if the parameters are valid and designate a subarray of positive length
      * @throws MathIllegalArgumentException if the indices are invalid or the array is null
      */
+    @Deterministic
+    @Impure
     protected boolean test(
         final double[] values,
         final int begin,
@@ -180,6 +194,7 @@ public abstract class AbstractUnivariateStatistic
      * @throws MathIllegalArgumentException if the indices are invalid or the array is null
      * @since 3.0
      */
+    @Deterministic
     protected boolean test(final double[] values, final int begin,
             final int length, final boolean allowEmpty) throws MathIllegalArgumentException {
 
@@ -237,6 +252,8 @@ public abstract class AbstractUnivariateStatistic
      * @throws MathIllegalArgumentException if the indices are invalid or the array is null
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     protected boolean test(
         final double[] values,
         final double[] weights,
@@ -278,6 +295,8 @@ public abstract class AbstractUnivariateStatistic
      * are no positive weights.
      * @since 3.0
      */
+    @Deterministic
+    @Impure
     protected boolean test(final double[] values, final double[] weights,
             final int begin, final int length, final boolean allowEmpty) throws MathIllegalArgumentException {
 

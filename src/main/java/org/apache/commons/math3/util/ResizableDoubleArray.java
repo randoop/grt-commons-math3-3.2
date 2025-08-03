@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -166,6 +170,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *  <li>{@code contractionCriterion = 2.5}</li>
      * </ul>
      */
+    @Impure
     public ResizableDoubleArray() {
         this(DEFAULT_INITIAL_CAPACITY);
     }
@@ -181,6 +186,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param initialCapacity Initial size of the internal storage array.
      * @throws MathIllegalArgumentException if {@code initialCapacity <= 0}.
      */
+    @Impure
     public ResizableDoubleArray(int initialCapacity)
         throws MathIllegalArgumentException {
         this(initialCapacity, DEFAULT_EXPANSION_FACTOR);
@@ -204,6 +210,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param initialArray initial array
      * @since 2.2
      */
+    @Impure
     public ResizableDoubleArray(double[] initialArray) {
         this(DEFAULT_INITIAL_CAPACITY,
              DEFAULT_EXPANSION_FACTOR,
@@ -235,6 +242,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @deprecated As of 3.1. Please use
      * {@link #ResizableDoubleArray(int,double)} instead.
      */
+    @Impure
     @Deprecated
     public ResizableDoubleArray(int initialCapacity,
                                 float expansionFactor)
@@ -265,6 +273,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if parameters are not valid.
      * @since 3.1
      */
+    @Impure
     public ResizableDoubleArray(int initialCapacity,
                                 double expansionFactor)
         throws MathIllegalArgumentException {
@@ -294,6 +303,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @deprecated As of 3.1. Please use
      * {@link #ResizableDoubleArray(int,double,double)} instead.
      */
+    @Impure
     @Deprecated
     public ResizableDoubleArray(int initialCapacity,
                                 float expansionFactor,
@@ -324,6 +334,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if the parameters are not valid.
      * @since 3.1
      */
+    @Impure
     public ResizableDoubleArray(int initialCapacity,
                                 double expansionFactor,
                                 double contractionCriterion)
@@ -359,6 +370,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * {@link #ResizableDoubleArray(int,double,double,ExpansionMode,double[])}
      * instead.
      */
+    @Impure
     public ResizableDoubleArray(int initialCapacity, float expansionFactor,
             float contractionCriteria, int expansionMode) throws MathIllegalArgumentException {
         this(initialCapacity,
@@ -392,6 +404,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param data Initial contents of the array.
      * @throws MathIllegalArgumentException if the parameters are not valid.
      */
+    @Impure
     public ResizableDoubleArray(int initialCapacity,
                                 double expansionFactor,
                                 double contractionCriterion,
@@ -426,6 +439,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @exception NullArgumentException if original is null
      * @since 2.0
      */
+    @Impure
     public ResizableDoubleArray(ResizableDoubleArray original)
         throws NullArgumentException {
         MathUtils.checkNotNull(original);
@@ -437,6 +451,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *
      * @param value Value to be added to end of array.
      */
+    @Impure
     public synchronized void addElement(double value) {
         if (internalArray.length <= startIndex + numElements) {
             expand();
@@ -450,6 +465,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param values Values to be added to end of array.
      * @since 2.2
      */
+    @Impure
     public synchronized void addElements(double[] values) {
         final double[] tempArray = new double[numElements + values.length + 1];
         System.arraycopy(internalArray, startIndex, tempArray, 0, numElements);
@@ -475,6 +491,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the value which has been discarded or "pushed" out of the array
      * by this rolling insert.
      */
+    @Impure
     public synchronized double addElementRolling(double value) {
         double discarded = internalArray[startIndex];
 
@@ -504,6 +521,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalStateException if the array is empty
      * @since 2.0
      */
+    @Impure
     public synchronized double substituteMostRecentElement(double value)
         throws MathIllegalStateException {
         if (numElements < 1) {
@@ -531,6 +549,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @deprecated As of 3.1. Please use
      * {@link #checkContractExpand(double,double)} instead.
      */
+    @Impure
     protected void checkContractExpand(float contraction, float expansion)
         throws MathIllegalArgumentException {
         checkContractExpand((double) contraction,
@@ -549,6 +568,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws NumberIsTooSmallException if {@code expansion <= 1 }.
      * @since 3.1
      */
+    @Impure
     protected void checkContractExpand(double contraction,
                                        double expansion)
         throws NumberIsTooSmallException {
@@ -577,6 +597,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
     /**
      * Clear the array contents, resetting the number of elements to zero.
      */
+    @Impure
     public synchronized void clear() {
         numElements = 0;
         startIndex = 0;
@@ -587,6 +608,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * avoid a zero length array. This function also resets the startIndex to
      * zero.
      */
+    @Impure
     public synchronized void contract() {
         final double[] tempArray = new double[numElements + 1];
 
@@ -609,6 +631,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if i is greater than numElements.
      * @since 2.0
      */
+    @Impure
     public synchronized void discardFrontElements(int i)
         throws MathIllegalArgumentException {
         discardExtremeElements(i,true);
@@ -625,6 +648,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if i is greater than numElements.
      * @since 2.0
      */
+    @Impure
     public synchronized void discardMostRecentElements(int i)
         throws MathIllegalArgumentException {
         discardExtremeElements(i,false);
@@ -649,6 +673,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if i is greater than numElements.
      * @since 2.0
      */
+    @Impure
     private synchronized void discardExtremeElements(int i,
                                                      boolean front)
         throws MathIllegalArgumentException {
@@ -681,6 +706,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * after expansion will be <code>internalArray.length + expansionFactor</code>
      * </p>
      */
+    @Impure
     protected synchronized void expand() {
         // notice the use of FastMath.ceil(), this guarantees that we will always
         // have an array of at least currentSize + 1.   Assume that the
@@ -705,6 +731,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *
      * @param size Size of the new internal storage array.
      */
+    @Impure
     private synchronized void expandTo(int size) {
         final double[] tempArray = new double[size];
         // Copy and swap
@@ -726,6 +753,8 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @deprecated As of 3.1. Please use {@link #getContractionCriterion()}
      * instead.
      */
+    @Pure
+    @Impure
     @Deprecated
     public float getContractionCriteria() {
         return (float) getContractionCriterion();
@@ -744,6 +773,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the contraction criterion used to reclaim memory.
      * @since 3.1
      */
+    @Pure
     public double getContractionCriterion() {
         return contractionCriterion;
     }
@@ -756,6 +786,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is less than
      * zero or is greater than <code>getNumElements() - 1</code>.
      */
+    @Pure
     public synchronized double getElement(int index) {
         if (index >= numElements) {
             throw new ArrayIndexOutOfBoundsException(index);
@@ -773,6 +804,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *  array have no effect on this <code>ResizableArray.</code>
      * @return the double array.
      */
+    @SideEffectFree
     public synchronized double[] getElements() {
         final double[] elementArray = new double[numElements];
         System.arraycopy(internalArray, startIndex, elementArray, 0, numElements);
@@ -792,6 +824,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the expansion factor of this expandable double array
      * @deprecated As of 3.1. Return type will be changed to "double" in 4.0.
      */
+    @Pure
     @Deprecated
     public float getExpansionFactor() {
         return (float) expansionFactor;
@@ -805,6 +838,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @deprecated As of 3.1. Return value to be changed to
      * {@link ExpansionMode} in 4.0.
      */
+    @Deterministic
     public int getExpansionMode() {
         switch (expansionMode) {
         case MULTIPLICATIVE:
@@ -825,6 +859,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the length of the internal storage array.
      * @deprecated As of 3.1. Please use {@link #getCapacity()} instead.
      */
+    @Pure
     @Deprecated
     synchronized int getInternalLength() {
         return internalArray.length;
@@ -839,6 +874,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the length of the internal array.
      * @since 3.1
      */
+    @Pure
     public int getCapacity() {
         return internalArray.length;
     }
@@ -849,6 +885,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *
      * @return the number of elements.
      */
+    @Pure
     public synchronized int getNumElements() {
         return numElements;
     }
@@ -866,6 +903,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @since 2.0
      * @deprecated As of 3.1.
      */
+    @Pure
     @Deprecated
     public synchronized double[] getInternalValues() {
         return internalArray;
@@ -890,6 +928,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the internal storage array used by this object.
      * @since 3.1
      */
+    @Pure
     protected double[] getArrayRef() {
         return internalArray;
     }
@@ -905,6 +944,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the start index.
      * @since 3.1
      */
+    @Pure
     protected int getStartIndex() {
         return startIndex;
     }
@@ -917,6 +957,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *         the expansionCriteria.
      * @deprecated As of 3.1 (to be removed in 4.0 as field will become "final").
      */
+    @Impure
     @Deprecated
     public void setContractionCriteria(float contractionCriteria)
         throws MathIllegalArgumentException {
@@ -933,6 +974,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the result.
      * @since 3.1
      */
+    @Impure
     public double compute(MathArrays.Function f) {
         final double[] array;
         final int start;
@@ -956,6 +998,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param value value to store at the specified index
      * @throws ArrayIndexOutOfBoundsException if {@code index < 0}.
      */
+    @Impure
     public synchronized void setElement(int index, double value) {
         if (index < 0) {
             throw new ArrayIndexOutOfBoundsException(index);
@@ -981,6 +1024,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * than contractionFactor
      * @deprecated As of 3.1 (to be removed in 4.0 as field will become "final").
      */
+    @Impure
     @Deprecated
     public void setExpansionFactor(float expansionFactor) throws MathIllegalArgumentException {
         checkContractExpand(getContractionCriterion(), expansionFactor);
@@ -998,6 +1042,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @throws MathIllegalArgumentException if the specified mode value is not valid.
      * @deprecated As of 3.1. Please use {@link #setExpansionMode(ExpansionMode)} instead.
      */
+    @Impure
     @Deprecated
     public void setExpansionMode(int expansionMode)
         throws MathIllegalArgumentException {
@@ -1022,6 +1067,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param expansionMode Expansion mode to use for resizing the array.
      * @deprecated As of 3.1 (to be removed in 4.0 as field will become "final").
      */
+    @Impure
     @Deprecated
     public void setExpansionMode(ExpansionMode expansionMode) {
         this.expansionMode = expansionMode;
@@ -1035,6 +1081,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * positive.
      * @deprecated As of 3.1, this is a no-op.
      */
+    @SideEffectFree
     @Deprecated
     protected void setInitialCapacity(int initialCapacity)
         throws MathIllegalArgumentException {
@@ -1049,6 +1096,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @param i a new number of elements
      * @throws MathIllegalArgumentException if <code>i</code> is negative.
      */
+    @Impure
     public synchronized void setNumElements(int i)
         throws MathIllegalArgumentException {
         // If index is negative thrown an error.
@@ -1075,6 +1123,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      *
      * @return true if array satisfies the contraction criteria
      */
+    @Pure
     private synchronized boolean shouldContract() {
         if (expansionMode == ExpansionMode.MULTIPLICATIVE) {
             return (internalArray.length / ((float) numElements)) > contractionCriterion;
@@ -1093,6 +1142,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the starting index.
      * @deprecated As of 3.1.
      */
+    @Pure
     @Deprecated
     public synchronized int start() {
         return startIndex;
@@ -1115,6 +1165,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @since 2.0
      *
      */
+    @Impure
     public static void copy(ResizableDoubleArray source,
                             ResizableDoubleArray dest)
         throws NullArgumentException {
@@ -1142,6 +1193,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * properties as this
      * @since 2.0
      */
+    @Impure
     public synchronized ResizableDoubleArray copy() {
         final ResizableDoubleArray result = new ResizableDoubleArray();
         copy(this, result);
@@ -1157,6 +1209,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * properties as this
      * @since 2.0
      */
+    @Pure
     @Override
     public boolean equals(Object object) {
         if (object == this ) {
@@ -1189,6 +1242,7 @@ public class ResizableDoubleArray implements DoubleArray, Serializable {
      * @return the hash code representing this {@code ResizableDoubleArray}.
      * @since 2.0
      */
+    @Impure
     @Override
     public synchronized int hashCode() {
         final int[] hashData = new int[6];

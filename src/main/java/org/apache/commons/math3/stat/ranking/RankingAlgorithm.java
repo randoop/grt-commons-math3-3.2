@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.stat.ranking;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Interface representing a rank transformation.
@@ -37,5 +38,6 @@ public interface RankingAlgorithm {
      * @param data array of data to be ranked
      * @return an array of ranks corresponding to the elements of the input array
      */
+    @Impure
     double[] rank (double[] data);
 }

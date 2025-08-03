@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -102,6 +104,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @param scalAbsoluteTolerance allowed absolute error
    * @param scalRelativeTolerance allowed relative error
    */
+  @Impure
   public AdaptiveStepsizeIntegrator(final String name,
                                     final double minStep, final double maxStep,
                                     final double scalAbsoluteTolerance,
@@ -125,6 +128,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @param vecAbsoluteTolerance allowed absolute error
    * @param vecRelativeTolerance allowed relative error
    */
+  @Impure
   public AdaptiveStepsizeIntegrator(final String name,
                                     final double minStep, final double maxStep,
                                     final double[] vecAbsoluteTolerance,
@@ -150,6 +154,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @param absoluteTolerance allowed absolute error
    * @param relativeTolerance allowed relative error
    */
+  @Impure
   public void setStepSizeControl(final double minimalStep, final double maximalStep,
                                  final double absoluteTolerance,
                                  final double relativeTolerance) {
@@ -179,6 +184,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @param absoluteTolerance allowed absolute error
    * @param relativeTolerance allowed relative error
    */
+  @Impure
   public void setStepSizeControl(final double minimalStep, final double maximalStep,
                                  final double[] absoluteTolerance,
                                  final double[] relativeTolerance) {
@@ -205,6 +211,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * outside of the min/max step interval will lead the integrator to
    * ignore the value and compute the initial step size by itself)
    */
+  @Impure
   public void setInitialStepSize(final double initialStepSize) {
     if ((initialStepSize < minStep) || (initialStepSize > maxStep)) {
       initialStep = -1.0;
@@ -214,6 +221,7 @@ public abstract class AdaptiveStepsizeIntegrator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void sanityChecks(final ExpandableStatefulODE equations, final double t)
       throws DimensionMismatchException, NumberIsTooSmallException {
@@ -245,6 +253,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * @exception DimensionMismatchException if arrays dimensions do not match equations settings
    */
+  @Impure
   public double initializeStep(final boolean forward, final int order, final double[] scale,
                                final double t0, final double[] y0, final double[] yDot0,
                                final double[] y1, final double[] yDot1)
@@ -318,6 +327,7 @@ public abstract class AdaptiveStepsizeIntegrator
    * @return a bounded integration step (h if no bound is reach, or a bounded value)
    * @exception NumberIsTooSmallException if the step is too small and acceptSmall is false
    */
+  @Impure
   protected double filterStep(final double h, final boolean forward, final boolean acceptSmall)
     throws NumberIsTooSmallException {
 
@@ -342,18 +352,21 @@ public abstract class AdaptiveStepsizeIntegrator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public abstract void integrate (ExpandableStatefulODE equations, double t)
       throws NumberIsTooSmallException, DimensionMismatchException,
              MaxCountExceededException, NoBracketingException;
 
   /** {@inheritDoc} */
+  @Pure
   @Override
   public double getCurrentStepStart() {
     return stepStart;
   }
 
   /** Reset internal state to dummy values. */
+  @Impure
   protected void resetInternalState() {
     stepStart = Double.NaN;
     stepSize  = FastMath.sqrt(minStep * maxStep);
@@ -362,6 +375,7 @@ public abstract class AdaptiveStepsizeIntegrator
   /** Get the minimal step.
    * @return minimal step
    */
+  @Pure
   public double getMinStep() {
     return minStep;
   }
@@ -369,6 +383,7 @@ public abstract class AdaptiveStepsizeIntegrator
   /** Get the maximal step.
    * @return maximal step
    */
+  @Pure
   public double getMaxStep() {
     return maxStep;
   }

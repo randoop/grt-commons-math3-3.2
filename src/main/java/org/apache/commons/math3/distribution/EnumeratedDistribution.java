@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -83,6 +85,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedDistribution(final List<Pair<T, Double>> pmf)
         throws NotPositiveException, MathArithmeticException, NotFiniteNumberException, NotANumberException {
         this(new Well19937c(), pmf);
@@ -100,6 +103,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedDistribution(final RandomGenerator rng, final List<Pair<T, Double>> pmf)
         throws NotPositiveException, MathArithmeticException, NotFiniteNumberException, NotANumberException {
         random = rng;
@@ -131,6 +135,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      *
      * @param seed the new seed
      */
+    @Impure
     public void reseedRandomGenerator(long seed) {
         random.setSeed(seed);
     }
@@ -147,6 +152,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      * @param x the point at which the PMF is evaluated
      * @return the value of the probability mass function at {@code x}
      */
+    @Pure
     double probability(final T x) {
         double probability = 0;
 
@@ -170,6 +176,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      *
      * @return the probability mass function.
      */
+    @Impure
     public List<Pair<T, Double>> getPmf() {
         final List<Pair<T, Double>> samples = new ArrayList<Pair<T, Double>>(probabilities.length);
 
@@ -185,6 +192,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      *
      * @return a random value.
      */
+    @Impure
     public T sample() {
         final double randomValue = random.nextDouble();
         double sum = 0;
@@ -210,6 +218,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      * @throws NotStrictlyPositiveException if {@code sampleSize} is not
      * positive.
      */
+    @Impure
     public Object[] sample(int sampleSize) throws NotStrictlyPositiveException {
         if (sampleSize <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.NUMBER_OF_SAMPLES,
@@ -239,6 +248,7 @@ public class EnumeratedDistribution<T> implements Serializable {
      * @throws NotStrictlyPositiveException if {@code sampleSize} is not positive.
      * @throws NullArgumentException if {@code array} is null
      */
+    @Impure
     public T[] sample(int sampleSize, final T[] array) throws NotStrictlyPositiveException {
         if (sampleSize <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.NUMBER_OF_SAMPLES, sampleSize);

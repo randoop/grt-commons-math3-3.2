@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.exception.util;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Interface for accessing the context data structure stored in Commons Math
@@ -29,6 +30,7 @@ public interface ExceptionContextProvider {
      *
      * @return a reference to the exception context.
      */
+    @Pure
     ExceptionContext getContext();
 
 }

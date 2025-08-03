@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.awt.geom.AffineTransform;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -78,6 +81,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param p1 first point
      * @param p2 second point
      */
+    @Impure
     public Line(final Vector2D p1, final Vector2D p2) {
         reset(p1, p2);
     }
@@ -86,6 +90,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param p point belonging to the line
      * @param angle angle of the line with respect to abscissa axis
      */
+    @Impure
     public Line(final Vector2D p, final double angle) {
         reset(p, angle);
     }
@@ -96,6 +101,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param sin sine of the angle
      * @param originOffset offset of the origin
      */
+    @SideEffectFree
     private Line(final double angle, final double cos, final double sin, final double originOffset) {
         this.angle        = angle;
         this.cos          = cos;
@@ -108,6 +114,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * original instance, it is a deep copy.</p>
      * @param line line to copy
      */
+    @Impure
     public Line(final Line line) {
         angle        = MathUtils.normalizeAngle(line.angle, FastMath.PI);
         cos          = FastMath.cos(angle);
@@ -116,6 +123,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Line copySelf() {
         return new Line(this);
     }
@@ -125,6 +133,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param p1 first point
      * @param p2 second point
      */
+    @Impure
     public void reset(final Vector2D p1, final Vector2D p2) {
         final double dx = p2.getX() - p1.getX();
         final double dy = p2.getY() - p1.getY();
@@ -146,6 +155,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param p point belonging to the line
      * @param alpha angle of the line with respect to abscissa axis
      */
+    @Impure
     public void reset(final Vector2D p, final double alpha) {
         this.angle   = MathUtils.normalizeAngle(alpha, FastMath.PI);
         cos          = FastMath.cos(this.angle);
@@ -155,6 +165,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
 
     /** Revert the instance.
      */
+    @Impure
     public void revertSelf() {
         if (angle < FastMath.PI) {
             angle += FastMath.PI;
@@ -171,18 +182,24 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * instance. A new object is built, the instance is untouched.</p>
      * @return a new line, with orientation opposite to the instance orientation
      */
+    @SideEffectFree
+    @Impure
     public Line getReverse() {
         return new Line((angle < FastMath.PI) ? (angle + FastMath.PI) : (angle - FastMath.PI),
                         -cos, -sin, -originOffset);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector1D toSubSpace(final Vector<Euclidean2D> point) {
         Vector2D p2 = (Vector2D) point;
         return new Vector1D(cos * p2.getX() + sin * p2.getY());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D toSpace(final Vector<Euclidean1D> point) {
         final double abscissa = ((Vector1D) point).getX();
         return new Vector2D(abscissa * cos - originOffset * sin,
@@ -194,6 +211,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @return intersection point of the instance and the other line
      * or null if there are no intersection points
      */
+    @Impure
     public Vector2D intersection(final Line other) {
         final double d = sin * other.cos - other.sin * cos;
         if (FastMath.abs(d) < 1.0e-10) {
@@ -204,6 +222,8 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public SubLine wholeHyperplane() {
         return new SubLine(this, new IntervalsSet());
     }
@@ -212,6 +232,8 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @return a region containing the instance (really a {@link
      * PolygonsSet PolygonsSet} instance)
      */
+    @SideEffectFree
+    @Impure
     public PolygonsSet wholeSpace() {
         return new PolygonsSet();
     }
@@ -226,18 +248,22 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param line line to check
      * @return offset of the line
      */
+    @Pure
     public double getOffset(final Line line) {
         return originOffset +
                ((cos * line.cos + sin * line.sin > 0) ? -line.originOffset : line.originOffset);
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public double getOffset(final Vector<Euclidean2D> point) {
         Vector2D p2 = (Vector2D) point;
         return sin * p2.getX() - cos * p2.getY() + originOffset;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean sameOrientationAs(final Hyperplane<Euclidean2D> other) {
         final Line otherL = (Line) other;
         return (sin * otherL.sin + cos * otherL.cos) >= 0.0;
@@ -249,6 +275,8 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @return one point in the plane, with given abscissa and offset
      * relative to the line
      */
+    @SideEffectFree
+    @Impure
     public Vector2D getPointAt(final Vector1D abscissa, final double offset) {
         final double x       = abscissa.getX();
         final double dOffset = offset - originOffset;
@@ -259,6 +287,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @param p point to check
      * @return true if p belongs to the line
      */
+    @Impure
     public boolean contains(final Vector2D p) {
         return FastMath.abs(getOffset(p)) < 1.0e-10;
     }
@@ -272,6 +301,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @return distance between the instance and the point
      * @since 3.1
      */
+    @Impure
     public double distance(final Vector2D p) {
         return FastMath.abs(getOffset(p));
     }
@@ -281,6 +311,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * @return true if the instance is parallel to the other line
      * (they can have either the same or opposite orientations)
      */
+    @Impure
     public boolean isParallelTo(final Line line) {
         return FastMath.abs(sin * line.cos - cos * line.sin) < 1.0e-10;
     }
@@ -288,6 +319,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     /** Translate the line to force it passing by a point.
      * @param p point by which the line should pass
      */
+    @Impure
     public void translateToPoint(final Vector2D p) {
         originOffset = cos * p.getY() - sin * p.getX();
     }
@@ -295,6 +327,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     /** Get the angle of the line.
      * @return the angle of the line with respect to the abscissa axis
      */
+    @Impure
     public double getAngle() {
         return MathUtils.normalizeAngle(angle, FastMath.PI);
     }
@@ -302,6 +335,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     /** Set the angle of the line.
      * @param angle new angle of the line with respect to the abscissa axis
      */
+    @Impure
     public void setAngle(final double angle) {
         this.angle = MathUtils.normalizeAngle(angle, FastMath.PI);
         cos        = FastMath.cos(this.angle);
@@ -311,6 +345,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     /** Get the offset of the origin.
      * @return the offset of the origin
      */
+    @Pure
     public double getOriginOffset() {
         return originOffset;
     }
@@ -318,6 +353,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
     /** Set the offset of the origin.
      * @param offset offset of the origin
      */
+    @Impure
     public void setOriginOffset(final double offset) {
         originOffset = offset;
     }
@@ -335,6 +371,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
      * SubHyperplane} instances
      * @exception MathIllegalArgumentException if the transform is non invertible
      */
+    @Impure
     public static Transform<Euclidean2D, Euclidean1D> getTransform(final AffineTransform transform)
         throws MathIllegalArgumentException {
         return new LineTransform(transform);
@@ -368,6 +405,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
          * only for some lines, and fail for other ones)
          * @exception MathIllegalArgumentException if the transform is non invertible
          */
+        @Impure
         public LineTransform(final AffineTransform transform) throws MathIllegalArgumentException {
 
             final double[] m = new double[6];
@@ -390,6 +428,8 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
+        @Impure
         public Vector2D apply(final Vector<Euclidean2D> point) {
             final Vector2D p2D = (Vector2D) point;
             final double  x   = p2D.getX();
@@ -399,6 +439,7 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
         }
 
         /** {@inheritDoc} */
+        @Impure
         public Line apply(final Hyperplane<Euclidean2D> hyperplane) {
             final Line   line    = (Line) hyperplane;
             final double rOffset = c1X * line.cos + c1Y * line.sin + c11 * line.originOffset;
@@ -411,6 +452,8 @@ public class Line implements Hyperplane<Euclidean2D>, Embedding<Euclidean2D, Euc
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
+        @Impure
         public SubHyperplane<Euclidean1D> apply(final SubHyperplane<Euclidean1D> sub,
                                                 final Hyperplane<Euclidean2D> original,
                                                 final Hyperplane<Euclidean2D> transformed) {

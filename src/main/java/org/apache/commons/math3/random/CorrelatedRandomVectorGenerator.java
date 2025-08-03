@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.linear.RectangularCholeskyDecomposition;
@@ -84,6 +86,7 @@ public class CorrelatedRandomVectorGenerator
      * @throws DimensionMismatchException if the mean and covariance
      * arrays dimensions do not match.
      */
+    @Impure
     public CorrelatedRandomVectorGenerator(double[] mean,
                                            RealMatrix covariance, double small,
                                            NormalizedRandomGenerator generator) {
@@ -114,6 +117,7 @@ public class CorrelatedRandomVectorGenerator
      * @throws org.apache.commons.math3.linear.NonPositiveDefiniteMatrixException
      * if the covariance matrix is not strictly positive definite.
      */
+    @Impure
     public CorrelatedRandomVectorGenerator(RealMatrix covariance, double small,
                                            NormalizedRandomGenerator generator) {
         int order = covariance.getRowDimension();
@@ -134,6 +138,7 @@ public class CorrelatedRandomVectorGenerator
     /** Get the underlying normalized components generator.
      * @return underlying uncorrelated components generator
      */
+    @Pure
     public NormalizedRandomGenerator getGenerator() {
         return generator;
     }
@@ -144,6 +149,7 @@ public class CorrelatedRandomVectorGenerator
      * @return rank of the square matrix.
      * @see #getRootMatrix()
      */
+    @Pure
     public int getRank() {
         return normalized.length;
     }
@@ -154,6 +160,7 @@ public class CorrelatedRandomVectorGenerator
      * @return root of the square matrix
      * @see #getRank()
      */
+    @Pure
     public RealMatrix getRootMatrix() {
         return root;
     }
@@ -162,6 +169,7 @@ public class CorrelatedRandomVectorGenerator
      * @return a random vector as an array of double. The returned array
      * is created at each call, the caller can do what it wants with it.
      */
+    @Impure
     public double[] nextVector() {
 
         // generate uncorrelated vector

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -38,27 +40,32 @@ public class FractionField implements Field<Fraction>, Serializable  {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private FractionField() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static FractionField getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Fraction getOne() {
         return Fraction.ONE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Fraction getZero() {
         return Fraction.ZERO;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<Fraction>> getRuntimeClass() {
         return Fraction.class;
     }
@@ -75,6 +82,7 @@ public class FractionField implements Field<Fraction>, Serializable  {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

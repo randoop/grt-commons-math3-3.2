@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 /**
@@ -38,6 +40,7 @@ public class SimpleBounds implements OptimizationData {
      * @param lB Lower bounds.
      * @param uB Upper bounds.
      */
+    @SideEffectFree
     public SimpleBounds(double[] lB,
                         double[] uB) {
         lower = lB.clone();
@@ -49,6 +52,7 @@ public class SimpleBounds implements OptimizationData {
      *
      * @return the lower bounds.
      */
+    @SideEffectFree
     public double[] getLower() {
         return lower.clone();
     }
@@ -57,6 +61,7 @@ public class SimpleBounds implements OptimizationData {
      *
      * @return the upper bounds.
      */
+    @SideEffectFree
     public double[] getUpper() {
         return upper.clone();
     }
@@ -69,6 +74,7 @@ public class SimpleBounds implements OptimizationData {
      * @return a new instance suitable for passing to an optimizer that
      * requires bounds specification.
      */
+    @Impure
     public static SimpleBounds unbounded(int dim) {
         final double[] lB = new double[dim];
         Arrays.fill(lB, Double.NEGATIVE_INFINITY);

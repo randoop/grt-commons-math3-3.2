@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.polynomials;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.MathArrays;
@@ -69,6 +72,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * @throws NonMonotonicSequenceException
      * if two abscissae have the same value.
      */
+    @Impure
     public PolynomialFunctionLagrangeForm(double x[], double y[])
         throws DimensionMismatchException, NumberIsTooSmallException, NonMonotonicSequenceException {
         this.x = new double[x.length];
@@ -96,6 +100,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * @throws NumberIsTooSmallException if the size of {@code x} is less
      * than 2.
      */
+    @Impure
     public double value(double z) {
         return evaluateInternal(x, y, z);
     }
@@ -105,6 +110,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      *
      * @return the degree of the polynomial
      */
+    @Pure
     public int degree() {
         return x.length - 1;
     }
@@ -116,6 +122,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      *
      * @return a fresh copy of the interpolating points array
      */
+    @SideEffectFree
     public double[] getInterpolatingPoints() {
         double[] out = new double[x.length];
         System.arraycopy(x, 0, out, 0, x.length);
@@ -129,6 +136,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      *
      * @return a fresh copy of the interpolating values array
      */
+    @SideEffectFree
     public double[] getInterpolatingValues() {
         double[] out = new double[y.length];
         System.arraycopy(y, 0, out, 0, y.length);
@@ -145,6 +153,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      *
      * @return a fresh copy of the coefficients array
      */
+    @Impure
     public double[] getCoefficients() {
         if (!coefficientsComputed) {
             computeCoefficients();
@@ -170,6 +179,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * @throws NumberIsTooSmallException if the size of {@code x} is less
      * than 2.
      */
+    @Impure
     public static double evaluate(double x[], double y[], double z)
         throws DimensionMismatchException, NumberIsTooSmallException, NonMonotonicSequenceException {
         if (verifyInterpolationArray(x, y, false)) {
@@ -204,6 +214,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * @throws NumberIsTooSmallException if the size of {@code x} is less
      * than 2.
      */
+    @Impure
     private static double evaluateInternal(double x[], double y[], double z) {
         int nearest = 0;
         final int n = x.length;
@@ -253,6 +264,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * Note that this computation can be ill-conditioned: Use with caution
      * and only when it is necessary.
      */
+    @Impure
     protected void computeCoefficients() {
         final int n = degree() + 1;
         coefficients = new double[n];
@@ -313,6 +325,7 @@ public class PolynomialFunctionLagrangeForm implements UnivariateFunction {
      * @see #evaluate(double[], double[], double)
      * @see #computeCoefficients()
      */
+    @Impure
     public static boolean verifyInterpolationArray(double x[], double y[], boolean abort)
         throws DimensionMismatchException, NumberIsTooSmallException, NonMonotonicSequenceException {
         if (x.length != y.length) {

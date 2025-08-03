@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.util;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Generic pair.
@@ -42,6 +45,7 @@ public class Pair<K, V> {
      * @param k Key (first element of the pair).
      * @param v Value (second element of the pair).
      */
+    @SideEffectFree
     public Pair(K k, V v) {
         key = k;
         value = v;
@@ -52,6 +56,8 @@ public class Pair<K, V> {
      *
      * @param entry Entry to copy.
      */
+    @SideEffectFree
+    @Impure
     public Pair(Pair<? extends K, ? extends V> entry) {
         this(entry.getKey(), entry.getValue());
     }
@@ -61,6 +67,7 @@ public class Pair<K, V> {
      *
      * @return the key (first element of the pair).
      */
+    @Pure
     public K getKey() {
         return key;
     }
@@ -70,6 +77,7 @@ public class Pair<K, V> {
      *
      * @return the value (second element of the pair).
      */
+    @Pure
     public V getValue() {
         return value;
     }
@@ -80,6 +88,7 @@ public class Pair<K, V> {
      * @return the first element of the pair.
      * @since 3.1
      */
+    @Pure
     public K getFirst() {
         return key;
     }
@@ -90,6 +99,7 @@ public class Pair<K, V> {
      * @return the second element of the pair.
      * @since 3.1
      */
+    @Pure
     public V getSecond() {
         return value;
     }
@@ -101,6 +111,7 @@ public class Pair<K, V> {
      * @return {@code true} if the given object is also a map entry and
      * the two entries represent the same mapping.
      */
+    @Pure
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -124,6 +135,7 @@ public class Pair<K, V> {
      *
      * @return the hash code value.
      */
+    @Pure
     @Override
     public int hashCode() {
         int result = key == null ? 0 : key.hashCode();

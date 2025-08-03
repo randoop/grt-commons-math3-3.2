@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.linear.RealMatrix;
 
 /**
@@ -30,6 +31,7 @@ public interface StatisticalMultivariateSummary {
      * Returns the dimension of the data
      * @return The dimension of the data
      */
+    @Impure
     int getDimension();
 
     /**
@@ -39,6 +41,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component means
      */
+    @Impure
     double[] getMean();
 
     /**
@@ -46,6 +49,7 @@ public interface StatisticalMultivariateSummary {
      * @return The covariance, null if no multivariate sample
      * have been added or a zeroed matrix for a single value set.
      */
+    @Impure
     RealMatrix getCovariance();
 
     /**
@@ -55,6 +59,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component standard deviations
      */
+    @Impure
     double[] getStandardDeviation();
 
     /**
@@ -64,6 +69,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component maxima
      */
+    @Impure
     double[] getMax();
 
     /**
@@ -73,12 +79,14 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component minima
      */
+    @Impure
     double[] getMin();
 
     /**
      * Returns the number of available values
      * @return The number of available values
      */
+    @Impure
     long getN();
 
     /**
@@ -88,6 +96,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component geometric means
      */
+    @Impure
     double[] getGeometricMean();
 
     /**
@@ -97,6 +106,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component sums
      */
+    @Impure
     double[] getSum();
 
     /**
@@ -106,6 +116,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component sums of squares
      */
+    @Impure
     double[] getSumSq();
 
     /**
@@ -115,6 +126,7 @@ public interface StatisticalMultivariateSummary {
      *
      * @return the array of component log sums
      */
+    @Impure
     double[] getSumLog();
 
 }

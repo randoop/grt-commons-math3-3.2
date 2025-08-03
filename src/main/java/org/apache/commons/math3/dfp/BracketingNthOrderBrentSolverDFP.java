@@ -17,6 +17,8 @@
 package org.apache.commons.math3.dfp;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.solvers.AllowedSolution;
 import org.apache.commons.math3.exception.MathInternalError;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -70,6 +72,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * @param maximalOrder maximal order.
      * @exception NumberIsTooSmallException if maximal order is lower than 2
      */
+    @Impure
     public BracketingNthOrderBrentSolverDFP(final Dfp relativeAccuracy,
                                             final Dfp absoluteAccuracy,
                                             final Dfp functionValueAccuracy,
@@ -87,6 +90,7 @@ public class BracketingNthOrderBrentSolverDFP {
     /** Get the maximal order.
      * @return maximal order
      */
+    @Pure
     public int getMaximalOrder() {
         return maximalOrder;
     }
@@ -96,6 +100,7 @@ public class BracketingNthOrderBrentSolverDFP {
      *
      * @return the maximal number of function evaluations.
      */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
@@ -108,6 +113,7 @@ public class BracketingNthOrderBrentSolverDFP {
      *
      * @return the number of evaluations of the objective function.
      */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
@@ -116,6 +122,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * Get the absolute accuracy.
      * @return absolute accuracy
      */
+    @Pure
     public Dfp getAbsoluteAccuracy() {
         return absoluteAccuracy;
     }
@@ -124,6 +131,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * Get the relative accuracy.
      * @return relative accuracy
      */
+    @Pure
     public Dfp getRelativeAccuracy() {
         return relativeAccuracy;
     }
@@ -132,6 +140,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * Get the function accuracy.
      * @return function accuracy
      */
+    @Pure
     public Dfp getFunctionValueAccuracy() {
         return functionValueAccuracy;
     }
@@ -152,6 +161,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * @exception NullArgumentException if f is null.
      * @exception NoBracketingException if root cannot be bracketed
      */
+    @Impure
     public Dfp solve(final int maxEval, final UnivariateDfpFunction f,
                      final Dfp min, final Dfp max, final AllowedSolution allowedSolution)
         throws NullArgumentException, NoBracketingException {
@@ -175,6 +185,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * @exception NullArgumentException if f is null.
      * @exception NoBracketingException if root cannot be bracketed
      */
+    @Impure
     public Dfp solve(final int maxEval, final UnivariateDfpFunction f,
                      final Dfp min, final Dfp max, final Dfp startValue,
                      final AllowedSolution allowedSolution)
@@ -413,6 +424,7 @@ public class BracketingNthOrderBrentSolverDFP {
      * @param end end index of the points to consider (exclusive)
      * @return guessed root (will be a NaN if two points share the same y)
      */
+    @Impure
     private Dfp guessX(final Dfp targetY, final Dfp[] x, final Dfp[] y,
                        final int start, final int end) {
 

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.random.RandomGenerator;
@@ -48,6 +50,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      * @param upper Upper bound (inclusive) of this distribution.
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     public UniformIntegerDistribution(int lower, int upper)
         throws NumberIsTooLargeException {
         this(new Well19937c(), lower, upper);
@@ -63,6 +66,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      * @since 3.1
      */
+    @Impure
     public UniformIntegerDistribution(RandomGenerator rng,
                                       int lower,
                                       int upper)
@@ -79,6 +83,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double probability(int x) {
         if (x < lower || x > upper) {
             return 0;
@@ -87,6 +92,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double cumulativeProbability(int x) {
         if (x < lower) {
             return 0;
@@ -103,6 +109,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      * For lower bound {@code lower} and upper bound {@code upper}, the mean is
      * {@code 0.5 * (lower + upper)}.
      */
+    @Pure
     public double getNumericalMean() {
         return 0.5 * (lower + upper);
     }
@@ -113,6 +120,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      * For lower bound {@code lower} and upper bound {@code upper}, and
      * {@code n = upper - lower + 1}, the variance is {@code (n^2 - 1) / 12}.
      */
+    @Pure
     public double getNumericalVariance() {
         double n = upper - lower + 1;
         return (n * n - 1) / 12.0;
@@ -126,6 +134,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support
      */
+    @Pure
     public int getSupportLowerBound() {
         return lower;
     }
@@ -138,6 +147,7 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return upper bound of the support
      */
+    @Pure
     public int getSupportUpperBound() {
         return upper;
     }
@@ -149,11 +159,13 @@ public class UniformIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public int sample() {
         final double r = random.nextDouble();

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 
 /**
@@ -33,6 +35,8 @@ public abstract class AbstractUnivariateSolver
      *
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractUnivariateSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -42,6 +46,8 @@ public abstract class AbstractUnivariateSolver
      * @param relativeAccuracy Maximum relative error.
      * @param absoluteAccuracy Maximum absolute error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractUnivariateSolver(final double relativeAccuracy,
                                        final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -53,6 +59,8 @@ public abstract class AbstractUnivariateSolver
      * @param absoluteAccuracy Maximum absolute error.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractUnivariateSolver(final double relativeAccuracy,
                                        final double absoluteAccuracy,
                                        final double functionValueAccuracy) {

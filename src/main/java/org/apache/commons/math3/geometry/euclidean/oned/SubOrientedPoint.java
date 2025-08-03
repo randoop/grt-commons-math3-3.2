@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.geometry.partitioning.AbstractSubHyperplane;
 import org.apache.commons.math3.geometry.partitioning.Hyperplane;
 import org.apache.commons.math3.geometry.partitioning.Region;
@@ -34,18 +37,23 @@ public class SubOrientedPoint extends AbstractSubHyperplane<Euclidean1D, Euclide
      * @param hyperplane underlying hyperplane
      * @param remainingRegion remaining region of the hyperplane
      */
+    @SideEffectFree
+    @Impure
     public SubOrientedPoint(final Hyperplane<Euclidean1D> hyperplane,
                             final Region<Euclidean1D> remainingRegion) {
         super(hyperplane, remainingRegion);
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public double getSize() {
         return 0;
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     protected AbstractSubHyperplane<Euclidean1D, Euclidean1D> buildNew(final Hyperplane<Euclidean1D> hyperplane,
                                                                        final Region<Euclidean1D> remainingRegion) {
@@ -53,6 +61,7 @@ public class SubOrientedPoint extends AbstractSubHyperplane<Euclidean1D, Euclide
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Side side(final Hyperplane<Euclidean1D> hyperplane) {
         final double global = hyperplane.getOffset(((OrientedPoint) getHyperplane()).getLocation());
@@ -60,6 +69,7 @@ public class SubOrientedPoint extends AbstractSubHyperplane<Euclidean1D, Euclide
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public SplitSubHyperplane<Euclidean1D> split(final Hyperplane<Euclidean1D> hyperplane) {
         final double global = hyperplane.getOffset(((OrientedPoint) getHyperplane()).getLocation());

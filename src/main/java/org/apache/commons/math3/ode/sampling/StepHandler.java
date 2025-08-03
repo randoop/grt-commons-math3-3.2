@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.sampling;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 
 
@@ -52,6 +53,7 @@ public interface StepHandler {
      * @param y0 array containing the start value of the state vector
      * @param t target time for the integration
      */
+    @Impure
     void init(double t0, double[] y0, double t);
 
     /**
@@ -70,6 +72,7 @@ public interface StepHandler {
      * @exception MaxCountExceededException if the interpolator throws one because
      * the number of functions evaluations is exceeded
      */
+    @Impure
     void handleStep(StepInterpolator interpolator, boolean isLast)
         throws MaxCountExceededException;
 

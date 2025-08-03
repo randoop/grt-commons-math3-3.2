@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.commons.math3.exception.MathInternalError;
@@ -58,6 +60,8 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      * with default tolerances.
      * @deprecated See {@link SimpleVectorValueChecker#SimpleVectorValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public GaussNewtonOptimizer() {
         this(true);
@@ -69,6 +73,8 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      *
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     public GaussNewtonOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         this(true, checker);
     }
@@ -83,6 +89,8 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      * decomposition.
      * @deprecated See {@link SimpleVectorValueChecker#SimpleVectorValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public GaussNewtonOptimizer(final boolean useLU) {
         this(useLU, new SimpleVectorValueChecker());
@@ -94,6 +102,8 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      * decomposition.
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     public GaussNewtonOptimizer(final boolean useLU,
                                 ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
@@ -101,6 +111,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public PointVectorValuePair doOptimize() {
         final ConvergenceChecker<PointVectorValuePair> checker

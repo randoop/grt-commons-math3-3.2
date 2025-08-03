@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -74,6 +76,7 @@ public class MicrosphereInterpolatingFunction
          * @param n Normal vector characterizing a surface element
          * of the microsphere.
          */
+        @Impure
         MicrosphereSurfaceElement(double[] n) {
             normal = new ArrayRealVector(n);
         }
@@ -82,6 +85,7 @@ public class MicrosphereInterpolatingFunction
          * Return the normal vector.
          * @return the normal vector
          */
+        @Pure
         RealVector normal() {
             return normal;
         }
@@ -89,6 +93,7 @@ public class MicrosphereInterpolatingFunction
         /**
          * Reset "illumination" and "sampleIndex".
          */
+        @Impure
         void reset() {
             brightestIllumination = 0;
             brightestSample = null;
@@ -99,6 +104,7 @@ public class MicrosphereInterpolatingFunction
          * @param illuminationFromSample illumination received from sample
          * @param sample current sample illuminating the element
          */
+        @Impure
         void store(final double illuminationFromSample,
                    final Map.Entry<RealVector, Double> sample) {
             if (illuminationFromSample > this.brightestIllumination) {
@@ -111,6 +117,7 @@ public class MicrosphereInterpolatingFunction
          * Get the illumination of the element.
          * @return the illumination.
          */
+        @Pure
         double illumination() {
             return brightestIllumination;
         }
@@ -119,6 +126,7 @@ public class MicrosphereInterpolatingFunction
          * Get the sample illuminating the element the most.
          * @return the sample.
          */
+        @Pure
         Map.Entry<RealVector, Double> sample() {
             return brightestSample;
         }
@@ -143,6 +151,7 @@ public class MicrosphereInterpolatingFunction
      * @throws NoDataException if there an array has zero-length.
      * @throws NullArgumentException if an argument is {@code null}.
      */
+    @Impure
     public MicrosphereInterpolatingFunction(double[][] xval,
                                             double[] yval,
                                             int brightnessExponent,
@@ -195,6 +204,7 @@ public class MicrosphereInterpolatingFunction
      * @return the interpolated value.
      * @throws DimensionMismatchException if point dimension does not math sample
      */
+    @Impure
     public double value(double[] point) throws DimensionMismatchException {
         final RealVector p = new ArrayRealVector(point);
 
@@ -245,6 +255,7 @@ public class MicrosphereInterpolatingFunction
      * @param w Vector.
      * @return the cosine of the angle between {@code v} and {@code w}.
      */
+    @Impure
     private double cosAngle(final RealVector v, final RealVector w) {
         return v.dotProduct(w) / (v.getNorm() * w.getNorm());
     }

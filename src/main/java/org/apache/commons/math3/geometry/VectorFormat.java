@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -77,6 +80,7 @@ public abstract class VectorFormat<S extends Space> {
      * <p>The instance uses the default prefix, suffix and separator:
      * "{", "}", and "; " and the default number format for components.</p>
      */
+    @Impure
     protected VectorFormat() {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR,
              CompositeFormat.getDefaultNumberFormat());
@@ -86,6 +90,8 @@ public abstract class VectorFormat<S extends Space> {
      * Create an instance with a custom number format for components.
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     protected VectorFormat(final NumberFormat format) {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR, format);
     }
@@ -96,6 +102,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param suffix suffix to use instead of the default "}"
      * @param separator separator to use instead of the default "; "
      */
+    @Impure
     protected VectorFormat(final String prefix, final String suffix,
                           final String separator) {
         this(prefix, suffix, separator, CompositeFormat.getDefaultNumberFormat());
@@ -109,6 +116,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param separator separator to use instead of the default "; "
      * @param format the custom format for components.
      */
+    @SideEffectFree
     protected VectorFormat(final String prefix, final String suffix,
                           final String separator, final NumberFormat format) {
         this.prefix      = prefix;
@@ -125,6 +133,7 @@ public abstract class VectorFormat<S extends Space> {
      * <p>This is the same set as the {@link NumberFormat} set.</p>
      * @return available point/vector format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -133,6 +142,7 @@ public abstract class VectorFormat<S extends Space> {
      * Get the format prefix.
      * @return format prefix.
      */
+    @Pure
     public String getPrefix() {
         return prefix;
     }
@@ -141,6 +151,7 @@ public abstract class VectorFormat<S extends Space> {
      * Get the format suffix.
      * @return format suffix.
      */
+    @Pure
     public String getSuffix() {
         return suffix;
     }
@@ -149,6 +160,7 @@ public abstract class VectorFormat<S extends Space> {
      * Get the format separator between components.
      * @return format separator.
      */
+    @Pure
     public String getSeparator() {
         return separator;
     }
@@ -157,6 +169,7 @@ public abstract class VectorFormat<S extends Space> {
      * Get the components format.
      * @return components format.
      */
+    @Pure
     public NumberFormat getFormat() {
         return format;
     }
@@ -166,6 +179,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param vector the object to format.
      * @return a formatted string.
      */
+    @Impure
     public String format(Vector<S> vector) {
         return format(vector, new StringBuffer(), new FieldPosition(0)).toString();
     }
@@ -178,6 +192,7 @@ public abstract class VectorFormat<S extends Space> {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public abstract StringBuffer format(Vector<S> vector,
                                         StringBuffer toAppendTo, FieldPosition pos);
 
@@ -189,6 +204,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param coordinates coordinates of the object to format.
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     protected StringBuffer format(StringBuffer toAppendTo, FieldPosition pos,
                                   double ... coordinates) {
 
@@ -220,6 +236,7 @@ public abstract class VectorFormat<S extends Space> {
      * @throws MathParseException if the beginning of the specified string
      * cannot be parsed.
      */
+    @Impure
     public abstract Vector<S> parse(String source) throws MathParseException;
 
     /**
@@ -228,6 +245,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param pos input/output parsing parameter.
      * @return the parsed {@link Vector} object.
      */
+    @Impure
     public abstract Vector<S> parse(String source, ParsePosition pos);
 
     /**
@@ -237,6 +255,7 @@ public abstract class VectorFormat<S extends Space> {
      * @param pos input/output parsing parameter.
      * @return coordinates array.
      */
+    @Impure
     protected double[] parseCoordinates(int dimension, String source, ParsePosition pos) {
 
         int initialIndex = pos.getIndex();

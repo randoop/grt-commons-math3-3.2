@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -50,6 +51,7 @@ public class UncorrelatedRandomVectorGenerator
    * @param generator underlying generator for uncorrelated normalized
    * components
    */
+  @Impure
   public UncorrelatedRandomVectorGenerator(double[] mean,
                                            double[] standardDeviation,
                                            NormalizedRandomGenerator generator) {
@@ -68,6 +70,7 @@ public class UncorrelatedRandomVectorGenerator
    * @param generator underlying generator for uncorrelated normalized
    * components
    */
+  @Impure
   public UncorrelatedRandomVectorGenerator(int dimension,
                                            NormalizedRandomGenerator generator) {
     mean              = new double[dimension];
@@ -79,6 +82,7 @@ public class UncorrelatedRandomVectorGenerator
   /** Generate an uncorrelated random vector.
    * @return a random vector as a newly built array of double
    */
+  @Impure
   public double[] nextVector() {
 
     double[] random = new double[mean.length];

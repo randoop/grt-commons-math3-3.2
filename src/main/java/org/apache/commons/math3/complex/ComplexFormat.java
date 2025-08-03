@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -51,6 +53,7 @@ public class ComplexFormat {
      * Create an instance with the default imaginary character, 'i', and the
      * default number format for both real and imaginary parts.
      */
+    @Impure
     public ComplexFormat() {
         this.imaginaryCharacter = DEFAULT_IMAGINARY_CHARACTER;
         this.imaginaryFormat = CompositeFormat.getDefaultNumberFormat();
@@ -63,6 +66,7 @@ public class ComplexFormat {
      * @param format the custom format for both real and imaginary parts.
      * @throws NullArgumentException if {@code realFormat} is {@code null}.
      */
+    @Impure
     public ComplexFormat(NumberFormat format) throws NullArgumentException {
         if (format == null) {
             throw new NullArgumentException(LocalizedFormats.IMAGINARY_FORMAT);
@@ -80,6 +84,7 @@ public class ComplexFormat {
      * @throws NullArgumentException if {@code imaginaryFormat} is {@code null}.
      * @throws NullArgumentException if {@code realFormat} is {@code null}.
       */
+    @Impure
     public ComplexFormat(NumberFormat realFormat, NumberFormat imaginaryFormat)
         throws NullArgumentException {
         if (imaginaryFormat == null) {
@@ -103,6 +108,7 @@ public class ComplexFormat {
      * @throws NoDataException if {@code imaginaryCharacter} is an
      * empty string.
      */
+    @Impure
     public ComplexFormat(String imaginaryCharacter)
         throws NullArgumentException, NoDataException {
         this(imaginaryCharacter, CompositeFormat.getDefaultNumberFormat());
@@ -119,6 +125,7 @@ public class ComplexFormat {
      * empty string.
      * @throws NullArgumentException if {@code format} is {@code null}.
      */
+    @Impure
     public ComplexFormat(String imaginaryCharacter, NumberFormat format)
         throws NullArgumentException, NoDataException {
         this(imaginaryCharacter, format, format);
@@ -139,6 +146,7 @@ public class ComplexFormat {
      * @throws NullArgumentException if {@code imaginaryFormat} is {@code null}.
      * @throws NullArgumentException if {@code realFormat} is {@code null}.
      */
+    @Impure
     public ComplexFormat(String imaginaryCharacter,
                          NumberFormat realFormat,
                          NumberFormat imaginaryFormat)
@@ -166,6 +174,7 @@ public class ComplexFormat {
      * <p>This is the same set as the {@link NumberFormat} set.</p>
      * @return available complex format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -176,6 +185,7 @@ public class ComplexFormat {
      * @param c Complex object to format.
      * @return A formatted number in the form "Re(c) + Im(c)i".
      */
+    @Impure
     public String format(Complex c) {
         return format(c, new StringBuffer(), new FieldPosition(0)).toString();
     }
@@ -186,6 +196,7 @@ public class ComplexFormat {
      * @param c Double object to format.
      * @return A formatted number.
      */
+    @Impure
     public String format(Double c) {
         return format(new Complex(c, 0), new StringBuffer(), new FieldPosition(0)).toString();
     }
@@ -199,6 +210,7 @@ public class ComplexFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public StringBuffer format(Complex complex, StringBuffer toAppendTo,
                                FieldPosition pos) {
         pos.setBeginIndex(0);
@@ -235,6 +247,7 @@ public class ComplexFormat {
      * offsets of the alignment field.
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     private StringBuffer formatImaginary(double absIm,
                                          StringBuffer toAppendTo,
                                          FieldPosition pos) {
@@ -263,6 +276,7 @@ public class ComplexFormat {
      * @see java.text.Format#format(java.lang.Object, java.lang.StringBuffer, java.text.FieldPosition)
      * @throws MathIllegalArgumentException is {@code obj} is not a valid type.
      */
+    @Impure
     public StringBuffer format(Object obj, StringBuffer toAppendTo,
                                FieldPosition pos)
         throws MathIllegalArgumentException {
@@ -286,6 +300,7 @@ public class ComplexFormat {
      * Access the imaginaryCharacter.
      * @return the imaginaryCharacter.
      */
+    @Pure
     public String getImaginaryCharacter() {
         return imaginaryCharacter;
     }
@@ -294,6 +309,7 @@ public class ComplexFormat {
      * Access the imaginaryFormat.
      * @return the imaginaryFormat.
      */
+    @Pure
     public NumberFormat getImaginaryFormat() {
         return imaginaryFormat;
     }
@@ -302,6 +318,7 @@ public class ComplexFormat {
      * Returns the default complex format for the current locale.
      * @return the default complex format.
      */
+    @Impure
     public static ComplexFormat getInstance() {
         return getInstance(Locale.getDefault());
     }
@@ -311,6 +328,7 @@ public class ComplexFormat {
      * @param locale the specific locale used by the format.
      * @return the complex format specific to the given locale.
      */
+    @Impure
     public static ComplexFormat getInstance(Locale locale) {
         NumberFormat f = CompositeFormat.getDefaultNumberFormat(locale);
         return new ComplexFormat(f);
@@ -326,6 +344,7 @@ public class ComplexFormat {
      * @throws NoDataException if {@code imaginaryCharacter} is an
      * empty string.
      */
+    @Impure
     public static ComplexFormat getInstance(String imaginaryCharacter, Locale locale)
         throws NullArgumentException, NoDataException {
         NumberFormat f = CompositeFormat.getDefaultNumberFormat(locale);
@@ -336,6 +355,7 @@ public class ComplexFormat {
      * Access the realFormat.
      * @return the realFormat.
      */
+    @Pure
     public NumberFormat getRealFormat() {
         return realFormat;
     }
@@ -348,6 +368,7 @@ public class ComplexFormat {
      * @throws MathParseException if the beginning of the specified string
      * cannot be parsed.
      */
+    @Impure
     public Complex parse(String source) throws MathParseException {
         ParsePosition parsePosition = new ParsePosition(0);
         Complex result = parse(source, parsePosition);
@@ -366,6 +387,7 @@ public class ComplexFormat {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link Complex} object.
      */
+    @Impure
     public Complex parse(String source, ParsePosition pos) {
         int initialIndex = pos.getIndex();
 

@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.dfp;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** Mathematical routines for use with {@link Dfp}.
  * The constants are defined in {@link DfpField}
@@ -30,6 +32,7 @@ public class DfpMath {
     /**
      * Private Constructor.
      */
+    @SideEffectFree
     private DfpMath() {
     }
 
@@ -42,6 +45,7 @@ public class DfpMath {
      * @param a string representation to split
      * @return an array of two {@link Dfp} which sum is a
      */
+    @Impure
     protected static Dfp[] split(final DfpField field, final String a) {
         Dfp result[] = new Dfp[2];
         char[] buf;
@@ -91,6 +95,7 @@ public class DfpMath {
      * @param a number to split
      * @return two elements array containing the split number
      */
+    @Impure
     protected static Dfp[] split(final Dfp a) {
         final Dfp[] result = new Dfp[2];
         final Dfp shift = a.multiply(a.power10K(a.getRadixDigits() / 2));
@@ -107,6 +112,7 @@ public class DfpMath {
      *  @param b second factor of the multiplication, in split form
      *  @return a &times; b, in split form
      */
+    @Impure
     protected static Dfp[] splitMult(final Dfp[] a, final Dfp[] b) {
         final Dfp[] result = new Dfp[2];
 
@@ -133,6 +139,7 @@ public class DfpMath {
      *  @param b divisor, in split form
      *  @return a / b, in split form
      */
+    @Impure
     protected static Dfp[] splitDiv(final Dfp[] a, final Dfp[] b) {
         final Dfp[] result;
 
@@ -150,6 +157,7 @@ public class DfpMath {
      * @param a power
      * @return base<sup>a</sup>
      */
+    @Impure
     protected static Dfp splitPow(final Dfp[] base, int a) {
         boolean invert = false;
 
@@ -208,6 +216,7 @@ public class DfpMath {
      * @param a power
      * @return base<sup>a</sup>
      */
+    @Impure
     public static Dfp pow(Dfp base, int a)
     {
         boolean invert = false;
@@ -261,6 +270,7 @@ public class DfpMath {
      * @param a power at which e should be raised
      * @return e<sup>a</sup>
      */
+    @Impure
     public static Dfp exp(final Dfp a) {
 
         final Dfp inta = a.rint();
@@ -288,6 +298,7 @@ public class DfpMath {
      * @param a power at which e should be raised
      * @return e<sup>a</sup>
      */
+    @Impure
     protected static Dfp expInternal(final Dfp a) {
         Dfp y = a.getOne();
         Dfp x = a.getOne();
@@ -314,6 +325,7 @@ public class DfpMath {
      * @param a number from which logarithm is requested
      * @return log(a)
      */
+    @Impure
     public static Dfp log(Dfp a) {
         int lr;
         Dfp x;
@@ -432,6 +444,7 @@ public class DfpMath {
      * @param a number from which logarithm is requested, in split form
      * @return log(a)
      */
+    @Impure
     protected static Dfp[] logInternal(final Dfp a[]) {
 
         /* Now we want to compute x = (a-1)/(a+1) but this is prone to
@@ -502,6 +515,7 @@ public class DfpMath {
      *  @param y power to which base should be raised
      *  @return x<sup>y</sup>
      */
+    @Impure
     public static Dfp pow(Dfp x, final Dfp y) {
 
         // make sure we don't mix number with different precision
@@ -667,6 +681,7 @@ public class DfpMath {
      * @param a number from which sine is desired, in split form
      * @return sin(a)
      */
+    @Impure
     protected static Dfp sinInternal(Dfp a[]) {
 
         Dfp c = a[0].add(a[1]);
@@ -697,6 +712,7 @@ public class DfpMath {
      * @param a number from which cosine is desired, in split form
      * @return cos(a)
      */
+    @Impure
     protected static Dfp cosInternal(Dfp a[]) {
         final Dfp one = a[0].getOne();
 
@@ -730,6 +746,7 @@ public class DfpMath {
      * @param a number from which sine is desired
      * @return sin(a)
      */
+    @Impure
     public static Dfp sin(final Dfp a) {
         final Dfp pi = a.getField().getPi();
         final Dfp zero = a.getField().getZero();
@@ -781,6 +798,7 @@ public class DfpMath {
      * @param a number from which cosine is desired
      * @return cos(a)
      */
+    @Impure
     public static Dfp cos(Dfp a) {
         final Dfp pi = a.getField().getPi();
         final Dfp zero = a.getField().getZero();
@@ -831,6 +849,7 @@ public class DfpMath {
      * @param a number from which tangent is desired
      * @return tan(a)
      */
+    @Impure
     public static Dfp tan(final Dfp a) {
         return sin(a).divide(cos(a));
     }
@@ -839,6 +858,7 @@ public class DfpMath {
      * @param a number from which arc-tangent is desired
      * @return atan(a)
      */
+    @Impure
     protected static Dfp atanInternal(final Dfp a) {
 
         Dfp y = new Dfp(a);
@@ -873,6 +893,7 @@ public class DfpMath {
      * @param a number from which arc-tangent is desired
      * @return atan(a)
      */
+    @Impure
     public static Dfp atan(final Dfp a) {
         final Dfp   zero      = a.getField().getZero();
         final Dfp   one       = a.getField().getOne();
@@ -938,6 +959,7 @@ public class DfpMath {
      * @param a number from which arc-sine is desired
      * @return asin(a)
      */
+    @Impure
     public static Dfp asin(final Dfp a) {
         return atan(a.divide(a.getOne().subtract(a.multiply(a)).sqrt()));
     }
@@ -946,6 +968,7 @@ public class DfpMath {
      * @param a number from which arc-cosine is desired
      * @return acos(a)
      */
+    @Impure
     public static Dfp acos(Dfp a) {
         Dfp result;
         boolean negative = false;

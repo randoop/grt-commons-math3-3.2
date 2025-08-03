@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.clustering;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +48,7 @@ public class Cluster<T extends Clusterable<T>> implements Serializable {
      * Build a cluster centered at a specified point.
      * @param center the point which is to be the center of this cluster
      */
+    @SideEffectFree
     public Cluster(final T center) {
         this.center = center;
         points = new ArrayList<T>();
@@ -54,6 +58,7 @@ public class Cluster<T extends Clusterable<T>> implements Serializable {
      * Add a point to this cluster.
      * @param point point to add
      */
+    @Impure
     public void addPoint(final T point) {
         points.add(point);
     }
@@ -62,6 +67,7 @@ public class Cluster<T extends Clusterable<T>> implements Serializable {
      * Get the points contained in the cluster.
      * @return points contained in the cluster
      */
+    @Pure
     public List<T> getPoints() {
         return points;
     }
@@ -70,6 +76,7 @@ public class Cluster<T extends Clusterable<T>> implements Serializable {
      * Get the point chosen to be the center of this cluster.
      * @return chosen cluster center
      */
+    @Pure
     public T getCenter() {
         return center;
     }

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.FastMath;
 
 /**
@@ -42,6 +44,7 @@ public class UniformRandomGenerator implements NormalizedRandomGenerator {
     /** Create a new generator.
      * @param generator underlying random generator to use
      */
+    @SideEffectFree
     public UniformRandomGenerator(RandomGenerator generator) {
         this.generator = generator;
     }
@@ -51,6 +54,7 @@ public class UniformRandomGenerator implements NormalizedRandomGenerator {
      * and +&sqrt;(3).</p>
      * @return a random scalar with null mean and unit standard deviation
      */
+    @Impure
     public double nextNormalizedDouble() {
         return SQRT3 * (2 * generator.nextDouble() - 1.0);
     }

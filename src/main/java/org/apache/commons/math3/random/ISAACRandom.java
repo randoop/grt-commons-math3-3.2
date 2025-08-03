@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 /**
@@ -80,6 +81,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
      * The instance is initialized using a combination of the
      * current time and system hash code of the instance as the seed.
      */
+    @Impure
     public ISAACRandom() {
         setSeed(System.currentTimeMillis() + System.identityHashCode(this));
     }
@@ -89,6 +91,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
      *
      * @param seed Initial seed.
      */
+    @Impure
     public ISAACRandom(long seed) {
         setSeed(seed);
     }
@@ -99,23 +102,27 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
      * @param seed Initial seed. If {@code null}, the seed will be related
      * to the current time.
      */
+    @Impure
     public ISAACRandom(int[] seed) {
         setSeed(seed);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSeed(int seed) {
         setSeed(new int[]{seed});
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSeed(long seed) {
         setSeed(new int[]{(int) (seed >>> 32), (int) (seed & 0xffffffffL)});
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSeed(int[] seed) {
         if (seed == null) {
@@ -135,6 +142,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected int next(int bits) {
         if (count < 0) {
@@ -145,6 +153,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** Generate 256 results */
+    @Impure
     private void isaac() {
         isaacI = 0;
         isaacJ = H_SIZE;
@@ -159,6 +168,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** Intermediate internal loop. */
+    @Impure
     private void isaac2() {
         isaacX = mem[isaacI];
         isaacA ^= isaacA << 13;
@@ -179,6 +189,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** Lowest level internal loop. */
+    @Impure
     private void isaac3() {
         mem[isaacI] = mem[(isaacX & MASK) >> 2] + isaacA + isaacB;
         isaacB = mem[(mem[isaacI] >> SIZE_L & MASK) >> 2] + isaacX;
@@ -186,6 +197,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** Initialize, or reinitialize, this instance of rand. */
+    @Impure
     private void initState() {
         isaacA = 0;
         isaacB = 0;
@@ -228,6 +240,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
     }
 
     /** Shuffle array. */
+    @Impure
     private void shuffle() {
         arr[0] ^= arr[1] << 11;
         arr[3] += arr[0];
@@ -259,6 +272,7 @@ public class ISAACRandom extends BitsStreamGenerator implements Serializable {
      *
      * @param start First index into {@link #mem} array.
      */
+    @Impure
     private void setState(int start) {
         mem[start] = arr[0];
         mem[start + 1] = arr[1];

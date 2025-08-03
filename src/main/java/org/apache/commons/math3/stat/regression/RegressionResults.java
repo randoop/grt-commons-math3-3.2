@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 import org.apache.commons.math3.util.FastMath;
@@ -62,6 +66,7 @@ public class RegressionResults implements Serializable {
      *  Set the default constructor to private access
      *  to prevent inadvertent instantiation
      */
+    @SideEffectFree
     @SuppressWarnings("unused")
     private RegressionResults() {
         this.parameters = null;
@@ -90,6 +95,7 @@ public class RegressionResults implements Serializable {
      * @param copyData if true a deep copy of all input data is made, if false only references
      * are copied and the RegressionResults become mutable
      */
+    @Impure
     public RegressionResults(
             final double[] parameters, final double[][] varcov,
             final boolean isSymmetricCompressed,
@@ -147,6 +153,7 @@ public class RegressionResults implements Serializable {
      * @throws OutOfRangeException if {@code index} is not in the interval
      * {@code [0, number of parameters)}.
      */
+    @Deterministic
     public double getParameterEstimate(int index) throws OutOfRangeException {
         if (parameters == null) {
             return Double.NaN;
@@ -167,6 +174,8 @@ public class RegressionResults implements Serializable {
      *
      * @return array of parameter estimates, null if no estimation occurred
      */
+    @SideEffectFree
+    @Impure
     public double[] getParameterEstimates() {
         if (this.parameters == null) {
             return null;
@@ -184,6 +193,8 @@ public class RegressionResults implements Serializable {
      * @throws OutOfRangeException if {@code index} is not in the interval
      * {@code [0, number of parameters)}.
      */
+    @Deterministic
+    @Impure
     public double getStdErrorOfEstimate(int index) throws OutOfRangeException {
         if (parameters == null) {
             return Double.NaN;
@@ -209,6 +220,7 @@ public class RegressionResults implements Serializable {
      * @return an array standard errors associated with parameters estimates,
      *  null if no estimation occurred
      */
+    @Impure
     public double[] getStdErrorOfEstimates() {
         if (parameters == null) {
             return null;
@@ -237,6 +249,8 @@ public class RegressionResults implements Serializable {
      * @throws OutOfRangeException if {@code i} or {@code j} is not in the
      * interval {@code [0, number of parameters)}.
      */
+    @Deterministic
+    @Impure
     public double getCovarianceOfParameters(int i, int j) throws OutOfRangeException {
         if (parameters == null) {
             return Double.NaN;
@@ -258,6 +272,7 @@ public class RegressionResults implements Serializable {
      *
      * @return number of regressors, -1 if not estimated
      */
+    @Pure
     public int getNumberOfParameters() {
         if (this.parameters == null) {
             return -1;
@@ -270,6 +285,7 @@ public class RegressionResults implements Serializable {
      *
      * @return Number of observations, -1 if an error condition prevents estimation
      */
+    @Pure
     public long getN() {
         return this.nobs;
     }
@@ -284,6 +300,7 @@ public class RegressionResults implements Serializable {
      *
      * @return sum of squared deviations of y values
      */
+    @Pure
     public double getTotalSumSquares() {
         return this.globalFitInfo[SST_IDX];
     }
@@ -304,6 +321,7 @@ public class RegressionResults implements Serializable {
      *
      * @return sum of squared deviations of predicted y values
      */
+    @Pure
     public double getRegressionSumSquares() {
         return this.globalFitInfo[SST_IDX] - this.globalFitInfo[SSE_IDX];
     }
@@ -326,6 +344,7 @@ public class RegressionResults implements Serializable {
      *
      * @return sum of squared errors associated with the regression model
      */
+    @Pure
     public double getErrorSumSquares() {
         return this.globalFitInfo[ SSE_IDX];
     }
@@ -340,6 +359,7 @@ public class RegressionResults implements Serializable {
      *
      * @return sum of squared deviations of y values
      */
+    @Pure
     public double getMeanSquareError() {
         return this.globalFitInfo[ MSE_IDX];
     }
@@ -358,6 +378,7 @@ public class RegressionResults implements Serializable {
      *
      * @return r-square, a double in the interval [0, 1]
      */
+    @Pure
     public double getRSquared() {
         return this.globalFitInfo[ RSQ_IDX];
     }
@@ -376,6 +397,7 @@ public class RegressionResults implements Serializable {
      *
      * @return adjusted R-Squared statistic
      */
+    @Pure
     public double getAdjustedRSquared() {
         return this.globalFitInfo[ ADJRSQ_IDX];
     }
@@ -386,6 +408,7 @@ public class RegressionResults implements Serializable {
      * {@link #getParameterEstimates() parameter estimates}.
      * @return true if the model has an intercept term
      */
+    @Pure
     public boolean hasIntercept() {
         return this.containsConstant;
     }
@@ -397,6 +420,7 @@ public class RegressionResults implements Serializable {
      * @param j second variable index
      * @return the requested variance-covariance matrix entry
      */
+    @Pure
     private double getVcvElement(int i, int j) {
         if (this.isSymmetricVCD) {
             if (this.varCovData.length > 1) {

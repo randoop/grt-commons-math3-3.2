@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.analysis.UnivariateFunction;
@@ -63,6 +66,7 @@ implements RealDistribution, Serializable {
      * @deprecated As of 3.1, to be removed in 4.0. Please use
      * {@link #AbstractRealDistribution(RandomGenerator)} instead.
      */
+    @SideEffectFree
     @Deprecated
     protected AbstractRealDistribution() {
         // Legacy users are only allowed to access the deprecated "randomData".
@@ -73,6 +77,7 @@ implements RealDistribution, Serializable {
      * @param rng Random number generator.
      * @since 3.1
      */
+    @SideEffectFree
     protected AbstractRealDistribution(RandomGenerator rng) {
         random = rng;
     }
@@ -86,6 +91,7 @@ implements RealDistribution, Serializable {
      * @deprecated As of 3.1 (to be removed in 4.0). Please use
      * {@link #probability(double,double)} instead.
      */
+    @Impure
     @Deprecated
     public double cumulativeProbability(double x0, double x1) throws NumberIsTooLargeException {
         return probability(x0, x1);
@@ -107,6 +113,7 @@ implements RealDistribution, Serializable {
      *
      * @since 3.1
      */
+    @Impure
     public double probability(double x0,
                               double x1) {
         if (x0 > x1) {
@@ -125,6 +132,7 @@ implements RealDistribution, Serializable {
      * <li>{@link #getSupportUpperBound()} for {@code p = 1}.</li>
      * </ul>
      */
+    @Impure
     public double inverseCumulativeProbability(final double p) throws OutOfRangeException {
         /*
          * IMPLEMENTATION NOTES
@@ -198,6 +206,7 @@ implements RealDistribution, Serializable {
 
         final UnivariateFunction toSolve = new UnivariateFunction() {
 
+            @Impure
             public double value(final double x) {
                 return cumulativeProbability(x) - p;
             }
@@ -237,11 +246,13 @@ implements RealDistribution, Serializable {
      *
      * @return the maximum absolute error in inverse cumulative probability estimates
      */
+    @Pure
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void reseedRandomGenerator(long seed) {
         random.setSeed(seed);
         randomData.reSeed(seed);
@@ -255,6 +266,7 @@ implements RealDistribution, Serializable {
      * inversion method.
      * </a>
      */
+    @Impure
     public double sample() {
         return inverseCumulativeProbability(random.nextDouble());
     }
@@ -265,6 +277,7 @@ implements RealDistribution, Serializable {
      * The default implementation generates the sample by calling
      * {@link #sample()} in a loop.
      */
+    @Impure
     public double[] sample(int sampleSize) {
         if (sampleSize <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.NUMBER_OF_SAMPLES,
@@ -283,6 +296,8 @@ implements RealDistribution, Serializable {
      * @return zero.
      * @since 3.1
      */
+    @Pure
+    @Impure
     public double probability(double x) {
         return 0d;
     }

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.complex.Complex;
 import org.apache.commons.math3.exception.MathArithmeticException;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -114,6 +117,7 @@ public class EigenDecomposition {
      * results in a matrix with zero norm
      * @since 3.1
      */
+    @Impure
     public EigenDecomposition(final RealMatrix matrix)
         throws MathArithmeticException {
         final double symTol = 10 * matrix.getRowDimension() * matrix.getColumnDimension() * Precision.EPSILON;
@@ -138,6 +142,7 @@ public class EigenDecomposition {
      * @throws MaxCountExceededException if the algorithm fails to converge.
      * @deprecated in 3.1 (to be removed in 4.0) due to unused parameter
      */
+    @Impure
     @Deprecated
     public EigenDecomposition(final RealMatrix matrix,
                               final double splitTolerance)
@@ -154,6 +159,7 @@ public class EigenDecomposition {
      * @throws MaxCountExceededException if the algorithm fails to converge.
      * @since 3.1
      */
+    @Impure
     public EigenDecomposition(final double[] main, final double[] secondary) {
         isSymmetric = true;
         this.main      = main.clone();
@@ -178,6 +184,7 @@ public class EigenDecomposition {
      * @throws MaxCountExceededException if the algorithm fails to converge.
      * @deprecated in 3.1 (to be removed in 4.0) due to unused parameter
      */
+    @Impure
     @Deprecated
     public EigenDecomposition(final double[] main, final double[] secondary,
                               final double splitTolerance) {
@@ -194,6 +201,7 @@ public class EigenDecomposition {
      *
      * @return the V matrix.
      */
+    @Impure
     public RealMatrix getV() {
 
         if (cachedV == null) {
@@ -218,6 +226,7 @@ public class EigenDecomposition {
      * @see #getRealEigenvalues()
      * @see #getImagEigenvalues()
      */
+    @Impure
     public RealMatrix getD() {
 
         if (cachedD == null) {
@@ -245,6 +254,7 @@ public class EigenDecomposition {
      *
      * @return the transpose of the V matrix.
      */
+    @Impure
     public RealMatrix getVT() {
 
         if (cachedVt == null) {
@@ -268,6 +278,7 @@ public class EigenDecomposition {
      * @return {@code true} if the eigen values are complex, {@code false} otherwise
      * @since 3.1
      */
+    @Impure
     public boolean hasComplexEigenvalues() {
         for (int i = 0; i < imagEigenvalues.length; i++) {
             if (!Precision.equals(imagEigenvalues[i], 0.0, EPSILON)) {
@@ -286,6 +297,7 @@ public class EigenDecomposition {
      * @see #getRealEigenvalue(int)
      * @see #getImagEigenvalues()
      */
+    @SideEffectFree
     public double[] getRealEigenvalues() {
         return realEigenvalues.clone();
     }
@@ -302,6 +314,7 @@ public class EigenDecomposition {
      * @see #getRealEigenvalues()
      * @see #getImagEigenvalue(int)
      */
+    @Pure
     public double getRealEigenvalue(final int i) {
         return realEigenvalues[i];
     }
@@ -317,6 +330,7 @@ public class EigenDecomposition {
      * @see #getImagEigenvalue(int)
      * @see #getRealEigenvalues()
      */
+    @SideEffectFree
     public double[] getImagEigenvalues() {
         return imagEigenvalues.clone();
     }
@@ -333,6 +347,7 @@ public class EigenDecomposition {
      * @see #getImagEigenvalues()
      * @see #getRealEigenvalue(int)
      */
+    @Pure
     public double getImagEigenvalue(final int i) {
         return imagEigenvalues[i];
     }
@@ -344,6 +359,7 @@ public class EigenDecomposition {
      * @return a copy of the i<sup>th</sup> eigenvector of the original matrix.
      * @see #getD()
      */
+    @Impure
     public RealVector getEigenvector(final int i) {
         return eigenvectors[i].copy();
     }
@@ -353,6 +369,7 @@ public class EigenDecomposition {
      *
      * @return the determinant of the matrix.
      */
+    @Pure
     public double getDeterminant() {
         double determinant = 1;
         for (double lambda : realEigenvalues) {
@@ -371,6 +388,7 @@ public class EigenDecomposition {
      * symmetric or not positive definite.
      * @since 3.1
      */
+    @Impure
     public RealMatrix getSquareRoot() {
         if (!isSymmetric) {
             throw new MathUnsupportedOperationException();
@@ -402,6 +420,7 @@ public class EigenDecomposition {
      * @throws MathUnsupportedOperationException if the decomposition resulted in
      * complex eigenvalues
      */
+    @Impure
     public DecompositionSolver getSolver() {
         if (hasComplexEigenvalues()) {
             throw new MathUnsupportedOperationException();
@@ -425,6 +444,7 @@ public class EigenDecomposition {
          * @param imagEigenvalues Imaginary parts of the eigenvalues.
          * @param eigenvectors Eigenvectors.
          */
+        @SideEffectFree
         private Solver(final double[] realEigenvalues,
                 final double[] imagEigenvalues,
                 final ArrayRealVector[] eigenvectors) {
@@ -446,6 +466,7 @@ public class EigenDecomposition {
          * @throws DimensionMismatchException if the matrices dimensions do not match.
          * @throws SingularMatrixException if the decomposed matrix is singular.
          */
+        @Impure
         public RealVector solve(final RealVector b) {
             if (!isNonSingular()) {
                 throw new SingularMatrixException();
@@ -470,6 +491,7 @@ public class EigenDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix solve(RealMatrix b) {
 
             if (!isNonSingular()) {
@@ -512,6 +534,7 @@ public class EigenDecomposition {
          *
          * @return true if the decomposed matrix is non-singular.
          */
+        @Pure
         public boolean isNonSingular() {
             for (int i = 0; i < realEigenvalues.length; ++i) {
                 if (realEigenvalues[i] == 0 &&
@@ -528,6 +551,7 @@ public class EigenDecomposition {
          * @return the inverse matrix.
          * @throws SingularMatrixException if the decomposed matrix is singular.
          */
+        @Impure
         public RealMatrix getInverse() {
             if (!isNonSingular()) {
                 throw new SingularMatrixException();
@@ -556,6 +580,7 @@ public class EigenDecomposition {
      *
      * @param matrix Matrix to transform.
      */
+    @Impure
     private void transformToTridiagonal(final RealMatrix matrix) {
         // transform the matrix to tridiagonal
         transformer = new TriDiagonalTransformer(matrix);
@@ -569,6 +594,7 @@ public class EigenDecomposition {
      * @param householderMatrix Householder matrix of the transformation
      * to tridiagonal form.
      */
+    @Impure
     private void findEigenVectors(final double[][] householderMatrix) {
         final double[][]z = householderMatrix.clone();
         final int n = main.length;
@@ -726,6 +752,7 @@ public class EigenDecomposition {
      * @param matrix Matrix to transform.
      * @return the {@link SchurTransformer Shur transform} for this matrix
      */
+    @Impure
     private SchurTransformer transformToSchur(final RealMatrix matrix) {
         final SchurTransformer schurTransform = new SchurTransformer(matrix);
         final double[][] matT = schurTransform.getT().getData();
@@ -760,6 +787,7 @@ public class EigenDecomposition {
      * @param yi imaginary part of the second number
      * @return result of the complex division
      */
+    @Impure
     private Complex cdiv(final double xr, final double xi,
                          final double yr, final double yi) {
         return new Complex(xr, xi).divide(new Complex(yr, yi));
@@ -771,6 +799,7 @@ public class EigenDecomposition {
      * @param schur the schur transformation of the matrix
      * @throws MathArithmeticException if the Schur form has a norm of zero
      */
+    @Impure
     private void findEigenVectorsFromSchur(final SchurTransformer schur)
         throws MathArithmeticException {
         final double[][] matrixT = schur.getT().getData();

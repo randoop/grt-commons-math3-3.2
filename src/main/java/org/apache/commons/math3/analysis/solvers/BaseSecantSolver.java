@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.ConvergenceException;
@@ -65,6 +67,8 @@ public abstract class BaseSecantSolver
      * @param absoluteAccuracy Absolute accuracy.
      * @param method <em>Secant</em>-based root-finding method to use.
      */
+    @SideEffectFree
+    @Impure
     protected BaseSecantSolver(final double absoluteAccuracy, final Method method) {
         super(absoluteAccuracy);
         this.allowed = AllowedSolution.ANY_SIDE;
@@ -78,6 +82,8 @@ public abstract class BaseSecantSolver
      * @param absoluteAccuracy Absolute accuracy.
      * @param method <em>Secant</em>-based root-finding method to use.
      */
+    @SideEffectFree
+    @Impure
     protected BaseSecantSolver(final double relativeAccuracy,
                                final double absoluteAccuracy,
                                final Method method) {
@@ -94,6 +100,8 @@ public abstract class BaseSecantSolver
      * @param functionValueAccuracy Maximum function value error.
      * @param method <em>Secant</em>-based root-finding method to use
      */
+    @SideEffectFree
+    @Impure
     protected BaseSecantSolver(final double relativeAccuracy,
                                final double absoluteAccuracy,
                                final double functionValueAccuracy,
@@ -104,6 +112,7 @@ public abstract class BaseSecantSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(final int maxEval, final UnivariateFunction f,
                         final double min, final double max,
                         final AllowedSolution allowedSolution) {
@@ -111,6 +120,7 @@ public abstract class BaseSecantSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(final int maxEval, final UnivariateFunction f,
                         final double min, final double max, final double startValue,
                         final AllowedSolution allowedSolution) {
@@ -119,6 +129,7 @@ public abstract class BaseSecantSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double solve(final int maxEval, final UnivariateFunction f,
                         final double min, final double max, final double startValue) {
@@ -131,6 +142,7 @@ public abstract class BaseSecantSolver
      * @throws ConvergenceException if the algorithm failed due to finite
      * precision.
      */
+    @Impure
     @Override
     protected final double doSolve()
         throws ConvergenceException {

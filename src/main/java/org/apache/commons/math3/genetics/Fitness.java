@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.genetics;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Fitness of a chromosome.
@@ -28,6 +29,7 @@ public interface Fitness {
      * Compute the fitness. This is usually very time-consuming, so the value should be cached.
      * @return fitness
      */
+    @Pure
     double fitness();
 
 }

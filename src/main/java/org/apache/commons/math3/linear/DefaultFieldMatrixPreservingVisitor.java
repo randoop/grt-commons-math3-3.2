@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.FieldElement;
 
 /**
@@ -38,19 +41,23 @@ public class DefaultFieldMatrixPreservingVisitor<T extends FieldElement<T>>
     /** Build a new instance.
      * @param zero additive identity of the field
      */
+    @SideEffectFree
     public DefaultFieldMatrixPreservingVisitor(final T zero) {
         this.zero = zero;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void start(int rows, int columns,
                       int startRow, int endRow, int startColumn, int endColumn) {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void visit(int row, int column, T value) {}
 
     /** {@inheritDoc} */
+    @Pure
     public T end() {
         return zero;
     }

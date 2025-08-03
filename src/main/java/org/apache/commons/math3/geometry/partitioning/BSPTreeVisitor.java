@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.geometry.Space;
 
 /** This interface is used to visit {@link BSPTree BSP tree} nodes.
@@ -95,6 +97,7 @@ public interface BSPTreeVisitor<S extends Space> {
      * {@link Order#MINUS_PLUS_SUB}, {@link Order#MINUS_SUB_PLUS},
      * {@link Order#SUB_PLUS_MINUS}, {@link Order#SUB_MINUS_PLUS}
      */
+    @Pure
     Order visitOrder(BSPTree<S> node);
 
     /** Visit a BSP tree node node having a non-null sub-hyperplane.
@@ -104,12 +107,14 @@ public interface BSPTreeVisitor<S extends Space> {
      * @param node BSP node guaranteed to have a non null cut sub-hyperplane
      * @see #visitLeafNode
      */
+    @Impure
     void visitInternalNode(BSPTree<S> node);
 
     /** Visit a leaf BSP tree node node having a null sub-hyperplane.
      * @param node leaf BSP node having a null sub-hyperplane
      * @see #visitInternalNode
      */
+    @Impure
     void visitLeafNode(BSPTree<S> node);
 
 }

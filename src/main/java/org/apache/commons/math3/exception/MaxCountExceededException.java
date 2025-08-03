@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +40,7 @@ public class MaxCountExceededException extends MathIllegalStateException {
      *
      * @param max Maximum.
      */
+    @Impure
     public MaxCountExceededException(Number max) {
         this(LocalizedFormats.MAX_COUNT_EXCEEDED, max);
     }
@@ -48,6 +51,7 @@ public class MaxCountExceededException extends MathIllegalStateException {
      * @param max Maximum.
      * @param args Additional arguments.
      */
+    @Impure
     public MaxCountExceededException(Localizable specific,
                                      Number max,
                                      Object ... args) {
@@ -58,6 +62,7 @@ public class MaxCountExceededException extends MathIllegalStateException {
     /**
      * @return the maximum number of evaluations.
      */
+    @Pure
     public Number getMax() {
         return max;
     }

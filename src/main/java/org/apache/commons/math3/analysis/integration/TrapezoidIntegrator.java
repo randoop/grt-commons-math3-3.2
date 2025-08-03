@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -57,6 +58,7 @@ public class TrapezoidIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #TRAPEZOID_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public TrapezoidIntegrator(final double relativeAccuracy,
                                final double absoluteAccuracy,
                                final int minimalIterationCount,
@@ -81,6 +83,7 @@ public class TrapezoidIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #TRAPEZOID_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public TrapezoidIntegrator(final int minimalIterationCount,
                                final int maximalIterationCount)
         throws NotStrictlyPositiveException, NumberIsTooSmallException, NumberIsTooLargeException {
@@ -95,6 +98,7 @@ public class TrapezoidIntegrator extends BaseAbstractUnivariateIntegrator {
      * Construct a trapezoid integrator with default settings.
      * (max iteration count set to {@link #TRAPEZOID_MAX_ITERATIONS_COUNT})
      */
+    @Impure
     public TrapezoidIntegrator() {
         super(DEFAULT_MIN_ITERATIONS_COUNT, TRAPEZOID_MAX_ITERATIONS_COUNT);
     }
@@ -114,6 +118,7 @@ public class TrapezoidIntegrator extends BaseAbstractUnivariateIntegrator {
      * @throws TooManyEvaluationsException if the maximal number of evaluations
      * is exceeded.
      */
+    @Impure
     double stage(final BaseAbstractUnivariateIntegrator baseIntegrator, final int n)
         throws TooManyEvaluationsException {
 
@@ -143,6 +148,7 @@ public class TrapezoidIntegrator extends BaseAbstractUnivariateIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected double doIntegrate()
         throws MathIllegalArgumentException, TooManyEvaluationsException, MaxCountExceededException {

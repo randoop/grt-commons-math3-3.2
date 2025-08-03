@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.random.RandomGenerator;
@@ -65,6 +67,7 @@ public class GeneticAlgorithm {
      * @param selectionPolicy The {@link SelectionPolicy}
      * @throws OutOfRangeException if the crossover or mutation rate is outside the [0, 1] range
      */
+    @Impure
     public GeneticAlgorithm(final CrossoverPolicy crossoverPolicy,
                             final double crossoverRate,
                             final MutationPolicy mutationPolicy,
@@ -91,6 +94,7 @@ public class GeneticAlgorithm {
      *
      * @param random random generator
      */
+    @Impure
     public static synchronized void setRandomGenerator(final RandomGenerator random) {
         randomGenerator = random;
     }
@@ -100,6 +104,7 @@ public class GeneticAlgorithm {
      *
      * @return the static random generator shared by GA implementation classes
      */
+    @Pure
     public static synchronized RandomGenerator getRandomGenerator() {
         return randomGenerator;
     }
@@ -114,6 +119,7 @@ public class GeneticAlgorithm {
      * @param condition the stopping condition used to stop evolution.
      * @return the population that satisfies the stopping condition.
      */
+    @Impure
     public Population evolve(final Population initial, final StoppingCondition condition) {
         Population current = initial;
         generationsEvolved = 0;
@@ -146,6 +152,7 @@ public class GeneticAlgorithm {
      * @param current the current population.
      * @return the population for the next generation.
      */
+    @Impure
     public Population nextGeneration(final Population current) {
         Population nextGeneration = current.nextGeneration();
 
@@ -185,6 +192,7 @@ public class GeneticAlgorithm {
      * Returns the crossover policy.
      * @return crossover policy
      */
+    @Pure
     public CrossoverPolicy getCrossoverPolicy() {
         return crossoverPolicy;
     }
@@ -193,6 +201,7 @@ public class GeneticAlgorithm {
      * Returns the crossover rate.
      * @return crossover rate
      */
+    @Pure
     public double getCrossoverRate() {
         return crossoverRate;
     }
@@ -201,6 +210,7 @@ public class GeneticAlgorithm {
      * Returns the mutation policy.
      * @return mutation policy
      */
+    @Pure
     public MutationPolicy getMutationPolicy() {
         return mutationPolicy;
     }
@@ -209,6 +219,7 @@ public class GeneticAlgorithm {
      * Returns the mutation rate.
      * @return mutation rate
      */
+    @Pure
     public double getMutationRate() {
         return mutationRate;
     }
@@ -217,6 +228,7 @@ public class GeneticAlgorithm {
      * Returns the selection policy.
      * @return selection policy
      */
+    @Pure
     public SelectionPolicy getSelectionPolicy() {
         return selectionPolicy;
     }
@@ -227,6 +239,7 @@ public class GeneticAlgorithm {
      * @return number of generations evolved
      * @since 2.1
      */
+    @Pure
     public int getGenerationsEvolved() {
         return generationsEvolved;
     }

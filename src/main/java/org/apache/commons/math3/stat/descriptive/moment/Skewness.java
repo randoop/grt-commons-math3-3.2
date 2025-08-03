@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -60,6 +62,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * Constructs a Skewness
      */
+    @Impure
     public Skewness() {
         incMoment = true;
         moment = new ThirdMoment();
@@ -69,6 +72,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      * Constructs a Skewness with an external moment
      * @param m3 external moment
      */
+    @Impure
     public Skewness(final ThirdMoment m3) {
         incMoment = false;
         this.moment = m3;
@@ -81,6 +85,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      * @param original the {@code Skewness} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Skewness(Skewness original) throws NullArgumentException {
         copy(original, this);
     }
@@ -91,6 +96,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      * create a Skewness, this method does nothing. In that case, the
      * ThirdMoment should be incremented directly.</p>
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (incMoment) {
@@ -105,6 +111,8 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      *
      * @return the skewness of the available values.
      */
+    @Pure
+    @Impure
     @Override
     public double getResult() {
 
@@ -124,6 +132,8 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public long getN() {
         return moment.getN();
     }
@@ -131,6 +141,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         if (incMoment) {
@@ -154,6 +165,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values,final int begin,
             final int length) throws MathIllegalArgumentException {
@@ -197,6 +209,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Skewness copy() {
         Skewness result = new Skewness();
@@ -213,6 +226,7 @@ public class Skewness extends AbstractStorelessUnivariateStatistic implements Se
      * @param dest Skewness to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Skewness source, Skewness dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

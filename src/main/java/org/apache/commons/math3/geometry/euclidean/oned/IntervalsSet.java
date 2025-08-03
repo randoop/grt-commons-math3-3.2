@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -33,6 +35,8 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
 
     /** Build an intervals set representing the whole real line.
      */
+    @SideEffectFree
+    @Impure
     public IntervalsSet() {
         super();
     }
@@ -43,6 +47,8 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * @param upper upper bound of the interval, must be greater or equal
      * to {@code lower} (may be {@code Double.POSITIVE_INFINITY})
      */
+    @SideEffectFree
+    @Impure
     public IntervalsSet(final double lower, final double upper) {
         super(buildTree(lower, upper));
     }
@@ -56,6 +62,8 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * {@code Boolean.TRUE} and {@code Boolean.FALSE}</p>
      * @param tree inside/outside BSP tree representing the intervals set
      */
+    @SideEffectFree
+    @Impure
     public IntervalsSet(final BSPTree<Euclidean1D> tree) {
         super(tree);
     }
@@ -79,6 +87,7 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * space.</p>
      * @param boundary collection of boundary elements
      */
+    @Impure
     public IntervalsSet(final Collection<SubHyperplane<Euclidean1D>> boundary) {
         super(boundary);
     }
@@ -90,6 +99,8 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * to {@code lower} (may be {@code Double.POSITIVE_INFINITY})
      * @return the built tree
      */
+    @SideEffectFree
+    @Impure
     private static BSPTree<Euclidean1D> buildTree(final double lower, final double upper) {
         if (Double.isInfinite(lower) && (lower < 0)) {
             if (Double.isInfinite(upper) && (upper > 0)) {
@@ -128,12 +139,15 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public IntervalsSet buildNew(final BSPTree<Euclidean1D> tree) {
         return new IntervalsSet(tree);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected void computeGeometricalProperties() {
         if (getTree(false).getCut() == null) {
@@ -163,6 +177,7 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * have any low bound, {@code Double.POSITIVE_INFINITY} if the
      * instance is empty)
      */
+    @Impure
     public double getInf() {
         BSPTree<Euclidean1D> node = getTree(false);
         double  inf  = Double.POSITIVE_INFINITY;
@@ -180,6 +195,7 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * have any high bound, {@code Double.NEGATIVE_INFINITY} if the
      * instance is empty)
      */
+    @Impure
     public double getSup() {
         BSPTree<Euclidean1D> node = getTree(false);
         double  sup  = Double.NEGATIVE_INFINITY;
@@ -204,6 +220,7 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * @return a new ordered list containing {@link Interval Interval}
      * elements
      */
+    @Impure
     public List<Interval> asList() {
         final List<Interval> list = new ArrayList<Interval>();
         recurseList(getTree(false), list,
@@ -217,6 +234,7 @@ public class IntervalsSet extends AbstractRegion<Euclidean1D, Euclidean1D> {
      * @param lower lower bound of the current convex cell
      * @param upper upper bound of the current convex cell
      */
+    @Impure
     private void recurseList(final BSPTree<Euclidean1D> node,
                              final List<Interval> list,
                              final double lower, final double upper) {

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
 import org.apache.commons.math3.linear.EigenDecomposition;
@@ -68,6 +69,7 @@ public class MultivariateNormalDistribution
      * @throws NonPositiveDefiniteMatrixException if any of the eigenvalues is
      * negative.
      */
+    @Impure
     public MultivariateNormalDistribution(final double[] means,
                                           final double[][] covariances)
         throws SingularMatrixException,
@@ -94,6 +96,7 @@ public class MultivariateNormalDistribution
      * @throws NonPositiveDefiniteMatrixException if any of the eigenvalues is
      * negative.
      */
+    @Impure
     public MultivariateNormalDistribution(RandomGenerator rng,
                                           final double[] means,
                                           final double[][] covariances)
@@ -160,6 +163,7 @@ public class MultivariateNormalDistribution
      *
      * @return the mean vector.
      */
+    @Impure
     public double[] getMeans() {
         return MathArrays.copyOf(means);
     }
@@ -169,11 +173,13 @@ public class MultivariateNormalDistribution
      *
      * @return the covariance matrix.
      */
+    @Impure
     public RealMatrix getCovariances() {
         return covarianceMatrix.copy();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(final double[] vals) throws DimensionMismatchException {
         final int dim = getDimension();
         if (vals.length != dim) {
@@ -191,6 +197,7 @@ public class MultivariateNormalDistribution
      *
      * @return the standard deviations.
      */
+    @Impure
     public double[] getStandardDeviations() {
         final int dim = getDimension();
         final double[] std = new double[dim];
@@ -202,6 +209,7 @@ public class MultivariateNormalDistribution
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] sample() {
         final int dim = getDimension();
         final double[] normalVals = new double[dim];
@@ -225,6 +233,7 @@ public class MultivariateNormalDistribution
      * @param values Values at which to compute density.
      * @return the multiplication factor of density calculations.
      */
+    @Impure
     private double getExponentTerm(final double[] values) {
         final double[] centered = new double[values.length];
         for (int i = 0; i < centered.length; i++) {

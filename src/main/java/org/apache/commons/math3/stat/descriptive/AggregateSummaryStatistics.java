@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Iterator;
@@ -74,6 +77,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * implementations.
      *
      */
+    @Impure
     public AggregateSummaryStatistics() {
         // No try-catch or throws NAE because arg is guaranteed non-null
         this(new SummaryStatistics());
@@ -96,6 +100,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @throws NullArgumentException if prototypeStatistics is null
      * @see #createContributingStatistics()
      */
+    @Impure
     public AggregateSummaryStatistics(SummaryStatistics prototypeStatistics) throws NullArgumentException {
         this(prototypeStatistics,
              prototypeStatistics == null ? null : new SummaryStatistics(prototypeStatistics));
@@ -121,6 +126,8 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *      statistics object is used.
      * @see #createContributingStatistics()
      */
+    @SideEffectFree
+    @Impure
     public AggregateSummaryStatistics(SummaryStatistics prototypeStatistics,
                                       SummaryStatistics initialStatistics) {
         this.statisticsPrototype =
@@ -135,6 +142,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getMax()
      */
+    @Impure
     public double getMax() {
         synchronized (statistics) {
             return statistics.getMax();
@@ -146,6 +154,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getMean()
      */
+    @Impure
     public double getMean() {
         synchronized (statistics) {
             return statistics.getMean();
@@ -158,6 +167,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getMin()
      */
+    @Impure
     public double getMin() {
         synchronized (statistics) {
             return statistics.getMin();
@@ -169,6 +179,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getN()
      */
+    @Impure
     public long getN() {
         synchronized (statistics) {
             return statistics.getN();
@@ -181,6 +192,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getStandardDeviation()
      */
+    @Impure
     public double getStandardDeviation() {
         synchronized (statistics) {
             return statistics.getStandardDeviation();
@@ -192,6 +204,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getSum()
      */
+    @Impure
     public double getSum() {
         synchronized (statistics) {
             return statistics.getSum();
@@ -204,6 +217,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @see StatisticalSummary#getVariance()
      */
+    @Impure
     public double getVariance() {
         synchronized (statistics) {
             return statistics.getVariance();
@@ -216,6 +230,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @return the sum of logs
      * @see SummaryStatistics#getSumOfLogs()
      */
+    @Impure
     public double getSumOfLogs() {
         synchronized (statistics) {
             return statistics.getSumOfLogs();
@@ -228,6 +243,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @return the geometric mean
      * @see SummaryStatistics#getGeometricMean()
      */
+    @Impure
     public double getGeometricMean() {
         synchronized (statistics) {
             return statistics.getGeometricMean();
@@ -240,6 +256,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @return The sum of squares
      * @see SummaryStatistics#getSumsq()
      */
+    @Impure
     public double getSumsq() {
         synchronized (statistics) {
             return statistics.getSumsq();
@@ -254,6 +271,8 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @return second central moment statistic
      * @see SummaryStatistics#getSecondMoment()
      */
+    @Pure
+    @Impure
     public double getSecondMoment() {
         synchronized (statistics) {
             return statistics.getSecondMoment();
@@ -266,6 +285,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *
      * @return Current values of aggregate statistics
      */
+    @Impure
     public StatisticalSummary getSummary() {
         synchronized (statistics) {
             return new StatisticalSummaryValues(getMean(), getVariance(), getN(),
@@ -281,6 +301,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      *      those of this {@code AggregateSummaryStatistics}.  The initial state
      *      is a copy of the configured prototype statistics.
      */
+    @Impure
     public SummaryStatistics createContributingStatistics() {
         SummaryStatistics contributingStatistics
                 = new AggregatingSummaryStatistics(statistics);
@@ -303,6 +324,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
      * @param statistics collection of SummaryStatistics to aggregate
      * @return summary statistics for the combined dataset
      */
+    @Impure
     public static StatisticalSummaryValues aggregate(Collection<SummaryStatistics> statistics) {
         if (statistics == null) {
             return null;
@@ -371,6 +393,8 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
          * @param aggregateStatistics a {@code SummaryStatistics} into which
          *      values added to this statistics object should be aggregated
          */
+        @SideEffectFree
+        @Impure
         public AggregatingSummaryStatistics(SummaryStatistics aggregateStatistics) {
             this.aggregateStatistics = aggregateStatistics;
         }
@@ -381,6 +405,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
          *
          * @see SummaryStatistics#addValue(double)
          */
+        @Impure
         @Override
         public void addValue(double value) {
             super.addValue(value);
@@ -396,6 +421,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
          * @param object the object to test equality against.
          * @return true if object equals this
          */
+        @Pure
         @Override
         public boolean equals(Object object) {
             if (object == this) {
@@ -413,6 +439,7 @@ public class AggregateSummaryStatistics implements StatisticalSummary,
          * Returns hash code based on values of statistics
          * @return hash code
          */
+        @Pure
         @Override
         public int hashCode() {
             return 123 + super.hashCode() + aggregateStatistics.hashCode();

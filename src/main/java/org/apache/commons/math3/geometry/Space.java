@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -30,6 +33,7 @@ public interface Space extends Serializable {
     /** Get the dimension of the space.
      * @return dimension of the space
      */
+    @Pure
     int getDimension();
 
     /** Get the n-1 dimension subspace of this space.
@@ -38,6 +42,8 @@ public interface Space extends Serializable {
      * @exception MathUnsupportedOperationException for dimension-1 spaces
      * which do not have sub-spaces
      */
+    @Deterministic
+    @Impure
     Space getSubSpace() throws MathUnsupportedOperationException;
 
 }

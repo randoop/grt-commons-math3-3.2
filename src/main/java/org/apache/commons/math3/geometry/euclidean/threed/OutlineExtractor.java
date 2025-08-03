@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Euclidean2D;
@@ -50,6 +53,7 @@ public class OutlineExtractor {
      * @param u abscissa axis of the projection point
      * @param v ordinate axis of the projection point
      */
+    @Impure
     public OutlineExtractor(final Vector3D u, final Vector3D v) {
         this.u = u;
         this.v = v;
@@ -60,6 +64,7 @@ public class OutlineExtractor {
      * @param polyhedronsSet polyhedrons set whose outline must be extracted
      * @return an outline, as an array of loops.
      */
+    @Impure
     public Vector2D[][] getOutline(final PolyhedronsSet polyhedronsSet) {
 
         // project all boundary facets into one polygons set
@@ -104,6 +109,7 @@ public class OutlineExtractor {
      * @param i index of the point to check (must be between 0 and n-1)
      * @return true if the point is exactly between its neighbours
      */
+    @Impure
     private boolean pointIsBetween(final Vector2D[] loop, final int n, final int i) {
         final Vector2D previous = loop[(i + n - 1) % n];
         final Vector2D current  = loop[i];
@@ -126,16 +132,20 @@ public class OutlineExtractor {
 
         /** Simple constructor.
          */
+        @SideEffectFree
+        @Impure
         public BoundaryProjector() {
             projected = new PolygonsSet(new BSPTree<Euclidean2D>(Boolean.FALSE));
         }
 
         /** {@inheritDoc} */
+        @Pure
         public Order visitOrder(final BSPTree<Euclidean3D> node) {
             return Order.MINUS_SUB_PLUS;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void visitInternalNode(final BSPTree<Euclidean3D> node) {
             @SuppressWarnings("unchecked")
             final BoundaryAttribute<Euclidean3D> attribute =
@@ -149,6 +159,7 @@ public class OutlineExtractor {
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void visitLeafNode(final BSPTree<Euclidean3D> node) {
         }
 
@@ -156,6 +167,7 @@ public class OutlineExtractor {
          * @param facet boundary facet
          * @param reversed if true, the facet has the inside on its plus side
          */
+        @Impure
         private void addContribution(final SubHyperplane<Euclidean3D> facet, final boolean reversed) {
 
             // extract the vertices of the facet
@@ -249,6 +261,7 @@ public class OutlineExtractor {
         /** Get the projection of the polyhedrons set on the plane.
          * @return projection of the polyhedrons set on the plane
          */
+        @Pure
         public PolygonsSet getProjected() {
             return projected;
         }

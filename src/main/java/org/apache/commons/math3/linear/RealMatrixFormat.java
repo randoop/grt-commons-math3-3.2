@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -86,6 +88,7 @@ public class RealMatrixFormat {
      * <p>The instance uses the default prefix, suffix and row/column separator:
      * "[", "]", ";" and ", " and the default number format for components.</p>
      */
+    @Impure
     public RealMatrixFormat() {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_ROW_PREFIX, DEFAULT_ROW_SUFFIX,
                 DEFAULT_ROW_SEPARATOR, DEFAULT_COLUMN_SEPARATOR, CompositeFormat.getDefaultNumberFormat());
@@ -95,6 +98,7 @@ public class RealMatrixFormat {
      * Create an instance with a custom number format for components.
      * @param format the custom format for components.
      */
+    @Impure
     public RealMatrixFormat(final NumberFormat format) {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_ROW_PREFIX, DEFAULT_ROW_SUFFIX,
                 DEFAULT_ROW_SEPARATOR, DEFAULT_COLUMN_SEPARATOR, format);
@@ -109,6 +113,7 @@ public class RealMatrixFormat {
      * @param rowSeparator tow separator to use instead of the default ";"
      * @param columnSeparator column separator to use instead of the default ", "
      */
+    @Impure
     public RealMatrixFormat(final String prefix, final String suffix,
                             final String rowPrefix, final String rowSuffix,
                             final String rowSeparator, final String columnSeparator) {
@@ -127,6 +132,7 @@ public class RealMatrixFormat {
      * @param columnSeparator column separator to use instead of the default ", "
      * @param format the custom format for components.
      */
+    @Impure
     public RealMatrixFormat(final String prefix, final String suffix,
                             final String rowPrefix, final String rowSuffix,
                             final String rowSeparator, final String columnSeparator,
@@ -147,6 +153,7 @@ public class RealMatrixFormat {
      * <p>This is the same set as the {@link NumberFormat} set.</p>
      * @return available real vector format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -155,6 +162,7 @@ public class RealMatrixFormat {
      * Get the format prefix.
      * @return format prefix.
      */
+    @Pure
     public String getPrefix() {
         return prefix;
     }
@@ -163,6 +171,7 @@ public class RealMatrixFormat {
      * Get the format suffix.
      * @return format suffix.
      */
+    @Pure
     public String getSuffix() {
         return suffix;
     }
@@ -171,6 +180,7 @@ public class RealMatrixFormat {
      * Get the format prefix.
      * @return format prefix.
      */
+    @Pure
     public String getRowPrefix() {
         return rowPrefix;
     }
@@ -179,6 +189,7 @@ public class RealMatrixFormat {
      * Get the format suffix.
      * @return format suffix.
      */
+    @Pure
     public String getRowSuffix() {
         return rowSuffix;
     }
@@ -187,6 +198,7 @@ public class RealMatrixFormat {
      * Get the format separator between rows of the matrix.
      * @return format separator for rows.
      */
+    @Pure
     public String getRowSeparator() {
         return rowSeparator;
     }
@@ -195,6 +207,7 @@ public class RealMatrixFormat {
      * Get the format separator between components.
      * @return format separator between components.
      */
+    @Pure
     public String getColumnSeparator() {
         return columnSeparator;
     }
@@ -203,6 +216,7 @@ public class RealMatrixFormat {
      * Get the components format.
      * @return components format.
      */
+    @Pure
     public NumberFormat getFormat() {
         return format;
     }
@@ -211,6 +225,7 @@ public class RealMatrixFormat {
      * Returns the default real vector format for the current locale.
      * @return the default real vector format.
      */
+    @Impure
     public static RealMatrixFormat getInstance() {
         return getInstance(Locale.getDefault());
     }
@@ -220,6 +235,7 @@ public class RealMatrixFormat {
      * @param locale the specific locale used by the format.
      * @return the real vector format specific to the given locale.
      */
+    @Impure
     public static RealMatrixFormat getInstance(final Locale locale) {
         return new RealMatrixFormat(CompositeFormat.getDefaultNumberFormat(locale));
     }
@@ -230,6 +246,7 @@ public class RealMatrixFormat {
      * @param m RealMatrix object to format.
      * @return a formatted matrix.
      */
+    @Impure
     public String format(RealMatrix m) {
         return format(m, new StringBuffer(), new FieldPosition(0)).toString();
     }
@@ -242,6 +259,7 @@ public class RealMatrixFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public StringBuffer format(RealMatrix matrix, StringBuffer toAppendTo,
                                FieldPosition pos) {
 
@@ -281,6 +299,7 @@ public class RealMatrixFormat {
      * @throws MathParseException if the beginning of the specified string
      * cannot be parsed.
      */
+    @Impure
     public RealMatrix parse(String source) {
         final ParsePosition parsePosition = new ParsePosition(0);
         final RealMatrix result = parse(source, parsePosition);
@@ -299,6 +318,7 @@ public class RealMatrixFormat {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link RealMatrix} object.
      */
+    @Impure
     public RealMatrix parse(String source, ParsePosition pos) {
         int initialIndex = pos.getIndex();
 

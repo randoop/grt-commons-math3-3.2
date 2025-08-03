@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.primes;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +33,7 @@ class PollardRho {
     /**
      * Hide utility class.
      */
+    @SideEffectFree
     private PollardRho() {
     }
 
@@ -39,6 +42,7 @@ class PollardRho {
      * @param n number to factors, must be &gt; 0
      * @return the list of prime factors of n.
      */
+    @Impure
     public static List<Integer> primeFactors(int n) {
         final List<Integer> factors = new ArrayList<Integer>();
 
@@ -70,6 +74,7 @@ class PollardRho {
      * @param n number to factor, must be semi-prime.
      * @return a prime factor of n.
      */
+    @Impure
     static int rhoBrent(final int n) {
         final int x0 = 2;
         final int m = 25;
@@ -130,6 +135,7 @@ class PollardRho {
      * @param b second number, must be &ge; 0
      * @return gcd(a,b)
      */
+    @Impure
     static int gcdPositive(int a, int b){
         // both a and b must be positive, it is not checked here
         // gdc(a,0) = a

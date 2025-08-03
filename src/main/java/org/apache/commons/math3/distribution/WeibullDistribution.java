@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -68,6 +70,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code alpha <= 0} or
      * {@code beta <= 0}.
      */
+    @Impure
     public WeibullDistribution(double alpha, double beta)
         throws NotStrictlyPositiveException {
         this(alpha, beta, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
@@ -86,6 +89,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * {@code beta <= 0}.
      * @since 2.1
      */
+    @Impure
     public WeibullDistribution(double alpha, double beta,
                                double inverseCumAccuracy) {
         this(new Well19937c(), alpha, beta, inverseCumAccuracy);
@@ -104,6 +108,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * {@code beta <= 0}.
      * @since 3.1
      */
+    @Impure
     public WeibullDistribution(RandomGenerator rng,
                                double alpha,
                                double beta,
@@ -129,6 +134,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return the shape parameter, {@code alpha}.
      */
+    @Pure
     public double getShape() {
         return shape;
     }
@@ -138,11 +144,13 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return the scale parameter, {@code beta}.
      */
+    @Pure
     public double getScale() {
         return scale;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         if (x < 0) {
             return 0;
@@ -162,6 +170,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(double x) {
         double ret;
         if (x <= 0.0) {
@@ -178,6 +187,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * Returns {@code 0} when {@code p == 0} and
      * {@code Double.POSITIVE_INFINITY} when {@code p == 1}.
      */
+    @Impure
     @Override
     public double inverseCumulativeProbability(double p) {
         double ret;
@@ -200,6 +210,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * @return the solver absolute accuracy.
      * @since 2.1
      */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -211,6 +222,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * The mean is {@code scale * Gamma(1 + (1 / shape))}, where {@code Gamma()}
      * is the Gamma-function.
      */
+    @Impure
     public double getNumericalMean() {
         if (!numericalMeanIsCalculated) {
             numericalMean = calculateNumericalMean();
@@ -224,6 +236,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return the mean of this distribution
      */
+    @Impure
     protected double calculateNumericalMean() {
         final double sh = getShape();
         final double sc = getScale();
@@ -237,6 +250,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * The variance is {@code scale^2 * Gamma(1 + (2 / shape)) - mean^2}
      * where {@code Gamma()} is the Gamma-function.
      */
+    @Impure
     public double getNumericalVariance() {
         if (!numericalVarianceIsCalculated) {
             numericalVariance = calculateNumericalVariance();
@@ -250,6 +264,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return the variance of this distribution
      */
+    @Impure
     protected double calculateNumericalVariance() {
         final double sh = getShape();
         final double sc = getScale();
@@ -266,6 +281,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -279,16 +295,19 @@ public class WeibullDistribution extends AbstractRealDistribution {
      * @return upper bound of the support (always
      * {@code Double.POSITIVE_INFINITY})
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -300,6 +319,7 @@ public class WeibullDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

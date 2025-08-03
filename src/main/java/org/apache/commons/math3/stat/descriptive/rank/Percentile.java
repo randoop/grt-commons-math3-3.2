@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.rank;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -103,6 +105,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * Constructs a Percentile with a default quantile
      * value of 50.0.
      */
+    @Impure
     public Percentile() {
         // No try-catch or advertised exception here - arg is valid
         this(50.0);
@@ -114,6 +117,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException  if p is not greater than 0 and less
      * than or equal to 100
      */
+    @Impure
     public Percentile(final double p) throws MathIllegalArgumentException {
         setQuantile(p);
         cachedPivots = null;
@@ -126,11 +130,13 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @param original the {@code Percentile} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Percentile(Percentile original) throws NullArgumentException {
         copy(original, this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setData(final double[] values) {
         if (values == null) {
@@ -143,6 +149,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setData(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -166,6 +173,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException if p is not a valid quantile value
      * (p must be greater than 0 and less than or equal to 100)
      */
+    @Impure
     public double evaluate(final double p) throws MathIllegalArgumentException {
         return evaluate(getDataRef(), p);
     }
@@ -196,6 +204,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException if <code>values</code> is null
      *     or p is invalid
      */
+    @Impure
     public double evaluate(final double[] values, final double p)
     throws MathIllegalArgumentException {
         test(values, 0, 0);
@@ -225,6 +234,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException if the parameters are not valid
      *
      */
+    @Impure
     @Override
     public double evaluate(final double[] values, final int start, final int length)
     throws MathIllegalArgumentException {
@@ -261,6 +271,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException if the parameters are not valid or the
      * input array is null
      */
+    @Impure
     public double evaluate(final double[] values, final int begin,
             final int length, final double p) throws MathIllegalArgumentException {
 
@@ -315,6 +326,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @param k index of the desired element
      * @return k<sup>th</sup> smallest element
      */
+    @Impure
     private double select(final double[] work, final int[] pivotsHeap, final int k) {
 
         int begin = 0;
@@ -365,6 +377,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @return the index of the median element chosen between the
      * first, the middle and the last element of the array slice
      */
+    @Pure
     int medianOf3(final double[] work, final int begin, final int end) {
 
         final int inclusiveEnd = end - 1;
@@ -402,6 +415,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @param pivot initial index of the pivot
      * @return index of the pivot after partition
      */
+    @Impure
     private int partition(final double[] work, final int begin, final int end, final int pivot) {
 
         final double value = work[pivot];
@@ -439,6 +453,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @param begin index of the first element of the slice to sort
      * @param end index after the last element of the slice to sort
      */
+    @Impure
     private void insertionSort(final double[] work, final int begin, final int end) {
         for (int j = begin + 1; j < end; j++) {
             final double saved = work[j];
@@ -457,6 +472,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      *
      * @return quantile
      */
+    @Pure
     public double getQuantile() {
         return quantile;
     }
@@ -469,6 +485,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @throws MathIllegalArgumentException  if p is not greater than 0 and less
      * than or equal to 100
      */
+    @Impure
     public void setQuantile(final double p) throws MathIllegalArgumentException {
         if (p <= 0 || p > 100) {
             throw new OutOfRangeException(
@@ -480,6 +497,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Percentile copy() {
         Percentile result = new Percentile();
@@ -496,6 +514,7 @@ public class Percentile extends AbstractUnivariateStatistic implements Serializa
      * @param dest Percentile to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Percentile source, Percentile dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.function.Logit;
@@ -96,6 +99,7 @@ public class MultivariateFunctionMappingAdapter
      * @exception DimensionMismatchException if lower and upper bounds are not
      * consistent, either according to dimension or to values
      */
+    @Impure
     public MultivariateFunctionMappingAdapter(final MultivariateFunction bounded,
                                               final double[] lower, final double[] upper) {
         // safety checks
@@ -140,6 +144,7 @@ public class MultivariateFunctionMappingAdapter
      * @param point Unbounded values.
      * @return the bounded values.
      */
+    @Impure
     public double[] unboundedToBounded(double[] point) {
         // Map unbounded input point to bounded point.
         final double[] mapped = new double[mappers.length];
@@ -156,6 +161,7 @@ public class MultivariateFunctionMappingAdapter
      * @param point Bounded values.
      * @return the unbounded values.
      */
+    @Impure
     public double[] boundedToUnbounded(double[] point) {
         // Map bounded input point to unbounded point.
         final double[] mapped = new double[mappers.length];
@@ -177,6 +183,7 @@ public class MultivariateFunctionMappingAdapter
      * @return underlying function value
      * @see #unboundedToBounded(double[])
      */
+    @Impure
     public double value(double[] point) {
         return bounded.value(unboundedToBounded(point));
     }
@@ -189,6 +196,7 @@ public class MultivariateFunctionMappingAdapter
          * @param y Unbounded value.
          * @return the bounded value.
          */
+        @Impure
         double unboundedToBounded(double y);
 
         /**
@@ -197,17 +205,20 @@ public class MultivariateFunctionMappingAdapter
          * @param x Bounded value.
          * @return the unbounded value.
          */
+        @Impure
         double boundedToUnbounded(double x);
     }
 
     /** Local class for no bounds mapping. */
     private static class NoBoundsMapper implements Mapper {
         /** {@inheritDoc} */
+        @Pure
         public double unboundedToBounded(final double y) {
             return y;
         }
 
         /** {@inheritDoc} */
+        @Pure
         public double boundedToUnbounded(final double x) {
             return x;
         }
@@ -223,16 +234,19 @@ public class MultivariateFunctionMappingAdapter
          *
          * @param lower lower bound
          */
+        @SideEffectFree
         public LowerBoundMapper(final double lower) {
             this.lower = lower;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return lower + FastMath.exp(y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return FastMath.log(x - lower);
         }
@@ -248,16 +262,19 @@ public class MultivariateFunctionMappingAdapter
         /** Simple constructor.
          * @param upper upper bound
          */
+        @SideEffectFree
         public UpperBoundMapper(final double upper) {
             this.upper = upper;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return upper - FastMath.exp(-y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return -FastMath.log(upper - x);
         }
@@ -277,17 +294,20 @@ public class MultivariateFunctionMappingAdapter
          * @param lower lower bound
          * @param upper upper bound
          */
+        @Impure
         public LowerUpperBoundMapper(final double lower, final double upper) {
             boundingFunction   = new Sigmoid(lower, upper);
             unboundingFunction = new Logit(lower, upper);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return boundingFunction.value(y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return unboundingFunction.value(x);
         }

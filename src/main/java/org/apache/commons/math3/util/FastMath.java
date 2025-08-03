@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.PrintStream;
 
 /**
@@ -356,6 +359,7 @@ public class FastMath {
     /**
      * Private Constructor
      */
+    @SideEffectFree
     private FastMath() {}
 
     // Generic helper methods
@@ -367,6 +371,7 @@ public class FastMath {
      * @param d the value to split
      * @return the high order part of the mantissa
      */
+    @Pure
     private static double doubleHighPart(double d) {
         if (d > -Precision.SAFE_MIN && d < Precision.SAFE_MIN){
             return d; // These are un-normalised - don't try to convert
@@ -381,6 +386,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return square root of a
      */
+    @Pure
     public static double sqrt(final double a) {
         return Math.sqrt(a);
     }
@@ -389,6 +395,7 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return hyperbolic cosine of x
      */
+    @Impure
     public static double cosh(double x) {
       if (x != x) {
           return x;
@@ -458,6 +465,7 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return hyperbolic sine of x
      */
+    @Impure
     public static double sinh(double x) {
       boolean negate = false;
       if (x != x) {
@@ -583,6 +591,7 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return hyperbolic tangent of x
      */
+    @Impure
     public static double tanh(double x) {
       boolean negate = false;
 
@@ -707,6 +716,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return inverse hyperbolic cosine of a
      */
+    @Impure
     public static double acosh(final double a) {
         return FastMath.log(a + FastMath.sqrt(a * a - 1));
     }
@@ -715,6 +725,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return inverse hyperbolic sine of a
      */
+    @Impure
     public static double asinh(double a) {
         boolean negative = false;
         if (a < 0) {
@@ -745,6 +756,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return inverse hyperbolic tangent of a
      */
+    @Impure
     public static double atanh(double a) {
         boolean negative = false;
         if (a < 0) {
@@ -776,6 +788,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
      */
+    @Pure
     public static double signum(final double a) {
         return (a < 0.0) ? -1.0 : ((a > 0.0) ? 1.0 : a); // return +0.0/-0.0/NaN depending on a
     }
@@ -785,6 +798,7 @@ public class FastMath {
      * @param a number on which evaluation is done
      * @return -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
      */
+    @Pure
     public static float signum(final float a) {
         return (a < 0.0f) ? -1.0f : ((a > 0.0f) ? 1.0f : a); // return +0.0/-0.0/NaN depending on a
     }
@@ -793,6 +807,8 @@ public class FastMath {
      * @param a number to which neighbor should be computed
      * @return neighbor of a towards positive infinity
      */
+    @Pure
+    @Impure
     public static double nextUp(final double a) {
         return nextAfter(a, Double.POSITIVE_INFINITY);
     }
@@ -801,6 +817,8 @@ public class FastMath {
      * @param a number to which neighbor should be computed
      * @return neighbor of a towards positive infinity
      */
+    @Pure
+    @Impure
     public static float nextUp(final float a) {
         return nextAfter(a, Float.POSITIVE_INFINITY);
     }
@@ -809,6 +827,7 @@ public class FastMath {
      * <p><b>Note:</b> this implementation currently delegates to {@link Math#random}
      * @return a random number between 0.0 and 1.0
      */
+    @Pure
     public static double random() {
         return Math.random();
     }
@@ -833,6 +852,7 @@ public class FastMath {
      * @param x   a double
      * @return double e<sup>x</sup>
      */
+    @Impure
     public static double exp(double x) {
         return exp(x, 0.0, null);
     }
@@ -844,6 +864,7 @@ public class FastMath {
      * @param hiPrec extra bits of precision on output (To Be Confirmed)
      * @return exp(x)
      */
+    @Impure
     private static double exp(double x, double extra, double[] hiPrec) {
         double intPartA;
         double intPartB;
@@ -965,6 +986,7 @@ public class FastMath {
      * @param x number to compute shifted exponential
      * @return exp(x) - 1
      */
+    @Impure
     public static double expm1(double x) {
       return expm1(x, null);
     }
@@ -974,6 +996,7 @@ public class FastMath {
      * @param hiPrecOut receive high precision result for -1.0 < x < 1.0
      * @return exp(x) - 1
      */
+    @Impure
     private static double expm1(double x, double hiPrecOut[]) {
         if (x != x || x == 0.0) { // NaN or zero
             return x;
@@ -1122,6 +1145,7 @@ public class FastMath {
      * @param x   a double
      * @return log(x)
      */
+    @Impure
     public static double log(final double x) {
         return log(x, null);
     }
@@ -1132,6 +1156,7 @@ public class FastMath {
      * @param hiPrec extra bits of precision on output (To Be Confirmed)
      * @return log(x)
      */
+    @Impure
     private static double log(final double x, final double[] hiPrec) {
         if (x==0) { // Handle special case of +0/-0
             return Double.NEGATIVE_INFINITY;
@@ -1360,6 +1385,7 @@ public class FastMath {
      * @param x Number.
      * @return {@code log(1 + x)}.
      */
+    @Impure
     public static double log1p(final double x) {
         if (x == -1) {
             return Double.NEGATIVE_INFINITY;
@@ -1396,6 +1422,7 @@ public class FastMath {
      * @param x a number
      * @return log10(x)
      */
+    @Impure
     public static double log10(final double x) {
         final double hiPrec[] = new double[2];
 
@@ -1430,6 +1457,7 @@ public class FastMath {
      * <code>base<sup>y</sup> = x</code>.
      * @since 1.2 (previously in {@code MathUtils}, moved as of version 3.0)
      */
+    @Impure
     public static double log(double base, double x) {
         return log(x) / log(base);
     }
@@ -1441,6 +1469,7 @@ public class FastMath {
      * @param y   a double
      * @return double
      */
+    @Impure
     public static double pow(double x, double y) {
         final double lns[] = new double[2];
 
@@ -1610,6 +1639,7 @@ public class FastMath {
      * @return d<sup>e</sup>
      * @since 3.1
      */
+    @Pure
     public static double pow(double d, int e) {
 
         if (e == 0) {
@@ -1675,6 +1705,7 @@ public class FastMath {
      *  @param x a number smaller than 1/16
      *  @return sin(x) - x
      */
+    @Pure
     private static double polySine(final double x)
     {
         double x2 = x*x;
@@ -1696,6 +1727,7 @@ public class FastMath {
      *  @param x a number smaller than 1/16
      *  @return cos(x) - 1
      */
+    @Pure
     private static double polyCosine(double x) {
         double x2 = x*x;
 
@@ -1715,6 +1747,8 @@ public class FastMath {
      *  @param xb extra bits for x (may be 0.0)
      *  @return sin(xa + xb)
      */
+    @Pure
+    @Impure
     private static double sinQ(double xa, double xb) {
         int idx = (int) ((xa * 8.0) + 0.5);
         final double epsilon = xa - EIGHTHS[idx]; //idx*0.125;
@@ -1839,6 +1873,8 @@ public class FastMath {
      *  @param xb extra bits for x (may be 0.0)
      *  @return cos(xa + xb)
      */
+    @Pure
+    @Impure
     private static double cosQ(double xa, double xb) {
         final double pi2a = 1.5707963267948966;
         final double pi2b = 6.123233995736766E-17;
@@ -1858,6 +1894,8 @@ public class FastMath {
      *  @param cotanFlag if true, compute the cotangent instead of the tangent
      *  @return tan(xa+xb) (or cotangent, depending on cotanFlag)
      */
+    @Pure
+    @Impure
     private static double tanQ(double xa, double xb, boolean cotanFlag) {
 
         int idx = (int) ((xa * 8.0) + 0.5);
@@ -2006,6 +2044,7 @@ public class FastMath {
      * @param x number to reduce
      * @param result placeholder where to put the result
      */
+    @Impure
     private static void reducePayneHanek(double x, double result[])
     {
         /* Convert input double to bits */
@@ -2224,6 +2263,7 @@ public class FastMath {
      * @param x Argument.
      * @return sin(x)
      */
+    @Impure
     public static double sin(double x) {
         boolean negative = false;
         int quadrant = 0;
@@ -2291,6 +2331,7 @@ public class FastMath {
      * @param x Argument.
      * @return cos(x)
      */
+    @Impure
     public static double cos(double x) {
         int quadrant = 0;
 
@@ -2345,6 +2386,7 @@ public class FastMath {
      * @param x Argument.
      * @return tan(x)
      */
+    @Impure
     public static double tan(double x) {
         boolean negative = false;
         int quadrant = 0;
@@ -2421,6 +2463,8 @@ public class FastMath {
      *  @param x a number
      *  @return atan(x)
      */
+    @Pure
+    @Impure
     public static double atan(double x) {
         return atan(x, 0.0, false);
     }
@@ -2431,6 +2475,8 @@ public class FastMath {
      * @param leftPlane if true, result angle must be put in the left half plane
      * @return atan(xa + xb) (or angle shifted by {@code PI} if leftPlane is true)
      */
+    @Pure
+    @Impure
     private static double atan(double xa, double xb, boolean leftPlane) {
         boolean negate = false;
         int idx;
@@ -2578,6 +2624,8 @@ public class FastMath {
      * @param x abscissa
      * @return phase angle of point (x,y) between {@code -PI} and {@code PI}
      */
+    @Pure
+    @Impure
     public static double atan2(double y, double x) {
         if (x != x || y != y) {
             return Double.NaN;
@@ -2699,6 +2747,8 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return arc sine of x
      */
+    @Pure
+    @Impure
     public static double asin(double x) {
       if (x != x) {
           return Double.NaN;
@@ -2775,6 +2825,8 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return arc cosine of x
      */
+    @Pure
+    @Impure
     public static double acos(double x) {
       if (x != x) {
           return Double.NaN;
@@ -2857,6 +2909,7 @@ public class FastMath {
      * @param x number on which evaluation is done
      * @return cubic root of x
      */
+    @Pure
     public static double cbrt(double x) {
       /* Convert input double to bits */
       long inbits = Double.doubleToRawLongBits(x);
@@ -2942,6 +2995,8 @@ public class FastMath {
      *  @param x angle in degrees
      *  @return x converted into radians
      */
+    @Pure
+    @Impure
     public static double toRadians(double x)
     {
         if (Double.isInfinite(x) || x == 0.0) { // Matches +/- 0.0; return correct sign
@@ -2967,6 +3022,8 @@ public class FastMath {
      *  @param x angle in radians
      *  @return x converted into degrees
      */
+    @Pure
+    @Impure
     public static double toDegrees(double x)
     {
         if (Double.isInfinite(x) || x == 0.0) { // Matches +/- 0.0; return correct sign
@@ -2988,6 +3045,7 @@ public class FastMath {
      * @param x number from which absolute value is requested
      * @return abs(x)
      */
+    @Pure
     public static int abs(final int x) {
         final int i = x >>> 31;
         return (x ^ (~i + 1)) + i;
@@ -2998,6 +3056,7 @@ public class FastMath {
      * @param x number from which absolute value is requested
      * @return abs(x)
      */
+    @Pure
     public static long abs(final long x) {
         final long l = x >>> 63;
         // l is one if x negative zero else
@@ -3012,6 +3071,7 @@ public class FastMath {
      * @param x number from which absolute value is requested
      * @return abs(x)
      */
+    @Pure
     public static float abs(final float x) {
         return Float.intBitsToFloat(MASK_NON_SIGN_INT & Float.floatToRawIntBits(x));
     }
@@ -3021,6 +3081,7 @@ public class FastMath {
      * @param x number from which absolute value is requested
      * @return abs(x)
      */
+    @Pure
     public static double abs(double x) {
         return Double.longBitsToDouble(MASK_NON_SIGN_LONG & Double.doubleToRawLongBits(x));
     }
@@ -3030,6 +3091,8 @@ public class FastMath {
      * @param x number from which ulp is requested
      * @return ulp(x)
      */
+    @Pure
+    @Impure
     public static double ulp(double x) {
         if (Double.isInfinite(x)) {
             return Double.POSITIVE_INFINITY;
@@ -3042,6 +3105,8 @@ public class FastMath {
      * @param x number from which ulp is requested
      * @return ulp(x)
      */
+    @Pure
+    @Impure
     public static float ulp(float x) {
         if (Float.isInfinite(x)) {
             return Float.POSITIVE_INFINITY;
@@ -3055,6 +3120,7 @@ public class FastMath {
      * @param n power of 2
      * @return d &times; 2<sup>n</sup>
      */
+    @Pure
     public static double scalb(final double d, final int n) {
 
         // first simple and fast handling when 2^n can be represented using normal numbers
@@ -3139,6 +3205,7 @@ public class FastMath {
      * @param n power of 2
      * @return f &times; 2<sup>n</sup>
      */
+    @Pure
     public static float scalb(final float f, final int n) {
 
         // first simple and fast handling when 2^n can be represented using normal numbers
@@ -3248,6 +3315,7 @@ public class FastMath {
      * {@code direction} is greater or smaller than {@code d})
      * @return the next machine representable number in the specified direction
      */
+    @Pure
     public static double nextAfter(double d, double direction) {
 
         // handling of some important special cases
@@ -3304,6 +3372,7 @@ public class FastMath {
      * {@code direction} is greater or smaller than {@code f})
      * @return the next machine representable number in the specified direction
      */
+    @Pure
     public static float nextAfter(final float f, final double direction) {
 
         // handling of some important special cases
@@ -3333,6 +3402,7 @@ public class FastMath {
      * @param x number from which floor is requested
      * @return a double number f such that f is an integer f <= x < f + 1.0
      */
+    @Pure
     public static double floor(double x) {
         long y;
 
@@ -3360,6 +3430,8 @@ public class FastMath {
      * @param x number from which ceil is requested
      * @return a double number c such that c is an integer c - 1.0 < x <= c
      */
+    @Pure
+    @Impure
     public static double ceil(double x) {
         double y;
 
@@ -3385,6 +3457,8 @@ public class FastMath {
      * @param x number from which nearest whole number is requested
      * @return a double number r such that r is an integer r - 0.5 <= x <= r + 0.5
      */
+    @Pure
+    @Impure
     public static double rint(double x) {
         double y = floor(x);
         double d = x - y;
@@ -3408,6 +3482,8 @@ public class FastMath {
      * @param x number from which closest long is requested
      * @return closest long to x
      */
+    @Pure
+    @Impure
     public static long round(double x) {
         return (long) floor(x + 0.5);
     }
@@ -3416,6 +3492,8 @@ public class FastMath {
      * @param x number from which closest int is requested
      * @return closest int to x
      */
+    @Pure
+    @Impure
     public static int round(final float x) {
         return (int) floor(x + 0.5f);
     }
@@ -3425,6 +3503,7 @@ public class FastMath {
      * @param b second value
      * @return a if a is lesser or equal to b, b otherwise
      */
+    @Pure
     public static int min(final int a, final int b) {
         return (a <= b) ? a : b;
     }
@@ -3434,6 +3513,7 @@ public class FastMath {
      * @param b second value
      * @return a if a is lesser or equal to b, b otherwise
      */
+    @Pure
     public static long min(final long a, final long b) {
         return (a <= b) ? a : b;
     }
@@ -3443,6 +3523,7 @@ public class FastMath {
      * @param b second value
      * @return a if a is lesser or equal to b, b otherwise
      */
+    @Pure
     public static float min(final float a, final float b) {
         if (a > b) {
             return b;
@@ -3468,6 +3549,7 @@ public class FastMath {
      * @param b second value
      * @return a if a is lesser or equal to b, b otherwise
      */
+    @Pure
     public static double min(final double a, final double b) {
         if (a > b) {
             return b;
@@ -3493,6 +3575,7 @@ public class FastMath {
      * @param b second value
      * @return b if a is lesser or equal to b, a otherwise
      */
+    @Pure
     public static int max(final int a, final int b) {
         return (a <= b) ? b : a;
     }
@@ -3502,6 +3585,7 @@ public class FastMath {
      * @param b second value
      * @return b if a is lesser or equal to b, a otherwise
      */
+    @Pure
     public static long max(final long a, final long b) {
         return (a <= b) ? b : a;
     }
@@ -3511,6 +3595,7 @@ public class FastMath {
      * @param b second value
      * @return b if a is lesser or equal to b, a otherwise
      */
+    @Pure
     public static float max(final float a, final float b) {
         if (a > b) {
             return a;
@@ -3536,6 +3621,7 @@ public class FastMath {
      * @param b second value
      * @return b if a is lesser or equal to b, a otherwise
      */
+    @Pure
     public static double max(final double a, final double b) {
         if (a > b) {
             return a;
@@ -3570,6 +3656,8 @@ public class FastMath {
      * @param y a value
      * @return sqrt(<i>x</i><sup>2</sup>&nbsp;+<i>y</i><sup>2</sup>)
      */
+    @Pure
+    @Impure
     public static double hypot(final double x, final double y) {
         if (Double.isInfinite(x) || Double.isInfinite(y)) {
             return Double.POSITIVE_INFINITY;
@@ -3625,6 +3713,7 @@ public class FastMath {
      * @param divisor the number by which to divide
      * @return the remainder, rounded
      */
+    @Impure
     public static double IEEEremainder(double dividend, double divisor) {
         return StrictMath.IEEEremainder(dividend, divisor); // TODO provide our own implementation
     }
@@ -3637,6 +3726,7 @@ public class FastMath {
      * @param sign the sign for the returned value
      * @return the magnitude with the same sign as the {@code sign} argument
      */
+    @Pure
     public static double copySign(double magnitude, double sign){
         // The highest order bit is going to be zero if the
         // highest order bit of m and s is the same and one otherwise.
@@ -3658,6 +3748,7 @@ public class FastMath {
      * @param sign the sign for the returned value
      * @return the magnitude with the same sign as the {@code sign} argument
      */
+    @Pure
     public static float copySign(float magnitude, float sign){
         // The highest order bit is going to be zero if the
         // highest order bit of m and s is the same and one otherwise.
@@ -3680,6 +3771,7 @@ public class FastMath {
      * @param d number from which exponent is requested
      * @return exponent for d in IEEE754 representation, without bias
      */
+    @Pure
     public static int getExponent(final double d) {
         // NaN and Infinite will return 1024 anywho so can use raw bits
         return (int) ((Double.doubleToRawLongBits(d) >>> 52) & 0x7ff) - 1023;
@@ -3694,6 +3786,7 @@ public class FastMath {
      * @param f number from which exponent is requested
      * @return exponent for d in IEEE754 representation, without bias
      */
+    @Pure
     public static int getExponent(final float f) {
         // NaN and Infinite will return the same exponent anywho so can use raw bits
         return ((Float.floatToRawIntBits(f) >>> 23) & 0xff) - 127;
@@ -3704,6 +3797,7 @@ public class FastMath {
      * <p>used to generate the preset arrays originally.</p>
      * @param a unused
      */
+    @Impure
     public static void main(String[] a) {
         PrintStream out = System.out;
         FastMathCalc.printarray(out, "EXP_INT_TABLE_A", EXP_INT_TABLE_LEN, ExpIntTable.EXP_INT_TABLE_A);
@@ -3823,6 +3917,7 @@ public class FastMath {
         /**
          * @param xa Argument.
          */
+        @SideEffectFree
         CodyWaite(double xa) {
             // Estimate k.
             //k = (int)(xa / 1.5707963267948966);
@@ -3864,18 +3959,21 @@ public class FastMath {
         /**
          * @return k
          */
+        @Pure
         int getK() {
             return finalK;
         }
         /**
          * @return remA
          */
+        @Pure
         double getRemA() {
             return finalRemA;
         }
         /**
          * @return remB
          */
+        @Pure
         double getRemB() {
             return finalRemB;
         }

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.ml.clustering;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Collection;
 import java.util.List;
 
@@ -40,6 +43,7 @@ public abstract class Clusterer<T extends Clusterable> {
      *
      * @param measure the distance measure to use
      */
+    @SideEffectFree
     protected Clusterer(final DistanceMeasure measure) {
         this.measure = measure;
     }
@@ -54,6 +58,7 @@ public abstract class Clusterer<T extends Clusterable> {
      * @throws ConvergenceException if the algorithm has not yet converged after
      *   the maximum number of iterations has been exceeded
      */
+    @Impure
     public abstract List<? extends Cluster<T>> cluster(Collection<T> points)
             throws MathIllegalArgumentException, ConvergenceException;
 
@@ -62,6 +67,7 @@ public abstract class Clusterer<T extends Clusterable> {
      *
      * @return the distance measure
      */
+    @Pure
     public DistanceMeasure getDistanceMeasure() {
         return measure;
     }
@@ -74,6 +80,7 @@ public abstract class Clusterer<T extends Clusterable> {
      * @param p2 the second clusterable
      * @return the distance between the two clusterables
      */
+    @Impure
     protected double distance(final Clusterable p1, final Clusterable p2) {
         return measure.compute(p1.getPoint(), p2.getPoint());
     }

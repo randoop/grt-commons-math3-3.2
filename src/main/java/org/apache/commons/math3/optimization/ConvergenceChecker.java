@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optimization;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * This interface specifies how to check if an optimization algorithm has
@@ -54,5 +55,6 @@ public interface ConvergenceChecker<PAIR> {
      * @param current Best point in the current iteration.
      * @return {@code true} if the algorithm is considered to have converged.
      */
+    @Impure
     boolean converged(int iteration, PAIR previous, PAIR current);
 }

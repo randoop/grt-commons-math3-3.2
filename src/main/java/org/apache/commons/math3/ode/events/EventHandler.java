@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.events;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /** This interface represents a handler for discrete events triggered
@@ -98,6 +99,7 @@ public interface EventHandler  {
      * @param y0 array containing the start value of the state vector
      * @param t target time for the integration
      */
+    @Impure
     void init(double t0, double[] y0, double t);
 
   /** Compute the value of the switching function.
@@ -135,6 +137,7 @@ public interface EventHandler  {
    * @param y array containing the current value of the state vector
    * @return value of the g switching function
    */
+  @Impure
   double g(double t, double[] y);
 
   /** Handle an event and choose what to do next.
@@ -198,6 +201,7 @@ public interface EventHandler  {
    * value must be one of {@link Action#STOP}, {@link Action#RESET_STATE},
    * {@link Action#RESET_DERIVATIVES} or {@link Action#CONTINUE}
    */
+  @Impure
   Action eventOccurred(double t, double[] y, boolean increasing);
 
   /** Reset the state prior to continue the integration.
@@ -215,6 +219,7 @@ public interface EventHandler  {
    * @param y array containing the current value of the state vector
    * the new state should be put in the same array
    */
+  @Impure
   void resetState(double t, double[] y);
 
 }

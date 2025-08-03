@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
 
 /**
@@ -60,6 +63,7 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
      * @param r the current estimate of the residual (can be {@code null})
      * @param rnorm the norm of the current estimate of the residual
      */
+    @Impure
     public DefaultIterativeLinearSolverEvent(final Object source, final int iterations,
         final RealVector x, final RealVector b, final RealVector r,
         final double rnorm) {
@@ -88,6 +92,7 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
      * @param b the right-hand side vector
      * @param rnorm the norm of the current estimate of the residual
      */
+    @Impure
     public DefaultIterativeLinearSolverEvent(final Object source, final int iterations,
         final RealVector x, final RealVector b, final double rnorm) {
         super(source, iterations);
@@ -98,6 +103,7 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public double getNormOfResidual() {
         return rnorm;
@@ -109,6 +115,7 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
      * This implementation throws an {@link MathUnsupportedOperationException}
      * if no residual vector {@code r} was provided at construction time.
      */
+    @Deterministic
     @Override
     public RealVector getResidual() {
         if (r != null) {
@@ -118,12 +125,14 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public RealVector getRightHandSideVector() {
         return b;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public RealVector getSolution() {
         return x;
@@ -137,6 +146,7 @@ public class DefaultIterativeLinearSolverEvent extends IterativeLinearSolverEven
      *
      * @return {@code true} if {@code r != null}
      */
+    @Pure
     @Override
     public boolean providesResidual() {
         return r != null;

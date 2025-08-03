@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.math.BigInteger;
 import java.text.FieldPosition;
@@ -47,6 +48,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * Create an improper formatting instance with the default number format
      * for the numerator and denominator.
      */
+    @Impure
     public BigFractionFormat() {
     }
 
@@ -55,6 +57,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * both the numerator and denominator.
      * @param format the custom format for both the numerator and denominator.
      */
+    @Impure
     public BigFractionFormat(final NumberFormat format) {
         super(format);
     }
@@ -65,6 +68,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @param numeratorFormat the custom format for the numerator.
      * @param denominatorFormat the custom format for the denominator.
      */
+    @Impure
     public BigFractionFormat(final NumberFormat numeratorFormat,
                              final NumberFormat denominatorFormat) {
         super(numeratorFormat, denominatorFormat);
@@ -75,6 +79,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * is the same set as the {@link NumberFormat} set.
      * @return available complex format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -86,6 +91,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @param f BigFraction object to format
      * @return A formatted BigFraction in proper form.
      */
+    @Impure
     public static String formatBigFraction(final BigFraction f) {
         return getImproperInstance().format(f);
     }
@@ -94,6 +100,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * Returns the default complex format for the current locale.
      * @return the default complex format.
      */
+    @Impure
     public static BigFractionFormat getImproperInstance() {
         return getImproperInstance(Locale.getDefault());
     }
@@ -103,6 +110,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @param locale the specific locale used by the format.
      * @return the complex format specific to the given locale.
      */
+    @Impure
     public static BigFractionFormat getImproperInstance(final Locale locale) {
         return new BigFractionFormat(getDefaultNumberFormat(locale));
     }
@@ -111,6 +119,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * Returns the default complex format for the current locale.
      * @return the default complex format.
      */
+    @Impure
     public static BigFractionFormat getProperInstance() {
         return getProperInstance(Locale.getDefault());
     }
@@ -120,6 +129,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @param locale the specific locale used by the format.
      * @return the complex format specific to the given locale.
      */
+    @Impure
     public static BigFractionFormat getProperInstance(final Locale locale) {
         return new ProperBigFractionFormat(getDefaultNumberFormat(locale));
     }
@@ -134,6 +144,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public StringBuffer format(final BigFraction BigFraction,
                                final StringBuffer toAppendTo, final FieldPosition pos) {
 
@@ -161,6 +172,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @see java.text.Format#format(java.lang.Object, java.lang.StringBuffer, java.text.FieldPosition)
      * @throws MathIllegalArgumentException if <code>obj</code> is not a valid type.
      */
+    @Impure
     @Override
     public StringBuffer format(final Object obj,
                                final StringBuffer toAppendTo, final FieldPosition pos) {
@@ -187,6 +199,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @exception MathParseException if the beginning of the specified string
      *            cannot be parsed.
      */
+    @Impure
     @Override
     public BigFraction parse(final String source) throws MathParseException {
         final ParsePosition parsePosition = new ParsePosition(0);
@@ -204,6 +217,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @param pos input/output parsing parameter.
      * @return the parsed {@link BigFraction} object.
      */
+    @Impure
     @Override
     public BigFraction parse(final String source, final ParsePosition pos) {
         final int initialIndex = pos.getIndex();
@@ -264,6 +278,7 @@ public class BigFractionFormat extends AbstractFormat implements Serializable {
      * @return a parsed <code>BigInteger</code> or null if string does not
      * contain a BigInteger at the specified position
      */
+    @Impure
     protected BigInteger parseNextBigInteger(final String source,
                                              final ParsePosition pos) {
 

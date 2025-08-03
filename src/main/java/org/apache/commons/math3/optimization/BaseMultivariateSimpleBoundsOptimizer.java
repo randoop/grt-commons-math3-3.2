@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 
 /**
@@ -60,6 +61,7 @@ public interface BaseMultivariateSimpleBoundsOptimizer<FUNC extends Multivariate
      * @throws org.apache.commons.math3.exception.NumberIsTooLargeException if any
      * of the initial values is greater than its upper bound.
      */
+    @Impure
     PointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                 double[] startPoint,
                                 double[] lowerBound, double[] upperBound);

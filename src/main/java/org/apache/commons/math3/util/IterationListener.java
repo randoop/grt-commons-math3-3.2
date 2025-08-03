@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.EventListener;
 
 /**
@@ -31,6 +32,7 @@ public interface IterationListener extends EventListener {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
     void initializationPerformed(IterationEvent e);
 
     /**
@@ -38,6 +40,7 @@ public interface IterationListener extends EventListener {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
     void iterationPerformed(IterationEvent e);
 
     /**
@@ -46,6 +49,7 @@ public interface IterationListener extends EventListener {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
     void iterationStarted(IterationEvent e);
 
     /**
@@ -54,5 +58,6 @@ public interface IterationListener extends EventListener {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
     void terminationPerformed(IterationEvent e);
 }

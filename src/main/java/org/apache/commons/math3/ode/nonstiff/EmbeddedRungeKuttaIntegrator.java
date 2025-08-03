@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -107,6 +109,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
    * @param scalAbsoluteTolerance allowed absolute error
    * @param scalRelativeTolerance allowed relative error
    */
+  @Impure
   protected EmbeddedRungeKuttaIntegrator(final String name, final boolean fsal,
                                          final double[] c, final double[][] a, final double[] b,
                                          final RungeKuttaStepInterpolator prototype,
@@ -145,6 +148,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
    * @param vecAbsoluteTolerance allowed absolute error
    * @param vecRelativeTolerance allowed relative error
    */
+  @Impure
   protected EmbeddedRungeKuttaIntegrator(final String name, final boolean fsal,
                                          final double[] c, final double[][] a, final double[] b,
                                          final RungeKuttaStepInterpolator prototype,
@@ -172,11 +176,13 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Get the order of the method.
    * @return order of the method
    */
+  @Pure
   public abstract int getOrder();
 
   /** Get the safety factor for stepsize control.
    * @return safety factor
    */
+  @Pure
   public double getSafety() {
     return safety;
   }
@@ -184,11 +190,13 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Set the safety factor for stepsize control.
    * @param safety safety factor
    */
+  @Impure
   public void setSafety(final double safety) {
     this.safety = safety;
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void integrate(final ExpandableStatefulODE equations, final double t)
       throws NumberIsTooSmallException, DimensionMismatchException,
@@ -342,6 +350,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Get the minimal reduction factor for stepsize control.
    * @return minimal reduction factor
    */
+  @Pure
   public double getMinReduction() {
     return minReduction;
   }
@@ -349,6 +358,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Set the minimal reduction factor for stepsize control.
    * @param minReduction minimal reduction factor
    */
+  @Impure
   public void setMinReduction(final double minReduction) {
     this.minReduction = minReduction;
   }
@@ -356,6 +366,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Get the maximal growth factor for stepsize control.
    * @return maximal growth factor
    */
+  @Pure
   public double getMaxGrowth() {
     return maxGrowth;
   }
@@ -363,6 +374,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
   /** Set the maximal growth factor for stepsize control.
    * @param maxGrowth maximal growth factor
    */
+  @Impure
   public void setMaxGrowth(final double maxGrowth) {
     this.maxGrowth = maxGrowth;
   }
@@ -374,6 +386,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
    * @param h  current step
    * @return error ratio, greater than 1 if step should be rejected
    */
+  @Impure
   protected abstract double estimateError(double[][] yDotK,
                                           double[] y0, double[] y1,
                                           double h);

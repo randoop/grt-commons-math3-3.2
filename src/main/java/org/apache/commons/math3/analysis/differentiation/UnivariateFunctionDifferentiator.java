@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 
 /** Interface defining the function differentiation operation.
@@ -29,6 +30,7 @@ public interface UnivariateFunctionDifferentiator {
      * @param function function to differentiate
      * @return differential function
      */
+    @Impure
     UnivariateDifferentiableFunction differentiate(UnivariateFunction function);
 
 }

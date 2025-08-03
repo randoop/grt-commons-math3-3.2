@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -127,6 +129,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * with {@code System.currentTimeMillis() + System.identityHashCode(this))}.
      * The generator is initialized and seeded on first use.</p>
      */
+    @SideEffectFree
     public RandomDataGenerator() {
     }
 
@@ -137,6 +140,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param rand the source of (non-secure) random data
      * (may be null, resulting in the default generator)
      */
+    @SideEffectFree
     public RandomDataGenerator(RandomGenerator rand) {
         this.rand = rand;
     }
@@ -157,6 +161,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @return the random string.
      * @throws NotStrictlyPositiveException if {@code len <= 0}.
      */
+    @Impure
     public String nextHexString(int len) throws NotStrictlyPositiveException {
         if (len <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.LENGTH, len);
@@ -193,6 +198,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int nextInt(final int lower, final int upper) throws NumberIsTooLargeException {
         if (lower >= upper) {
             throw new NumberIsTooLargeException(LocalizedFormats.LOWER_BOUND_NOT_BELOW_UPPER_BOUND,
@@ -216,6 +222,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long nextLong(final long lower, final long upper) throws NumberIsTooLargeException {
         if (lower >= upper) {
             throw new NumberIsTooLargeException(LocalizedFormats.LOWER_BOUND_NOT_BELOW_UPPER_BOUND,
@@ -253,6 +260,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * value between 0 (inclusive) and n (exclusive).
      * @throws IllegalArgumentException  if n is not positive.
      */
+    @Impure
     private static long nextLong(final RandomGenerator rng, final long n) throws IllegalArgumentException {
         if (n > 0) {
             final byte[] byteArray = new byte[8];
@@ -289,6 +297,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * </p>
      * @throws NotStrictlyPositiveException if {@code len <= 0}
      */
+    @Impure
     public String nextSecureHexString(int len) throws NotStrictlyPositiveException {
         if (len <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.LENGTH, len);
@@ -339,6 +348,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public int nextSecureInt(final int lower, final int upper) throws NumberIsTooLargeException {
         if (lower >= upper) {
             throw new NumberIsTooLargeException(LocalizedFormats.LOWER_BOUND_NOT_BELOW_UPPER_BOUND,
@@ -362,6 +372,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long nextSecureLong(final long lower, final long upper) throws NumberIsTooLargeException {
         if (lower >= upper) {
             throw new NumberIsTooLargeException(LocalizedFormats.LOWER_BOUND_NOT_BELOW_UPPER_BOUND,
@@ -399,6 +410,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * value between 0 (inclusive) and n (exclusive).
      * @throws IllegalArgumentException  if n is not positive.
      */
+    @Impure
     private static long nextLong(final SecureRandom rng, final long n) throws IllegalArgumentException {
         if (n > 0) {
             final byte[] byteArray = new byte[8];
@@ -432,6 +444,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * <strong>Computing</strong> vol. 26 pp. 197-207.</li></ul></p>
      * @throws NotStrictlyPositiveException if {@code len <= 0}
      */
+    @Impure
     public long nextPoisson(double mean) throws NotStrictlyPositiveException {
         return new PoissonDistribution(getRandomGenerator(), mean,
                 PoissonDistribution.DEFAULT_EPSILON,
@@ -439,6 +452,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double nextGaussian(double mu, double sigma) throws NotStrictlyPositiveException {
         if (sigma <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.STANDARD_DEVIATION, sigma);
@@ -457,6 +471,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * Communications of the ACM, 15, 873-882.
      * </p>
      */
+    @Impure
     public double nextExponential(double mean) throws NotStrictlyPositiveException {
         return new ExponentialDistribution(getRandomGenerator(), mean,
                 ExponentialDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -484,6 +499,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotStrictlyPositiveException if {@code shape <= 0} or
      * {@code scale <= 0}.
      */
+    @Impure
     public double nextGamma(double shape, double scale) throws NotStrictlyPositiveException {
         return new GammaDistribution(getRandomGenerator(),shape, scale,
                 GammaDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -501,6 +517,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotStrictlyPositiveException if {@code populationSize <= 0}.
      * @throws NotPositiveException  if {@code numberOfSuccesses < 0}.
      */
+    @Impure
     public int nextHypergeometric(int populationSize, int numberOfSuccesses, int sampleSize) throws NotPositiveException, NotStrictlyPositiveException, NumberIsTooLargeException {
         return new HypergeometricDistribution(getRandomGenerator(),populationSize,
                 numberOfSuccesses, sampleSize).sample();
@@ -516,6 +533,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws OutOfRangeException if the probability of success is not in the
      * range {@code [0, 1]}.
      */
+    @Impure
     public int nextPascal(int r, double p) throws NotStrictlyPositiveException, OutOfRangeException {
         return new PascalDistribution(getRandomGenerator(), r, p).sample();
     }
@@ -527,6 +545,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @return random value from the T(df) distribution
      * @throws NotStrictlyPositiveException if {@code df <= 0}
      */
+    @Impure
     public double nextT(double df) throws NotStrictlyPositiveException {
         return new TDistribution(getRandomGenerator(), df,
                 TDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -541,6 +560,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotStrictlyPositiveException if {@code shape <= 0} or
      * {@code scale <= 0}.
      */
+    @Impure
     public double nextWeibull(double shape, double scale) throws NotStrictlyPositiveException {
         return new WeibullDistribution(getRandomGenerator(), shape, scale,
                 WeibullDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -555,6 +575,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @exception NotStrictlyPositiveException if {@code numberOfElements <= 0}
      * or {@code exponent <= 0}.
      */
+    @Impure
     public int nextZipf(int numberOfElements, double exponent) throws NotStrictlyPositiveException {
         return new ZipfDistribution(getRandomGenerator(), numberOfElements, exponent).sample();
     }
@@ -566,6 +587,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param beta second distribution shape parameter
      * @return random value sampled from the beta(alpha, beta) distribution
      */
+    @Impure
     public double nextBeta(double alpha, double beta) {
         return new BetaDistribution(getRandomGenerator(), alpha, beta,
                 BetaDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -578,6 +600,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param probabilityOfSuccess probability of success of the Binomial distribution
      * @return random value sampled from the Binomial(numberOfTrials, probabilityOfSuccess) distribution
      */
+    @Impure
     public int nextBinomial(int numberOfTrials, double probabilityOfSuccess) {
         return new BinomialDistribution(getRandomGenerator(), numberOfTrials, probabilityOfSuccess).sample();
     }
@@ -589,6 +612,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param scale the scale parameter of the Cauchy distribution
      * @return random value sampled from the Cauchy(median, scale) distribution
      */
+    @Impure
     public double nextCauchy(double median, double scale) {
         return new CauchyDistribution(getRandomGenerator(), median, scale,
                 CauchyDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -600,6 +624,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param df the degrees of freedom of the ChiSquare distribution
      * @return random value sampled from the ChiSquare(df) distribution
      */
+    @Impure
     public double nextChiSquare(double df) {
         return new ChiSquaredDistribution(getRandomGenerator(), df,
                 ChiSquaredDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -614,6 +639,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotStrictlyPositiveException if
      * {@code numeratorDf <= 0} or {@code denominatorDf <= 0}.
      */
+    @Impure
     public double nextF(double numeratorDf, double denominatorDf) throws NotStrictlyPositiveException {
         return new FDistribution(getRandomGenerator(), numeratorDf, denominatorDf,
                 FDistribution.DEFAULT_INVERSE_ABSOLUTE_ACCURACY).sample();
@@ -632,6 +658,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotFiniteNumberException if one of the bounds is infinite
      * @throws NotANumberException if one of the bounds is NaN
      */
+    @Impure
     public double nextUniform(double lower, double upper)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException {
         return nextUniform(lower, upper, false);
@@ -652,6 +679,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NotFiniteNumberException if one of the bounds is infinite
      * @throws NotANumberException if one of the bounds is NaN
      */
+    @Impure
     public double nextUniform(double lower, double upper, boolean lowerInclusive)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException {
 
@@ -693,6 +721,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NumberIsTooLargeException if {@code k > n}.
      * @throws NotStrictlyPositiveException if {@code k <= 0}.
      */
+    @Impure
     public int[] nextPermutation(int n, int k)
         throws NumberIsTooLargeException, NotStrictlyPositiveException {
         if (k > n) {
@@ -727,6 +756,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * here</a>
      * </p>
      */
+    @Impure
     public Object[] nextSample(Collection<?> c, int k) throws NumberIsTooLargeException, NotStrictlyPositiveException {
 
         int len = c.size();
@@ -757,6 +787,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      *
      * @param seed the seed value to use
      */
+    @Impure
     public void reSeed(long seed) {
        getRandomGenerator().setSeed(seed);
     }
@@ -768,6 +799,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * Will create and initialize if null.
      * </p>
      */
+    @Impure
     public void reSeedSecure() {
         getSecRan().setSeed(System.currentTimeMillis());
     }
@@ -780,6 +812,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      *
      * @param seed the seed value to use
      */
+    @Impure
     public void reSeedSecure(long seed) {
         getSecRan().setSeed(seed);
     }
@@ -788,6 +821,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * Reseeds the random number generator with
      * {@code System.currentTimeMillis() + System.identityHashCode(this))}.
      */
+    @Impure
     public void reSeed() {
         getRandomGenerator().setSeed(System.currentTimeMillis() + System.identityHashCode(this));
     }
@@ -808,6 +842,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @throws NoSuchAlgorithmException if the specified algorithm is not available
      * @throws NoSuchProviderException if the specified provider is not installed
      */
+    @Impure
     public void setSecureAlgorithm(String algorithm, String provider)
             throws NoSuchAlgorithmException, NoSuchProviderException {
         secRand = SecureRandom.getInstance(algorithm, provider);
@@ -824,6 +859,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @return the Random used to generate random data
      * @since 3.2
      */
+    @Impure
     public RandomGenerator getRandomGenerator() {
         if (rand == null) {
             initRan();
@@ -835,6 +871,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * Sets the default generator to a {@link Well19937c} generator seeded with
      * {@code System.currentTimeMillis() + System.identityHashCode(this))}.
      */
+    @Impure
     private void initRan() {
         rand = new Well19937c(System.currentTimeMillis() + System.identityHashCode(this));
     }
@@ -848,6 +885,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      *
      * @return the SecureRandom used to generate secure random data
      */
+    @Impure
     private SecureRandom getSecRan() {
         if (secRand == null) {
             secRand = new SecureRandom();
@@ -863,6 +901,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param list list to be shuffled
      * @param end element past which shuffling begins
      */
+    @Impure
     private void shuffle(int[] list, int end) {
         int target = 0;
         for (int i = list.length - 1; i >= end; i--) {
@@ -884,6 +923,7 @@ public class RandomDataGenerator implements RandomData, Serializable {
      * @param n the natural number to represent
      * @return array with entries = elements of n
      */
+    @Impure
     private int[] getNatural(int n) {
         int[] natural = new int[n];
         for (int i = 0; i < n; i++) {

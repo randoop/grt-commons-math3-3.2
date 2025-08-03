@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.Incrementor;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
 import org.apache.commons.math3.exception.TooManyIterationsException;
@@ -44,6 +46,7 @@ public abstract class BaseOptimizer<PAIR> {
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected BaseOptimizer(ConvergenceChecker<PAIR> checker) {
         this.checker = checker;
 
@@ -56,6 +59,7 @@ public abstract class BaseOptimizer<PAIR> {
      *
      * @return the maximal number of function evaluations.
      */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
@@ -68,6 +72,7 @@ public abstract class BaseOptimizer<PAIR> {
      *
      * @return the number of evaluations of the objective function.
      */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
@@ -77,6 +82,7 @@ public abstract class BaseOptimizer<PAIR> {
      *
      * @return the maximal number of iterations.
      */
+    @Impure
     public int getMaxIterations() {
         return iterations.getMaximalCount();
     }
@@ -89,6 +95,7 @@ public abstract class BaseOptimizer<PAIR> {
      *
      * @return the number of evaluations of the objective function.
      */
+    @Impure
     public int getIterations() {
         return iterations.getCount();
     }
@@ -98,6 +105,7 @@ public abstract class BaseOptimizer<PAIR> {
      *
      * @return the object used to check for convergence.
      */
+    @Pure
     public ConvergenceChecker<PAIR> getConvergenceChecker() {
         return checker;
     }
@@ -130,6 +138,7 @@ public abstract class BaseOptimizer<PAIR> {
      * @throws TooManyIterationsException if the maximal number of
      * iterations is exceeded.
      */
+    @Impure
     public PAIR optimize(OptimizationData... optData)
         throws TooManyEvaluationsException,
                TooManyIterationsException {
@@ -149,6 +158,7 @@ public abstract class BaseOptimizer<PAIR> {
      * @return the point/value pair giving the optimal value of the
      * objective function.
      */
+    @Impure
     protected abstract PAIR doOptimize();
 
     /**
@@ -157,6 +167,7 @@ public abstract class BaseOptimizer<PAIR> {
      * @throws TooManyEvaluationsException if the allowed evaluations
      * have been exhausted.
      */
+    @Impure
     protected void incrementEvaluationCount()
         throws TooManyEvaluationsException {
         evaluations.incrementCount();
@@ -168,6 +179,7 @@ public abstract class BaseOptimizer<PAIR> {
      * @throws TooManyIterationsException if the allowed iterations
      * have been exhausted.
      */
+    @Impure
     protected void incrementIterationCount()
         throws TooManyIterationsException {
         iterations.incrementCount();
@@ -184,6 +196,7 @@ public abstract class BaseOptimizer<PAIR> {
      *  <li>{@link MaxIter}</li>
      * </ul>
      */
+    @Impure
     protected void parseOptimizationData(OptimizationData... optData) {
         // The existing values (as set by the previous call) are reused if
         // not provided in the argument list.
@@ -209,6 +222,7 @@ public abstract class BaseOptimizer<PAIR> {
          * {@inheritDoc}
          * @throws TooManyEvaluationsException.
          */
+        @Impure
         public void trigger(int max) {
             throw new TooManyEvaluationsException(max);
         }
@@ -224,6 +238,7 @@ public abstract class BaseOptimizer<PAIR> {
          * {@inheritDoc}
          * @throws TooManyIterationsException.
          */
+        @Impure
         public void trigger(int max) {
             throw new TooManyIterationsException(max);
         }

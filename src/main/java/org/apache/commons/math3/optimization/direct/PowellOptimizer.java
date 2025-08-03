@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.MathArrays;
 import org.apache.commons.math3.analysis.UnivariateFunction;
@@ -85,6 +86,7 @@ public class PowellOptimizer
      * @throws NotStrictlyPositiveException if {@code abs <= 0}.
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      */
+    @Impure
     public PowellOptimizer(double rel,
                            double abs,
                            ConvergenceChecker<PointValuePair> checker) {
@@ -104,6 +106,7 @@ public class PowellOptimizer
      * @throws NotStrictlyPositiveException if {@code abs <= 0}.
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      */
+    @Impure
     public PowellOptimizer(double rel,
                            double abs,
                            double lineRel,
@@ -136,6 +139,7 @@ public class PowellOptimizer
      * @throws NotStrictlyPositiveException if {@code abs <= 0}.
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      */
+    @Impure
     public PowellOptimizer(double rel,
                            double abs) {
         this(rel, abs, null);
@@ -152,6 +156,7 @@ public class PowellOptimizer
      * @throws NumberIsTooSmallException if {@code rel < 2 * Math.ulp(1d)}.
      * @since 3.1
      */
+    @Impure
     public PowellOptimizer(double rel,
                            double abs,
                            double lineRel,
@@ -160,6 +165,7 @@ public class PowellOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         final GoalType goal = getGoalType();
@@ -264,6 +270,7 @@ public class PowellOptimizer
      * @return a 2-element array containing the new point (at index 0) and
      * the new direction (at index 1).
      */
+    @Impure
     private double[][] newPointAndDirection(double[] p,
                                             double[] d,
                                             double optimum) {
@@ -312,6 +319,7 @@ public class PowellOptimizer
          * @param rel Relative threshold.
          * @param abs Absolute threshold.
          */
+        @Impure
         LineSearch(double rel,
                    double abs) {
             super(REL_TOL_UNUSED,
@@ -328,9 +336,11 @@ public class PowellOptimizer
          * @throws org.apache.commons.math3.exception.TooManyEvaluationsException
          * if the number of evaluations is exceeded.
          */
+        @Impure
         public UnivariatePointValuePair search(final double[] p, final double[] d) {
             final int n = p.length;
             final UnivariateFunction f = new UnivariateFunction() {
+                    @Impure
                     public double value(double alpha) {
                         final double[] x = new double[n];
                         for (int i = 0; i < n; i++) {

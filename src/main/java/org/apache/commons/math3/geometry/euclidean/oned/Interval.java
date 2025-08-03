@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.geometry.partitioning.Region.Location;
 
 
@@ -36,6 +39,7 @@ public class Interval {
      * @param lower lower bound of the interval
      * @param upper upper bound of the interval
      */
+    @SideEffectFree
     public Interval(final double lower, final double upper) {
         this.lower = lower;
         this.upper = upper;
@@ -45,6 +49,7 @@ public class Interval {
      * @return lower bound of the interval
      * @since 3.1
      */
+    @Pure
     public double getInf() {
         return lower;
     }
@@ -53,6 +58,8 @@ public class Interval {
      * @return lower bound of the interval
      * @deprecated as of 3.1, replaced by {@link #getInf()}
      */
+    @Pure
+    @Impure
     @Deprecated
     public double getLower() {
         return getInf();
@@ -62,6 +69,7 @@ public class Interval {
      * @return upper bound of the interval
      * @since 3.1
      */
+    @Pure
     public double getSup() {
         return upper;
     }
@@ -70,6 +78,8 @@ public class Interval {
      * @return upper bound of the interval
      * @deprecated as of 3.1, replaced by {@link #getSup()}
      */
+    @Pure
+    @Impure
     @Deprecated
     public double getUpper() {
         return getSup();
@@ -79,6 +89,7 @@ public class Interval {
      * @return size of the interval
      * @since 3.1
      */
+    @Pure
     public double getSize() {
         return upper - lower;
     }
@@ -87,6 +98,8 @@ public class Interval {
      * @return length of the interval
      * @deprecated as of 3.1, replaced by {@link #getSize()}
      */
+    @Pure
+    @Impure
     @Deprecated
     public double getLength() {
         return getSize();
@@ -96,6 +109,7 @@ public class Interval {
      * @return barycenter of the interval
      * @since 3.1
      */
+    @Pure
     public double getBarycenter() {
         return 0.5 * (lower + upper);
     }
@@ -104,6 +118,8 @@ public class Interval {
      * @return midpoint of the interval
      * @deprecated as of 3.1, replaced by {@link #getBarycenter()}
      */
+    @Pure
+    @Impure
     @Deprecated
     public double getMidPoint() {
         return getBarycenter();
@@ -117,6 +133,7 @@ public class Interval {
      * Location#INSIDE}, {@link Location#OUTSIDE} or {@link Location#BOUNDARY}
      * @since 3.1
      */
+    @Pure
     public Location checkPoint(final double point, final double tolerance) {
         if (point < lower - tolerance || point > upper + tolerance) {
             return Location.OUTSIDE;

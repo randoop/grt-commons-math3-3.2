@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 
@@ -44,6 +46,7 @@ public interface SecondaryEquations {
     /** Get the dimension of the secondary state parameters.
      * @return dimension of the secondary state parameters
      */
+    @Pure
     int getDimension();
 
     /** Compute the derivatives related to the secondary state parameters.
@@ -55,6 +58,7 @@ public interface SecondaryEquations {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      */
+    @Impure
     void computeDerivatives(double t, double[] primary, double[] primaryDot,
                             double[] secondary, double[] secondaryDot)
         throws MaxCountExceededException, DimensionMismatchException;

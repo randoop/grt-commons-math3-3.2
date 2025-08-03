@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
@@ -111,6 +114,8 @@ public class RandomDataImpl implements RandomData, Serializable {
      * with {@code System.currentTimeMillis() + System.identityHashCode(this))}.
      * The generator is initialized and seeded on first use.</p>
      */
+    @SideEffectFree
+    @Impure
     public RandomDataImpl() {
         delegate = new RandomDataGenerator();
     }
@@ -123,6 +128,8 @@ public class RandomDataImpl implements RandomData, Serializable {
      * (may be null, resulting in the default generator)
      * @since 1.1
      */
+    @SideEffectFree
+    @Impure
     public RandomDataImpl(RandomGenerator rand) {
         delegate = new RandomDataGenerator(rand);
     }
@@ -131,6 +138,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return the delegate object.
      * @deprecated To be removed in 4.0.
      */
+    @Pure
     @Deprecated
     RandomDataGenerator getDelegate() {
         return delegate;
@@ -152,16 +160,19 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return the random string.
      * @throws NotStrictlyPositiveException if {@code len <= 0}.
      */
+    @Impure
     public String nextHexString(int len) throws NotStrictlyPositiveException {
         return delegate.nextHexString(len);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int nextInt(int lower, int upper) throws NumberIsTooLargeException {
        return delegate.nextInt(lower, upper);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long nextLong(long lower, long upper) throws NumberIsTooLargeException {
         return delegate.nextLong(lower, upper);
     }
@@ -182,16 +193,19 @@ public class RandomDataImpl implements RandomData, Serializable {
      * </ol>
      * </p>
      */
+    @Impure
     public String nextSecureHexString(int len) throws NotStrictlyPositiveException {
         return delegate.nextSecureHexString(len);
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public int nextSecureInt(int lower, int upper) throws NumberIsTooLargeException {
         return delegate.nextSecureInt(lower, upper);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long nextSecureLong(long lower, long upper) throws NumberIsTooLargeException {
         return delegate.nextSecureLong(lower,upper);
     }
@@ -209,11 +223,13 @@ public class RandomDataImpl implements RandomData, Serializable {
      * Devroye, Luc. (1981).<i>The Computer Generation of Poisson Random Variables</i>
      * <strong>Computing</strong> vol. 26 pp. 197-207.</li></ul></p>
      */
+    @Impure
     public long nextPoisson(double mean) throws NotStrictlyPositiveException {
         return delegate.nextPoisson(mean);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double nextGaussian(double mu, double sigma) throws NotStrictlyPositiveException {
         return delegate.nextGaussian(mu,sigma);
     }
@@ -229,6 +245,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * Communications of the ACM, 15, 873-882.
      * </p>
      */
+    @Impure
     public double nextExponential(double mean) throws NotStrictlyPositiveException {
         return delegate.nextExponential(mean);
     }
@@ -243,6 +260,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * provide a symmetric output interval (both endpoints excluded).
      * </p>
      */
+    @Impure
     public double nextUniform(double lower, double upper)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException {
         return delegate.nextUniform(lower, upper);
@@ -260,6 +278,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * </p>
      * @since 3.0
      */
+    @Impure
     public double nextUniform(double lower, double upper, boolean lowerInclusive)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException {
         return delegate.nextUniform(lower, upper, lowerInclusive);
@@ -275,6 +294,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return random value sampled from the beta(alpha, beta) distribution
      * @since 2.2
      */
+    @Impure
     public double nextBeta(double alpha, double beta) {
         return delegate.nextBeta(alpha, beta);
     }
@@ -289,6 +309,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return random value sampled from the Binomial(numberOfTrials, probabilityOfSuccess) distribution
      * @since 2.2
      */
+    @Impure
     public int nextBinomial(int numberOfTrials, double probabilityOfSuccess) {
         return delegate.nextBinomial(numberOfTrials, probabilityOfSuccess);
     }
@@ -303,6 +324,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return random value sampled from the Cauchy(median, scale) distribution
      * @since 2.2
      */
+    @Impure
     public double nextCauchy(double median, double scale) {
         return delegate.nextCauchy(median, scale);
     }
@@ -316,6 +338,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @return random value sampled from the ChiSquare(df) distribution
      * @since 2.2
      */
+    @Impure
     public double nextChiSquare(double df) {
        return delegate.nextChiSquare(df);
     }
@@ -332,6 +355,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * {@code numeratorDf <= 0} or {@code denominatorDf <= 0}.
      * @since 2.2
      */
+    @Impure
     public double nextF(double numeratorDf, double denominatorDf) throws NotStrictlyPositiveException {
         return delegate.nextF(numeratorDf, denominatorDf);
     }
@@ -359,6 +383,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * {@code scale <= 0}.
      * @since 2.2
      */
+    @Impure
     public double nextGamma(double shape, double scale) throws NotStrictlyPositiveException {
         return delegate.nextGamma(shape, scale);
     }
@@ -378,6 +403,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @throws NotPositiveException  if {@code numberOfSuccesses < 0}.
      * @since 2.2
      */
+    @Impure
     public int nextHypergeometric(int populationSize, int numberOfSuccesses, int sampleSize)
         throws NotPositiveException, NotStrictlyPositiveException, NumberIsTooLargeException {
         return delegate.nextHypergeometric(populationSize, numberOfSuccesses, sampleSize);
@@ -396,6 +422,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @throws OutOfRangeException if the probability of success is not in the
      * range {@code [0, 1]}.
      */
+    @Impure
     public int nextPascal(int r, double p)
         throws NotStrictlyPositiveException, OutOfRangeException {
         return delegate.nextPascal(r, p);
@@ -411,6 +438,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @since 2.2
      * @throws NotStrictlyPositiveException if {@code df <= 0}
      */
+    @Impure
     public double nextT(double df) throws NotStrictlyPositiveException {
         return delegate.nextT(df);
     }
@@ -427,6 +455,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @throws NotStrictlyPositiveException if {@code shape <= 0} or
      * {@code scale <= 0}.
      */
+    @Impure
     public double nextWeibull(double shape, double scale) throws NotStrictlyPositiveException {
         return delegate.nextWeibull(shape, scale);
     }
@@ -443,6 +472,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @exception NotStrictlyPositiveException if {@code numberOfElements <= 0}
      * or {@code exponent <= 0}.
      */
+    @Impure
     public int nextZipf(int numberOfElements, double exponent) throws NotStrictlyPositiveException {
         return delegate.nextZipf(numberOfElements, exponent);
     }
@@ -457,6 +487,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @param seed
      *            the seed value to use
      */
+    @Impure
     public void reSeed(long seed) {
         delegate.reSeed(seed);
     }
@@ -468,6 +499,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * Will create and initialize if null.
      * </p>
      */
+    @Impure
     public void reSeedSecure() {
         delegate.reSeedSecure();
     }
@@ -481,6 +513,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @param seed
      *            the seed value to use
      */
+    @Impure
     public void reSeedSecure(long seed) {
         delegate.reSeedSecure(seed);
     }
@@ -489,6 +522,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * Reseeds the random number generator with
      * {@code System.currentTimeMillis() + System.identityHashCode(this))}.
      */
+    @Impure
     public void reSeed() {
         delegate.reSeed();
     }
@@ -513,6 +547,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @throws NoSuchProviderException
      *             if the specified provider is not installed
      */
+    @Impure
     public void setSecureAlgorithm(String algorithm, String provider)
             throws NoSuchAlgorithmException, NoSuchProviderException {
        delegate.setSecureAlgorithm(algorithm, provider);
@@ -527,6 +562,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * here</a>.
      * </p>
      */
+    @Impure
     public int[] nextPermutation(int n, int k)
         throws NotStrictlyPositiveException, NumberIsTooLargeException {
         return delegate.nextPermutation(n, k);
@@ -545,6 +581,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * here</a>
      * </p>
      */
+    @Impure
     public Object[] nextSample(Collection<?> c, int k)
         throws NotStrictlyPositiveException, NumberIsTooLargeException {
         return delegate.nextSample(c, k);
@@ -560,6 +597,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @since 2.2
      * @deprecated use the distribution's sample() method
      */
+    @Impure
     public double nextInversionDeviate(RealDistribution distribution)
         throws MathIllegalArgumentException {
         return distribution.inverseCumulativeProbability(nextUniform(0, 1));
@@ -576,6 +614,7 @@ public class RandomDataImpl implements RandomData, Serializable {
      * @since 2.2
      * @deprecated use the distribution's sample() method
      */
+    @Impure
     public int nextInversionDeviate(IntegerDistribution distribution)
         throws MathIllegalArgumentException {
         return distribution.inverseCumulativeProbability(nextUniform(0, 1));

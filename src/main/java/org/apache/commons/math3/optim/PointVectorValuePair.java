@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import org.apache.commons.math3.util.Pair;
 
@@ -39,6 +41,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      * a copy of the array, not the array passed as argument.
      * @param value Value of the objective function at the point.
      */
+    @Impure
     public PointVectorValuePair(final double[] point,
                                 final double[] value) {
         this(point, value, true);
@@ -52,6 +55,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      * @param copyArray if {@code true}, the input arrays will be copied,
      * otherwise they will be referenced.
      */
+    @Impure
     public PointVectorValuePair(final double[] point,
                                 final double[] value,
                                 final boolean copyArray) {
@@ -70,6 +74,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      *
      * @return a copy of the stored point.
      */
+    @Impure
     public double[] getPoint() {
         final double[] p = getKey();
         return p == null ? null : p.clone();
@@ -80,6 +85,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      *
      * @return a reference to the internal array storing the point.
      */
+    @Impure
     public double[] getPointRef() {
         return getKey();
     }
@@ -89,6 +95,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      *
      * @return a copy of the stored value of the objective function.
      */
+    @Impure
     @Override
     public double[] getValue() {
         final double[] v = super.getValue();
@@ -101,6 +108,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      * @return a reference to the internal array storing the value of
      * the objective function.
      */
+    @Impure
     public double[] getValueRef() {
         return super.getValue();
     }
@@ -109,6 +117,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
      * Replace the instance with a data transfer object for serialization.
      * @return data transfer object that will be serialized
      */
+    @Impure
     private Object writeReplace() {
         return new DataTransferObject(getKey(), getValue());
     }
@@ -132,6 +141,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
          * @param point Point coordinates.
          * @param value Value of the objective function at the point.
          */
+        @SideEffectFree
         public DataTransferObject(final double[] point, final double[] value) {
             this.point = point.clone();
             this.value = value.clone();
@@ -140,6 +150,7 @@ public class PointVectorValuePair extends Pair<double[], double[]> implements Se
         /** Replace the deserialized data transfer object with a {@link PointValuePair}.
          * @return replacement {@link PointValuePair}
          */
+        @Impure
         private Object readResolve() {
             return new PointVectorValuePair(point, value, false);
         }

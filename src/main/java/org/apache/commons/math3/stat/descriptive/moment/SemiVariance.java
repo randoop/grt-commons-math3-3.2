@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -84,6 +87,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * Constructs a SemiVariance with default (true) <code>biasCorrected</code>
      * property and default (Downside) <code>varianceDirection</code> property.
      */
+    @Impure
     public SemiVariance() {
     }
 
@@ -95,6 +99,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * bias will be corrected and is equivalent to using the argumentless
      * constructor
      */
+    @Impure
     public SemiVariance(final boolean biasCorrected) {
         this.biasCorrected = biasCorrected;
     }
@@ -107,6 +112,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * @param direction  setting for the direction of the SemiVariance
      * to calculate
      */
+    @Impure
     public SemiVariance(final Direction direction) {
         this.varianceDirection = direction;
     }
@@ -123,6 +129,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * @param direction  setting for the direction of the SemiVariance
      * to calculate
      */
+    @Impure
     public SemiVariance(final boolean corrected, final Direction direction) {
         this.biasCorrected = corrected;
         this.varianceDirection = direction;
@@ -136,6 +143,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * @param original the {@code SemiVariance} instance to copy
      * @throws NullArgumentException  if original is null
      */
+    @Impure
     public SemiVariance(final SemiVariance original) throws NullArgumentException {
         copy(original, this);
     }
@@ -144,6 +152,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public SemiVariance copy() {
         SemiVariance result = new SemiVariance();
@@ -161,6 +170,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      * @param dest SemiVariance to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(final SemiVariance source, SemiVariance dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);
@@ -184,6 +194,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
       * @throws MathIllegalArgumentException if the parameters are not valid
       *
       */
+      @Impure
       @Override
       public double evaluate(final double[] values, final int start, final int length)
       throws MathIllegalArgumentException {
@@ -202,6 +213,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
        * @throws MathIllegalArgumentException if values is null
        *
        */
+      @Impure
       public double evaluate(final double[] values, Direction direction)
       throws MathIllegalArgumentException {
           double m = (new Mean()).evaluate(values);
@@ -220,6 +232,8 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
        * @return the SemiVariance
        * @throws MathIllegalArgumentException if values is null
        */
+      @Deterministic
+      @Impure
       public double evaluate(final double[] values, final double cutoff)
       throws MathIllegalArgumentException {
           return evaluate(values, cutoff, varianceDirection, biasCorrected, 0, values.length);
@@ -238,6 +252,8 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
        * @return the SemiVariance
        * @throws MathIllegalArgumentException if values is null
        */
+      @Deterministic
+      @Impure
       public double evaluate(final double[] values, final double cutoff, final Direction direction)
       throws MathIllegalArgumentException {
           return evaluate(values, cutoff, direction, biasCorrected, 0, values.length);
@@ -261,6 +277,8 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
       * @throws MathIllegalArgumentException if the parameters are not valid
       *
       */
+    @Deterministic
+    @Impure
     public double evaluate (final double[] values, final double cutoff, final Direction direction,
             final boolean corrected, final int start, final int length) throws MathIllegalArgumentException {
 
@@ -296,6 +314,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      *
      * @return the value of biasCorrected.
      */
+    @Pure
     public boolean isBiasCorrected() {
         return biasCorrected;
     }
@@ -305,6 +324,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      *
      * @param biasCorrected new biasCorrected property value
      */
+    @Impure
     public void setBiasCorrected(boolean biasCorrected) {
         this.biasCorrected = biasCorrected;
     }
@@ -314,6 +334,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      *
      * @return the varianceDirection
      */
+    @Pure
     public Direction getVarianceDirection () {
         return varianceDirection;
     }
@@ -323,6 +344,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
      *
      * @param varianceDirection the direction of the semivariance
      */
+    @Impure
     public void setVarianceDirection(Direction varianceDirection) {
         this.varianceDirection = varianceDirection;
     }
@@ -354,6 +376,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
          *
          * @param b boolean value representing the Direction. True corresponds to UPSIDE.
          */
+        @Impure
         Direction (boolean b) {
             direction = b;
         }
@@ -363,6 +386,7 @@ public class SemiVariance extends AbstractUnivariateStatistic implements Seriali
          *
          * @return true if direction is UPSIDE; false otherwise
          */
+        @Pure
         boolean getDirection () {
             return direction;
         }

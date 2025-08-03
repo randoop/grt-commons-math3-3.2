@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +63,7 @@ public class FieldHermiteInterpolator<T extends FieldElement<T>> {
 
     /** Create an empty interpolator.
      */
+    @SideEffectFree
     public FieldHermiteInterpolator() {
         this.abscissae      = new ArrayList<T>();
         this.topDiagonal    = new ArrayList<T[]>();
@@ -88,6 +91,7 @@ public class FieldHermiteInterpolator<T extends FieldElement<T>> {
      * @throws DimensionMismatchException if derivative structures are inconsistent
      * @throws NullArgumentException if x is null
      */
+    @Impure
     public void addSamplePoint(final T x, final T[] ... value)
         throws ZeroException, MathArithmeticException,
                DimensionMismatchException, NullArgumentException {
@@ -137,6 +141,7 @@ public class FieldHermiteInterpolator<T extends FieldElement<T>> {
      * @exception NoDataException if sample is empty
      * @throws NullArgumentException if x is null
      */
+    @Impure
     public T[] value(T x) throws NoDataException, NullArgumentException {
 
         // safety check
@@ -168,6 +173,7 @@ public class FieldHermiteInterpolator<T extends FieldElement<T>> {
      * @exception NoDataException if sample is empty
      * @throws NullArgumentException if x is null
      */
+    @Impure
     public T[][] derivatives(T x, int order) throws NoDataException, NullArgumentException {
 
         // safety check

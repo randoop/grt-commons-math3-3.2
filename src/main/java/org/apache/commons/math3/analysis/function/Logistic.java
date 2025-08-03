@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
@@ -62,6 +63,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
      * growth occurs.
      * @throws NotStrictlyPositiveException if {@code n <= 0}.
      */
+    @Impure
     public Logistic(double k,
                     double m,
                     double b,
@@ -82,6 +84,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return value(m - x, k, b, q, a, oneOverN);
     }
@@ -89,6 +92,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -115,6 +119,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
          * not 6.
          * @throws NotStrictlyPositiveException if {@code param[5] <= 0}.
          */
+        @Impure
         public double value(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -140,6 +145,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
          * not 6.
          * @throws NotStrictlyPositiveException if {@code param[5] <= 0}.
          */
+        @Impure
         public double[] gradient(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -180,6 +186,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
          * not 6.
          * @throws NotStrictlyPositiveException if {@code param[5] <= 0}.
          */
+        @Impure
         private void validateParameters(double[] param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -205,6 +212,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
      * @param oneOverN {@code 1 / n}.
      * @return the value of the function.
      */
+    @Impure
     private static double value(double mMinusX,
                                 double k,
                                 double b,
@@ -217,6 +225,7 @@ public class Logistic implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         return t.negate().add(m).multiply(b).exp().multiply(q).add(1).pow(oneOverN).reciprocal().multiply(k - a).add(a);
     }

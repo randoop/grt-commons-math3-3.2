@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.nonstiff;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -67,6 +68,7 @@ public class ClassicalRungeKuttaIntegrator extends RungeKuttaIntegrator {
    * step.
    * @param step integration step
    */
+  @Impure
   public ClassicalRungeKuttaIntegrator(final double step) {
     super("classical Runge-Kutta", STATIC_C, STATIC_A, STATIC_B,
           new ClassicalRungeKuttaStepInterpolator(), step);

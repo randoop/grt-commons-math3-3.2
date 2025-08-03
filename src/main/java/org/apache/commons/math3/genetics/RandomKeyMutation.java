@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,6 +37,7 @@ public class RandomKeyMutation implements MutationPolicy {
      *
      * @throws MathIllegalArgumentException if <code>original</code> is not a {@link RandomKey} instance
      */
+    @Impure
     public Chromosome mutate(final Chromosome original) throws MathIllegalArgumentException {
         if (!(original instanceof RandomKey<?>)) {
             throw new MathIllegalArgumentException(LocalizedFormats.RANDOMKEY_MUTATION_WRONG_CLASS,

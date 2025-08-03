@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -36,6 +37,7 @@ public class NoFeasibleSolutionException extends MathIllegalStateException {
     /**
      * Simple constructor using a default message.
      */
+    @Impure
     public NoFeasibleSolutionException() {
         super(LocalizedFormats.NO_FEASIBLE_SOLUTION);
     }

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -59,6 +60,7 @@ public interface FirstOrderIntegrator extends ODEIntegrator {
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * @exception NoBracketingException if the location of an event cannot be bracketed
    */
+  @Impure
   double integrate (FirstOrderDifferentialEquations equations,
                     double t0, double[] y0, double t, double[] y)
       throws DimensionMismatchException, NumberIsTooSmallException,

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.geometry.Space;
 
 /** This class is a factory for {@link Region}.
@@ -32,6 +35,7 @@ public class RegionFactory<S extends Space> {
 
     /** Simple constructor.
      */
+    @Impure
     public RegionFactory() {
         nodeCleaner = new NodesCleaner();
     }
@@ -40,6 +44,7 @@ public class RegionFactory<S extends Space> {
      * @param hyperplanes collection of bounding hyperplanes
      * @return a new convex region, or null if the collection is empty
      */
+    @Impure
     public Region<S> buildConvex(final Hyperplane<S> ... hyperplanes) {
         if ((hyperplanes == null) || (hyperplanes.length == 0)) {
             return null;
@@ -71,6 +76,7 @@ public class RegionFactory<S extends Space> {
      * parts of it will be reused in the new region)
      * @return a new region, result of {@code region1 union region2}
      */
+    @Impure
     public Region<S> union(final Region<S> region1, final Region<S> region2) {
         final BSPTree<S> tree =
             region1.getTree(false).merge(region2.getTree(false), new UnionMerger());
@@ -85,6 +91,7 @@ public class RegionFactory<S extends Space> {
      * parts of it will be reused in the new region)
      * @return a new region, result of {@code region1 intersection region2}
      */
+    @Impure
     public Region<S> intersection(final Region<S> region1, final Region<S> region2) {
         final BSPTree<S> tree =
             region1.getTree(false).merge(region2.getTree(false), new IntersectionMerger());
@@ -99,6 +106,7 @@ public class RegionFactory<S extends Space> {
      * parts of it will be reused in the new region)
      * @return a new region, result of {@code region1 xor region2}
      */
+    @Impure
     public Region<S> xor(final Region<S> region1, final Region<S> region2) {
         final BSPTree<S> tree =
             region1.getTree(false).merge(region2.getTree(false), new XorMerger());
@@ -113,6 +121,7 @@ public class RegionFactory<S extends Space> {
      * parts of it will be reused in the new region)
      * @return a new region, result of {@code region1 minus region2}
      */
+    @Impure
     public Region<S> difference(final Region<S> region1, final Region<S> region2) {
         final BSPTree<S> tree =
             region1.getTree(false).merge(region2.getTree(false), new DifferenceMerger());
@@ -125,6 +134,7 @@ public class RegionFactory<S extends Space> {
      * region independent region will be built
      * @return a new region, complement of the specified one
      */
+    @Impure
     public Region<S> getComplement(final Region<S> region) {
         return region.buildNew(recurseComplement(region.getTree(false)));
     }
@@ -133,6 +143,7 @@ public class RegionFactory<S extends Space> {
      * @param node current node of the original tree
      * @return new tree, complement of the node
      */
+    @Impure
     private BSPTree<S> recurseComplement(final BSPTree<S> node) {
         if (node.getCut() == null) {
             return new BSPTree<S>(((Boolean) node.getAttribute()) ? Boolean.FALSE : Boolean.TRUE);
@@ -158,6 +169,7 @@ public class RegionFactory<S extends Space> {
     /** BSP tree leaf merger computing union of two regions. */
     private class UnionMerger implements BSPTree.LeafMerger<S> {
         /** {@inheritDoc} */
+        @Impure
         public BSPTree<S> merge(final BSPTree<S> leaf, final BSPTree<S> tree,
                                 final BSPTree<S> parentTree,
                                 final boolean isPlusChild, final boolean leafFromInstance) {
@@ -175,6 +187,7 @@ public class RegionFactory<S extends Space> {
     /** BSP tree leaf merger computing union of two regions. */
     private class IntersectionMerger implements BSPTree.LeafMerger<S> {
         /** {@inheritDoc} */
+        @Impure
         public BSPTree<S> merge(final BSPTree<S> leaf, final BSPTree<S> tree,
                                 final BSPTree<S> parentTree,
                                 final boolean isPlusChild, final boolean leafFromInstance) {
@@ -192,6 +205,7 @@ public class RegionFactory<S extends Space> {
     /** BSP tree leaf merger computing union of two regions. */
     private class XorMerger implements BSPTree.LeafMerger<S> {
         /** {@inheritDoc} */
+        @Impure
         public BSPTree<S> merge(final BSPTree<S> leaf, final BSPTree<S> tree,
                                 final BSPTree<S> parentTree, final boolean isPlusChild,
                                 final boolean leafFromInstance) {
@@ -208,6 +222,7 @@ public class RegionFactory<S extends Space> {
     /** BSP tree leaf merger computing union of two regions. */
     private class DifferenceMerger implements BSPTree.LeafMerger<S> {
         /** {@inheritDoc} */
+        @Impure
         public BSPTree<S> merge(final BSPTree<S> leaf, final BSPTree<S> tree,
                                 final BSPTree<S> parentTree, final boolean isPlusChild,
                                 final boolean leafFromInstance) {
@@ -230,16 +245,19 @@ public class RegionFactory<S extends Space> {
     private class NodesCleaner implements  BSPTreeVisitor<S> {
 
         /** {@inheritDoc} */
+        @Pure
         public Order visitOrder(final BSPTree<S> node) {
             return Order.PLUS_SUB_MINUS;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void visitInternalNode(final BSPTree<S> node) {
             node.setAttribute(null);
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void visitLeafNode(final BSPTree<S> node) {
         }
 

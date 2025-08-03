@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +40,7 @@ public class UnknownParameterException extends MathIllegalArgumentException {
      *
      * @param name parameter name.
      */
+    @Impure
     public UnknownParameterException(final String name) {
         super(LocalizedFormats.UNKNOWN_PARAMETER);
         this.name = name;
@@ -46,6 +49,7 @@ public class UnknownParameterException extends MathIllegalArgumentException {
     /**
      * @return the name of the unknown parameter.
      */
+    @Pure
     public String getName() {
         return name;
     }

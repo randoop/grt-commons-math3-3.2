@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -112,6 +115,7 @@ class SimplexTableau implements Serializable {
      * @param restrictToNonNegative Whether to restrict the variables to non-negative values.
      * @param epsilon Amount of error to accept when checking for optimality.
      */
+    @Impure
     SimplexTableau(final LinearObjectiveFunction f,
                    final Collection<LinearConstraint> constraints,
                    final GoalType goalType,
@@ -130,6 +134,7 @@ class SimplexTableau implements Serializable {
      * @param epsilon amount of error to accept when checking for optimality
      * @param maxUlps amount of error to accept in floating point comparisons
      */
+    @Impure
     SimplexTableau(final LinearObjectiveFunction f,
                    final Collection<LinearConstraint> constraints,
                    final GoalType goalType,
@@ -149,6 +154,7 @@ class SimplexTableau implements Serializable {
      * @param maxUlps amount of error to accept in floating point comparisons
      * @param cutOff the cut-off value for tableau entries
      */
+    @Impure
     SimplexTableau(final LinearObjectiveFunction f,
                    final Collection<LinearConstraint> constraints,
                    final GoalType goalType,
@@ -175,6 +181,7 @@ class SimplexTableau implements Serializable {
     /**
      * Initialize the labels for the columns.
      */
+    @Impure
     protected void initializeColumnLabels() {
       if (getNumObjectiveFunctions() == 2) {
         columnLabels.add("W");
@@ -200,6 +207,7 @@ class SimplexTableau implements Serializable {
      * @param maximize if true, goal is to maximize the objective function
      * @return created tableau
      */
+    @Impure
     protected RealMatrix createTableau(final boolean maximize) {
 
         // create a matrix of the correct size
@@ -268,6 +276,7 @@ class SimplexTableau implements Serializable {
      * @param originalConstraints original (not normalized) constraints
      * @return new versions of the constraints
      */
+    @Impure
     public List<LinearConstraint> normalizeConstraints(Collection<LinearConstraint> originalConstraints) {
         List<LinearConstraint> normalized = new ArrayList<LinearConstraint>();
         for (LinearConstraint constraint : originalConstraints) {
@@ -281,6 +290,7 @@ class SimplexTableau implements Serializable {
      * @param constraint reference constraint
      * @return new equation
      */
+    @Impure
     private LinearConstraint normalize(final LinearConstraint constraint) {
         if (constraint.getValue() < 0) {
             return new LinearConstraint(constraint.getCoefficients().mapMultiply(-1),
@@ -295,6 +305,7 @@ class SimplexTableau implements Serializable {
      * Get the number of objective functions in this tableau.
      * @return 2 for Phase 1.  1 for Phase 2.
      */
+    @Pure
     protected final int getNumObjectiveFunctions() {
         return this.numArtificialVariables > 0 ? 2 : 1;
     }
@@ -304,6 +315,8 @@ class SimplexTableau implements Serializable {
      * @param relationship relationship to count
      * @return number of constraint with the specified relationship
      */
+    @Pure
+    @Impure
     private int getConstraintTypeCounts(final Relationship relationship) {
         int count = 0;
         for (final LinearConstraint constraint : constraints) {
@@ -319,6 +332,7 @@ class SimplexTableau implements Serializable {
      * @param coefficients coefficients to sum
      * @return the -1 times the sum of all coefficients in the given array.
      */
+    @Impure
     protected static double getInvertedCoefficientSum(final RealVector coefficients) {
         double sum = 0;
         for (double coefficient : coefficients.toArray()) {
@@ -332,6 +346,7 @@ class SimplexTableau implements Serializable {
      * @param col index of the column to check
      * @return the row that the variable is basic in.  null if the column is not basic
      */
+    @Impure
     protected Integer getBasicRow(final int col) {
         Integer row = null;
         for (int i = 0; i < getHeight(); i++) {
@@ -349,6 +364,7 @@ class SimplexTableau implements Serializable {
      * Removes the phase 1 objective function, positive cost non-artificial variables,
      * and the non-basic artificial variables from this tableau.
      */
+    @Impure
     protected void dropPhase1Objective() {
         if (getNumObjectiveFunctions() == 1) {
             return;
@@ -397,6 +413,8 @@ class SimplexTableau implements Serializable {
      * @param src the source array
      * @param dest the destination array
      */
+    @SideEffectFree
+    @Impure
     private void copyArray(final double[] src, final double[] dest) {
         System.arraycopy(src, 0, dest, getNumObjectiveFunctions(), src.length);
     }
@@ -405,6 +423,7 @@ class SimplexTableau implements Serializable {
      * Returns whether the problem is at an optimal state.
      * @return whether the model has been solved
      */
+    @Impure
     boolean isOptimal() {
         for (int i = getNumObjectiveFunctions(); i < getWidth() - 1; i++) {
             final double entry = tableau.getEntry(0, i);
@@ -419,6 +438,7 @@ class SimplexTableau implements Serializable {
      * Get the current solution.
      * @return current solution
      */
+    @Impure
     protected PointValuePair getSolution() {
         int negativeVarColumn = columnLabels.indexOf(NEGATIVE_VAR_COLUMN_LABEL);
         Integer negativeVarBasicRow = negativeVarColumn > 0 ? getBasicRow(negativeVarColumn) : null;
@@ -461,6 +481,7 @@ class SimplexTableau implements Serializable {
      * @param dividendRow index of the row
      * @param divisor value of the divisor
      */
+    @Impure
     protected void divideRow(final int dividendRow, final double divisor) {
         for (int j = 0; j < getWidth(); j++) {
             tableau.setEntry(dividendRow, j, tableau.getEntry(dividendRow, j) / divisor);
@@ -477,6 +498,7 @@ class SimplexTableau implements Serializable {
      * @param subtrahendRow row index
      * @param multiple multiplication factor
      */
+    @Impure
     protected void subtractRow(final int minuendRow, final int subtrahendRow,
                                final double multiple) {
         for (int i = 0; i < getWidth(); i++) {
@@ -493,6 +515,8 @@ class SimplexTableau implements Serializable {
      * Get the width of the tableau.
      * @return width of the tableau
      */
+    @Pure
+    @Impure
     protected final int getWidth() {
         return tableau.getColumnDimension();
     }
@@ -501,6 +525,8 @@ class SimplexTableau implements Serializable {
      * Get the height of the tableau.
      * @return height of the tableau
      */
+    @Pure
+    @Impure
     protected final int getHeight() {
         return tableau.getRowDimension();
     }
@@ -511,6 +537,7 @@ class SimplexTableau implements Serializable {
      * @param column column index
      * @return entry at (row, column)
      */
+    @Impure
     protected final double getEntry(final int row, final int column) {
         return tableau.getEntry(row, column);
     }
@@ -521,6 +548,7 @@ class SimplexTableau implements Serializable {
      * @param column column index
      * @param value for the entry
      */
+    @Impure
     protected final void setEntry(final int row, final int column,
                                   final double value) {
         tableau.setEntry(row, column, value);
@@ -530,6 +558,8 @@ class SimplexTableau implements Serializable {
      * Get the offset of the first slack variable.
      * @return offset of the first slack variable
      */
+    @Pure
+    @Impure
     protected final int getSlackVariableOffset() {
         return getNumObjectiveFunctions() + numDecisionVariables;
     }
@@ -538,6 +568,8 @@ class SimplexTableau implements Serializable {
      * Get the offset of the first artificial variable.
      * @return offset of the first artificial variable
      */
+    @Pure
+    @Impure
     protected final int getArtificialVariableOffset() {
         return getNumObjectiveFunctions() + numDecisionVariables + numSlackVariables;
     }
@@ -546,6 +578,8 @@ class SimplexTableau implements Serializable {
      * Get the offset of the right hand side.
      * @return offset of the right hand side
      */
+    @Pure
+    @Impure
     protected final int getRhsOffset() {
         return getWidth() - 1;
     }
@@ -559,6 +593,7 @@ class SimplexTableau implements Serializable {
      * @return number of decision variables
      * @see #getOriginalNumDecisionVariables()
      */
+    @Pure
     protected final int getNumDecisionVariables() {
         return numDecisionVariables;
     }
@@ -568,6 +603,7 @@ class SimplexTableau implements Serializable {
      * @return original number of decision variables
      * @see #getNumDecisionVariables()
      */
+    @Impure
     protected final int getOriginalNumDecisionVariables() {
         return f.getCoefficients().getDimension();
     }
@@ -576,6 +612,7 @@ class SimplexTableau implements Serializable {
      * Get the number of slack variables.
      * @return number of slack variables
      */
+    @Pure
     protected final int getNumSlackVariables() {
         return numSlackVariables;
     }
@@ -584,6 +621,7 @@ class SimplexTableau implements Serializable {
      * Get the number of artificial variables.
      * @return number of artificial variables
      */
+    @Pure
     protected final int getNumArtificialVariables() {
         return numArtificialVariables;
     }
@@ -592,10 +630,12 @@ class SimplexTableau implements Serializable {
      * Get the tableau data.
      * @return tableau data
      */
+    @Impure
     protected final double[][] getData() {
         return tableau.getData();
     }
 
+    @Pure
     @Override
     public boolean equals(Object other) {
 
@@ -618,6 +658,7 @@ class SimplexTableau implements Serializable {
       return false;
     }
 
+    @SideEffectFree
     @Override
     public int hashCode() {
         return Boolean.valueOf(restrictToNonNegative).hashCode() ^
@@ -636,6 +677,7 @@ class SimplexTableau implements Serializable {
      * @param oos stream where object should be written
      * @throws IOException if object cannot be written to stream
      */
+    @Impure
     private void writeObject(ObjectOutputStream oos)
         throws IOException {
         oos.defaultWriteObject();
@@ -648,6 +690,7 @@ class SimplexTableau implements Serializable {
      * @throws ClassNotFoundException if a class in the stream cannot be found
      * @throws IOException if object cannot be read from the stream
      */
+    @Impure
     private void readObject(ObjectInputStream ois)
       throws ClassNotFoundException, IOException {
         ois.defaultReadObject();

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -114,6 +117,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
     /**
      * Construct a DescriptiveStatistics instance with an infinite window
      */
+    @SideEffectFree
     public DescriptiveStatistics() {
     }
 
@@ -124,6 +128,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalArgumentException if window size is less than 1 but
      * not equal to {@link #INFINITE_WINDOW}
      */
+    @Impure
     public DescriptiveStatistics(int window) throws MathIllegalArgumentException {
         setWindowSize(window);
     }
@@ -136,6 +141,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @param initialDoubleArray the initial double[].
      */
+    @Impure
     public DescriptiveStatistics(double[] initialDoubleArray) {
         if (initialDoubleArray != null) {
             eDA = new ResizableDoubleArray(initialDoubleArray);
@@ -149,6 +155,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @param original DescriptiveStatistics instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public DescriptiveStatistics(DescriptiveStatistics original) throws NullArgumentException {
         copy(original, this);
     }
@@ -161,6 +168,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @param v the value to be added
      */
+    @Impure
     public void addValue(double v) {
         if (windowSize != INFINITE_WINDOW) {
             if (getN() == windowSize) {
@@ -178,6 +186,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @throws MathIllegalStateException if there are no elements stored
      */
+    @Impure
     public void removeMostRecentValue() throws MathIllegalStateException {
         try {
             eDA.discardMostRecentElements(1);
@@ -194,6 +203,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return replaced value
      * @throws MathIllegalStateException if there are no elements stored
      */
+    @Impure
     public double replaceMostRecentValue(double v) throws MathIllegalStateException {
         return eDA.substituteMostRecentElement(v);
     }
@@ -203,6 +213,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * arithmetic mean </a> of the available values
      * @return The mean or Double.NaN if no values have been added.
      */
+    @Impure
     public double getMean() {
         return apply(meanImpl);
     }
@@ -213,6 +224,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The geometricMean, Double.NaN if no values have been added,
      * or if the product of the available values is less than or equal to 0.
      */
+    @Impure
     public double getGeometricMean() {
         return apply(geometricMeanImpl);
     }
@@ -227,6 +239,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The variance, Double.NaN if no values have been added
      * or 0.0 for a single value set.
      */
+    @Impure
     public double getVariance() {
         return apply(varianceImpl);
     }
@@ -238,6 +251,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The population variance, Double.NaN if no values have been added,
      * or 0.0 for a single value set.
      */
+    @Impure
     public double getPopulationVariance() {
         return apply(new Variance(false));
     }
@@ -247,6 +261,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The standard deviation, Double.NaN if no values have been added
      * or 0.0 for a single value set.
      */
+    @Impure
     public double getStandardDeviation() {
         double stdDev = Double.NaN;
         if (getN() > 0) {
@@ -265,6 +280,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The skewness, Double.NaN if no values have been added
      * or 0.0 for a value set &lt;=2.
      */
+    @Impure
     public double getSkewness() {
         return apply(skewnessImpl);
     }
@@ -275,6 +291,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The kurtosis, Double.NaN if no values have been added, or 0.0
      * for a value set &lt;=3.
      */
+    @Impure
     public double getKurtosis() {
         return apply(kurtosisImpl);
     }
@@ -283,6 +300,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * Returns the maximum of the available values
      * @return The max or Double.NaN if no values have been added.
      */
+    @Impure
     public double getMax() {
         return apply(maxImpl);
     }
@@ -291,6 +309,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
     * Returns the minimum of the available values
     * @return The min or Double.NaN if no values have been added.
     */
+    @Impure
     public double getMin() {
         return apply(minImpl);
     }
@@ -299,6 +318,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * Returns the number of available values
      * @return The number of available values
      */
+    @Impure
     public long getN() {
         return eDA.getNumElements();
     }
@@ -307,6 +327,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * Returns the sum of the values that have been added to Univariate.
      * @return The sum or Double.NaN if no values have been added
      */
+    @Impure
     public double getSum() {
         return apply(sumImpl);
     }
@@ -316,6 +337,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return The sum of the squares or Double.NaN if no
      * values have been added.
      */
+    @Impure
     public double getSumsq() {
         return apply(sumsqImpl);
     }
@@ -323,6 +345,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
     /**
      * Resets all statistics and storage
      */
+    @Impure
     public void clear() {
         eDA.clear();
     }
@@ -334,6 +357,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @return The current window size or -1 if its Infinite.
      */
+    @Impure
     public int getWindowSize() {
         return windowSize;
     }
@@ -352,6 +376,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalArgumentException if window size is less than 1 but
      * not equal to {@link #INFINITE_WINDOW}
      */
+    @Impure
     public void setWindowSize(int windowSize) throws MathIllegalArgumentException {
         if (windowSize < 1 && windowSize != INFINITE_WINDOW) {
             throw new MathIllegalArgumentException(
@@ -377,6 +402,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return returns the current set of numbers in the order in which they
      *         were added to this set
      */
+    @Impure
     public double[] getValues() {
         return eDA.getElements();
     }
@@ -389,6 +415,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return returns the current set of
      * numbers sorted in ascending order
      */
+    @Impure
     public double[] getSortedValues() {
         double[] sort = getValues();
         Arrays.sort(sort);
@@ -400,6 +427,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @param index The Index of the element
      * @return return the element at the specified index
      */
+    @Impure
     public double getElement(int index) {
         return eDA.getElement(index);
     }
@@ -423,6 +451,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *  overridden and the supplied implementation does not support setQuantile
      * @throws MathIllegalArgumentException if p is not a valid quantile
      */
+    @Impure
     public double getPercentile(double p) throws MathIllegalStateException, MathIllegalArgumentException {
         if (percentileImpl instanceof Percentile) {
             ((Percentile) percentileImpl).setQuantile(p);
@@ -453,6 +482,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @return String with line feeds displaying statistics
      */
+    @Impure
     @Override
     public String toString() {
         StringBuilder outBuffer = new StringBuilder();
@@ -480,6 +510,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @param stat the statistic to apply
      * @return the computed value of the statistic.
      */
+    @Impure
     public double apply(UnivariateStatistic stat) {
         // No try-catch or advertised exception here because arguments are guaranteed valid
         return eDA.compute(stat);
@@ -493,6 +524,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the mean
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getMeanImpl() {
         return meanImpl;
     }
@@ -504,6 +536,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the mean
      * @since 1.2
      */
+    @Impure
     public synchronized void setMeanImpl(UnivariateStatistic meanImpl) {
         this.meanImpl = meanImpl;
     }
@@ -514,6 +547,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the geometric mean
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getGeometricMeanImpl() {
         return geometricMeanImpl;
     }
@@ -525,6 +559,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the geometric mean
      * @since 1.2
      */
+    @Impure
     public synchronized void setGeometricMeanImpl(
             UnivariateStatistic geometricMeanImpl) {
         this.geometricMeanImpl = geometricMeanImpl;
@@ -536,6 +571,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the kurtosis
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getKurtosisImpl() {
         return kurtosisImpl;
     }
@@ -547,6 +583,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the kurtosis
      * @since 1.2
      */
+    @Impure
     public synchronized void setKurtosisImpl(UnivariateStatistic kurtosisImpl) {
         this.kurtosisImpl = kurtosisImpl;
     }
@@ -557,6 +594,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the maximum
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getMaxImpl() {
         return maxImpl;
     }
@@ -568,6 +606,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the maximum
      * @since 1.2
      */
+    @Impure
     public synchronized void setMaxImpl(UnivariateStatistic maxImpl) {
         this.maxImpl = maxImpl;
     }
@@ -578,6 +617,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the minimum
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getMinImpl() {
         return minImpl;
     }
@@ -589,6 +629,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the minimum
      * @since 1.2
      */
+    @Impure
     public synchronized void setMinImpl(UnivariateStatistic minImpl) {
         this.minImpl = minImpl;
     }
@@ -599,6 +640,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the percentile
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getPercentileImpl() {
         return percentileImpl;
     }
@@ -614,6 +656,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *  provide a <code>setQuantile</code> method
      * @since 1.2
      */
+    @Impure
     public synchronized void setPercentileImpl(UnivariateStatistic percentileImpl)
     throws MathIllegalArgumentException {
         try {
@@ -640,6 +683,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the skewness
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getSkewnessImpl() {
         return skewnessImpl;
     }
@@ -651,6 +695,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the skewness
      * @since 1.2
      */
+    @Impure
     public synchronized void setSkewnessImpl(
             UnivariateStatistic skewnessImpl) {
         this.skewnessImpl = skewnessImpl;
@@ -662,6 +707,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the variance
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getVarianceImpl() {
         return varianceImpl;
     }
@@ -673,6 +719,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the variance
      * @since 1.2
      */
+    @Impure
     public synchronized void setVarianceImpl(
             UnivariateStatistic varianceImpl) {
         this.varianceImpl = varianceImpl;
@@ -684,6 +731,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the sum of squares
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getSumsqImpl() {
         return sumsqImpl;
     }
@@ -695,6 +743,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the sum of squares
      * @since 1.2
      */
+    @Impure
     public synchronized void setSumsqImpl(UnivariateStatistic sumsqImpl) {
         this.sumsqImpl = sumsqImpl;
     }
@@ -705,6 +754,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @return the UnivariateStatistic implementing the sum
      * @since 1.2
      */
+    @Pure
     public synchronized UnivariateStatistic getSumImpl() {
         return sumImpl;
     }
@@ -716,6 +766,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * for computing the sum
      * @since 1.2
      */
+    @Impure
     public synchronized void setSumImpl(UnivariateStatistic sumImpl) {
         this.sumImpl = sumImpl;
     }
@@ -725,6 +776,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      *
      * @return a copy of this
      */
+    @Impure
     public DescriptiveStatistics copy() {
         DescriptiveStatistics result = new DescriptiveStatistics();
         // No try-catch or advertised exception because parms are guaranteed valid
@@ -740,6 +792,7 @@ public class DescriptiveStatistics implements StatisticalSummary, Serializable {
      * @param dest DescriptiveStatistics to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(DescriptiveStatistics source, DescriptiveStatistics dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

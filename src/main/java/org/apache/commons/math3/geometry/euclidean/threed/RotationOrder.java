@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.geometry.euclidean.threed;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * This class is a utility representing a rotation order specification
@@ -135,6 +137,7 @@ public final class RotationOrder {
      * @param a2 axis of the second rotation
      * @param a3 axis of the third rotation
      */
+    @SideEffectFree
     private RotationOrder(final String name,
                           final Vector3D a1, final Vector3D a2, final Vector3D a3) {
         this.name = name;
@@ -146,6 +149,7 @@ public final class RotationOrder {
     /** Get a string representation of the instance.
      * @return a string representation of the instance (in fact, its name)
      */
+    @Pure
     @Override
     public String toString() {
         return name;
@@ -154,6 +158,7 @@ public final class RotationOrder {
     /** Get the axis of the first rotation.
      * @return axis of the first rotation
      */
+    @Pure
     public Vector3D getA1() {
         return a1;
     }
@@ -161,6 +166,7 @@ public final class RotationOrder {
     /** Get the axis of the second rotation.
      * @return axis of the second rotation
      */
+    @Pure
     public Vector3D getA2() {
         return a2;
     }
@@ -168,6 +174,7 @@ public final class RotationOrder {
     /** Get the axis of the second rotation.
      * @return axis of the second rotation
      */
+    @Pure
     public Vector3D getA3() {
         return a3;
     }

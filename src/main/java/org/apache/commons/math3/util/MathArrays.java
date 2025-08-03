@@ -17,6 +17,10 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,6 +52,7 @@ public class MathArrays {
     /**
      * Private constructor.
      */
+    @SideEffectFree
     private MathArrays() {}
 
     /**
@@ -61,6 +66,7 @@ public class MathArrays {
          * @param array Array to operate on.
          * @return the result of the operation.
          */
+        @Impure
         double evaluate(double[] array);
         /**
          * @param array Array to operate on.
@@ -68,6 +74,7 @@ public class MathArrays {
          * @param numElements Number of elements to take into account.
          * @return the result of the operation.
          */
+        @Impure
         double evaluate(double[] array,
                         int startIndex,
                         int numElements);
@@ -81,6 +88,7 @@ public class MathArrays {
      * @return scaled copy of array with each entry multiplied by val.
      * @since 3.2
      */
+    @Impure
     public static double[] scale(double val, final double[] arr) {
         double[] newArr = new double[arr.length];
         for (int i = 0; i < arr.length; i++) {
@@ -98,6 +106,7 @@ public class MathArrays {
      * @param val Scalar
      * @since 3.2
      */
+    @Impure
     public static void scaleInPlace(double val, final double[] arr) {
         for (int i = 0; i < arr.length; i++) {
             arr[i] *= val;
@@ -114,6 +123,7 @@ public class MathArrays {
      * @throws DimensionMismatchException if the array lengths differ.
      * @since 3.1
      */
+    @Impure
     public static double[] ebeAdd(double[] a, double[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -136,6 +146,7 @@ public class MathArrays {
      * @throws DimensionMismatchException if the array lengths differ.
      * @since 3.1
      */
+    @Impure
     public static double[] ebeSubtract(double[] a, double[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -158,6 +169,7 @@ public class MathArrays {
      * @throws DimensionMismatchException if the array lengths differ.
      * @since 3.1
      */
+    @Impure
     public static double[] ebeMultiply(double[] a, double[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -180,6 +192,7 @@ public class MathArrays {
      * @throws DimensionMismatchException if the array lengths differ.
      * @since 3.1
      */
+    @Impure
     public static double[] ebeDivide(double[] a, double[] b)
         throws DimensionMismatchException {
         if (a.length != b.length) {
@@ -200,6 +213,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>1</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static double distance1(double[] p1, double[] p2) {
         double sum = 0;
         for (int i = 0; i < p1.length; i++) {
@@ -215,6 +230,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>1</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static int distance1(int[] p1, int[] p2) {
       int sum = 0;
       for (int i = 0; i < p1.length; i++) {
@@ -230,6 +247,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>2</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static double distance(double[] p1, double[] p2) {
         double sum = 0;
         for (int i = 0; i < p1.length; i++) {
@@ -246,6 +265,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>2</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static double distance(int[] p1, int[] p2) {
       double sum = 0;
       for (int i = 0; i < p1.length; i++) {
@@ -262,6 +283,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>&infin;</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static double distanceInf(double[] p1, double[] p2) {
         double max = 0;
         for (int i = 0; i < p1.length; i++) {
@@ -277,6 +300,8 @@ public class MathArrays {
      * @param p2 the second point
      * @return the L<sub>&infin;</sub> distance between the two points
      */
+    @Pure
+    @Impure
     public static int distanceInf(int[] p1, int[] p2) {
         int max = 0;
         for (int i = 0; i < p1.length; i++) {
@@ -304,6 +329,7 @@ public class MathArrays {
      * @param strict Whether the order should be strict.
      * @return {@code true} if sorted, {@code false} otherwise.
      */
+    @Deterministic
     public static  <T extends Comparable<? super T>> boolean isMonotonic(T[] val,
                                       OrderDirection dir,
                                       boolean strict) {
@@ -354,6 +380,8 @@ public class MathArrays {
      * @param strict Whether the order should be strict.
      * @return {@code true} if sorted, {@code false} otherwise.
      */
+    @Deterministic
+    @Impure
     public static boolean isMonotonic(double[] val, OrderDirection dir, boolean strict) {
         return checkOrder(val, dir, strict, false);
     }
@@ -369,6 +397,7 @@ public class MathArrays {
      * @throws NonMonotonicSequenceException if the array is not sorted
      * and {@code abort} is {@code true}.
      */
+    @Deterministic
     public static boolean checkOrder(double[] val, OrderDirection dir,
                                      boolean strict, boolean abort)
         throws NonMonotonicSequenceException {
@@ -431,6 +460,7 @@ public class MathArrays {
      * @throws NonMonotonicSequenceException if the array is not sorted.
      * @since 2.2
      */
+    @Impure
     public static void checkOrder(double[] val, OrderDirection dir,
                                   boolean strict) throws NonMonotonicSequenceException {
         checkOrder(val, dir, strict, true);
@@ -443,6 +473,7 @@ public class MathArrays {
      * @throws NonMonotonicSequenceException if the array is not sorted.
      * @since 2.2
      */
+    @Impure
     public static void checkOrder(double[] val) throws NonMonotonicSequenceException {
         checkOrder(val, OrderDirection.INCREASING, true);
     }
@@ -455,6 +486,7 @@ public class MathArrays {
      * @throws DimensionMismatchException if input array is not rectangular
      * @since 3.1
      */
+    @Impure
     public static void checkRectangular(final long[][] in)
         throws NullArgumentException, DimensionMismatchException {
         MathUtils.checkNotNull(in);
@@ -475,6 +507,7 @@ public class MathArrays {
      * strictly positive.
      * @since 3.1
      */
+    @Impure
     public static void checkPositive(final double[] in)
         throws NotStrictlyPositiveException {
         for (int i = 0; i < in.length; i++) {
@@ -491,6 +524,7 @@ public class MathArrays {
      * @throws NotPositiveException if any array entries are less than 0.
      * @since 3.1
      */
+    @Impure
     public static void checkNonNegative(final long[] in)
         throws NotPositiveException {
         for (int i = 0; i < in.length; i++) {
@@ -507,6 +541,7 @@ public class MathArrays {
      * @throws NotPositiveException if any array entries are less than 0.
      * @since 3.1
      */
+    @Impure
     public static void checkNonNegative(final long[][] in)
         throws NotPositiveException {
         for (int i = 0; i < in.length; i ++) {
@@ -578,6 +613,7 @@ public class MathArrays {
      * @return the 2-norm of the vector.
      * @since 2.2
      */
+    @Pure
     public static double safeNorm(double[] v) {
         double rdwarf = 3.834e-20;
         double rgiant = 1.304e+19;
@@ -649,6 +685,7 @@ public class MathArrays {
      * @throws NullArgumentException if {@code x} or any {@code y} is null.
      * @since 3.0
      */
+    @Impure
     public static void sortInPlace(double[] x, double[] ... yList)
         throws DimensionMismatchException, NullArgumentException {
         sortInPlace(x, OrderDirection.INCREASING, yList);
@@ -671,6 +708,7 @@ public class MathArrays {
      * @throws NullArgumentException if {@code x} or any {@code y} is null
      * @since 3.0
      */
+    @Impure
     public static void sortInPlace(double[] x,
                                    final OrderDirection dir,
                                    double[] ... yList)
@@ -701,6 +739,8 @@ public class MathArrays {
 
         final Comparator<Pair<Double, double[]>> comp
             = new Comparator<Pair<Double, double[]>>() {
+            @Deterministic
+            @Impure
             public int compare(Pair<Double, double[]> o1,
                                Pair<Double, double[]> o2) {
                 int val;
@@ -737,6 +777,8 @@ public class MathArrays {
      * @param source Array to be copied.
      * @return the copied array.
      */
+     @SideEffectFree
+     @Impure
      public static int[] copyOf(int[] source) {
          return copyOf(source, source.length);
      }
@@ -747,6 +789,8 @@ public class MathArrays {
      * @param source Array to be copied.
      * @return the copied array.
      */
+     @SideEffectFree
+     @Impure
      public static double[] copyOf(double[] source) {
          return copyOf(source, source.length);
      }
@@ -760,6 +804,8 @@ public class MathArrays {
      * zeroes.
      * @return the copied array.
      */
+    @SideEffectFree
+    @Impure
     public static int[] copyOf(int[] source, int len) {
          final int[] output = new int[len];
          System.arraycopy(source, 0, output, 0, FastMath.min(len, source.length));
@@ -775,6 +821,8 @@ public class MathArrays {
      * zeroes.
      * @return the copied array.
      */
+    @SideEffectFree
+    @Impure
     public static double[] copyOf(double[] source, int len) {
          final double[] output = new double[len];
          System.arraycopy(source, 0, output, 0, FastMath.min(len, source.length));
@@ -798,6 +846,7 @@ public class MathArrays {
      * @return <code>&Sigma;<sub>i</sub> a<sub>i</sub> b<sub>i</sub></code>.
      * @throws DimensionMismatchException if arrays dimensions don't match
      */
+    @Impure
     public static double linearCombination(final double[] a, final double[] b)
         throws DimensionMismatchException {
         final int len = a.length;
@@ -877,6 +926,7 @@ public class MathArrays {
      * @see #linearCombination(double, double, double, double, double, double)
      * @see #linearCombination(double, double, double, double, double, double, double, double)
      */
+    @Pure
     public static double linearCombination(final double a1, final double b1,
                                            final double a2, final double b2) {
 
@@ -956,6 +1006,7 @@ public class MathArrays {
      * @see #linearCombination(double, double, double, double)
      * @see #linearCombination(double, double, double, double, double, double, double, double)
      */
+    @Pure
     public static double linearCombination(final double a1, final double b1,
                                            final double a2, final double b2,
                                            final double a3, final double b3) {
@@ -1057,6 +1108,7 @@ public class MathArrays {
      * @see #linearCombination(double, double, double, double)
      * @see #linearCombination(double, double, double, double, double, double)
      */
+    @Pure
     public static double linearCombination(final double a1, final double b1,
                                            final double a2, final double b2,
                                            final double a3, final double b3,
@@ -1159,6 +1211,8 @@ public class MathArrays {
      * @return true if the values are both null or have same dimension
      * and equal elements.
      */
+    @Pure
+    @Impure
     public static boolean equals(float[] x, float[] y) {
         if ((x == null) || (y == null)) {
             return !((x == null) ^ (y == null));
@@ -1185,6 +1239,8 @@ public class MathArrays {
      * equal elements
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(float[] x, float[] y) {
         if ((x == null) || (y == null)) {
             return !((x == null) ^ (y == null));
@@ -1210,6 +1266,8 @@ public class MathArrays {
      * @return {@code true} if the values are both {@code null} or have same
      * dimension and equal elements.
      */
+    @Pure
+    @Impure
     public static boolean equals(double[] x, double[] y) {
         if ((x == null) || (y == null)) {
             return !((x == null) ^ (y == null));
@@ -1236,6 +1294,8 @@ public class MathArrays {
      * dimension and equal elements.
      * @since 2.2
      */
+    @Pure
+    @Impure
     public static boolean equalsIncludingNaN(double[] x, double[] y) {
         if ((x == null) || (y == null)) {
             return !((x == null) ^ (y == null));
@@ -1273,6 +1333,7 @@ public class MathArrays {
       * @throws MathIllegalArgumentException if the target sum is infinite or {@code NaN}.
       * @since 2.1
       */
+     @Impure
      public static double[] normalizeArray(double[] values, double normalizedSum)
          throws MathIllegalArgumentException, MathArithmeticException {
          if (Double.isInfinite(normalizedSum)) {
@@ -1315,6 +1376,7 @@ public class MathArrays {
       * @return a new array
       * @since 3.2
       */
+     @Impure
      public static <T> T[] buildArray(final Field<T> field, final int length) {
          @SuppressWarnings("unchecked") // OK because field must be correct class
          T[] array = (T[]) Array.newInstance(field.getRuntimeClass(), length);
@@ -1334,6 +1396,7 @@ public class MathArrays {
       * @return a new array
       * @since 3.2
       */
+     @Impure
      @SuppressWarnings("unchecked")
     public static <T> T[][] buildArray(final Field<T> field, final int rows, final int columns) {
          final T[][] array;

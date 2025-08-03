@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 /** Simple container pairing a parameter name with a step in order to compute
@@ -39,6 +42,7 @@ class ParameterConfiguration implements Serializable {
      * @param parameterName parameter name
      * @param hP parameter step
      */
+    @SideEffectFree
     public ParameterConfiguration(final String parameterName, final double hP) {
         this.parameterName = parameterName;
         this.hP = hP;
@@ -47,6 +51,7 @@ class ParameterConfiguration implements Serializable {
     /** Get parameter name.
      * @return parameterName parameter name
      */
+    @Pure
     public String getParameterName() {
         return parameterName;
     }
@@ -54,6 +59,7 @@ class ParameterConfiguration implements Serializable {
     /** Get parameter step.
      * @return hP parameter step
      */
+    @Pure
     public double getHP() {
         return hP;
     }
@@ -61,6 +67,7 @@ class ParameterConfiguration implements Serializable {
     /** Set parameter step.
      * @param hParam parameter step
      */
+    @Impure
     public void setHP(final double hParam) {
         this.hP = hParam;
     }

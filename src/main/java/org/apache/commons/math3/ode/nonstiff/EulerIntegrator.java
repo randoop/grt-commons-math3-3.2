@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.nonstiff;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -65,6 +66,7 @@ public class EulerIntegrator extends RungeKuttaIntegrator {
    * Build an Euler integrator with the given step.
    * @param step integration step
    */
+  @Impure
   public EulerIntegrator(final double step) {
     super("Euler", STATIC_C, STATIC_A, STATIC_B, new EulerStepInterpolator(), step);
   }

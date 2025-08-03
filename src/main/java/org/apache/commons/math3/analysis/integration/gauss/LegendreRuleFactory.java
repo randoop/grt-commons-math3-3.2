@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration.gauss;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.util.Pair;
 
@@ -32,6 +33,7 @@ import org.apache.commons.math3.util.Pair;
  */
 public class LegendreRuleFactory extends BaseRuleFactory<Double> {
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected Pair<Double[], Double[]> computeRule(int numberOfPoints)
         throws DimensionMismatchException {

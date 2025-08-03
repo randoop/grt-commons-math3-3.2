@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
 /**
@@ -31,30 +32,35 @@ public interface RealFieldElement<T> extends FieldElement<T> {
     /** Get the real value of the number.
      * @return real value
      */
+    @Pure
     double getReal();
 
     /** '+' operator.
      * @param a right hand side parameter of the operator
      * @return this+a
      */
+    @Pure
     T add(double a);
 
     /** '-' operator.
      * @param a right hand side parameter of the operator
      * @return this-a
      */
+    @Pure
     T subtract(double a);
 
     /** '&times;' operator.
      * @param a right hand side parameter of the operator
      * @return this&times;a
      */
+    @Pure
     T multiply(double a);
 
     /** '&divides;' operator.
      * @param a right hand side parameter of the operator
      * @return this&divides;a
      */
+    @Pure
     T divide(double a);
 
     /** IEEE remainder operator.
@@ -62,6 +68,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @return this - n &times; a where n is the closest integer to this/a
      * (the even integer is chosen for n if this/a is halfway between two integers)
      */
+    @Pure
     T remainder(double a);
 
     /** IEEE remainder operator.
@@ -70,38 +77,45 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * (the even integer is chosen for n if this/a is halfway between two integers)
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Pure
     T remainder(T a)
         throws DimensionMismatchException;
 
     /** absolute value.
      * @return abs(this)
      */
+    @Pure
     T abs();
 
     /** Get the smallest whole number larger than instance.
      * @return ceil(this)
      */
+    @Pure
     T ceil();
 
     /** Get the largest whole number smaller than instance.
      * @return floor(this)
      */
+    @Pure
     T floor();
 
     /** Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
      * @return a double number r such that r is an integer r - 0.5 <= this <= r + 0.5
      */
+    @Pure
     T rint();
 
     /** Get the closest long to instance value.
      * @return closest long to {@link #getReal()}
      */
+    @Pure
     long round();
 
     /** Compute the signum of the instance.
      * The signum is -1 for negative numbers, +1 for positive numbers and 0 otherwise
      * @return -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
      */
+    @Pure
     T signum();
 
     /**
@@ -111,6 +125,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @param sign the sign for the returned value
      * @return the instance with the same sign as the {@code sign} argument
      */
+    @Pure
     T copySign(T sign);
 
     /**
@@ -120,6 +135,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @param sign the sign for the returned value
      * @return the instance with the same sign as the {@code sign} argument
      */
+    @Pure
     T copySign(double sign);
 
     /**
@@ -127,6 +143,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @param n power of 2
      * @return this &times; 2<sup>n</sup>
      */
+    @Pure
     T scalb(int n);
 
     /**
@@ -143,38 +160,45 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @return sqrt(<i>this</i><sup>2</sup>&nbsp;+<i>y</i><sup>2</sup>)
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Pure
     T hypot(T y)
         throws DimensionMismatchException;
 
     /** {@inheritDoc} */
+    @Pure
     T reciprocal();
 
     /** Square root.
      * @return square root of the instance
      */
+    @Pure
     T sqrt();
 
     /** Cubic root.
      * @return cubic root of the instance
      */
+    @Pure
     T cbrt();
 
     /** N<sup>th</sup> root.
      * @param n order of the root
      * @return n<sup>th</sup> root of the instance
      */
+    @Pure
     T rootN(int n);
 
     /** Power operation.
      * @param p power to apply
      * @return this<sup>p</sup>
      */
+    @Pure
     T pow(double p);
 
     /** Integer power operation.
      * @param n power to apply
      * @return this<sup>n</sup>
      */
+    @Pure
     T pow(int n);
 
     /** Power operation.
@@ -182,27 +206,32 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @return this<sup>e</sup>
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Pure
     T pow(T e)
         throws DimensionMismatchException;
 
     /** Exponential.
      * @return exponential of the instance
      */
+    @Pure
     T exp();
 
     /** Exponential minus 1.
      * @return exponential minus one of the instance
      */
+    @Pure
     T expm1();
 
     /** Natural logarithm.
      * @return logarithm of the instance
      */
+    @Pure
     T log();
 
     /** Shifted natural logarithm.
      * @return logarithm of one plus the instance
      */
+    @Pure
     T log1p();
 
 //    TODO: add this method in 4.0, as it is not possible to do it in 3.2
@@ -215,31 +244,37 @@ public interface RealFieldElement<T> extends FieldElement<T> {
     /** Cosine operation.
      * @return cos(this)
      */
+    @Pure
     T cos();
 
     /** Sine operation.
      * @return sin(this)
      */
+    @Pure
     T sin();
 
     /** Tangent operation.
      * @return tan(this)
      */
+    @Pure
     T tan();
 
     /** Arc cosine operation.
      * @return acos(this)
      */
+    @Pure
     T acos();
 
     /** Arc sine operation.
      * @return asin(this)
      */
+    @Pure
     T asin();
 
     /** Arc tangent operation.
      * @return atan(this)
      */
+    @Pure
     T atan();
 
     /** Two arguments arc tangent operation.
@@ -247,37 +282,44 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @return atan2(this, x)
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Pure
     T atan2(T x)
         throws DimensionMismatchException;
 
     /** Hyperbolic cosine operation.
      * @return cosh(this)
      */
+    @Pure
     T cosh();
 
     /** Hyperbolic sine operation.
      * @return sinh(this)
      */
+    @Pure
     T sinh();
 
     /** Hyperbolic tangent operation.
      * @return tanh(this)
      */
+    @Pure
     T tanh();
 
     /** Inverse hyperbolic cosine operation.
      * @return acosh(this)
      */
+    @Pure
     T acosh();
 
     /** Inverse hyperbolic sine operation.
      * @return asin(this)
      */
+    @Pure
     T asinh();
 
     /** Inverse hyperbolic  tangent operation.
      * @return atanh(this)
      */
+    @Pure
     T atanh();
 
     /**
@@ -288,6 +330,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @throws DimensionMismatchException if arrays dimensions don't match
      * @since 3.2
      */
+    @Pure
     T linearCombination(T[] a, T[] b)
         throws DimensionMismatchException;
 
@@ -299,6 +342,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @throws DimensionMismatchException if arrays dimensions don't match
      * @since 3.2
      */
+    @Pure
     T linearCombination(double[] a, T[] b)
         throws DimensionMismatchException;
 
@@ -314,6 +358,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(Object, Object, Object, Object, Object, Object, Object, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(T a1, T b1, T a2, T b2);
 
     /**
@@ -328,6 +373,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(double, Object, double, Object, double, Object, double, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(double a1, T b1, double a2, T b2);
 
     /**
@@ -344,6 +390,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(Object, Object, Object, Object, Object, Object, Object, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(T a1, T b1, T a2, T b2, T a3, T b3);
 
     /**
@@ -360,6 +407,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(double, Object, double, Object, double, Object, double, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(double a1, T b1,  double a2, T b2, double a3, T b3);
 
     /**
@@ -379,6 +427,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(Object, Object, Object, Object, Object, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(T a1, T b1, T a2, T b2, T a3, T b3, T a4, T b4);
 
     /**
@@ -398,6 +447,7 @@ public interface RealFieldElement<T> extends FieldElement<T> {
      * @see #linearCombination(double, Object, double, Object, double, Object)
      * @since 3.2
      */
+    @Pure
     T linearCombination(double a1, T b1, double a2, T b2, double a3, T b3, double a4, T b4);
 
 }

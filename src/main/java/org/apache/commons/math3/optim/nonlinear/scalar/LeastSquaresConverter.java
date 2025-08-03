@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -69,6 +71,7 @@ public class LeastSquaresConverter implements MultivariateFunction {
      * @param function vectorial residuals function to wrap
      * @param observations observations to be compared to objective function to compute residuals
      */
+    @SideEffectFree
     public LeastSquaresConverter(final MultivariateVectorFunction function,
                                  final double[] observations) {
         this.function     = function;
@@ -108,6 +111,7 @@ public class LeastSquaresConverter implements MultivariateFunction {
      * vector dimensions do not match (objective function dimension is checked only when
      * the {@link #value(double[])} method is called)
      */
+    @Impure
     public LeastSquaresConverter(final MultivariateVectorFunction function,
                                  final double[] observations,
                                  final double[] weights) {
@@ -142,6 +146,7 @@ public class LeastSquaresConverter implements MultivariateFunction {
      * matrix dimensions do not match (objective function dimension is checked only when
      * the {@link #value(double[])} method is called)
      */
+    @Impure
     public LeastSquaresConverter(final MultivariateVectorFunction function,
                                  final double[] observations,
                                  final RealMatrix scale) {
@@ -155,6 +160,7 @@ public class LeastSquaresConverter implements MultivariateFunction {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(final double[] point) {
         // compute residuals
         final double[] residuals = function.value(point);

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -381,6 +383,7 @@ public class SymmLQ
          * @param check {@code true} if self-adjointedness of both matrix and
          * preconditioner should be checked
          */
+        @Impure
         public State(final RealLinearOperator a,
             final RealLinearOperator m,
             final RealVector b,
@@ -413,6 +416,7 @@ public class SymmLQ
          * @param z the vector z = L &middot; y
          * @throws NonSelfAdjointOperatorException when the test fails
          */
+        @Impure
         private static void checkSymmetry(final RealLinearOperator l,
             final RealVector x, final RealVector y, final RealVector z)
             throws NonSelfAdjointOperatorException {
@@ -439,6 +443,7 @@ public class SymmLQ
          * @param v the offending vector
          * @throws NonPositiveDefiniteOperatorException in any circumstances
          */
+        @Impure
         private static void throwNPDLOException(final RealLinearOperator l,
             final RealVector v) throws NonPositiveDefiniteOperatorException {
             final NonPositiveDefiniteOperatorException e;
@@ -458,6 +463,7 @@ public class SymmLQ
          * @param x the vector to be added to {@code y}
          * @param y the vector to be incremented
          */
+        @Impure
         private static void daxpy(final double a, final RealVector x,
             final RealVector y) {
             final int n = x.getDimension();
@@ -477,6 +483,7 @@ public class SymmLQ
          * @param y the second vector to be added to {@code z}
          * @param z the vector to be incremented
          */
+        @Impure
         private static void daxpbypz(final double a, final RealVector x,
             final double b, final RealVector y, final RealVector z) {
             final int n = z.getDimension();
@@ -500,6 +507,7 @@ public class SymmLQ
          *
          * @param x the vector to be updated with the refined value of xL
          */
+         @Impure
          void refineSolution(final RealVector x) {
             final int n = this.xL.getDimension();
             if (lqnorm < cgnorm) {
@@ -541,6 +549,7 @@ public class SymmLQ
          * value of the state variables of {@code this} object correspond to k =
          * 1.
          */
+         @Impure
          void init() {
             this.xL.set(0.);
             /*
@@ -634,6 +643,7 @@ public class SymmLQ
          * value of the state variables of {@code this} object correspond to the
          * current iteration count {@code k}.
          */
+        @Impure
         void update() {
             final RealVector v = y.mapMultiply(1. / beta);
             y = a.operate(v);
@@ -757,6 +767,7 @@ public class SymmLQ
          * Computes the norms of the residuals, and checks for convergence.
          * Updates {@link #lqnorm} and {@link #cgnorm}.
          */
+        @Impure
         private void updateNorms() {
             final double anorm = FastMath.sqrt(tnorm);
             final double ynorm = FastMath.sqrt(ynorm2);
@@ -800,6 +811,7 @@ public class SymmLQ
          *
          * @return {@code true} if convergence of the iterations has occured
          */
+        @Pure
         boolean hasConverged() {
             return hasConverged;
         }
@@ -809,6 +821,7 @@ public class SymmLQ
          *
          * @return the boolean value of {@code b == 0}
          */
+        @Pure
         boolean bEqualsNullVector() {
             return bIsNull;
         }
@@ -819,6 +832,7 @@ public class SymmLQ
          *
          * @return {@code true} if {@code beta < }{@link #MACH_PREC}
          */
+        @Pure
         boolean betaEqualsZero() {
             return beta < MACH_PREC;
         }
@@ -828,6 +842,7 @@ public class SymmLQ
          *
          * @return the norm of the residual, ||P * r||
          */
+        @Pure
         double getNormOfResidual() {
             return rnorm;
         }
@@ -867,6 +882,7 @@ public class SymmLQ
      * @param check {@code true} if self-adjointedness of both matrix and
      * preconditioner should be checked
      */
+    @Impure
     public SymmLQ(final int maxIterations, final double delta,
                   final boolean check) {
         super(maxIterations);
@@ -885,6 +901,7 @@ public class SymmLQ
      * @param check {@code true} if self-adjointedness of both matrix and
      * preconditioner should be checked
      */
+    @Impure
     public SymmLQ(final IterationManager manager, final double delta,
                   final boolean check) {
         super(manager);
@@ -898,6 +915,7 @@ public class SymmLQ
      *
      * @return {@code true} if the tests are to be performed
      */
+    @Pure
     public final boolean getCheck() {
         return check;
     }
@@ -911,6 +929,7 @@ public class SymmLQ
      * positive definite
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b) throws
@@ -963,6 +982,7 @@ public class SymmLQ
      * positive definite
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     public RealVector solve(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b, final boolean goodb,
         final double shift) throws NullArgumentException,
@@ -985,6 +1005,7 @@ public class SymmLQ
      * definite
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b, final RealVector x)
@@ -1003,6 +1024,7 @@ public class SymmLQ
      * {@code true}, and {@code a} is not self-adjoint
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a, final RealVector b)
         throws NullArgumentException, NonSquareOperatorException,
@@ -1049,6 +1071,7 @@ public class SymmLQ
      * {@code true}, and {@code a} is not self-adjoint
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     public RealVector solve(final RealLinearOperator a, final RealVector b,
         final boolean goodb, final double shift) throws NullArgumentException,
         NonSquareOperatorException, DimensionMismatchException,
@@ -1068,6 +1091,7 @@ public class SymmLQ
      * {@code true}, and {@code a} is not self-adjoint
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a, final RealVector b,
         final RealVector x) throws NullArgumentException,
@@ -1089,6 +1113,7 @@ public class SymmLQ
      * positive definite
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solveInPlace(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b, final RealVector x)
@@ -1141,6 +1166,7 @@ public class SymmLQ
      * definite
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     public RealVector solveInPlace(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b,
         final RealVector x, final boolean goodb, final double shift)
@@ -1211,6 +1237,7 @@ public class SymmLQ
      * {@code true}, and {@code a} is not self-adjoint
      * @throws IllConditionedOperatorException if {@code a} is ill-conditioned
      */
+    @Impure
     @Override
     public RealVector solveInPlace(final RealLinearOperator a,
         final RealVector b, final RealVector x) throws NullArgumentException,

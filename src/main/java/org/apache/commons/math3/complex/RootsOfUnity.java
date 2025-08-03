@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -66,6 +70,7 @@ public class RootsOfUnity implements Serializable {
     /**
      * Build an engine for computing the {@code n}-th roots of unity.
      */
+    @SideEffectFree
     public RootsOfUnity() {
 
         omegaCount = 0;
@@ -85,6 +90,7 @@ public class RootsOfUnity implements Serializable {
      * @throws MathIllegalStateException if no roots of unity have been computed
      * yet
      */
+    @Deterministic
     public synchronized boolean isCounterClockWise()
             throws MathIllegalStateException {
 
@@ -114,6 +120,7 @@ public class RootsOfUnity implements Serializable {
      * @param n the (signed) number of roots of unity to be computed
      * @throws ZeroException if {@code n = 0}
      */
+    @Impure
     public synchronized void computeRoots(int n) throws ZeroException {
 
         if (n == 0) {
@@ -159,6 +166,7 @@ public class RootsOfUnity implements Serializable {
      * computed yet
      * @throws MathIllegalArgumentException if {@code k} is out of range
      */
+    @Impure
     public synchronized double getReal(int k)
             throws MathIllegalStateException, MathIllegalArgumentException {
 
@@ -186,6 +194,7 @@ public class RootsOfUnity implements Serializable {
      * computed yet
      * @throws OutOfRangeException if {@code k} is out of range
      */
+    @Impure
     public synchronized double getImaginary(int k)
             throws MathIllegalStateException, OutOfRangeException {
 
@@ -213,6 +222,7 @@ public class RootsOfUnity implements Serializable {
      *
      * @return the number of roots of unity currently stored
      */
+    @Pure
     public synchronized int getNumberOfRoots() {
         return omegaCount;
     }

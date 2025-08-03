@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.ode.sampling.StepInterpolator;
 
 /**
@@ -60,6 +61,7 @@ class EulerStepInterpolator
    * to create the step interpolators by cloning an uninitialized model
    * and later initializing the copy.
    */
+  @Impure
   public EulerStepInterpolator() {
   }
 
@@ -68,11 +70,13 @@ class EulerStepInterpolator
    * copy: its arrays are separated from the original arrays of the
    * instance
    */
+  @Impure
   public EulerStepInterpolator(final EulerStepInterpolator interpolator) {
     super(interpolator);
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected StepInterpolator doCopy() {
     return new EulerStepInterpolator(this);
@@ -80,6 +84,7 @@ class EulerStepInterpolator
 
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void computeInterpolatedStateAndDerivatives(final double theta,
                                           final double oneMinusThetaH) {

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.Field;
 import org.apache.commons.math3.FieldElement;
 
@@ -32,6 +34,7 @@ public class Decimal64Field implements Field<Decimal64> {
     private static final Decimal64Field INSTANCE = new Decimal64Field();
 
     /** Default constructor. */
+    @SideEffectFree
     private Decimal64Field() {
         // Do nothing
     }
@@ -41,21 +44,25 @@ public class Decimal64Field implements Field<Decimal64> {
      *
      * @return the unique instance of this class
      */
+    @Pure
     public static final Decimal64Field getInstance() {
         return INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Decimal64 getZero() {
         return Decimal64.ZERO;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Decimal64 getOne() {
         return Decimal64.ONE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<Decimal64>> getRuntimeClass() {
         return Decimal64.class;
     }

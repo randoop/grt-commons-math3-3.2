@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +39,7 @@ public class FractionConversionException extends ConvergenceException {
      * @param value double value to convert
      * @param maxIterations maximal number of iterations allowed
      */
+    @Impure
     public FractionConversionException(double value, int maxIterations) {
         super(LocalizedFormats.FAILED_FRACTION_CONVERSION, value, maxIterations);
     }
@@ -49,6 +51,7 @@ public class FractionConversionException extends ConvergenceException {
      * @param p current numerator
      * @param q current denominator
      */
+    @Impure
     public FractionConversionException(double value, long p, long q) {
         super(LocalizedFormats.FRACTION_CONVERSION_OVERFLOW, value, p, q);
     }

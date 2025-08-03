@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.Localizable;
 
@@ -34,6 +35,7 @@ public class ModelSpecificationException extends MathIllegalArgumentException {
      *
      * @param args arguments.
      */
+    @Impure
     public ModelSpecificationException(Localizable pattern,
                                         Object ... args) {
         super(pattern, args);

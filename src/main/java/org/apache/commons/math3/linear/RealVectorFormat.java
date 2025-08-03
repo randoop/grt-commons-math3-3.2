@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -69,6 +72,7 @@ public class RealVectorFormat {
      * <p>The instance uses the default prefix, suffix and separator:
      * "{", "}", and "; " and the default number format for components.</p>
      */
+    @Impure
     public RealVectorFormat() {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR,
              CompositeFormat.getDefaultNumberFormat());
@@ -78,6 +82,8 @@ public class RealVectorFormat {
      * Create an instance with a custom number format for components.
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     public RealVectorFormat(final NumberFormat format) {
         this(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR, format);
     }
@@ -88,6 +94,7 @@ public class RealVectorFormat {
      * @param suffix suffix to use instead of the default "}"
      * @param separator separator to use instead of the default "; "
      */
+    @Impure
     public RealVectorFormat(final String prefix, final String suffix,
                             final String separator) {
         this(prefix, suffix, separator,
@@ -102,6 +109,7 @@ public class RealVectorFormat {
      * @param separator separator to use instead of the default "; "
      * @param format the custom format for components.
      */
+    @SideEffectFree
     public RealVectorFormat(final String prefix, final String suffix,
                             final String separator, final NumberFormat format) {
         this.prefix      = prefix;
@@ -118,6 +126,7 @@ public class RealVectorFormat {
      * <p>This is the same set as the {@link NumberFormat} set.</p>
      * @return available real vector format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -126,6 +135,7 @@ public class RealVectorFormat {
      * Get the format prefix.
      * @return format prefix.
      */
+    @Pure
     public String getPrefix() {
         return prefix;
     }
@@ -134,6 +144,7 @@ public class RealVectorFormat {
      * Get the format suffix.
      * @return format suffix.
      */
+    @Pure
     public String getSuffix() {
         return suffix;
     }
@@ -142,6 +153,7 @@ public class RealVectorFormat {
      * Get the format separator between components.
      * @return format separator.
      */
+    @Pure
     public String getSeparator() {
         return separator;
     }
@@ -150,6 +162,7 @@ public class RealVectorFormat {
      * Get the components format.
      * @return components format.
      */
+    @Pure
     public NumberFormat getFormat() {
         return format;
     }
@@ -158,6 +171,7 @@ public class RealVectorFormat {
      * Returns the default real vector format for the current locale.
      * @return the default real vector format.
      */
+    @Impure
     public static RealVectorFormat getInstance() {
         return getInstance(Locale.getDefault());
     }
@@ -167,6 +181,7 @@ public class RealVectorFormat {
      * @param locale the specific locale used by the format.
      * @return the real vector format specific to the given locale.
      */
+    @Impure
     public static RealVectorFormat getInstance(final Locale locale) {
         return new RealVectorFormat(CompositeFormat.getDefaultNumberFormat(locale));
     }
@@ -177,6 +192,7 @@ public class RealVectorFormat {
      * @param v RealVector object to format.
      * @return a formatted vector.
      */
+    @Impure
     public String format(RealVector v) {
         return format(v, new StringBuffer(), new FieldPosition(0)).toString();
     }
@@ -189,6 +205,7 @@ public class RealVectorFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public StringBuffer format(RealVector vector, StringBuffer toAppendTo,
                                FieldPosition pos) {
 
@@ -220,6 +237,7 @@ public class RealVectorFormat {
      * @throws MathParseException if the beginning of the specified string
      * cannot be parsed.
      */
+    @Impure
     public ArrayRealVector parse(String source) {
         final ParsePosition parsePosition = new ParsePosition(0);
         final ArrayRealVector result = parse(source, parsePosition);
@@ -238,6 +256,7 @@ public class RealVectorFormat {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link RealVector} object.
      */
+    @Impure
     public ArrayRealVector parse(String source, ParsePosition pos) {
         int initialIndex = pos.getIndex();
 

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
@@ -44,6 +47,7 @@ public abstract class MultivariateVectorOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected MultivariateVectorOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
     }
@@ -58,6 +62,7 @@ public abstract class MultivariateVectorOptimizer
      * @throws TooManyEvaluationsException if the maximal number of evaluations
      * (of the model vector function) is exceeded.
      */
+    @Impure
     protected double[] computeObjectiveValue(double[] params) {
         super.incrementEvaluationCount();
         return model.value(params);
@@ -80,6 +85,7 @@ public abstract class MultivariateVectorOptimizer
      * @throws DimensionMismatchException if the initial guess, target, and weight
      * arguments have inconsistent dimensions.
      */
+    @Impure
     public PointVectorValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException,
                DimensionMismatchException {
@@ -92,6 +98,7 @@ public abstract class MultivariateVectorOptimizer
      *
      * @return the weight matrix.
      */
+    @Impure
     public RealMatrix getWeight() {
         return weightMatrix.copy();
     }
@@ -101,6 +108,7 @@ public abstract class MultivariateVectorOptimizer
      *
      * @return the target values.
      */
+    @SideEffectFree
     public double[] getTarget() {
         return target.clone();
     }
@@ -110,6 +118,7 @@ public abstract class MultivariateVectorOptimizer
      *
      * @return the length of the target vector.
      */
+    @Pure
     public int getTargetSize() {
         return target.length;
     }
@@ -125,6 +134,7 @@ public abstract class MultivariateVectorOptimizer
      *  <li>{@link ModelFunction}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -157,6 +167,7 @@ public abstract class MultivariateVectorOptimizer
      * @throws DimensionMismatchException if {@link #target} and
      * {@link #weightMatrix} have inconsistent dimensions.
      */
+    @Impure
     private void checkParameters() {
         if (target.length != weightMatrix.getColumnDimension()) {
             throw new DimensionMismatchException(target.length,

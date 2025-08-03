@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.summary;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -54,6 +57,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * Create a Sum instance
      */
+    @Impure
     public Sum() {
         n = 0;
         value = 0;
@@ -66,6 +70,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
      * @param original the {@code Sum} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Sum(Sum original) throws NullArgumentException {
         copy(original, this);
     }
@@ -73,6 +78,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         value += d;
@@ -82,6 +88,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return value;
@@ -90,6 +97,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -97,6 +105,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         value = 0;
@@ -117,6 +126,8 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -157,6 +168,8 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double[] weights,
         final int begin, final int length) throws MathIllegalArgumentException {
         double sum = Double.NaN;
@@ -191,6 +204,8 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double[] weights)
     throws MathIllegalArgumentException {
         return evaluate(values, weights, 0, values.length);
@@ -199,6 +214,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Sum copy() {
         Sum result = new Sum();
@@ -215,6 +231,7 @@ public class Sum extends AbstractStorelessUnivariateStatistic implements Seriali
      * @param dest Sum to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Sum source, Sum dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

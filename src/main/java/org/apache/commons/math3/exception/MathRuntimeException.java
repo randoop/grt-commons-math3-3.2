@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.ExceptionContext;
 import org.apache.commons.math3.exception.util.ExceptionContextProvider;
@@ -41,6 +43,7 @@ public class MathRuntimeException extends RuntimeException
      * @param pattern Message pattern explaining the cause of the error.
      * @param args Arguments.
      */
+    @Impure
     public MathRuntimeException(Localizable pattern,
                                 Object ... args) {
         context = new ExceptionContext(this);
@@ -48,17 +51,20 @@ public class MathRuntimeException extends RuntimeException
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ExceptionContext getContext() {
         return context;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getMessage() {
         return context.getMessage();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getLocalizedMessage() {
         return context.getLocalizedMessage();

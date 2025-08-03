@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Space;
 
 /** This interface represents the remaining parts of an hyperplane after
@@ -42,22 +45,27 @@ public interface SubHyperplane<S extends Space> {
      * objects).</p>
      * @return a new sub-hyperplane, copy of the instance
      */
+    @SideEffectFree
+    @Impure
     SubHyperplane<S> copySelf();
 
     /** Get the underlying hyperplane.
      * @return underlying hyperplane
      */
+    @Pure
     Hyperplane<S> getHyperplane();
 
     /** Check if the instance is empty.
      * @return true if the instance is empty
      */
+    @Impure
     boolean isEmpty();
 
     /** Get the size of the instance.
      * @return the size of the instance (this is a length in 1D, an area
      * in 2D, a volume in 3D ...)
      */
+    @Impure
     double getSize();
 
     /** Compute the relative position of the instance with respect
@@ -66,6 +74,7 @@ public interface SubHyperplane<S extends Space> {
      * @return one of {@link Side#PLUS}, {@link Side#MINUS}, {@link Side#BOTH},
      * {@link Side#HYPER}
      */
+    @Impure
     Side side(Hyperplane<S> hyperplane);
 
     /** Split the instance in two parts by an hyperplane.
@@ -74,6 +83,7 @@ public interface SubHyperplane<S extends Space> {
      * on the plus side of the instance and the part of the
      * instance on the minus side of the instance
      */
+    @Impure
     SplitSubHyperplane<S> split(Hyperplane<S> hyperplane);
 
     /** Compute the union of the instance and another sub-hyperplane.
@@ -81,6 +91,7 @@ public interface SubHyperplane<S extends Space> {
      * same hyperplane as the instance)
      * @return a new sub-hyperplane, union of the instance and other
      */
+    @Impure
     SubHyperplane<S> reunite(SubHyperplane<S> other);
 
     /** Class holding the results of the {@link #split split} method.
@@ -100,6 +111,7 @@ public interface SubHyperplane<S extends Space> {
          * @param minus part of the sub-hyperplane on the minus side of the
          * splitting hyperplane
          */
+        @SideEffectFree
         public SplitSubHyperplane(final SubHyperplane<U> plus,
                                   final SubHyperplane<U> minus) {
             this.plus  = plus;
@@ -109,6 +121,7 @@ public interface SubHyperplane<S extends Space> {
         /** Get the part of the sub-hyperplane on the plus side of the splitting hyperplane.
          * @return part of the sub-hyperplane on the plus side of the splitting hyperplane
          */
+        @Pure
         public SubHyperplane<U> getPlus() {
             return plus;
         }
@@ -116,6 +129,7 @@ public interface SubHyperplane<S extends Space> {
         /** Get the part of the sub-hyperplane on the minus side of the splitting hyperplane.
          * @return part of the sub-hyperplane on the minus side of the splitting hyperplane
          */
+        @Pure
         public SubHyperplane<U> getMinus() {
             return minus;
         }

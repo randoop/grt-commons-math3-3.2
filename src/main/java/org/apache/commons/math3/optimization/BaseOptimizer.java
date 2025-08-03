@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optimization;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * This interface is mainly intended to enforce the internal coherence of
@@ -41,6 +42,7 @@ public interface BaseOptimizer<PAIR> {
      *
      * @return the maximal number of function evaluations.
      */
+    @Impure
     int getMaxEvaluations();
 
     /**
@@ -51,6 +53,7 @@ public interface BaseOptimizer<PAIR> {
      *
      * @return the number of evaluations of the objective function.
      */
+    @Impure
     int getEvaluations();
 
     /**
@@ -58,5 +61,6 @@ public interface BaseOptimizer<PAIR> {
      *
      * @return the object used to check for convergence.
      */
+    @Impure
     ConvergenceChecker<PAIR> getConvergenceChecker();
 }

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.Localizable;
 
@@ -36,6 +37,7 @@ public class InvalidRepresentationException extends MathIllegalArgumentException
      * @param pattern Message pattern.
      * @param args Arguments.
      */
+    @Impure
     public InvalidRepresentationException(Localizable pattern, Object ... args) {
        super(pattern, args);
     }

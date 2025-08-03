@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.FastMath;
 
 /** Simple container for a two-points segment.
@@ -38,6 +41,7 @@ public class Segment {
      * @param end end point of the segment
      * @param line line containing the segment
      */
+    @SideEffectFree
     public Segment(final Vector2D start, final Vector2D end, final Line line) {
         this.start  = start;
         this.end    = end;
@@ -47,6 +51,7 @@ public class Segment {
     /** Get the start point of the segment.
      * @return start point of the segment
      */
+    @Pure
     public Vector2D getStart() {
         return start;
     }
@@ -54,6 +59,7 @@ public class Segment {
     /** Get the end point of the segment.
      * @return end point of the segment
      */
+    @Pure
     public Vector2D getEnd() {
         return end;
     }
@@ -61,6 +67,7 @@ public class Segment {
     /** Get the line containing the segment.
      * @return line containing the segment
      */
+    @Pure
     public Line getLine() {
         return line;
     }
@@ -80,6 +87,7 @@ public class Segment {
      * @return distance between the instance and the point
      * @since 3.1
      */
+    @Impure
     public double distance(final Vector2D p) {
         final double deltaX = end.getX() - start.getX();
         final double deltaY = end.getY() - start.getY();

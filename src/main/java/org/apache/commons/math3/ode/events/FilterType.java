@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.events;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.MathInternalError;
 
 /** Enumerate for {@link EventFilter filtering events}.
@@ -36,6 +38,7 @@ public enum FilterType {
     TRIGGER_ONLY_DECREASING_EVENTS {
 
         /**  {@inheritDoc} */
+        @Pure
         protected boolean getTriggeredIncreasing() {
             return false;
         }
@@ -86,6 +89,7 @@ public enum FilterType {
          * where s is a tiny positive value: {@link org.apache.commons.math3.util.Precision#SAFE_MIN}.
          * </p>
          */
+        @Deterministic
         protected  Transformer selectTransformer(final Transformer previous,
                                                  final double g, final boolean forward) {
             if (forward) {
@@ -212,6 +216,7 @@ public enum FilterType {
     TRIGGER_ONLY_INCREASING_EVENTS {
 
         /**  {@inheritDoc} */
+        @Pure
         protected boolean getTriggeredIncreasing() {
             return true;
         }
@@ -262,6 +267,7 @@ public enum FilterType {
          * where s is a tiny positive value: {@link org.apache.commons.math3.util.Precision#SAFE_MIN}.
          * </p>
          */
+        @Deterministic
         protected  Transformer selectTransformer(final Transformer previous,
                                                  final double g, final boolean forward) {
             if (forward) {
@@ -382,6 +388,7 @@ public enum FilterType {
     /** Get the increasing status of triggered events.
      * @return true if triggered events are increasing events
      */
+    @Pure
     protected abstract boolean getTriggeredIncreasing();
 
     /** Get next function transformer in the specified direction.
@@ -391,6 +398,7 @@ public enum FilterType {
      * @param forward true if integration goes forward
      * @return next transformer transformer
      */
+    @Deterministic
     protected abstract Transformer selectTransformer(Transformer previous,
                                                      double g, boolean forward);
 

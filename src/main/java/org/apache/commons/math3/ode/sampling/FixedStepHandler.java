@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ode.sampling;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 
 /**
@@ -49,6 +50,7 @@ public interface FixedStepHandler  {
    * @param y0 array containing the start value of the state vector
    * @param t target time for the integration
    */
+  @SideEffectFree
   void init(double t0, double[] y0, double t);
 
   /**
@@ -67,6 +69,7 @@ public interface FixedStepHandler  {
    * steps), it should build a local copy store this copy.
    * @param isLast true if the step is the last one
    */
+  @SideEffectFree
   void handleStep(double t, double[] y, double[] yDot, boolean isLast);
 
 }

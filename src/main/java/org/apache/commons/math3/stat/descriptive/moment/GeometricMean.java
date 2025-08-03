@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -63,6 +65,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * Create a GeometricMean instance
      */
+    @Impure
     public GeometricMean() {
         sumOfLogs = new SumOfLogs();
     }
@@ -74,6 +77,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * @param original the {@code GeometricMean} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public GeometricMean(GeometricMean original) throws NullArgumentException {
         super();
         copy(original, this);
@@ -83,6 +87,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * Create a GeometricMean instance using the given SumOfLogs instance
      * @param sumOfLogs sum of logs instance to use for computation
      */
+    @Impure
     public GeometricMean(SumOfLogs sumOfLogs) {
         this.sumOfLogs = sumOfLogs;
     }
@@ -90,6 +95,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public GeometricMean copy() {
         GeometricMean result = new GeometricMean();
@@ -101,6 +107,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         sumOfLogs.increment(d);
@@ -109,6 +116,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public double getResult() {
         if (sumOfLogs.getN() > 0) {
@@ -121,6 +129,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         sumOfLogs.clear();
@@ -142,6 +151,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * @throws MathIllegalArgumentException if the input array is null or the array
      * index parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(
         final double[] values, final int begin, final int length)
@@ -153,6 +163,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
     /**
      * {@inheritDoc}
      */
+    @Impure
     public long getN() {
         return sumOfLogs.getN();
     }
@@ -168,6 +179,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setSumLogImpl(StorelessUnivariateStatistic sumLogImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -179,6 +191,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      *
      * @return the StorelessUnivariateStatistic implementing the log sum
      */
+    @Pure
     public StorelessUnivariateStatistic getSumLogImpl() {
         return sumOfLogs;
     }
@@ -191,6 +204,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * @param dest GeometricMean to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(GeometricMean source, GeometricMean dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);
@@ -204,6 +218,7 @@ public class GeometricMean extends AbstractStorelessUnivariateStatistic implemen
      * Throws MathIllegalStateException if n > 0.
      * @throws MathIllegalStateException if data has been added to this statistic
      */
+    @Impure
     private void checkEmpty() throws MathIllegalStateException {
         if (getN() > 0) {
             throw new MathIllegalStateException(

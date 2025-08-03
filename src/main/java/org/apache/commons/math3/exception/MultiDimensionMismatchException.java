@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -40,6 +43,7 @@ public class MultiDimensionMismatchException extends MathIllegalArgumentExceptio
      * @param wrong Wrong dimensions.
      * @param expected Expected dimensions.
      */
+    @Impure
     public MultiDimensionMismatchException(Integer[] wrong,
                                            Integer[] expected) {
         this(LocalizedFormats.DIMENSIONS_MISMATCH, wrong, expected);
@@ -53,6 +57,7 @@ public class MultiDimensionMismatchException extends MathIllegalArgumentExceptio
      * @param wrong Wrong dimensions.
      * @param expected Expected dimensions.
      */
+    @Impure
     public MultiDimensionMismatchException(Localizable specific,
                                            Integer[] wrong,
                                            Integer[] expected) {
@@ -64,12 +69,14 @@ public class MultiDimensionMismatchException extends MathIllegalArgumentExceptio
     /**
      * @return an array containing the wrong dimensions.
      */
+    @SideEffectFree
     public Integer[] getWrongDimensions() {
         return wrong.clone();
     }
     /**
      * @return an array containing the expected dimensions.
      */
+    @SideEffectFree
     public Integer[] getExpectedDimensions() {
         return expected.clone();
     }
@@ -78,6 +85,7 @@ public class MultiDimensionMismatchException extends MathIllegalArgumentExceptio
      * @param index Dimension index.
      * @return the wrong dimension stored at {@code index}.
      */
+    @Pure
     public int getWrongDimension(int index) {
         return wrong[index];
     }
@@ -85,6 +93,7 @@ public class MultiDimensionMismatchException extends MathIllegalArgumentExceptio
      * @param index Dimension index.
      * @return the expected dimension stored at {@code index}.
      */
+    @Pure
     public int getExpectedDimension(int index) {
         return expected[index];
     }

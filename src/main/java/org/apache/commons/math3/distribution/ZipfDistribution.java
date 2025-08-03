@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.util.FastMath;
@@ -54,6 +56,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      * @exception NotStrictlyPositiveException if {@code numberOfElements <= 0}
      * or {@code exponent <= 0}.
      */
+    @Impure
     public ZipfDistribution(final int numberOfElements, final double exponent) {
         this(new Well19937c(), numberOfElements, exponent);
     }
@@ -68,6 +71,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      * or {@code exponent <= 0}.
      * @since 3.1
      */
+    @Impure
     public ZipfDistribution(RandomGenerator rng,
                             int numberOfElements,
                             double exponent)
@@ -92,6 +96,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return the number of elements
      */
+    @Pure
     public int getNumberOfElements() {
         return numberOfElements;
     }
@@ -101,11 +106,13 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return the exponent
      */
+    @Pure
     public double getExponent() {
         return exponent;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double probability(final int x) {
         if (x <= 0 || x > numberOfElements) {
             return 0.0;
@@ -115,6 +122,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(final int x) {
         if (x <= 0) {
             return 0.0;
@@ -135,6 +143,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *  <li>{@code Hs = generalizedHarmonic(N, s)}.</li>
      * </ul>
      */
+    @Impure
     public double getNumericalMean() {
         if (!numericalMeanIsCalculated) {
             numericalMean = calculateNumericalMean();
@@ -148,6 +157,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return the mean of this distribution
      */
+    @Impure
     protected double calculateNumericalMean() {
         final int N = getNumberOfElements();
         final double s = getExponent();
@@ -169,6 +179,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *  <li>{@code Hs = generalizedHarmonic(N, s)}.</li>
      * </ul>
      */
+    @Impure
     public double getNumericalVariance() {
         if (!numericalVarianceIsCalculated) {
             numericalVariance = calculateNumericalVariance();
@@ -182,6 +193,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return the variance of this distribution
      */
+    @Impure
     protected double calculateNumericalVariance() {
         final int N = getNumberOfElements();
         final double s = getExponent();
@@ -202,6 +214,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      * @param m Exponent (special case {@code m = 1} is the harmonic series).
      * @return the n<sup>th</sup> generalized harmonic number.
      */
+    @Impure
     private double generalizedHarmonic(final int n, final double m) {
         double value = 0;
         for (int k = n; k > 0; --k) {
@@ -217,6 +230,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support (always 1)
      */
+    @Pure
     public int getSupportLowerBound() {
         return 1;
     }
@@ -228,6 +242,8 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return upper bound of the support
      */
+    @Pure
+    @Impure
     public int getSupportUpperBound() {
         return getNumberOfElements();
     }
@@ -239,6 +255,7 @@ public class ZipfDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

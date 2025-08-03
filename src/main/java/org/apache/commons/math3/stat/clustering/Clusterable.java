@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.stat.clustering;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 
 /**
@@ -36,6 +38,8 @@ public interface Clusterable<T> {
      * @param p the point to compute the distance from
      * @return the distance from the given point
      */
+    @Pure
+    @Impure
     double distanceFrom(T p);
 
     /**
@@ -44,6 +48,7 @@ public interface Clusterable<T> {
      * @param p the Collection of points to compute the centroid of
      * @return the centroid of the given Collection of Points
      */
+    @Impure
     T centroidOf(Collection<T> p);
 
 }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -60,6 +62,7 @@ public class UniformCrossover<T> implements CrossoverPolicy {
      * @param ratio the mixing ratio
      * @throws OutOfRangeException if the mixing ratio is outside the [0, 1] range
      */
+    @Impure
     public UniformCrossover(final double ratio) throws OutOfRangeException {
         if (ratio < 0.0d || ratio > 1.0d) {
             throw new OutOfRangeException(LocalizedFormats.CROSSOVER_RATE, ratio, 0.0d, 1.0d);
@@ -72,6 +75,7 @@ public class UniformCrossover<T> implements CrossoverPolicy {
      *
      * @return the mixing ratio
      */
+    @Pure
     public double getRatio() {
         return ratio;
     }
@@ -83,6 +87,7 @@ public class UniformCrossover<T> implements CrossoverPolicy {
      *   not an instance of {@link AbstractListChromosome}
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     @SuppressWarnings("unchecked")
     public ChromosomePair crossover(final Chromosome first, final Chromosome second)
         throws DimensionMismatchException, MathIllegalArgumentException {
@@ -101,6 +106,7 @@ public class UniformCrossover<T> implements CrossoverPolicy {
      * @return the pair of new chromosomes that resulted from the crossover
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     private ChromosomePair mate(final AbstractListChromosome<T> first,
                                 final AbstractListChromosome<T> second) throws DimensionMismatchException {
         final int length = first.getLength();

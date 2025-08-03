@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.sampling;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -109,6 +111,7 @@ public abstract class AbstractStepInterpolator
    * interpolators by cloning an uninitialized model and latter
    * initializing the copy.
    */
+  @Impure
   protected AbstractStepInterpolator() {
     globalPreviousTime = Double.NaN;
     globalCurrentTime  = Double.NaN;
@@ -132,6 +135,7 @@ public abstract class AbstractStepInterpolator
    * @param primaryMapper equations mapper for the primary equations set
    * @param secondaryMappers equations mappers for the secondary equations sets
    */
+  @Impure
   protected AbstractStepInterpolator(final double[] y, final boolean forward,
                                      final EquationsMapper primaryMapper,
                                      final EquationsMapper[] secondaryMappers) {
@@ -169,6 +173,7 @@ public abstract class AbstractStepInterpolator
    * @param interpolator interpolator to copy from.
 
    */
+  @Impure
   protected AbstractStepInterpolator(final AbstractStepInterpolator interpolator) {
 
     globalPreviousTime = interpolator.globalPreviousTime;
@@ -209,6 +214,7 @@ public abstract class AbstractStepInterpolator
   /** Allocate the various interpolated states arrays.
    * @param dimension total dimension (negative if arrays should be set to null)
    */
+  @Impure
   private void allocateInterpolatedArrays(final int dimension) {
       if (dimension < 0) {
           interpolatedState                = null;
@@ -242,6 +248,7 @@ public abstract class AbstractStepInterpolator
    * @param primary equations mapper for the primary equations set
    * @param secondary equations mappers for the secondary equations sets
    */
+  @Impure
   protected void reinitialize(final double[] y, final boolean isForward,
                               final EquationsMapper primary,
                               final EquationsMapper[] secondary) {
@@ -263,6 +270,7 @@ public abstract class AbstractStepInterpolator
   }
 
   /** {@inheritDoc} */
+   @Impure
    public StepInterpolator copy() throws MaxCountExceededException {
 
      // finalize the step before performing copy
@@ -280,12 +288,14 @@ public abstract class AbstractStepInterpolator
     * original instance.
     * @return a copy of the finalized instance
     */
+   @Impure
    protected abstract StepInterpolator doCopy();
 
   /** Shift one step forward.
    * Copy the current time into the previous time, hence preparing the
    * interpolator for future calls to {@link #storeTime storeTime}
    */
+  @Impure
   public void shift() {
     globalPreviousTime = globalCurrentTime;
     softPreviousTime   = globalPreviousTime;
@@ -295,6 +305,7 @@ public abstract class AbstractStepInterpolator
   /** Store the current step time.
    * @param t current time
    */
+  @Impure
   public void storeTime(final double t) {
 
     globalCurrentTime = t;
@@ -317,6 +328,7 @@ public abstract class AbstractStepInterpolator
    * @param softPreviousTime start of the restricted step
    * @since 2.2
    */
+  @Impure
   public void setSoftPreviousTime(final double softPreviousTime) {
       this.softPreviousTime = softPreviousTime;
   }
@@ -331,6 +343,7 @@ public abstract class AbstractStepInterpolator
    * @param softCurrentTime end of the restricted step
    * @since 2.2
    */
+  @Impure
   public void setSoftCurrentTime(final double softCurrentTime) {
       this.softCurrentTime  = softCurrentTime;
   }
@@ -339,6 +352,7 @@ public abstract class AbstractStepInterpolator
    * Get the previous global grid point time.
    * @return previous global grid point time
    */
+  @Pure
   public double getGlobalPreviousTime() {
     return globalPreviousTime;
   }
@@ -347,6 +361,7 @@ public abstract class AbstractStepInterpolator
    * Get the current global grid point time.
    * @return current global grid point time
    */
+  @Pure
   public double getGlobalCurrentTime() {
     return globalCurrentTime;
   }
@@ -356,6 +371,7 @@ public abstract class AbstractStepInterpolator
    * @return previous soft grid point time
    * @see #setSoftPreviousTime(double)
    */
+  @Pure
   public double getPreviousTime() {
     return softPreviousTime;
   }
@@ -365,22 +381,26 @@ public abstract class AbstractStepInterpolator
    * @return current soft grid point time
    * @see #setSoftCurrentTime(double)
    */
+  @Pure
   public double getCurrentTime() {
     return softCurrentTime;
   }
 
   /** {@inheritDoc} */
+  @Pure
   public double getInterpolatedTime() {
     return interpolatedTime;
   }
 
   /** {@inheritDoc} */
+  @Impure
   public void setInterpolatedTime(final double time) {
       interpolatedTime = time;
       dirtyState       = true;
   }
 
   /** {@inheritDoc} */
+  @Pure
   public boolean isForward() {
     return forward;
   }
@@ -394,6 +414,7 @@ public abstract class AbstractStepInterpolator
    * the current time
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   protected abstract void computeInterpolatedStateAndDerivatives(double theta,
                                                                  double oneMinusThetaH)
       throws MaxCountExceededException;
@@ -401,6 +422,7 @@ public abstract class AbstractStepInterpolator
   /** Lazy evaluation of complete interpolated state.
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   private void evaluateCompleteInterpolatedState()
       throws MaxCountExceededException {
       // lazy evaluation of the state
@@ -413,6 +435,7 @@ public abstract class AbstractStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   public double[] getInterpolatedState() throws MaxCountExceededException {
       evaluateCompleteInterpolatedState();
       primaryMapper.extractEquationData(interpolatedState,
@@ -421,6 +444,7 @@ public abstract class AbstractStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   public double[] getInterpolatedDerivatives() throws MaxCountExceededException {
       evaluateCompleteInterpolatedState();
       primaryMapper.extractEquationData(interpolatedDerivatives,
@@ -429,6 +453,7 @@ public abstract class AbstractStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   public double[] getInterpolatedSecondaryState(final int index) throws MaxCountExceededException {
       evaluateCompleteInterpolatedState();
       secondaryMappers[index].extractEquationData(interpolatedState,
@@ -437,6 +462,7 @@ public abstract class AbstractStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   public double[] getInterpolatedSecondaryDerivatives(final int index) throws MaxCountExceededException {
       evaluateCompleteInterpolatedState();
       secondaryMappers[index].extractEquationData(interpolatedDerivatives,
@@ -485,6 +511,7 @@ public abstract class AbstractStepInterpolator
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
 
    */
+  @Impure
   public final void finalizeStep() throws MaxCountExceededException {
     if (! finalized) {
       doFinalize();
@@ -497,14 +524,17 @@ public abstract class AbstractStepInterpolator
    * The default implementation of this method does nothing.
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    */
+  @Impure
   protected void doFinalize() throws MaxCountExceededException {
   }
 
   /** {@inheritDoc} */
+  @Impure
   public abstract void writeExternal(ObjectOutput out)
     throws IOException;
 
   /** {@inheritDoc} */
+  @Impure
   public abstract void readExternal(ObjectInput in)
     throws IOException, ClassNotFoundException;
 
@@ -514,6 +544,7 @@ public abstract class AbstractStepInterpolator
    * @param out stream where to save the state
    * @exception IOException in case of write error
    */
+  @Impure
   protected void writeBaseExternal(final ObjectOutput out)
     throws IOException {
 
@@ -567,6 +598,7 @@ public abstract class AbstractStepInterpolator
    * @exception ClassNotFoundException if an equation mapper class
    * cannot be found
    */
+  @Impure
   protected double readBaseExternal(final ObjectInput in)
     throws IOException, ClassNotFoundException {
 

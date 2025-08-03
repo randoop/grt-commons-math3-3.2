@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -64,6 +66,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
     /**
      * Construct a Kurtosis
      */
+    @Impure
     public Kurtosis() {
         incMoment = true;
         moment = new FourthMoment();
@@ -74,6 +77,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
      *
      * @param m4 external Moment
      */
+    @Impure
     public Kurtosis(final FourthMoment m4) {
         incMoment = false;
         this.moment = m4;
@@ -86,6 +90,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
      * @param original the {@code Kurtosis} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Kurtosis(Kurtosis original) throws NullArgumentException {
         copy(original, this);
     }
@@ -96,6 +101,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
      * create a Variance, this method does nothing. In that case, the
      * FourthMoment should be incremented directly.</p>
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (incMoment) {
@@ -106,6 +112,8 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     @Override
     public double getResult() {
         double kurtosis = Double.NaN;
@@ -127,6 +135,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         if (incMoment) {
@@ -137,6 +146,8 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public long getN() {
         return moment.getN();
     }
@@ -158,6 +169,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
      * @throws MathIllegalArgumentException if the input array is null or the array
      * index parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values,final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -197,6 +209,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Kurtosis copy() {
         Kurtosis result = new Kurtosis();
@@ -213,6 +226,7 @@ public class Kurtosis extends AbstractStorelessUnivariateStatistic  implements S
      * @param dest Kurtosis to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Kurtosis source, Kurtosis dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

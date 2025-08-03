@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -78,6 +81,7 @@ public class LinearConstraint implements Serializable {
      * @param relationship The type of (in)equality used in the constraint
      * @param value The value of the constraint (right hand side)
      */
+    @Impure
     public LinearConstraint(final double[] coefficients, final Relationship relationship,
                             final double value) {
         this(new ArrayRealVector(coefficients), relationship, value);
@@ -97,6 +101,7 @@ public class LinearConstraint implements Serializable {
      * @param relationship The type of (in)equality used in the constraint
      * @param value The value of the constraint (right hand side)
      */
+    @SideEffectFree
     public LinearConstraint(final RealVector coefficients, final Relationship relationship,
                             final double value) {
         this.coefficients = coefficients;
@@ -123,6 +128,7 @@ public class LinearConstraint implements Serializable {
      * @param rhsCoefficients The coefficients of the linear expression on the right hand side of the constraint
      * @param rhsConstant The constant term of the linear expression on the right hand side of the constraint
      */
+    @Impure
     public LinearConstraint(final double[] lhsCoefficients, final double lhsConstant,
                             final Relationship relationship,
                             final double[] rhsCoefficients, final double rhsConstant) {
@@ -154,6 +160,7 @@ public class LinearConstraint implements Serializable {
      * @param rhsCoefficients The coefficients of the linear expression on the right hand side of the constraint
      * @param rhsConstant The constant term of the linear expression on the right hand side of the constraint
      */
+    @Impure
     public LinearConstraint(final RealVector lhsCoefficients, final double lhsConstant,
                             final Relationship relationship,
                             final RealVector rhsCoefficients, final double rhsConstant) {
@@ -166,6 +173,7 @@ public class LinearConstraint implements Serializable {
      * Get the coefficients of the constraint (left hand side).
      * @return coefficients of the constraint (left hand side)
      */
+    @Pure
     public RealVector getCoefficients() {
         return coefficients;
     }
@@ -174,6 +182,7 @@ public class LinearConstraint implements Serializable {
      * Get the relationship between left and right hand sides.
      * @return relationship between left and right hand sides
      */
+    @Pure
     public Relationship getRelationship() {
         return relationship;
     }
@@ -182,10 +191,12 @@ public class LinearConstraint implements Serializable {
      * Get the value of the constraint (right hand side).
      * @return value of the constraint (right hand side)
      */
+    @Pure
     public double getValue() {
         return value;
     }
 
+    @Pure
     @Override
     public boolean equals(Object other) {
 
@@ -202,6 +213,7 @@ public class LinearConstraint implements Serializable {
       return false;
     }
 
+    @SideEffectFree
     @Override
     public int hashCode() {
         return relationship.hashCode() ^
@@ -214,6 +226,7 @@ public class LinearConstraint implements Serializable {
      * @param oos stream where object should be written
      * @throws IOException if object cannot be written to stream
      */
+    @Impure
     private void writeObject(ObjectOutputStream oos)
         throws IOException {
         oos.defaultWriteObject();
@@ -226,6 +239,7 @@ public class LinearConstraint implements Serializable {
      * @throws ClassNotFoundException if a class in the stream cannot be found
      * @throws IOException if object cannot be read from the stream
      */
+    @Impure
     private void readObject(ObjectInputStream ois)
       throws ClassNotFoundException, IOException {
         ois.defaultReadObject();

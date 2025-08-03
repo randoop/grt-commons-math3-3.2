@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode.events;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.solvers.AllowedSolution;
 import org.apache.commons.math3.analysis.solvers.BracketedUnivariateSolver;
@@ -97,6 +100,7 @@ public class EventState {
      * the event time search
      * @param solver Root-finding algorithm to use to detect state events
      */
+    @Impure
     public EventState(final EventHandler handler, final double maxCheckInterval,
                       final double convergence, final int maxIterationCount,
                       final UnivariateSolver solver) {
@@ -121,6 +125,7 @@ public class EventState {
     /** Get the underlying event handler.
      * @return underlying event handler
      */
+    @Pure
     public EventHandler getEventHandler() {
         return handler;
     }
@@ -128,6 +133,7 @@ public class EventState {
     /** Get the maximal time interval between events handler checks.
      * @return maximal time interval between events handler checks
      */
+    @Pure
     public double getMaxCheckInterval() {
         return maxCheckInterval;
     }
@@ -135,6 +141,7 @@ public class EventState {
     /** Get the convergence threshold for event localization.
      * @return convergence threshold for event localization
      */
+    @Pure
     public double getConvergence() {
         return convergence;
     }
@@ -142,6 +149,7 @@ public class EventState {
     /** Get the upper limit in the iteration count for event localization.
      * @return upper limit in the iteration count for event localization
      */
+    @Pure
     public int getMaxIterationCount() {
         return maxIterationCount;
     }
@@ -151,6 +159,7 @@ public class EventState {
      * @exception MaxCountExceededException if the interpolator throws one because
      * the number of functions evaluations is exceeded
      */
+    @Impure
     public void reinitializeBegin(final StepInterpolator interpolator)
         throws MaxCountExceededException {
 
@@ -189,6 +198,7 @@ public class EventState {
      * the number of functions evaluations is exceeded
      * @exception NoBracketingException if the event cannot be bracketed
      */
+    @Impure
     public boolean evaluateStep(final StepInterpolator interpolator)
         throws MaxCountExceededException, NoBracketingException {
 
@@ -204,6 +214,7 @@ public class EventState {
             final double h = dt / n;
 
             final UnivariateFunction f = new UnivariateFunction() {
+                @Impure
                 public double value(final double t) throws LocalMaxCountExceededException {
                     try {
                         interpolator.setInterpolatedTime(t);
@@ -295,6 +306,7 @@ public class EventState {
      * @return occurrence time of the event triggered in the current
      * step or infinity if no events are triggered
      */
+    @Pure
     public double getEventTime() {
         return pendingEvent ?
                pendingEventTime :
@@ -307,6 +319,7 @@ public class EventState {
      * @param y array containing the current value of the state vector
      * at the end of the step
      */
+    @Impure
     public void stepAccepted(final double t, final double[] y) {
 
         t0 = t;
@@ -327,6 +340,7 @@ public class EventState {
      * current step.
      * @return true if the integration should be stopped
      */
+    @Pure
     public boolean stop() {
         return nextAction == EventHandler.Action.STOP;
     }
@@ -338,6 +352,7 @@ public class EventState {
      * of the next step
      * @return true if the integrator should reset the derivatives too
      */
+    @Impure
     public boolean reset(final double t, final double[] y) {
 
         if (!(pendingEvent && (FastMath.abs(pendingEventTime - t) <= convergence))) {
@@ -367,6 +382,7 @@ public class EventState {
         /** Simple constructor.
          * @param exception exception to wrap
          */
+        @SideEffectFree
         public LocalMaxCountExceededException(final MaxCountExceededException exception) {
             wrapped = exception;
         }
@@ -374,6 +390,7 @@ public class EventState {
         /** Get the wrapped exception.
          * @return wrapped exception
          */
+        @Pure
         public MaxCountExceededException getException() {
             return wrapped;
         }

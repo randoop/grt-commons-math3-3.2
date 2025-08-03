@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -108,6 +109,7 @@ class GraggBulirschStoerStepInterpolator
    * This constructor should not be used directly, it is only intended
    * for the serialization process.
    */
+  @Impure
   public GraggBulirschStoerStepInterpolator() {
     y0Dot    = null;
     y1       = null;
@@ -130,6 +132,7 @@ class GraggBulirschStoerStepInterpolator
    * @param primaryMapper equations mapper for the primary equations set
    * @param secondaryMappers equations mappers for the secondary equations sets
    */
+  @Impure
   public GraggBulirschStoerStepInterpolator(final double[] y, final double[] y0Dot,
                                             final double[] y1, final double[] y1Dot,
                                             final double[][] yMidDots,
@@ -152,6 +155,7 @@ class GraggBulirschStoerStepInterpolator
    * copy: its arrays are separated from the original arrays of the
    * instance
    */
+  @Impure
   public GraggBulirschStoerStepInterpolator
     (final GraggBulirschStoerStepInterpolator interpolator) {
 
@@ -187,6 +191,7 @@ class GraggBulirschStoerStepInterpolator
    * interpolation polynomials up to the given degree
    * @param maxDegree maximal degree to handle
    */
+  @Impure
   private void resetTables(final int maxDegree) {
 
     if (maxDegree < 0) {
@@ -230,6 +235,7 @@ class GraggBulirschStoerStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected StepInterpolator doCopy() {
     return new GraggBulirschStoerStepInterpolator(this);
@@ -240,6 +246,7 @@ class GraggBulirschStoerStepInterpolator
    * @param mu degree of the interpolation polynomial
    * @param h current step
    */
+  @Impure
   public void computeCoefficients(final int mu, final double h) {
 
     if ((polynomials == null) || (polynomials.length <= (mu + 4))) {
@@ -299,6 +306,7 @@ class GraggBulirschStoerStepInterpolator
    * @param scale scaling array
    * @return estimate of the interpolation error
    */
+  @Impure
   public double estimateError(final double[] scale) {
     double error = 0;
     if (currentDegree >= 5) {
@@ -312,6 +320,7 @@ class GraggBulirschStoerStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   protected void computeInterpolatedStateAndDerivatives(final double theta,
                                                         final double oneMinusThetaH) {
@@ -359,6 +368,7 @@ class GraggBulirschStoerStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void writeExternal(final ObjectOutput out)
     throws IOException {
@@ -379,6 +389,7 @@ class GraggBulirschStoerStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void readExternal(final ObjectInput in)
     throws IOException, ClassNotFoundException {

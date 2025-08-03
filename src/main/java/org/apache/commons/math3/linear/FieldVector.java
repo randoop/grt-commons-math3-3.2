@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.Field;
 import org.apache.commons.math3.FieldElement;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -61,12 +63,14 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * Get the type of field elements of the vector.
      * @return type of field elements of the vector
      */
+    @Pure
     Field<T> getField();
 
     /**
      * Returns a (deep) copy of this.
      * @return vector copy
      */
+    @Impure
     FieldVector<T> copy();
 
     /**
@@ -75,6 +79,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return {@code this + v}
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      */
+    @Impure
     FieldVector<T> add(FieldVector<T> v) throws DimensionMismatchException;
 
     /**
@@ -83,6 +88,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return {@code this - v}
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      */
+    @Impure
     FieldVector<T> subtract(FieldVector<T> v) throws DimensionMismatchException;
 
     /**
@@ -91,6 +97,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return {@code this + d}
      * @throws NullArgumentException if {@code d} is {@code null}.
      */
+    @Impure
     FieldVector<T> mapAdd(T d) throws NullArgumentException;
 
     /**
@@ -100,6 +107,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return for convenience, return {@code this}
      * @throws NullArgumentException if {@code d} is {@code null}.
      */
+    @Impure
     FieldVector<T> mapAddToSelf(T d) throws NullArgumentException;
 
     /**
@@ -108,6 +116,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return {@code this - d}
      * @throws NullArgumentException if {@code d} is {@code null}
      */
+    @Impure
     FieldVector<T> mapSubtract(T d) throws NullArgumentException;
 
     /**
@@ -117,6 +126,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return for convenience, return {@code this}
      * @throws NullArgumentException if {@code d} is {@code null}
      */
+    @Impure
     FieldVector<T> mapSubtractToSelf(T d) throws NullArgumentException;
 
     /**
@@ -125,6 +135,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return {@code this * d}
      * @throws NullArgumentException if {@code d} is {@code null}.
      */
+    @Impure
     FieldVector<T> mapMultiply(T d) throws NullArgumentException;
 
     /**
@@ -134,6 +145,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return for convenience, return {@code this}
      * @throws NullArgumentException if {@code d} is {@code null}.
      */
+    @Impure
     FieldVector<T> mapMultiplyToSelf(T d) throws NullArgumentException;
 
     /**
@@ -143,6 +155,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @throws MathArithmeticException if {@code d} is zero.
      */
+    @Impure
     FieldVector<T> mapDivide(T d)
         throws NullArgumentException, MathArithmeticException;
 
@@ -154,6 +167,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @throws MathArithmeticException if {@code d} is zero.
      */
+    @Impure
     FieldVector<T> mapDivideToSelf(T d)
         throws NullArgumentException, MathArithmeticException;
 
@@ -162,6 +176,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return a vector containing the result of applying the function to each entry.
      * @throws MathArithmeticException if one of the entries is zero.
      */
+    @Impure
     FieldVector<T> mapInv() throws MathArithmeticException;
 
     /**
@@ -170,6 +185,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return for convenience, return {@code this}
      * @throws MathArithmeticException if one of the entries is zero.
      */
+    @Impure
     FieldVector<T> mapInvToSelf() throws MathArithmeticException;
 
     /**
@@ -178,6 +194,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return a vector containing {@code this[i] * v[i]} for all {@code i}
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      */
+    @Impure
     FieldVector<T> ebeMultiply(FieldVector<T> v)
         throws DimensionMismatchException;
 
@@ -188,6 +205,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      * @throws MathArithmeticException if one entry of {@code v} is zero.
      */
+    @Impure
     FieldVector<T> ebeDivide(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException;
 
@@ -196,6 +214,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return T array of entries
      * @deprecated as of 3.1, to be removed in 4.0. Please use the {@link #toArray()} method instead.
      */
+    @Impure
     @Deprecated
     T[] getData();
 
@@ -205,6 +224,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @return the scalar dot product of {@code this} and {@code v}
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      */
+    @Impure
     T dotProduct(FieldVector<T> v) throws DimensionMismatchException;
 
     /**
@@ -214,6 +234,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws DimensionMismatchException if {@code v} is not the same size as {@code this}
      * @throws MathArithmeticException if {@code v} is the null vector.
      */
+    @Impure
     FieldVector<T> projection(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException;
 
@@ -222,6 +243,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @param v vector with which outer product should be computed
      * @return the matrix outer product between instance and v
      */
+    @Impure
     FieldMatrix<T> outerProduct(FieldVector<T> v);
 
     /**
@@ -232,6 +254,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws OutOfRangeException if the index is not valid.
      * @see #setEntry(int, FieldElement)
      */
+    @Impure
     T getEntry(int index) throws OutOfRangeException;
 
     /**
@@ -241,12 +264,14 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws OutOfRangeException if the index is not valid.
      * @see #getEntry(int)
      */
+    @Impure
     void setEntry(int index, T value) throws OutOfRangeException;
 
     /**
      * Returns the size of the vector.
      * @return size
      */
+    @Pure
     int getDimension();
 
     /**
@@ -254,6 +279,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @param v vector to append to this one.
      * @return a new vector
      */
+    @Impure
     FieldVector<T> append(FieldVector<T> v);
 
     /**
@@ -261,6 +287,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @param d T to append.
      * @return a new vector
      */
+    @Impure
     FieldVector<T> append(T d);
 
     /**
@@ -271,6 +298,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @throws OutOfRangeException if the index is not valid.
      * @throws NotPositiveException if the number of elements if not positive.
      */
+    @Impure
     FieldVector<T> getSubVector(int index, int n)
         throws OutOfRangeException, NotPositiveException;
 
@@ -280,12 +308,14 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * @param v vector containing the values to set.
      * @throws OutOfRangeException if the index is not valid.
      */
+    @Impure
     void setSubVector(int index, FieldVector<T> v) throws OutOfRangeException;
 
     /**
      * Set all elements to a single value.
      * @param value single value to set for all elements
      */
+    @Impure
     void set(T value);
 
     /**
@@ -294,6 +324,7 @@ public interface FieldVector<T extends FieldElement<T>>  {
      * are copied.</p>
      * @return array containing a copy of vector elements
      */
+    @Impure
     T[] toArray();
 
 }

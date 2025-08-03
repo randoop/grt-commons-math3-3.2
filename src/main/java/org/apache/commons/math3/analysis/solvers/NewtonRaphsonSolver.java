@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
 import org.apache.commons.math3.util.FastMath;
@@ -37,6 +39,8 @@ public class NewtonRaphsonSolver extends AbstractUnivariateDifferentiableSolver 
     /**
      * Construct a solver.
      */
+    @SideEffectFree
+    @Impure
     public NewtonRaphsonSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -45,6 +49,8 @@ public class NewtonRaphsonSolver extends AbstractUnivariateDifferentiableSolver 
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public NewtonRaphsonSolver(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -62,6 +68,7 @@ public class NewtonRaphsonSolver extends AbstractUnivariateDifferentiableSolver 
      * @throws org.apache.commons.math3.exception.NumberIsTooLargeException
      * if {@code min >= max}.
      */
+    @Impure
     @Override
     public double solve(int maxEval, final UnivariateDifferentiableFunction f,
                         final double min, final double max)
@@ -72,6 +79,7 @@ public class NewtonRaphsonSolver extends AbstractUnivariateDifferentiableSolver 
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws TooManyEvaluationsException {

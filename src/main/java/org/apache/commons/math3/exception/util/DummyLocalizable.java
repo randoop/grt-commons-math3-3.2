@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Locale;
 
 /**
@@ -35,21 +37,25 @@ public class DummyLocalizable implements Localizable {
     /** Simple constructor.
      * @param source source text
      */
+    @SideEffectFree
     public DummyLocalizable(final String source) {
         this.source = source;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public String getSourceString() {
         return source;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public String getLocalizedString(Locale locale) {
         return source;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public String toString() {
         return source;

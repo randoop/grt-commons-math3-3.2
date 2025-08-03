@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collections;
 import java.util.List;
 
@@ -49,6 +51,7 @@ public class ElitisticListPopulation extends ListPopulation {
      * @throws NumberIsTooLargeException if the list of chromosomes exceeds the population limit
      * @throws OutOfRangeException if the elitism rate is outside the [0, 1] range
      */
+    @Impure
     public ElitisticListPopulation(final List<Chromosome> chromosomes, final int populationLimit,
                                    final double elitismRate)
         throws NullArgumentException, NotPositiveException, NumberIsTooLargeException, OutOfRangeException {
@@ -66,6 +69,7 @@ public class ElitisticListPopulation extends ListPopulation {
      * @throws NotPositiveException if the population limit is not a positive number (&lt; 1)
      * @throws OutOfRangeException if the elitism rate is outside the [0, 1] range
      */
+    @Impure
     public ElitisticListPopulation(final int populationLimit, final double elitismRate)
         throws NotPositiveException, OutOfRangeException {
 
@@ -80,6 +84,7 @@ public class ElitisticListPopulation extends ListPopulation {
      *
      * @return the beginnings of the next generation.
      */
+    @Impure
     public Population nextGeneration() {
         // initialize a new generation with the same parameters
         ElitisticListPopulation nextGeneration =
@@ -102,6 +107,7 @@ public class ElitisticListPopulation extends ListPopulation {
      * @param elitismRate how many best chromosomes will be directly transferred to the next generation [in %]
      * @throws OutOfRangeException if the elitism rate is outside the [0, 1] range
      */
+    @Impure
     public void setElitismRate(final double elitismRate) throws OutOfRangeException {
         if (elitismRate < 0 || elitismRate > 1) {
             throw new OutOfRangeException(LocalizedFormats.ELITISM_RATE, elitismRate, 0, 1);
@@ -113,6 +119,7 @@ public class ElitisticListPopulation extends ListPopulation {
      * Access the elitism rate.
      * @return the elitism rate
      */
+    @Pure
     public double getElitismRate() {
         return this.elitismRate;
     }

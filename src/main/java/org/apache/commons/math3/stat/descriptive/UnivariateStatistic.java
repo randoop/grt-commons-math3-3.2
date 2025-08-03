@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.util.MathArrays;
 
@@ -33,6 +34,7 @@ public interface UnivariateStatistic extends MathArrays.Function {
      * @return the value of the statistic applied to the input array
      * @throws MathIllegalArgumentException  if values is null
      */
+    @Impure
     double evaluate(double[] values) throws MathIllegalArgumentException;
 
     /**
@@ -45,6 +47,7 @@ public interface UnivariateStatistic extends MathArrays.Function {
      * @return the value of the statistic applied to the included array entries
      * @throws MathIllegalArgumentException if values is null or the indices are invalid
      */
+    @Impure
     double evaluate(double[] values, int begin, int length) throws MathIllegalArgumentException;
 
     /**
@@ -52,5 +55,6 @@ public interface UnivariateStatistic extends MathArrays.Function {
      *
      * @return a copy of the statistic
      */
+    @Impure
     UnivariateStatistic copy();
 }

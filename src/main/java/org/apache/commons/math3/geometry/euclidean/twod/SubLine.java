@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +45,8 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
      * @param hyperplane underlying hyperplane
      * @param remainingRegion remaining region of the hyperplane
      */
+    @SideEffectFree
+    @Impure
     public SubLine(final Hyperplane<Euclidean2D> hyperplane,
                    final Region<Euclidean1D> remainingRegion) {
         super(hyperplane, remainingRegion);
@@ -52,6 +56,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
      * @param start start point
      * @param end end point
      */
+    @Impure
     public SubLine(final Vector2D start, final Vector2D end) {
         super(new Line(start, end), buildIntervalSet(start, end));
     }
@@ -59,6 +64,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
     /** Create a sub-line from a segment.
      * @param segment single segment forming the sub-line
      */
+    @Impure
     public SubLine(final Segment segment) {
         super(segment.getLine(), buildIntervalSet(segment.getStart(), segment.getEnd()));
     }
@@ -77,6 +83,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
      * </p>
      * @return list of segments endpoints
      */
+    @Impure
     public List<Segment> getSegments() {
 
         final Line line = (Line) getHyperplane();
@@ -107,6 +114,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
      * occurring on endpoints lead to null being returned
      * @return the intersection point if there is one, null if the sub-lines don't intersect
      */
+    @Impure
     public Vector2D intersection(final SubLine subLine, final boolean includeEndPoints) {
 
         // retrieve the underlying lines
@@ -135,6 +143,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
      * @param end end point
      * @return an interval set
      */
+    @Impure
     private static IntervalsSet buildIntervalSet(final Vector2D start, final Vector2D end) {
         final Line line = new Line(start, end);
         return new IntervalsSet(line.toSubSpace(start).getX(),
@@ -142,6 +151,8 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     protected AbstractSubHyperplane<Euclidean2D, Euclidean1D> buildNew(final Hyperplane<Euclidean2D> hyperplane,
                                                                        final Region<Euclidean1D> remainingRegion) {
@@ -149,6 +160,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Side side(final Hyperplane<Euclidean2D> hyperplane) {
 
@@ -170,6 +182,7 @@ public class SubLine extends AbstractSubHyperplane<Euclidean2D, Euclidean1D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public SplitSubHyperplane<Euclidean2D> split(final Hyperplane<Euclidean2D> hyperplane) {
 

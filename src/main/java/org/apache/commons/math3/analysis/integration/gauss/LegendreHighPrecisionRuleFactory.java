@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration.gauss;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.math.BigDecimal;
 import java.math.MathContext;
 
@@ -46,6 +47,7 @@ public class LegendreHighPrecisionRuleFactory extends BaseRuleFactory<BigDecimal
     /**
      * Default precision is {@link MathContext#DECIMAL128 DECIMAL128}.
      */
+    @Impure
     public LegendreHighPrecisionRuleFactory() {
         this(MathContext.DECIMAL128);
     }
@@ -53,6 +55,7 @@ public class LegendreHighPrecisionRuleFactory extends BaseRuleFactory<BigDecimal
     /**
      * @param mContext Precision setting for computing the quadrature rules.
      */
+    @Impure
     public LegendreHighPrecisionRuleFactory(MathContext mContext) {
         this.mContext = mContext;
         two = new BigDecimal("2", mContext);
@@ -61,6 +64,7 @@ public class LegendreHighPrecisionRuleFactory extends BaseRuleFactory<BigDecimal
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected Pair<BigDecimal[], BigDecimal[]> computeRule(int numberOfPoints)
         throws DimensionMismatchException {

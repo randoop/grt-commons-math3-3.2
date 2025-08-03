@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optim.nonlinear.scalar.gradient;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.analysis.solvers.UnivariateSolver;
@@ -66,6 +69,7 @@ public class NonLinearConjugateGradientOptimizer
      * {@link Formula#POLAK_RIBIERE}.
      * @param checker Convergence checker.
      */
+    @Impure
     public NonLinearConjugateGradientOptimizer(final Formula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker) {
         this(updateFormula,
@@ -115,6 +119,7 @@ public class NonLinearConjugateGradientOptimizer
         /**
          * @param step Initial step for the bracket search.
          */
+        @SideEffectFree
         public BracketingStep(double step) {
             initialStep = step;
         }
@@ -124,6 +129,7 @@ public class NonLinearConjugateGradientOptimizer
          *
          * @return the initial step.
          */
+        @Pure
         public double getBracketingStep() {
             return initialStep;
         }
@@ -138,6 +144,7 @@ public class NonLinearConjugateGradientOptimizer
      * @param checker Convergence checker.
      * @param lineSearchSolver Solver to use during line search.
      */
+    @Impure
     public NonLinearConjugateGradientOptimizer(final Formula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker,
                                                final UnivariateSolver lineSearchSolver) {
@@ -155,6 +162,7 @@ public class NonLinearConjugateGradientOptimizer
      * @param lineSearchSolver Solver to use during line search.
      * @param preconditioner Preconditioner.
      */
+    @Impure
     public NonLinearConjugateGradientOptimizer(final Formula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker,
                                                final UnivariateSolver lineSearchSolver,
@@ -180,6 +188,7 @@ public class NonLinearConjugateGradientOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations (of the objective function) is exceeded.
      */
+    @Impure
     @Override
     public PointValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException {
@@ -188,6 +197,7 @@ public class NonLinearConjugateGradientOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         final ConvergenceChecker<PointValuePair> checker = getConvergenceChecker();
@@ -294,6 +304,7 @@ public class NonLinearConjugateGradientOptimizer
      *  <li>{@link BracketingStep}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -322,6 +333,7 @@ public class NonLinearConjugateGradientOptimizer
      * @return b such that f(a) and f(b) have opposite signs.
      * @throws MathIllegalStateException if no bracket can be found.
      */
+    @Impure
     private double findUpperBound(final UnivariateFunction f,
                                   final double a, final double h) {
         final double yA = f.value(a);
@@ -339,6 +351,7 @@ public class NonLinearConjugateGradientOptimizer
     /** Default identity preconditioner. */
     public static class IdentityPreconditioner implements Preconditioner {
         /** {@inheritDoc} */
+        @SideEffectFree
         public double[] precondition(double[] variables, double[] r) {
             return r.clone();
         }
@@ -364,6 +377,7 @@ public class NonLinearConjugateGradientOptimizer
          * @param point Current point.
          * @param direction Search direction.
          */
+        @SideEffectFree
         public LineSearchFunction(double[] point,
                                   double[] direction) {
             currentPoint = point.clone();
@@ -371,6 +385,7 @@ public class NonLinearConjugateGradientOptimizer
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double value(double x) {
             // current point in the search direction
             final double[] shiftedPoint = currentPoint.clone();
@@ -395,6 +410,7 @@ public class NonLinearConjugateGradientOptimizer
      * @throws MathUnsupportedOperationException if bounds were passed to the
      * {@link #optimize(OptimizationData[]) optimize} method.
      */
+    @Impure
     private void checkParameters() {
         if (getLowerBound() != null ||
             getUpperBound() != null) {

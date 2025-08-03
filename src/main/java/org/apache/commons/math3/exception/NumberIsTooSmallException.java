@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -44,6 +46,7 @@ public class NumberIsTooSmallException extends MathIllegalNumberException {
      * @param min Minimum.
      * @param boundIsAllowed Whether {@code min} is included in the allowed range.
      */
+    @Impure
     public NumberIsTooSmallException(Number wrong,
                                      Number min,
                                      boolean boundIsAllowed) {
@@ -61,6 +64,7 @@ public class NumberIsTooSmallException extends MathIllegalNumberException {
      * @param min Minimum.
      * @param boundIsAllowed Whether {@code min} is included in the allowed range.
      */
+    @Impure
     public NumberIsTooSmallException(Localizable specific,
                                      Number wrong,
                                      Number min,
@@ -74,6 +78,7 @@ public class NumberIsTooSmallException extends MathIllegalNumberException {
     /**
      * @return {@code true} if the minimum is included in the allowed range.
      */
+    @Pure
     public boolean getBoundIsAllowed() {
         return boundIsAllowed;
     }
@@ -81,6 +86,7 @@ public class NumberIsTooSmallException extends MathIllegalNumberException {
     /**
      * @return the minimum.
      */
+    @Pure
     public Number getMin() {
         return min;
     }

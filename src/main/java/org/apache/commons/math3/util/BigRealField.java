@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -38,27 +40,32 @@ public class BigRealField implements Field<BigReal>, Serializable  {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private BigRealField() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static BigRealField getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public BigReal getOne() {
         return BigReal.ONE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public BigReal getZero() {
         return BigReal.ZERO;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<BigReal>> getRuntimeClass() {
         return BigReal.class;
     }
@@ -76,6 +83,7 @@ public class BigRealField implements Field<BigReal>, Serializable  {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

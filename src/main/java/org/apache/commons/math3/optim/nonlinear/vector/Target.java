@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.optim.OptimizationData;
 
 /**
@@ -35,6 +36,7 @@ public class Target implements OptimizationData {
     /**
      * @param observations Target values.
      */
+    @SideEffectFree
     public Target(double[] observations) {
         target = observations.clone();
     }
@@ -44,6 +46,7 @@ public class Target implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getTarget() {
         return target.clone();
     }

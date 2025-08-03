@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.optim.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Types of relationships between two cells in a Solver {@link LinearConstraint}.
@@ -38,10 +40,12 @@ public enum Relationship {
      *
      * @param stringValue Display string for the relationship.
      */
+    @Impure
     private Relationship(String stringValue) {
         this.stringValue = stringValue;
     }
 
+    @Pure
     @Override
     public String toString() {
         return stringValue;
@@ -52,6 +56,7 @@ public enum Relationship {
      *
      * @return the opposite relationship.
      */
+    @Pure
     public Relationship oppositeRelationship() {
         switch (this) {
         case LEQ :

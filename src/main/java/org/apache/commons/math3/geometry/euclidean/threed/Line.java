@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.geometry.Vector;
@@ -51,6 +54,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param p2 second point belonging to the line (this can be any point, different from p1)
      * @exception MathIllegalArgumentException if the points are equal
      */
+    @Impure
     public Line(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {
         reset(p1, p2);
     }
@@ -60,6 +64,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * original instance, it is a deep copy.</p>
      * @param line line to copy
      */
+    @SideEffectFree
     public Line(final Line line) {
         this.direction = line.direction;
         this.zero      = line.zero;
@@ -70,6 +75,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param p2 second point belonging to the line (this can be any point, different from p1)
      * @exception MathIllegalArgumentException if the points are equal
      */
+    @Impure
     public void reset(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {
         final Vector3D delta = p2.subtract(p1);
         final double norm2 = delta.getNormSq();
@@ -83,6 +89,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** Get a line with reversed direction.
      * @return a new instance, with reversed direction
      */
+    @Impure
     public Line revert() {
         final Line reverted = new Line(this);
         reverted.direction = reverted.direction.negate();
@@ -92,6 +99,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** Get the normalized direction vector.
      * @return normalized direction vector
      */
+    @Pure
     public Vector3D getDirection() {
         return direction;
     }
@@ -99,6 +107,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** Get the line point closest to the origin.
      * @return line point closest to the origin
      */
+    @Pure
     public Vector3D getOrigin() {
         return zero;
     }
@@ -110,6 +119,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param point point to check
      * @return abscissa of the point
      */
+    @Impure
     public double getAbscissa(final Vector3D point) {
         return point.subtract(zero).dotProduct(direction);
     }
@@ -118,6 +128,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param abscissa desired abscissa for the point
      * @return one point belonging to the line, at specified abscissa
      */
+    @Impure
     public Vector3D pointAt(final double abscissa) {
         return new Vector3D(1.0, zero, abscissa, direction);
     }
@@ -125,6 +136,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** {@inheritDoc}
      * @see #getAbscissa(Vector3D)
      */
+    @Impure
     public Vector1D toSubSpace(final Vector<Euclidean3D> point) {
         return new Vector1D(getAbscissa((Vector3D) point));
     }
@@ -132,6 +144,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** {@inheritDoc}
      * @see #pointAt(double)
      */
+    @Impure
     public Vector3D toSpace(final Vector<Euclidean1D> point) {
         return pointAt(((Vector1D) point).getX());
     }
@@ -143,6 +156,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param line line to which instance should be compared
      * @return true if the lines are similar
      */
+    @Impure
     public boolean isSimilarTo(final Line line) {
         final double angle = Vector3D.angle(direction, line.direction);
         return ((angle < 1.0e-10) || (angle > (FastMath.PI - 1.0e-10))) && contains(line.zero);
@@ -152,6 +166,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param p point to check
      * @return true if p belongs to the line
      */
+    @Impure
     public boolean contains(final Vector3D p) {
         return distance(p) < 1.0e-10;
     }
@@ -160,6 +175,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param p to check
      * @return distance between the instance and the point
      */
+    @Impure
     public double distance(final Vector3D p) {
         final Vector3D d = p.subtract(zero);
         final Vector3D n = new Vector3D(1.0, d, -d.dotProduct(direction), direction);
@@ -170,6 +186,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param line line to check against the instance
      * @return shortest distance between the instance and the line
      */
+    @Impure
     public double distance(final Line line) {
 
         final Vector3D normal = Vector3D.crossProduct(direction, line.direction);
@@ -190,6 +207,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @param line line to check against the instance
      * @return point of the instance closest to another line
      */
+    @Impure
     public Vector3D closestPoint(final Line line) {
 
         final double cos = direction.dotProduct(line.direction);
@@ -212,6 +230,7 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
      * @return intersection point of the instance and the other line
      * or null if there are no intersection points
      */
+    @Impure
     public Vector3D intersection(final Line line) {
         final Vector3D closest = closestPoint(line);
         return line.contains(closest) ? closest : null;
@@ -220,6 +239,8 @@ public class Line implements Embedding<Euclidean3D, Euclidean1D> {
     /** Build a sub-line covering the whole line.
      * @return a sub-line covering the whole line
      */
+    @SideEffectFree
+    @Impure
     public SubLine wholeLine() {
         return new SubLine(this, new IntervalsSet());
     }

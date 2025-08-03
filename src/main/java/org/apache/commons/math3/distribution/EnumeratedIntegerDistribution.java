@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -62,6 +64,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedIntegerDistribution(final int[] singletons, final double[] probabilities)
     throws DimensionMismatchException, NotPositiveException, MathArithmeticException,
            NotFiniteNumberException, NotANumberException{
@@ -82,6 +85,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedIntegerDistribution(final RandomGenerator rng,
                                        final int[] singletons, final double[] probabilities)
         throws DimensionMismatchException, NotPositiveException, MathArithmeticException,
@@ -103,6 +107,8 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public double probability(final int x) {
         return innerDistribution.probability(x);
     }
@@ -110,6 +116,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double cumulativeProbability(final int x) {
         double probability = 0;
 
@@ -127,6 +134,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code sum(singletons[i] * probabilities[i])}
      */
+    @Impure
     public double getNumericalMean() {
         double mean = 0;
 
@@ -142,6 +150,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code sum((singletons[i] - mean) ^ 2 * probabilities[i])}
      */
+    @Impure
     public double getNumericalVariance() {
         double mean = 0;
         double meanOfSquares = 0;
@@ -161,6 +170,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return the lowest value with non-zero probability.
      */
+    @Impure
     public int getSupportLowerBound() {
         int min = Integer.MAX_VALUE;
         for (final Pair<Integer, Double> sample : innerDistribution.getPmf()) {
@@ -179,6 +189,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return the highest value with non-zero probability.
      */
+    @Impure
     public int getSupportUpperBound() {
         int max = Integer.MIN_VALUE;
         for (final Pair<Integer, Double> sample : innerDistribution.getPmf()) {
@@ -197,6 +208,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
@@ -204,6 +216,7 @@ public class EnumeratedIntegerDistribution extends AbstractIntegerDistribution {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int sample() {
         return innerDistribution.sample();

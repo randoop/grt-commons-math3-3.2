@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 /**
@@ -41,6 +43,7 @@ public class UnivariatePointValuePair implements Serializable {
      * @param point Point.
      * @param value Value of an objective function at the point
      */
+    @SideEffectFree
     public UnivariatePointValuePair(final double point,
                                     final double value) {
         this.point = point;
@@ -52,6 +55,7 @@ public class UnivariatePointValuePair implements Serializable {
      *
      * @return the point.
      */
+    @Pure
     public double getPoint() {
         return point;
     }
@@ -61,6 +65,7 @@ public class UnivariatePointValuePair implements Serializable {
      *
      * @return the stored value of the objective function.
      */
+    @Pure
     public double getValue() {
         return value;
     }

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.differentiation.MultivariateDifferentiableVectorFunction;
 import org.apache.commons.math3.random.RandomVectorGenerator;
 
@@ -45,6 +46,7 @@ public class MultivariateDifferentiableVectorMultiStartOptimizer
      * equal to 1.
      * @param generator Random vector generator to use for restarts.
      */
+    @Impure
     public MultivariateDifferentiableVectorMultiStartOptimizer(
                 final MultivariateDifferentiableVectorOptimizer optimizer,
                 final int starts,

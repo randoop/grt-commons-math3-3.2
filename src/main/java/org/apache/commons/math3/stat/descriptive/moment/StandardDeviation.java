@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -54,6 +57,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * Constructs a StandardDeviation.  Sets the underlying {@link Variance}
      * instance's <code>isBiasCorrected</code> property to true.
      */
+    @Impure
     public StandardDeviation() {
         variance = new Variance();
     }
@@ -63,6 +67,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      *
      * @param m2 the external moment
      */
+    @Impure
     public StandardDeviation(final SecondMoment m2) {
         variance = new Variance(m2);
     }
@@ -74,6 +79,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @param original the {@code StandardDeviation} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public StandardDeviation(StandardDeviation original) throws NullArgumentException {
         copy(original, this);
     }
@@ -88,6 +94,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @param isBiasCorrected  whether or not the variance computation will use
      * the bias-corrected formula
      */
+    @Impure
     public StandardDeviation(boolean isBiasCorrected) {
         variance = new Variance(isBiasCorrected);
     }
@@ -103,6 +110,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * the bias-corrected formula
       * @param m2 the external moment
      */
+    @Impure
     public StandardDeviation(boolean isBiasCorrected, SecondMoment m2) {
         variance = new Variance(isBiasCorrected, m2);
     }
@@ -110,6 +118,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         variance.increment(d);
@@ -118,6 +127,8 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     public long getN() {
         return variance.getN();
     }
@@ -125,6 +136,8 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     @Override
     public double getResult() {
         return FastMath.sqrt(variance.getResult());
@@ -133,6 +146,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         variance.clear();
@@ -152,6 +166,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @return the standard deviation of the values or Double.NaN if length = 0
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Impure
     @Override
     public double evaluate(final double[] values) throws MathIllegalArgumentException  {
         return FastMath.sqrt(variance.evaluate(values));
@@ -175,6 +190,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException  {
@@ -205,6 +221,8 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double mean,
             final int begin, final int length) throws MathIllegalArgumentException  {
         return FastMath.sqrt(variance.evaluate(values, mean, begin, length));
@@ -231,6 +249,8 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @return the standard deviation of the values or Double.NaN if length = 0
      * @throws MathIllegalArgumentException if the array is null
      */
+    @Deterministic
+    @Impure
     public double evaluate(final double[] values, final double mean)
     throws MathIllegalArgumentException  {
         return FastMath.sqrt(variance.evaluate(values, mean));
@@ -239,6 +259,8 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * @return Returns the isBiasCorrected.
      */
+    @Pure
+    @Impure
     public boolean isBiasCorrected() {
         return variance.isBiasCorrected();
     }
@@ -246,6 +268,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * @param isBiasCorrected The isBiasCorrected to set.
      */
+    @Impure
     public void setBiasCorrected(boolean isBiasCorrected) {
         variance.setBiasCorrected(isBiasCorrected);
     }
@@ -253,6 +276,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public StandardDeviation copy() {
         StandardDeviation result = new StandardDeviation();
@@ -270,6 +294,7 @@ public class StandardDeviation extends AbstractStorelessUnivariateStatistic
      * @param dest StandardDeviation to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(StandardDeviation source, StandardDeviation dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

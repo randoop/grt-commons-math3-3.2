@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.distribution.ChiSquaredDistribution;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -44,6 +46,7 @@ public class ChiSquareTest {
     /**
      * Construct a ChiSquareTest
      */
+    @SideEffectFree
     public ChiSquareTest() {
         super();
     }
@@ -78,6 +81,7 @@ public class ChiSquareTest {
      * not strictly positive
      * @throws DimensionMismatchException if the arrays length is less than 2
      */
+    @Impure
     public double chiSquare(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException {
@@ -152,6 +156,7 @@ public class ChiSquareTest {
      * @throws DimensionMismatchException if the arrays length is less than 2
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double chiSquareTest(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException, MaxCountExceededException {
@@ -200,6 +205,7 @@ public class ChiSquareTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean chiSquareTest(final double[] expected, final long[] observed,
                                  final double alpha)
         throws NotPositiveException, NotStrictlyPositiveException,
@@ -241,6 +247,7 @@ public class ChiSquareTest {
      * @throws DimensionMismatchException if the array is not rectangular
      * @throws NotPositiveException if {@code counts} has negative entries
      */
+    @Impure
     public double chiSquare(final long[][] counts)
         throws NullArgumentException, NotPositiveException,
         DimensionMismatchException {
@@ -306,6 +313,7 @@ public class ChiSquareTest {
      * @throws NotPositiveException if {@code counts} has negative entries
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public double chiSquareTest(final long[][] counts)
         throws NullArgumentException, DimensionMismatchException,
         NotPositiveException, MaxCountExceededException {
@@ -356,6 +364,7 @@ public class ChiSquareTest {
      * @throws OutOfRangeException if <code>alpha</code> is not in the range (0, 0.5]
      * @throws MaxCountExceededException if an error occurs computing the p-value
      */
+    @Impure
     public boolean chiSquareTest(final long[][] counts, final double alpha)
         throws NullArgumentException, DimensionMismatchException,
         NotPositiveException, OutOfRangeException, MaxCountExceededException {
@@ -407,6 +416,7 @@ public class ChiSquareTest {
      * for both arrays
      * @since 1.2
      */
+    @Impure
     public double chiSquareDataSetsComparison(long[] observed1, long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException {
 
@@ -504,6 +514,7 @@ public class ChiSquareTest {
      * @throws MaxCountExceededException if an error occurs computing the p-value
      * @since 1.2
      */
+    @Impure
     public double chiSquareTestDataSetsComparison(long[] observed1, long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException,
         MaxCountExceededException {
@@ -557,6 +568,7 @@ public class ChiSquareTest {
      * @throws MaxCountExceededException if an error occurs performing the test
      * @since 1.2
      */
+    @Impure
     public boolean chiSquareTestDataSetsComparison(final long[] observed1,
                                                    final long[] observed2,
                                                    final double alpha)
@@ -581,6 +593,7 @@ public class ChiSquareTest {
      * @throws DimensionMismatchException if the array is not valid
      * @throws NotPositiveException if the array contains any negative entries
      */
+    @Impure
     private void checkArray(final long[][] in)
         throws NullArgumentException, DimensionMismatchException,
         NotPositiveException {

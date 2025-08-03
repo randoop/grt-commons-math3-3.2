@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
@@ -81,6 +82,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * @param n Number of observations
      * @throws NotStrictlyPositiveException if {@code n <= 0}
      */
+    @Impure
     public KolmogorovSmirnovDistribution(int n)
         throws NotStrictlyPositiveException {
         if (n <= 0) {
@@ -105,6 +107,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     public double cdf(double d) throws MathArithmeticException {
         return this.cdf(d, false);
     }
@@ -125,6 +128,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     public double cdfExact(double d) throws MathArithmeticException {
         return this.cdf(d, true);
     }
@@ -146,6 +150,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     public double cdf(double d, boolean exact) throws MathArithmeticException {
 
         final double ninv = 1 / ((double) n);
@@ -191,6 +196,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     private double exactK(double d) throws MathArithmeticException {
 
         final int k = (int) Math.ceil(n * d);
@@ -223,6 +229,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     private double roundedK(double d) throws MathArithmeticException {
 
         final int k = (int) Math.ceil(n * d);
@@ -263,6 +270,7 @@ public class KolmogorovSmirnovDistribution implements Serializable {
      * expressing {@code d} as {@code (k - h) / m} for integer {@code k, m} and
      * {@code 0 <= h < 1}.
      */
+    @Impure
     private FieldMatrix<BigFraction> createH(double d)
             throws NumberIsTooLargeException, FractionConversionException {
 

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.ode.sampling.StepInterpolator;
 
 /**
@@ -69,6 +70,7 @@ class ClassicalRungeKuttaStepInterpolator
      * interpolators by cloning an uninitialized model and latter initializing
      * the copy.
      */
+    @Impure
     public ClassicalRungeKuttaStepInterpolator() {
     }
 
@@ -77,17 +79,20 @@ class ClassicalRungeKuttaStepInterpolator
      * copy: its arrays are separated from the original arrays of the
      * instance
      */
+    @Impure
     public ClassicalRungeKuttaStepInterpolator(final ClassicalRungeKuttaStepInterpolator interpolator) {
         super(interpolator);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected StepInterpolator doCopy() {
         return new ClassicalRungeKuttaStepInterpolator(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected void computeInterpolatedStateAndDerivatives(final double theta,
                                             final double oneMinusThetaH) {

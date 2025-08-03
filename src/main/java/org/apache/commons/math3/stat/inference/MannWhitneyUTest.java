@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.distribution.NormalDistribution;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -41,6 +43,8 @@ public class MannWhitneyUTest {
      * the average of applicable ranks. Use this unless you are very sure of
      * what you are doing.
      */
+    @SideEffectFree
+    @Impure
     public MannWhitneyUTest() {
         naturalRanking = new NaturalRanking(NaNStrategy.FIXED,
                 TiesStrategy.AVERAGE);
@@ -55,6 +59,8 @@ public class MannWhitneyUTest {
      * @param tiesStrategy
      *            specifies the strategy that should be used for ties
      */
+    @SideEffectFree
+    @Impure
     public MannWhitneyUTest(final NaNStrategy nanStrategy,
                             final TiesStrategy tiesStrategy) {
         naturalRanking = new NaturalRanking(nanStrategy, tiesStrategy);
@@ -68,6 +74,7 @@ public class MannWhitneyUTest {
      * @throws NullArgumentException if {@code x} or {@code y} are {@code null}.
      * @throws NoDataException if {@code x} or {@code y} are zero-length.
      */
+    @Impure
     private void ensureDataConformance(final double[] x, final double[] y)
         throws NullArgumentException, NoDataException {
 
@@ -86,6 +93,7 @@ public class MannWhitneyUTest {
      * @param y second sample
      * @return concatenated array
      */
+    @SideEffectFree
     private double[] concatenateSamples(final double[] x, final double[] y) {
         final double[] z = new double[x.length + y.length];
 
@@ -123,6 +131,7 @@ public class MannWhitneyUTest {
      * @throws NullArgumentException if {@code x} or {@code y} are {@code null}.
      * @throws NoDataException if {@code x} or {@code y} are zero-length.
      */
+    @Impure
     public double mannWhitneyU(final double[] x, final double[] y)
         throws NullArgumentException, NoDataException {
 
@@ -165,6 +174,7 @@ public class MannWhitneyUTest {
      * @throws MaxCountExceededException if the maximum number of
      * iterations is exceeded
      */
+    @Impure
     private double calculateAsymptoticPValue(final double Umin,
                                              final int n1,
                                              final int n2)
@@ -219,6 +229,7 @@ public class MannWhitneyUTest {
      * @throws MaxCountExceededException if the maximum number of iterations
      * is exceeded
      */
+    @Impure
     public double mannWhitneyUTest(final double[] x, final double[] y)
         throws NullArgumentException, NoDataException,
         ConvergenceException, MaxCountExceededException {

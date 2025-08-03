@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.integration.gauss.GaussIntegratorFactory;
 import org.apache.commons.math3.analysis.integration.gauss.GaussIntegrator;
@@ -58,6 +59,7 @@ public class IterativeLegendreGaussIntegrator
      * @throws NumberIsTooSmallException if maximal number of iterations
      * is smaller than or equal to the minimal number of iterations.
      */
+    @Impure
     public IterativeLegendreGaussIntegrator(final int n,
                                             final double relativeAccuracy,
                                             final double absoluteAccuracy,
@@ -79,6 +81,7 @@ public class IterativeLegendreGaussIntegrator
      * @param absoluteAccuracy Absolute accuracy of the result.
      * @throws NotStrictlyPositiveException if {@code n < 1}.
      */
+    @Impure
     public IterativeLegendreGaussIntegrator(final int n,
                                             final double relativeAccuracy,
                                             final double absoluteAccuracy)
@@ -99,6 +102,7 @@ public class IterativeLegendreGaussIntegrator
      * is smaller than or equal to the minimal number of iterations.
      * @throws NotStrictlyPositiveException if {@code n < 1}.
      */
+    @Impure
     public IterativeLegendreGaussIntegrator(final int n,
                                             final int minimalIterationCount,
                                             final int maximalIterationCount)
@@ -108,6 +112,7 @@ public class IterativeLegendreGaussIntegrator
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected double doIntegrate()
         throws MathIllegalArgumentException, TooManyEvaluationsException, MaxCountExceededException {
@@ -147,10 +152,12 @@ public class IterativeLegendreGaussIntegrator
      * @throws TooManyEvaluationsException if the maximum number of evaluations
      * is exceeded.
      */
+    @Impure
     private double stage(final int n)
         throws TooManyEvaluationsException {
         // Function to be integrated is stored in the base class.
         final UnivariateFunction f = new UnivariateFunction() {
+                @Impure
                 public double value(double x)
                     throws MathIllegalArgumentException, TooManyEvaluationsException {
                     return computeObjectiveValue(x);

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Collection;
 
 import org.apache.commons.math3.exception.MathIllegalStateException;
@@ -58,12 +60,14 @@ public interface LinearOptimizer {
      * Set the maximal number of iterations of the algorithm.
      * @param maxIterations maximal number of function calls
      */
+    @Impure
     void setMaxIterations(int maxIterations);
 
     /**
      * Get the maximal number of iterations of the algorithm.
      * @return maximal number of iterations
      */
+    @Pure
     int getMaxIterations();
 
     /**
@@ -75,6 +79,7 @@ public interface LinearOptimizer {
      * </p>
      * @return number of iterations
      */
+    @Pure
     int getIterations();
 
     /**
@@ -87,6 +92,7 @@ public interface LinearOptimizer {
      * @exception MathIllegalStateException if no solution fulfilling the constraints
      *   can be found in the allowed number of iterations
      */
+   @Impure
    PointValuePair optimize(LinearObjectiveFunction f, Collection<LinearConstraint> constraints,
                                GoalType goalType, boolean restrictToNonNegative) throws MathIllegalStateException;
 

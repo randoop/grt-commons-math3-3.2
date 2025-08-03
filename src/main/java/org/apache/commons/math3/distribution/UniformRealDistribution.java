@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -49,6 +52,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * Create a standard uniform real distribution with lower bound (inclusive)
      * equal to zero and upper bound (exclusive) equal to one.
      */
+    @Impure
     public UniformRealDistribution() {
         this(0, 1);
     }
@@ -61,6 +65,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * @param upper Upper bound of this distribution (exclusive).
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     public UniformRealDistribution(double lower, double upper)
         throws NumberIsTooLargeException {
         this(new Well19937c(), lower, upper);
@@ -76,6 +81,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * @deprecated as of 3.2, inverse CDF is now calculated analytically, use
      *             {@link #UniformRealDistribution(double, double)} instead.
      */
+    @Impure
     @Deprecated
     public UniformRealDistribution(double lower, double upper, double inverseCumAccuracy)
         throws NumberIsTooLargeException {
@@ -95,6 +101,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      *             {@link #UniformRealDistribution(RandomGenerator, double, double)}
      *             instead.
      */
+    @Impure
     @Deprecated
     public UniformRealDistribution(RandomGenerator rng,
                                    double lower,
@@ -112,6 +119,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      * @since 3.1
      */
+    @Impure
     public UniformRealDistribution(RandomGenerator rng,
                                    double lower,
                                    double upper)
@@ -128,6 +136,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double density(double x) {
         if (x < lower || x > upper) {
             return 0.0;
@@ -136,6 +145,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double cumulativeProbability(double x)  {
         if (x <= lower) {
             return 0;
@@ -146,6 +156,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
         return (x - lower) / (upper - lower);
     }
 
+    @Deterministic
     @Override
     public double inverseCumulativeProbability(final double p)
             throws OutOfRangeException {
@@ -161,6 +172,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * For lower bound {@code lower} and upper bound {@code upper}, the mean is
      * {@code 0.5 * (lower + upper)}.
      */
+    @Pure
     public double getNumericalMean() {
         return 0.5 * (lower + upper);
     }
@@ -171,6 +183,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      * For lower bound {@code lower} and upper bound {@code upper}, the
      * variance is {@code (upper - lower)^2 / 12}.
      */
+    @Pure
     public double getNumericalVariance() {
         double ul = upper - lower;
         return ul * ul / 12;
@@ -184,6 +197,7 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support
      */
+    @Pure
     public double getSupportLowerBound() {
         return lower;
     }
@@ -196,16 +210,19 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support
      */
+    @Pure
     public double getSupportUpperBound() {
         return upper;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return true;
     }
@@ -217,11 +234,13 @@ public class UniformRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double sample()  {
         final double u = random.nextDouble();

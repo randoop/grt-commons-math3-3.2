@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.stat.correlation;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -57,6 +61,8 @@ class StorelessBivariateCovariance {
      * Create an empty {@link StorelessBivariateCovariance} instance with
      * bias correction.
      */
+    @SideEffectFree
+    @Impure
     public StorelessBivariateCovariance() {
         this(true);
     }
@@ -68,6 +74,7 @@ class StorelessBivariateCovariance {
      * for bias, i.e. n-1 in the denominator, otherwise there is no bias correction,
      * i.e. n in the denominator.
      */
+    @SideEffectFree
     public StorelessBivariateCovariance(final boolean biasCorrection) {
         meanX = meanY = 0.0;
         n = 0;
@@ -81,6 +88,7 @@ class StorelessBivariateCovariance {
      * @param x the x value
      * @param y the y value
      */
+    @Impure
     public void increment(final double x, final double y) {
         n++;
         final double deltaX = x - meanX;
@@ -95,6 +103,7 @@ class StorelessBivariateCovariance {
      *
      * @return number of observations
      */
+    @Pure
     public double getN() {
         return n;
     }
@@ -106,6 +115,7 @@ class StorelessBivariateCovariance {
      * @throws NumberIsTooSmallException if the number of observations
      * is &lt; 2
      */
+    @Deterministic
     public double getResult() throws NumberIsTooSmallException {
         if (n < 2) {
             throw new NumberIsTooSmallException(LocalizedFormats.INSUFFICIENT_DIMENSION,

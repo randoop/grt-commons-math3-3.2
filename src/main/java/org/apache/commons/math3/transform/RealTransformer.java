@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NonMonotonicSequenceException;
@@ -46,6 +47,7 @@ public interface RealTransformer  {
      *   with the given type (this may be for example due to array size, which is
      *   constrained in some transforms)
      */
+    @Impure
     double[] transform(double[] f, TransformType type) throws MathIllegalArgumentException;
 
     /**
@@ -64,6 +66,7 @@ public interface RealTransformer  {
      *   with the given type (this may be for example due to sample size, which is
      *   constrained in some transforms)
      */
+    @Impure
     double[] transform(UnivariateFunction f, double min, double max, int n,
                        TransformType type)
         throws NonMonotonicSequenceException, NotStrictlyPositiveException, MathIllegalArgumentException;

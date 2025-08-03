@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Default implementation of the {@link RealMatrixChangingVisitor} interface.
@@ -29,16 +32,19 @@ package org.apache.commons.math3.linear;
  */
 public class DefaultRealMatrixChangingVisitor implements RealMatrixChangingVisitor {
     /** {@inheritDoc} */
+    @SideEffectFree
     public void start(int rows, int columns,
                       int startRow, int endRow, int startColumn, int endColumn) {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double visit(int row, int column, double value) {
         return value;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double end() {
         return 0;
     }

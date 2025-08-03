@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * This interface defines a visitor for the entries of a vector. Visitors
@@ -33,6 +35,7 @@ public interface RealVectorPreservingVisitor {
      * @param start the index of the first entry to be visited
      * @param end the index of the last entry to be visited (inclusive)
      */
+    @SideEffectFree
     void start(int dimension, int start, int end);
 
     /**
@@ -41,6 +44,7 @@ public interface RealVectorPreservingVisitor {
      * @param index the index of the entry being visited
      * @param value the value of the entry being visited
      */
+    @SideEffectFree
     void visit(int index, double value);
 
     /**
@@ -54,5 +58,6 @@ public interface RealVectorPreservingVisitor {
      * or
      * {@link RealVector#walkInOptimizedOrder(RealVectorPreservingVisitor, int, int)}
      */
+    @Pure
     double end();
 }

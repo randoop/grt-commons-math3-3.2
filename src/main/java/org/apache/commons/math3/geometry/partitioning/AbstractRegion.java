@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -48,6 +51,8 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
 
     /** Build a region representing the whole space.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractRegion() {
         tree = new BSPTree<S>(Boolean.TRUE);
     }
@@ -64,6 +69,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * {@link #getTree getTree} method).</p>
      * @param tree inside/outside BSP tree representing the region
      */
+    @SideEffectFree
     protected AbstractRegion(final BSPTree<S> tree) {
         this.tree = tree;
     }
@@ -87,6 +93,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param boundary collection of boundary elements, as a
      * collection of {@link SubHyperplane SubHyperplane} objects
      */
+    @Impure
     protected AbstractRegion(final Collection<SubHyperplane<S>> boundary) {
 
         if (boundary.size() == 0) {
@@ -139,6 +146,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param hyperplanes array of bounding hyperplanes (if null, an
      * empty region will be built)
      */
+    @Impure
     public AbstractRegion(final Hyperplane<S>[] hyperplanes) {
         if ((hyperplanes == null) || (hyperplanes.length == 0)) {
             tree = new BSPTree<S>(Boolean.FALSE);
@@ -164,6 +172,8 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public abstract AbstractRegion<S, T> buildNew(BSPTree<S> newTree);
 
     /** Recursively build a tree by inserting cut sub-hyperplanes.
@@ -172,6 +182,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param boundary collection of edges belonging to the cell defined
      * by the node
      */
+    @Impure
     private void insertCuts(final BSPTree<S> node, final Collection<SubHyperplane<S>> boundary) {
 
         final Iterator<SubHyperplane<S>> iterator = boundary.iterator();
@@ -218,16 +229,19 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public AbstractRegion<S, T> copySelf() {
         return buildNew(tree.copySelf());
     }
 
     /** {@inheritDoc} */
+    @Impure
     public boolean isEmpty() {
         return isEmpty(tree);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public boolean isEmpty(final BSPTree<S> node) {
 
         // we use a recursive function rather than the BSPTreeVisitor
@@ -245,11 +259,13 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public boolean contains(final Region<S> region) {
         return new RegionFactory<S>().difference(region, this).isEmpty();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Location checkPoint(final Vector<S> point) {
         return checkPoint(tree, point);
     }
@@ -261,6 +277,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * Region.Location#INSIDE INSIDE}, {@link Region.Location#OUTSIDE
      * OUTSIDE} or {@link Region.Location#BOUNDARY BOUNDARY}
      */
+    @Impure
     protected Location checkPoint(final BSPTree<S> node, final Vector<S> point) {
         final BSPTree<S> cell = node.getCell(point);
         if (cell.getCut() == null) {
@@ -276,6 +293,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BSPTree<S> getTree(final boolean includeBoundaryAttributes) {
         if (includeBoundaryAttributes && (tree.getCut() != null) && (tree.getAttribute() == null)) {
             // we need to compute the boundary attributes
@@ -293,11 +311,13 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     private static class BoundaryBuilder<S extends Space> implements BSPTreeVisitor<S> {
 
         /** {@inheritDoc} */
+        @Pure
         public Order visitOrder(BSPTree<S> node) {
             return Order.PLUS_MINUS_SUB;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void visitInternalNode(BSPTree<S> node) {
 
             SubHyperplane<S> plusOutside = null;
@@ -343,6 +363,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void visitLeafNode(BSPTree<S> node) {
         }
 
@@ -359,6 +380,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
          * @param sub sub-hyperplane to characterize
          * @param characterization placeholder where to put the characterized parts
          */
+        @Impure
         private void characterize(final BSPTree<S> node, final SubHyperplane<S> sub,
                                   final SubHyperplane<S>[] characterization) {
             if (node.getCut() == null) {
@@ -401,6 +423,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getBoundarySize() {
         final BoundarySizeVisitor<S> visitor = new BoundarySizeVisitor<S>();
         getTree(true).visit(visitor);
@@ -408,6 +431,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getSize() {
         if (barycenter == null) {
             computeGeometricalProperties();
@@ -418,11 +442,13 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     /** Set the size of the instance.
      * @param size size of the instance
      */
+    @Impure
     protected void setSize(final double size) {
         this.size = size;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector<S> getBarycenter() {
         if (barycenter == null) {
             computeGeometricalProperties();
@@ -433,6 +459,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     /** Set the barycenter of the instance.
      * @param barycenter barycenter of the instance
      */
+    @Impure
     protected void setBarycenter(final Vector<S> barycenter) {
         this.barycenter = barycenter;
     }
@@ -440,9 +467,11 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     /** Compute some geometrical properties.
      * <p>The properties to compute are the barycenter and the size.</p>
      */
+    @Impure
     protected abstract void computeGeometricalProperties();
 
     /** {@inheritDoc} */
+    @Impure
     public Side side(final Hyperplane<S> hyperplane) {
         final Sides sides = new Sides();
         recurseSides(tree, hyperplane.wholeHyperplane(), sides);
@@ -466,6 +495,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param sub sub-hyperplane
      * @param sides object holding the sides found
      */
+    @Impure
     private void recurseSides(final BSPTree<S> node, final SubHyperplane<S> sub, final Sides sides) {
 
         if (node.getCut() == null) {
@@ -553,6 +583,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
 
         /** Simple constructor.
          */
+        @SideEffectFree
         public Sides() {
             plusFound  = false;
             minusFound = false;
@@ -560,6 +591,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
 
         /** Remember the fact that inside leaf nodes have been found on the plus side.
          */
+        @Impure
         public void rememberPlusFound() {
             plusFound = true;
         }
@@ -567,12 +599,14 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
         /** Check if inside leaf nodes have been found on the plus side.
          * @return true if inside leaf nodes have been found on the plus side
          */
+        @Pure
         public boolean plusFound() {
             return plusFound;
         }
 
         /** Remember the fact that inside leaf nodes have been found on the minus side.
          */
+        @Impure
         public void rememberMinusFound() {
             minusFound = true;
         }
@@ -580,6 +614,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
         /** Check if inside leaf nodes have been found on the minus side.
          * @return true if inside leaf nodes have been found on the minus side
          */
+        @Pure
         public boolean minusFound() {
             return minusFound;
         }
@@ -587,6 +622,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
     }
 
     /** {@inheritDoc} */
+    @Impure
     public SubHyperplane<S> intersection(final SubHyperplane<S> sub) {
         return recurseIntersection(tree, sub);
     }
@@ -597,6 +633,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param sub sub-hyperplane traversing the region
      * @return filtered sub-hyperplane
      */
+    @Impure
     private SubHyperplane<S> recurseIntersection(final BSPTree<S> node, final SubHyperplane<S> sub) {
 
         if (node.getCut() == null) {
@@ -637,6 +674,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @return a new region, resulting from the application of the
      * transform to the instance
      */
+    @Impure
     public AbstractRegion<S, T> applyTransform(final Transform<S, T> transform) {
         return buildNew(recurseTransform(getTree(false), transform));
     }
@@ -646,6 +684,7 @@ public abstract class AbstractRegion<S extends Space, T extends Space> implement
      * @param transform transform to apply
      * @return a new tree
      */
+    @Impure
     @SuppressWarnings("unchecked")
     private BSPTree<S> recurseTransform(final BSPTree<S> node, final Transform<S, T> transform) {
 

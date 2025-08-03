@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * This interface represent a normalized random generator for
@@ -33,6 +34,7 @@ public interface NormalizedRandomGenerator {
    * standard deviation.</p>
    * @return a random scalar with null mean and unit standard deviation
    */
+  @Impure
   double nextNormalizedDouble();
 
 }

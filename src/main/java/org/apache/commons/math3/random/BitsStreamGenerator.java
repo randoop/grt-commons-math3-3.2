@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -37,17 +39,21 @@ public abstract class BitsStreamGenerator
     /**
      * Creates a new random number generator.
      */
+    @SideEffectFree
     public BitsStreamGenerator() {
         nextGaussian = Double.NaN;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void setSeed(int seed);
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void setSeed(int[] seed);
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void setSeed(long seed);
 
     /** Generate next pseudorandom number.
@@ -59,14 +65,17 @@ public abstract class BitsStreamGenerator
      * @param bits number of random bits to produce
      * @return random bits generated
      */
+    @Impure
     protected abstract int next(int bits);
 
     /** {@inheritDoc} */
+    @Impure
     public boolean nextBoolean() {
         return next(1) != 0;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void nextBytes(byte[] bytes) {
         int i = 0;
         final int iEnd = bytes.length - 3;
@@ -86,6 +95,7 @@ public abstract class BitsStreamGenerator
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double nextDouble() {
         final long high = ((long) next(26)) << 26;
         final int  low  = next(26);
@@ -93,11 +103,13 @@ public abstract class BitsStreamGenerator
     }
 
     /** {@inheritDoc} */
+    @Impure
     public float nextFloat() {
         return next(23) * 0x1.0p-23f;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double nextGaussian() {
 
         final double random;
@@ -120,6 +132,7 @@ public abstract class BitsStreamGenerator
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int nextInt() {
         return next(32);
     }
@@ -139,6 +152,7 @@ public abstract class BitsStreamGenerator
      * is generated. Rejection of this initial segment is necessary to ensure
      * a uniform distribution.</li></ul></p>
      */
+    @Impure
     public int nextInt(int n) throws IllegalArgumentException {
         if (n > 0) {
             if ((n & -n) == n) {
@@ -156,6 +170,7 @@ public abstract class BitsStreamGenerator
     }
 
     /** {@inheritDoc} */
+    @Impure
     public long nextLong() {
         final long high  = ((long) next(32)) << 32;
         final long  low  = ((long) next(32)) & 0xffffffffL;
@@ -173,6 +188,7 @@ public abstract class BitsStreamGenerator
      * value between 0 (inclusive) and n (exclusive).
      * @throws IllegalArgumentException  if n is not positive.
      */
+    @Impure
     public long nextLong(long n) throws IllegalArgumentException {
         if (n > 0) {
             long bits;
@@ -191,6 +207,7 @@ public abstract class BitsStreamGenerator
      * Clears the cache used by the default implementation of
      * {@link #nextGaussian}.
      */
+    @Impure
     public void clear() {
         nextGaussian = Double.NaN;
     }

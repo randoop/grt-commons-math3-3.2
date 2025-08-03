@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 
 /**
@@ -33,6 +34,7 @@ public class NotPositiveException extends NumberIsTooSmallException {
      *
      * @param value Argument.
      */
+    @Impure
     public NotPositiveException(Number value) {
         super(value, 0, true);
     }
@@ -42,6 +44,7 @@ public class NotPositiveException extends NumberIsTooSmallException {
      * @param specific Specific context where the error occurred.
      * @param value Argument.
      */
+    @Impure
     public NotPositiveException(Localizable specific,
                                 Number value) {
         super(specific, value, 0, true);

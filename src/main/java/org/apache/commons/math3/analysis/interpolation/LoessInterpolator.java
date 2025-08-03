@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -92,6 +95,7 @@ public class LoessInterpolator
      * See {@link #LoessInterpolator(double, int, double)} for an explanation of
      * the parameters.
      */
+    @SideEffectFree
     public LoessInterpolator() {
         this.bandwidth = DEFAULT_BANDWIDTH;
         this.robustnessIters = DEFAULT_ROBUSTNESS_ITERS;
@@ -120,6 +124,7 @@ public class LoessInterpolator
 
      * @see #LoessInterpolator(double, int, double)
      */
+    @Impure
     public LoessInterpolator(double bandwidth, int robustnessIters) {
         this(bandwidth, robustnessIters, DEFAULT_ACCURACY);
     }
@@ -145,6 +150,7 @@ public class LoessInterpolator
      * @see #LoessInterpolator(double, int)
      * @since 2.1
      */
+    @Impure
     public LoessInterpolator(double bandwidth, int robustnessIters, double accuracy)
         throws OutOfRangeException,
                NotPositiveException {
@@ -181,6 +187,7 @@ public class LoessInterpolator
      * accomodate the size of the input data (i.e. the bandwidth must be
      * larger than 2/n).
      */
+    @Impure
     public final PolynomialSplineFunction interpolate(final double[] xval,
                                                       final double[] yval)
         throws NonMonotonicSequenceException,
@@ -211,6 +218,7 @@ public class LoessInterpolator
      * larger than 2/n).
      * @since 2.1
      */
+    @Impure
     public final double[] smooth(final double[] xval, final double[] yval,
                                  final double[] weights)
         throws NonMonotonicSequenceException,
@@ -379,6 +387,7 @@ public class LoessInterpolator
      * accomodate the size of the input data (i.e. the bandwidth must be
      * larger than 2/n).
      */
+    @Impure
     public final double[] smooth(final double[] xval, final double[] yval)
         throws NonMonotonicSequenceException,
                DimensionMismatchException,
@@ -410,6 +419,7 @@ public class LoessInterpolator
      * {@code (right==xval.length-1 or xval[right+1] - xval[i] > xval[i] - xval[left])}.
      * The array will be updated.
      */
+    @Impure
     private static void updateBandwidthInterval(final double[] xval, final double[] weights,
                                                 final int i,
                                                 final int[] bandwidthInterval) {
@@ -434,6 +444,7 @@ public class LoessInterpolator
      * @param i Index from which to start search.
      * @return the smallest compliant index.
      */
+    @Pure
     private static int nextNonzero(final double[] weights, final int i) {
         int j = i + 1;
         while(j < weights.length && weights[j] == 0) {
@@ -450,6 +461,7 @@ public class LoessInterpolator
      * @param x Argument.
      * @return <code>(1 - |x|<sup>3</sup>)<sup>3</sup></code> for |x| &lt; 1, 0 otherwise.
      */
+    @Impure
     private static double tricube(final double x) {
         final double absX = FastMath.abs(x);
         if (absX >= 1.0) {
@@ -466,6 +478,7 @@ public class LoessInterpolator
      * @throws org.apache.commons.math3.exception.NotFiniteNumberException
      * if one of the values is not a finite real number.
      */
+    @Impure
     private static void checkAllFiniteReal(final double[] values) {
         for (int i = 0; i < values.length; i++) {
             MathUtils.checkFinite(values[i]);

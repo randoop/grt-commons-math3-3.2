@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.math.BigInteger;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
@@ -47,6 +49,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * Create a proper formatting instance with the default number format for
      * the whole, numerator, and denominator.
      */
+    @Impure
     public ProperBigFractionFormat() {
         this(getDefaultNumberFormat());
     }
@@ -57,6 +60,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * @param format the custom format for the whole, numerator, and
      *        denominator.
      */
+    @Impure
     public ProperBigFractionFormat(final NumberFormat format) {
         this(format, (NumberFormat)format.clone(), (NumberFormat)format.clone());
     }
@@ -68,6 +72,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * @param numeratorFormat the custom format for the numerator.
      * @param denominatorFormat the custom format for the denominator.
      */
+    @Impure
     public ProperBigFractionFormat(final NumberFormat wholeFormat,
                                    final NumberFormat numeratorFormat,
                                    final NumberFormat denominatorFormat) {
@@ -85,6 +90,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     @Override
     public StringBuffer format(final BigFraction fraction,
                                final StringBuffer toAppendTo, final FieldPosition pos) {
@@ -115,6 +121,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * Access the whole format.
      * @return the whole format.
      */
+    @Pure
     public NumberFormat getWholeFormat() {
         return wholeFormat;
     }
@@ -131,6 +138,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link BigFraction} object.
      */
+    @Impure
     @Override
     public BigFraction parse(final String source, final ParsePosition pos) {
         // try to parse improper BigFraction
@@ -230,6 +238,7 @@ public class ProperBigFractionFormat extends BigFractionFormat {
      * @param format The new whole format value.
      * @throws NullArgumentException if {@code format} is {@code null}.
      */
+    @Impure
     public void setWholeFormat(final NumberFormat format) {
         if (format == null) {
             throw new NullArgumentException(LocalizedFormats.WHOLE_FORMAT);

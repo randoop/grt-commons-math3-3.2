@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.analysis.UnivariateFunction;
@@ -104,6 +106,7 @@ public class FiniteDifferencesDifferentiator
      * {@link NotPositiveException} extends {@link NumberIsTooSmallException})
      * @exception NumberIsTooSmallException {@code nbPoint <= 1}
      */
+    @Impure
     public FiniteDifferencesDifferentiator(final int nbPoints, final double stepSize)
         throws NotPositiveException, NumberIsTooSmallException {
         this(nbPoints, stepSize, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
@@ -138,6 +141,7 @@ public class FiniteDifferencesDifferentiator
      * @exception NumberIsTooSmallException {@code nbPoint <= 1}
      * @exception NumberIsTooLargeException {@code stepSize * (nbPoints - 1) >= tUpper - tLower}
      */
+    @Impure
     public FiniteDifferencesDifferentiator(final int nbPoints, final double stepSize,
                                            final double tLower, final double tUpper)
             throws NotPositiveException, NumberIsTooSmallException, NumberIsTooLargeException {
@@ -166,6 +170,7 @@ public class FiniteDifferencesDifferentiator
      * Get the number of points to use.
      * @return number of points to use
      */
+    @Pure
     public int getNbPoints() {
         return nbPoints;
     }
@@ -174,6 +179,7 @@ public class FiniteDifferencesDifferentiator
      * Get the step size.
      * @return step size
      */
+    @Pure
     public double getStepSize() {
         return stepSize;
     }
@@ -190,6 +196,7 @@ public class FiniteDifferencesDifferentiator
      * @exception NumberIsTooLargeException if the requested derivation order
      * is larger or equal to the number of points
      */
+    @Impure
     private DerivativeStructure evaluate(final DerivativeStructure t, final double t0,
                                          final double[] y)
         throws NumberIsTooLargeException {
@@ -241,15 +248,18 @@ public class FiniteDifferencesDifferentiator
      * derivation order is larger or equal to the number of points.
      * </p>
      */
+    @Impure
     public UnivariateDifferentiableFunction differentiate(final UnivariateFunction function) {
         return new UnivariateDifferentiableFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double value(final double x) throws MathIllegalArgumentException {
                 return function.value(x);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure value(final DerivativeStructure t)
                 throws MathIllegalArgumentException {
 
@@ -281,15 +291,18 @@ public class FiniteDifferencesDifferentiator
      * derivation order is larger or equal to the number of points.
      * </p>
      */
+    @Impure
     public UnivariateDifferentiableVectorFunction differentiate(final UnivariateVectorFunction function) {
         return new UnivariateDifferentiableVectorFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double[]value(final double x) throws MathIllegalArgumentException {
                 return function.value(x);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure[] value(final DerivativeStructure t)
                 throws MathIllegalArgumentException {
 
@@ -332,15 +345,18 @@ public class FiniteDifferencesDifferentiator
      * derivation order is larger or equal to the number of points.
      * </p>
      */
+    @Impure
     public UnivariateDifferentiableMatrixFunction differentiate(final UnivariateMatrixFunction function) {
         return new UnivariateDifferentiableMatrixFunction() {
 
             /** {@inheritDoc} */
+            @Impure
             public double[][]  value(final double x) throws MathIllegalArgumentException {
                 return function.value(x);
             }
 
             /** {@inheritDoc} */
+            @Impure
             public DerivativeStructure[][]  value(final DerivativeStructure t)
                 throws MathIllegalArgumentException {
 

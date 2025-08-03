@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -159,6 +162,7 @@ public class DSCompiler {
      * @param derivativeCompiler compiler for the derivative part
      * @throws NumberIsTooLargeException if order is too large
      */
+    @Impure
     private DSCompiler(final int parameters, final int order,
                        final DSCompiler valueCompiler, final DSCompiler derivativeCompiler)
         throws NumberIsTooLargeException {
@@ -188,6 +192,7 @@ public class DSCompiler {
      * @return cached rules set
      * @throws NumberIsTooLargeException if order is too large
      */
+    @Impure
     public static DSCompiler getCompiler(int parameters, int order)
         throws NumberIsTooLargeException {
 
@@ -236,6 +241,7 @@ public class DSCompiler {
      * @param valueCompiler compiler for the value part
      * @return sizes array
      */
+    @Impure
     private static int[][] compileSizes(final int parameters, final int order,
                                         final DSCompiler valueCompiler) {
 
@@ -261,6 +267,7 @@ public class DSCompiler {
      * @param derivativeCompiler compiler for the derivative part
      * @return derivatives indirection array
      */
+    @Impure
     private static int[][] compileDerivativesIndirection(final int parameters, final int order,
                                                       final DSCompiler valueCompiler,
                                                       final DSCompiler derivativeCompiler) {
@@ -309,6 +316,7 @@ public class DSCompiler {
      * @param derivativeCompiler compiler for the derivative part
      * @return lower derivatives indirection array
      */
+    @Impure
     private static int[] compileLowerIndirection(final int parameters, final int order,
                                               final DSCompiler valueCompiler,
                                               final DSCompiler derivativeCompiler) {
@@ -343,6 +351,7 @@ public class DSCompiler {
      * @param lowerIndirection lower derivatives indirection array
      * @return multiplication indirection array
      */
+    @Impure
     private static int[][][] compileMultiplicationIndirection(final int parameters, final int order,
                                                            final DSCompiler valueCompiler,
                                                            final DSCompiler derivativeCompiler,
@@ -408,6 +417,7 @@ public class DSCompiler {
      * @return multiplication indirection array
      * @throws NumberIsTooLargeException if order is too large
      */
+    @Impure
     private static int[][][] compileCompositionIndirection(final int parameters, final int order,
                                                            final DSCompiler valueCompiler,
                                                            final DSCompiler derivativeCompiler,
@@ -539,6 +549,8 @@ public class DSCompiler {
      * than the instance limits
      * @see #getPartialDerivativeOrders(int)
      */
+    @Deterministic
+    @Impure
     public int getPartialDerivativeIndex(final int ... orders)
             throws DimensionMismatchException, NumberIsTooLargeException {
 
@@ -561,6 +573,7 @@ public class DSCompiler {
      * @exception NumberIsTooLargeException if sum of derivation orders is larger
      * than the instance limits
      */
+    @Deterministic
     private static int getPartialDerivativeIndex(final int parameters, final int order,
                                                  final int[][] sizes, final int ... orders)
         throws NumberIsTooLargeException {
@@ -606,6 +619,7 @@ public class DSCompiler {
      * in destination derivative structure
      * @throws NumberIsTooLargeException if order is too large
      */
+    @Impure
     private static int convertIndex(final int index,
                                     final int srcP, final int[][] srcDerivativesIndirection,
                                     final int destP, final int destO, final int[][] destSizes)
@@ -623,6 +637,7 @@ public class DSCompiler {
      * @return orders derivation orders with respect to each parameter
      * @see #getPartialDerivativeIndex(int...)
      */
+    @Pure
     public int[] getPartialDerivativeOrders(final int index) {
         return derivativesIndirection[index];
     }
@@ -630,6 +645,7 @@ public class DSCompiler {
     /** Get the number of free parameters.
      * @return number of free parameters
      */
+    @Pure
     public int getFreeParameters() {
         return parameters;
     }
@@ -637,6 +653,7 @@ public class DSCompiler {
     /** Get the derivation order.
      * @return derivation order
      */
+    @Pure
     public int getOrder() {
         return order;
     }
@@ -648,6 +665,7 @@ public class DSCompiler {
      * </p>
      * @return array size required for holding partial derivatives data
      */
+    @Pure
     public int getSize() {
         return sizes[parameters][order];
     }
@@ -664,6 +682,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void linearCombination(final double a1, final double[] c1, final int offset1,
                                   final double a2, final double[] c2, final int offset2,
                                   final double[] result, final int resultOffset) {
@@ -688,6 +707,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void linearCombination(final double a1, final double[] c1, final int offset1,
                                   final double a2, final double[] c2, final int offset2,
                                   final double a3, final double[] c3, final int offset3,
@@ -718,6 +738,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void linearCombination(final double a1, final double[] c1, final int offset1,
                                   final double a2, final double[] c2, final int offset2,
                                   final double a3, final double[] c3, final int offset3,
@@ -741,6 +762,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void add(final double[] lhs, final int lhsOffset,
                     final double[] rhs, final int rhsOffset,
                     final double[] result, final int resultOffset) {
@@ -757,6 +779,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void subtract(final double[] lhs, final int lhsOffset,
                          final double[] rhs, final int rhsOffset,
                          final double[] result, final int resultOffset) {
@@ -775,6 +798,7 @@ public class DSCompiler {
      * the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void multiply(final double[] lhs, final int lhsOffset,
                          final double[] rhs, final int rhsOffset,
                          final double[] result, final int resultOffset) {
@@ -800,6 +824,7 @@ public class DSCompiler {
      * the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void divide(final double[] lhs, final int lhsOffset,
                        final double[] rhs, final int rhsOffset,
                        final double[] result, final int resultOffset) {
@@ -817,6 +842,7 @@ public class DSCompiler {
      * one of the input arrays)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void remainder(final double[] lhs, final int lhsOffset,
                           final double[] rhs, final int rhsOffset,
                           final double[] result, final int resultOffset) {
@@ -844,6 +870,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void pow(final double[] operand, final int operandOffset, final double p,
                     final double[] result, final int resultOffset) {
 
@@ -876,6 +903,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void pow(final double[] operand, final int operandOffset, final int n,
                     final double[] result, final int resultOffset) {
 
@@ -930,6 +958,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void pow(final double[] x, final int xOffset,
                     final double[] y, final int yOffset,
                     final double[] result, final int resultOffset) {
@@ -949,6 +978,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void rootN(final double[] operand, final int operandOffset, final int n,
                       final double[] result, final int resultOffset) {
 
@@ -986,6 +1016,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void exp(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1006,6 +1037,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void expm1(final double[] operand, final int operandOffset,
                       final double[] result, final int resultOffset) {
 
@@ -1027,6 +1059,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void log(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1054,6 +1087,7 @@ public class DSCompiler {
      * shifted logarithm the result array <em>cannot</em> be the input array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void log1p(final double[] operand, final int operandOffset,
                       final double[] result, final int resultOffset) {
 
@@ -1081,6 +1115,7 @@ public class DSCompiler {
      * base 10 logarithm the result array <em>cannot</em> be the input array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void log10(final double[] operand, final int operandOffset,
                       final double[] result, final int resultOffset) {
 
@@ -1109,6 +1144,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void cos(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1135,6 +1171,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void sin(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1161,6 +1198,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void tan(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1216,6 +1254,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void acos(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1273,6 +1312,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void asin(final double[] operand, final int operandOffset,
                     final double[] result, final int resultOffset) {
 
@@ -1330,6 +1370,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void atan(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1389,6 +1430,7 @@ public class DSCompiler {
      * be the input array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void atan2(final double[] y, final int yOffset,
                       final double[] x, final int xOffset,
                       final double[] result, final int resultOffset) {
@@ -1438,6 +1480,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void cosh(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1464,6 +1507,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void sinh(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1490,6 +1534,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void tanh(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1545,6 +1590,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void acosh(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1602,6 +1648,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void asinh(final double[] operand, final int operandOffset,
                      final double[] result, final int resultOffset) {
 
@@ -1659,6 +1706,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void atanh(final double[] operand, final int operandOffset,
                       final double[] result, final int resultOffset) {
 
@@ -1718,6 +1766,7 @@ public class DSCompiler {
      * array)
      * @param resultOffset offset of the result in its array
      */
+    @Impure
     public void compose(final double[] operand, final int operandOffset, final double[] f,
                         final double[] result, final int resultOffset) {
         for (int i = 0; i < compIndirection.length; ++i) {
@@ -1742,6 +1791,7 @@ public class DSCompiler {
      * @return value of the Taylor expansion at x + &Delta;x, y + &Delta;y, ...
      * @throws MathArithmeticException if factorials becomes too large
      */
+    @Impure
     public double taylor(final double[] ds, final int dsOffset, final double ... delta)
        throws MathArithmeticException {
         double value = 0;
@@ -1768,6 +1818,7 @@ public class DSCompiler {
      * @param compiler other compiler to check against instance
      * @exception DimensionMismatchException if number of free parameters or orders are inconsistent
      */
+    @Impure
     public void checkCompatibility(final DSCompiler compiler)
             throws DimensionMismatchException {
         if (parameters != compiler.parameters) {

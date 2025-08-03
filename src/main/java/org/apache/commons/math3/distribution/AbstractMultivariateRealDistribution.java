@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.random.RandomGenerator;
@@ -37,6 +40,7 @@ public abstract class AbstractMultivariateRealDistribution
      * @param rng Random number generator.
      * @param n Number of dimensions.
      */
+    @SideEffectFree
     protected AbstractMultivariateRealDistribution(RandomGenerator rng,
                                                    int n) {
         random = rng;
@@ -44,19 +48,23 @@ public abstract class AbstractMultivariateRealDistribution
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void reseedRandomGenerator(long seed) {
         random.setSeed(seed);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getDimension() {
         return dimension;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public abstract double[] sample();
 
     /** {@inheritDoc} */
+    @Impure
     public double[][] sample(final int sampleSize) {
         if (sampleSize <= 0) {
             throw new NotStrictlyPositiveException(LocalizedFormats.NUMBER_OF_SAMPLES,

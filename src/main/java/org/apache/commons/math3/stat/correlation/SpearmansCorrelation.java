@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.correlation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -57,6 +60,8 @@ public class SpearmansCorrelation {
     /**
      * Create a SpearmansCorrelation without data.
      */
+    @SideEffectFree
+    @Impure
     public SpearmansCorrelation() {
         this(new NaturalRanking());
     }
@@ -70,6 +75,7 @@ public class SpearmansCorrelation {
      * @param rankingAlgorithm ranking algorithm
      * @since 3.1
      */
+    @SideEffectFree
     public SpearmansCorrelation(final RankingAlgorithm rankingAlgorithm) {
         data = null;
         this.rankingAlgorithm = rankingAlgorithm;
@@ -82,6 +88,7 @@ public class SpearmansCorrelation {
      * @param dataMatrix matrix of data with columns representing
      * variables to correlate
      */
+    @Impure
     public SpearmansCorrelation(final RealMatrix dataMatrix) {
         this(dataMatrix, new NaturalRanking());
     }
@@ -97,6 +104,7 @@ public class SpearmansCorrelation {
      * variables to correlate
      * @param rankingAlgorithm ranking algorithm
      */
+    @Impure
     public SpearmansCorrelation(final RealMatrix dataMatrix, final RankingAlgorithm rankingAlgorithm) {
         this.rankingAlgorithm = rankingAlgorithm;
         this.data = rankTransform(dataMatrix);
@@ -108,6 +116,8 @@ public class SpearmansCorrelation {
      *
      * @return Spearman Rank Correlation Matrix
      */
+    @Pure
+    @Impure
     public RealMatrix getCorrelationMatrix() {
         return rankCorrelation.getCorrelationMatrix();
     }
@@ -124,6 +134,7 @@ public class SpearmansCorrelation {
      *
      * @return PearsonsCorrelation among ranked column data
      */
+    @Pure
     public PearsonsCorrelation getRankCorrelation() {
         return rankCorrelation;
     }
@@ -135,6 +146,7 @@ public class SpearmansCorrelation {
      * @param matrix matrix with columns representing variables to correlate
      * @return correlation matrix
      */
+    @Impure
     public RealMatrix computeCorrelationMatrix(final RealMatrix matrix) {
         final RealMatrix matrixCopy = rankTransform(matrix);
         return new PearsonsCorrelation().computeCorrelationMatrix(matrixCopy);
@@ -148,6 +160,7 @@ public class SpearmansCorrelation {
      * @param matrix matrix with columns representing variables to correlate
      * @return correlation matrix
      */
+    @Impure
     public RealMatrix computeCorrelationMatrix(final double[][] matrix) {
        return computeCorrelationMatrix(new BlockRealMatrix(matrix));
     }
@@ -161,6 +174,7 @@ public class SpearmansCorrelation {
      * @throws DimensionMismatchException if the arrays lengths do not match
      * @throws MathIllegalArgumentException if the array length is less than 2
      */
+    @Impure
     public double correlation(final double[] xArray, final double[] yArray) {
         if (xArray.length != yArray.length) {
             throw new DimensionMismatchException(xArray.length, yArray.length);
@@ -191,6 +205,7 @@ public class SpearmansCorrelation {
      * @param matrix matrix to transform
      * @return a rank-transformed matrix
      */
+    @Impure
     private RealMatrix rankTransform(final RealMatrix matrix) {
         RealMatrix transformed = null;
 
@@ -228,6 +243,7 @@ public class SpearmansCorrelation {
      * @param input the input array
      * @return a list of NaN positions in the input array
      */
+    @Impure
     private List<Integer> getNaNPositions(final double[] input) {
         final List<Integer> positions = new ArrayList<Integer>();
         for (int i = 0; i < input.length; i++) {
@@ -245,6 +261,7 @@ public class SpearmansCorrelation {
      * @param indices a set containing the indices to be removed
      * @return the input array without the values at the specified indices
      */
+    @Impure
     private double[] removeValues(final double[] input, final Set<Integer> indices) {
         if (indices.isEmpty()) {
             return input;

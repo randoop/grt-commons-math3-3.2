@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.complex.Complex;
@@ -45,6 +47,7 @@ public class TransformUtils {
     };
 
     /** Private constructor. */
+    @SideEffectFree
     private TransformUtils() {
         super();
     }
@@ -57,6 +60,7 @@ public class TransformUtils {
      * @param d the real scaling coefficient
      * @return a reference to the scaled array
      */
+    @Impure
     public static double[] scaleArray(double[] f, double d) {
 
         for (int i = 0; i < f.length; i++) {
@@ -73,6 +77,7 @@ public class TransformUtils {
      * @param d the real scaling coefficient
      * @return a reference to the scaled array
      */
+    @Impure
     public static Complex[] scaleArray(Complex[] f, double d) {
 
         for (int i = 0; i < f.length; i++) {
@@ -95,6 +100,7 @@ public class TransformUtils {
      * @return a two dimensional array filled with the real and imaginary parts
      *   of the specified complex input
      */
+    @Impure
     public static double[][] createRealImaginaryArray(final Complex[] dataC) {
         final double[][] dataRI = new double[2][dataC.length];
         final double[] dataR = dataRI[0];
@@ -121,6 +127,7 @@ public class TransformUtils {
      * @throws DimensionMismatchException if the number of rows of the specified
      *   array is not two, or the array is not rectangular
      */
+    @Impure
     public static Complex[] createComplexArray(final double[][] dataRI)
         throws DimensionMismatchException{
 
@@ -150,6 +157,7 @@ public class TransformUtils {
      * @return the base-2 logarithm of {@code n}
      * @throws MathIllegalArgumentException if {@code n} is not a power of two
      */
+    @Impure
     public static int exactLog2(final int n)
         throws MathIllegalArgumentException {
 

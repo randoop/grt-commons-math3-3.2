@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.dfp;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.Field;
 import org.apache.commons.math3.FieldElement;
 
@@ -173,6 +176,7 @@ public class DfpField implements Field<Dfp> {
      * </p>
      * @param decimalDigits minimal number of decimal digits.
      */
+    @Impure
     public DfpField(final int decimalDigits) {
         this(decimalDigits, true);
     }
@@ -188,6 +192,7 @@ public class DfpField implements Field<Dfp> {
      * @param computeConstants if true, the transcendental constants for the given precision
      * must be computed (setting this flag to false is RESERVED for the internal recursive call)
      */
+    @Impure
     private DfpField(final int decimalDigits, final boolean computeConstants) {
 
         this.radixDigits = (decimalDigits < 13) ? 4 : (decimalDigits + 3) / 4;
@@ -247,6 +252,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the number of radix digits of the {@link Dfp} instances built by this factory.
      * @return number of radix digits
      */
+    @Pure
     public int getRadixDigits() {
         return radixDigits;
     }
@@ -258,6 +264,7 @@ public class DfpField implements Field<Dfp> {
      * belonging to the current {@link DfpField} in the system and will
      * affect all future calculations.
      */
+    @Impure
     public void setRoundingMode(final RoundingMode mode) {
         rMode = mode;
     }
@@ -265,6 +272,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the current rounding mode.
      * @return current rounding mode
      */
+    @Pure
     public RoundingMode getRoundingMode() {
         return rMode;
     }
@@ -280,6 +288,7 @@ public class DfpField implements Field<Dfp> {
      * @see #FLAG_UNDERFLOW
      * @see #FLAG_INEXACT
      */
+    @Pure
     public int getIEEEFlags() {
         return ieeeFlags;
     }
@@ -294,6 +303,7 @@ public class DfpField implements Field<Dfp> {
      * @see #FLAG_UNDERFLOW
      * @see #FLAG_INEXACT
      */
+    @Impure
     public void clearIEEEFlags() {
         ieeeFlags = 0;
     }
@@ -309,6 +319,7 @@ public class DfpField implements Field<Dfp> {
      * @see #FLAG_UNDERFLOW
      * @see #FLAG_INEXACT
      */
+    @Impure
     public void setIEEEFlags(final int flags) {
         ieeeFlags = flags & (FLAG_INVALID | FLAG_DIV_ZERO | FLAG_OVERFLOW | FLAG_UNDERFLOW | FLAG_INEXACT);
     }
@@ -327,6 +338,7 @@ public class DfpField implements Field<Dfp> {
      * @see #FLAG_UNDERFLOW
      * @see #FLAG_INEXACT
      */
+    @Impure
     public void setIEEEFlagsBits(final int bits) {
         ieeeFlags |= bits & (FLAG_INVALID | FLAG_DIV_ZERO | FLAG_OVERFLOW | FLAG_UNDERFLOW | FLAG_INEXACT);
     }
@@ -334,6 +346,8 @@ public class DfpField implements Field<Dfp> {
     /** Makes a {@link Dfp} with a value of 0.
      * @return a new {@link Dfp} with a value of 0
      */
+    @SideEffectFree
+    @Impure
     public Dfp newDfp() {
         return new Dfp(this);
     }
@@ -342,6 +356,7 @@ public class DfpField implements Field<Dfp> {
      * @param x value to convert to an instance
      * @return a new {@link Dfp} with the same value as x
      */
+    @Impure
     public Dfp newDfp(final byte x) {
         return new Dfp(this, x);
     }
@@ -350,6 +365,7 @@ public class DfpField implements Field<Dfp> {
      * @param x value to convert to an instance
      * @return a new {@link Dfp} with the same value as x
      */
+    @Impure
     public Dfp newDfp(final int x) {
         return new Dfp(this, x);
     }
@@ -358,6 +374,7 @@ public class DfpField implements Field<Dfp> {
      * @param x value to convert to an instance
      * @return a new {@link Dfp} with the same value as x
      */
+    @Impure
     public Dfp newDfp(final long x) {
         return new Dfp(this, x);
     }
@@ -366,6 +383,7 @@ public class DfpField implements Field<Dfp> {
      * @param x value to convert to an instance
      * @return a new {@link Dfp} with the same value as x
      */
+    @Impure
     public Dfp newDfp(final double x) {
         return new Dfp(this, x);
     }
@@ -374,6 +392,8 @@ public class DfpField implements Field<Dfp> {
      * @param d instance to copy
      * @return a new {@link Dfp} with the same value as d
      */
+    @SideEffectFree
+    @Impure
     public Dfp newDfp(Dfp d) {
         return new Dfp(d);
     }
@@ -382,6 +402,7 @@ public class DfpField implements Field<Dfp> {
      * @param s string representation of the instance
      * @return a new {@link Dfp} parsed from specified string
      */
+    @Impure
     public Dfp newDfp(final String s) {
         return new Dfp(this, s);
     }
@@ -392,6 +413,8 @@ public class DfpField implements Field<Dfp> {
      * {@link Dfp#SNAN},  {@link Dfp#QNAN}
      * @return a new {@link Dfp} with a non-finite value
      */
+    @SideEffectFree
+    @Impure
     public Dfp newDfp(final byte sign, final byte nans) {
         return new Dfp(this, sign, nans);
     }
@@ -399,6 +422,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant 0.
      * @return a {@link Dfp} with value 0
      */
+    @Pure
     public Dfp getZero() {
         return zero;
     }
@@ -406,11 +430,13 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant 1.
      * @return a {@link Dfp} with value 1
      */
+    @Pure
     public Dfp getOne() {
         return one;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<Dfp>> getRuntimeClass() {
         return Dfp.class;
     }
@@ -418,6 +444,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant 2.
      * @return a {@link Dfp} with value 2
      */
+    @Pure
     public Dfp getTwo() {
         return two;
     }
@@ -425,6 +452,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &radic;2.
      * @return a {@link Dfp} with value &radic;2
      */
+    @Pure
     public Dfp getSqr2() {
         return sqr2;
     }
@@ -432,6 +460,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &radic;2 split in two pieces.
      * @return a {@link Dfp} with value &radic;2 split in two pieces
      */
+    @SideEffectFree
     public Dfp[] getSqr2Split() {
         return sqr2Split.clone();
     }
@@ -439,6 +468,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &radic;2 / 2.
      * @return a {@link Dfp} with value &radic;2 / 2
      */
+    @Pure
     public Dfp getSqr2Reciprocal() {
         return sqr2Reciprocal;
     }
@@ -446,6 +476,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &radic;3.
      * @return a {@link Dfp} with value &radic;3
      */
+    @Pure
     public Dfp getSqr3() {
         return sqr3;
     }
@@ -453,6 +484,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &radic;3 / 3.
      * @return a {@link Dfp} with value &radic;3 / 3
      */
+    @Pure
     public Dfp getSqr3Reciprocal() {
         return sqr3Reciprocal;
     }
@@ -460,6 +492,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &pi;.
      * @return a {@link Dfp} with value &pi;
      */
+    @Pure
     public Dfp getPi() {
         return pi;
     }
@@ -467,6 +500,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant &pi; split in two pieces.
      * @return a {@link Dfp} with value &pi; split in two pieces
      */
+    @SideEffectFree
     public Dfp[] getPiSplit() {
         return piSplit.clone();
     }
@@ -474,6 +508,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant e.
      * @return a {@link Dfp} with value e
      */
+    @Pure
     public Dfp getE() {
         return e;
     }
@@ -481,6 +516,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant e split in two pieces.
      * @return a {@link Dfp} with value e split in two pieces
      */
+    @SideEffectFree
     public Dfp[] getESplit() {
         return eSplit.clone();
     }
@@ -488,6 +524,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant ln(2).
      * @return a {@link Dfp} with value ln(2)
      */
+    @Pure
     public Dfp getLn2() {
         return ln2;
     }
@@ -495,6 +532,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant ln(2) split in two pieces.
      * @return a {@link Dfp} with value ln(2) split in two pieces
      */
+    @SideEffectFree
     public Dfp[] getLn2Split() {
         return ln2Split.clone();
     }
@@ -502,6 +540,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant ln(5).
      * @return a {@link Dfp} with value ln(5)
      */
+    @Pure
     public Dfp getLn5() {
         return ln5;
     }
@@ -509,6 +548,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant ln(5) split in two pieces.
      * @return a {@link Dfp} with value ln(5) split in two pieces
      */
+    @SideEffectFree
     public Dfp[] getLn5Split() {
         return ln5Split.clone();
     }
@@ -516,6 +556,7 @@ public class DfpField implements Field<Dfp> {
     /** Get the constant ln(10).
      * @return a {@link Dfp} with value ln(10)
      */
+    @Pure
     public Dfp getLn10() {
         return ln10;
     }
@@ -526,6 +567,7 @@ public class DfpField implements Field<Dfp> {
      * @param a string representation of the number to split
      * @return an array of two {@link Dfp Dfp} instances which sum equals a
      */
+    @Impure
     private Dfp[] split(final String a) {
       Dfp result[] = new Dfp[2];
       boolean leading = true;
@@ -574,6 +616,7 @@ public class DfpField implements Field<Dfp> {
     /** Recompute the high precision string constants.
      * @param highPrecisionDecimalDigits precision at which the string constants mus be computed
      */
+    @Impure
     private static void computeStringConstants(final int highPrecisionDecimalDigits) {
         if (sqr2String == null || sqr2String.length() < highPrecisionDecimalDigits - 3) {
 
@@ -606,6 +649,7 @@ public class DfpField implements Field<Dfp> {
      * @param three constant with value 3 at desired precision
      * @return &pi;
      */
+    @Impure
     private static Dfp computePi(final Dfp one, final Dfp two, final Dfp three) {
 
         Dfp sqrt2   = two.sqrt();
@@ -648,6 +692,7 @@ public class DfpField implements Field<Dfp> {
      * @param one constant with value 1 at desired precision
      * @return exp(a)
      */
+    @Impure
     public static Dfp computeExp(final Dfp a, final Dfp one) {
 
         Dfp y  = new Dfp(one);
@@ -731,6 +776,7 @@ public class DfpField implements Field<Dfp> {
      * @return ln(a)
      */
 
+    @Impure
     public static Dfp computeLn(final Dfp a, final Dfp one, final Dfp two) {
 
         int den = 1;

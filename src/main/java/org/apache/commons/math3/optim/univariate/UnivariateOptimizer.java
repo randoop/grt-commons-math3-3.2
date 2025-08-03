@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.optim.BaseOptimizer;
 import org.apache.commons.math3.optim.OptimizationData;
@@ -45,6 +47,7 @@ public abstract class UnivariateOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     protected UnivariateOptimizer(ConvergenceChecker<UnivariatePointValuePair> checker) {
         super(checker);
     }
@@ -64,6 +67,7 @@ public abstract class UnivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations is exceeded.
      */
+    @Impure
     public UnivariatePointValuePair optimize(OptimizationData... optData)
         throws TooManyEvaluationsException {
         // Perform computation.
@@ -73,6 +77,7 @@ public abstract class UnivariateOptimizer
     /**
      * @return the optimization type.
      */
+    @Pure
     public GoalType getGoalType() {
         return goal;
     }
@@ -89,6 +94,7 @@ public abstract class UnivariateOptimizer
      *  <li>{@link UnivariateObjectiveFunction}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -118,18 +124,21 @@ public abstract class UnivariateOptimizer
     /**
      * @return the initial guess.
      */
+    @Pure
     public double getStartValue() {
         return start;
     }
     /**
      * @return the lower bounds.
      */
+    @Pure
     public double getMin() {
         return min;
     }
     /**
      * @return the upper bounds.
      */
+    @Pure
     public double getMax() {
         return max;
     }
@@ -144,6 +153,7 @@ public abstract class UnivariateOptimizer
      * @throws TooManyEvaluationsException if the maximal number of
      * evaluations is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(double x) {
         super.incrementEvaluationCount();
         return function.value(x);

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 
 import org.apache.commons.math3.exception.NotANumberException;
@@ -42,6 +43,7 @@ public interface RandomData {
      * @throws NotStrictlyPositiveException
      * if {@code len <= 0}
      */
+    @Impure
     String nextHexString(int len) throws NotStrictlyPositiveException;
 
     /**
@@ -59,6 +61,7 @@ public interface RandomData {
      * and less than or equal to {@code upper}
      * @throws NumberIsTooLargeException if {@code lower >= upper}
      */
+    @Impure
     int nextInt(int lower, int upper) throws NumberIsTooLargeException;
 
     /**
@@ -76,6 +79,7 @@ public interface RandomData {
      * less than or equal to {@code upper}
      * @throws NumberIsTooLargeException if {@code lower >= upper}
      */
+    @Impure
     long nextLong(long lower, long upper) throws NumberIsTooLargeException;
 
     /**
@@ -90,6 +94,7 @@ public interface RandomData {
      * @return a random string of hex characters of length {@code len}
      * @throws NotStrictlyPositiveException if {@code len <= 0}
      */
+    @Impure
     String nextSecureHexString(int len) throws NotStrictlyPositiveException;
 
     /**
@@ -110,6 +115,7 @@ public interface RandomData {
      * than or equal to {@code upper}.
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     int nextSecureInt(int lower, int upper) throws NumberIsTooLargeException;
 
     /**
@@ -131,6 +137,7 @@ public interface RandomData {
      * less than or equal to {@code upper}.
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     long nextSecureLong(long lower, long upper) throws NumberIsTooLargeException;
 
     /**
@@ -145,6 +152,7 @@ public interface RandomData {
      * @return a random value following the specified Poisson distribution
      * @throws NotStrictlyPositiveException if {@code mean <= 0}.
      */
+    @Impure
     long nextPoisson(double mean) throws NotStrictlyPositiveException;
 
     /**
@@ -160,6 +168,7 @@ public interface RandomData {
      * @return a random value following the specified Gaussian distribution
      * @throws NotStrictlyPositiveException if {@code sigma <= 0}.
      */
+    @Impure
     double nextGaussian(double mu, double sigma) throws NotStrictlyPositiveException;
 
     /**
@@ -174,6 +183,7 @@ public interface RandomData {
      * @return a random value following the specified exponential distribution
      * @throws NotStrictlyPositiveException if {@code mean <= 0}.
      */
+    @Impure
     double nextExponential(double mean) throws NotStrictlyPositiveException;
 
     /**
@@ -194,6 +204,7 @@ public interface RandomData {
      * @throws NotFiniteNumberException if one of the bounds is infinite
      * @throws NotANumberException if one of the bounds is NaN
      */
+    @Impure
     double nextUniform(double lower, double upper)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException;
 
@@ -220,6 +231,7 @@ public interface RandomData {
      * @throws NotFiniteNumberException if one of the bounds is infinite
      * @throws NotANumberException if one of the bounds is NaN
      */
+    @Impure
     double nextUniform(double lower, double upper, boolean lowerInclusive)
         throws NumberIsTooLargeException, NotFiniteNumberException, NotANumberException;
 
@@ -238,6 +250,7 @@ public interface RandomData {
      * @throws NumberIsTooLargeException if {@code k > n}.
      * @throws NotStrictlyPositiveException if {@code k <= 0}.
      */
+    @Impure
     int[] nextPermutation(int n, int k)
         throws NumberIsTooLargeException, NotStrictlyPositiveException;
 
@@ -258,6 +271,7 @@ public interface RandomData {
      * @throws NumberIsTooLargeException if {@code k > c.size()}.
      * @throws NotStrictlyPositiveException if {@code k <= 0}.
      */
+    @Impure
     Object[] nextSample(Collection<?> c, int k)
         throws NumberIsTooLargeException, NotStrictlyPositiveException;
 

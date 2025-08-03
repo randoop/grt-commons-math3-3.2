@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.math.BigInteger;
 
@@ -95,6 +98,7 @@ public class Fraction
      * @throws FractionConversionException if the continued fraction failed to
      *         converge.
      */
+    @Impure
     public Fraction(double value) throws FractionConversionException {
         this(value, 1.0e-5, 100);
     }
@@ -115,6 +119,7 @@ public class Fraction
      * @throws FractionConversionException if the continued fraction failed to
      *         converge.
      */
+    @Impure
     public Fraction(double value, double epsilon, int maxIterations)
         throws FractionConversionException
     {
@@ -135,6 +140,7 @@ public class Fraction
      * @throws FractionConversionException if the continued fraction failed to
      *         converge
      */
+    @Impure
     public Fraction(double value, int maxDenominator)
         throws FractionConversionException
     {
@@ -172,6 +178,7 @@ public class Fraction
      * @throws FractionConversionException if the continued fraction failed to
      *         converge.
      */
+    @Impure
     private Fraction(double value, double epsilon, int maxDenominator, int maxIterations)
         throws FractionConversionException
     {
@@ -242,6 +249,7 @@ public class Fraction
      * The fraction is num / 1.
      * @param num the numerator.
      */
+    @Impure
     public Fraction(int num) {
         this(num, 1);
     }
@@ -253,6 +261,7 @@ public class Fraction
      * @param den the denominator.
      * @throws MathArithmeticException if the denominator is {@code zero}
      */
+    @Impure
     public Fraction(int num, int den) {
         if (den == 0) {
             throw new MathArithmeticException(LocalizedFormats.ZERO_DENOMINATOR_IN_FRACTION,
@@ -287,6 +296,7 @@ public class Fraction
      * Returns the absolute value of this fraction.
      * @return the absolute value.
      */
+    @Impure
     public Fraction abs() {
         Fraction ret;
         if (numerator >= 0) {
@@ -303,6 +313,7 @@ public class Fraction
      * @return -1 if this is less than <tt>object</tt>, +1 if this is greater
      *         than <tt>object</tt>, 0 if they are equal.
      */
+    @Pure
     public int compareTo(Fraction object) {
         long nOd = ((long) numerator) * object.denominator;
         long dOn = ((long) denominator) * object.numerator;
@@ -314,6 +325,7 @@ public class Fraction
      * the numerator divided by denominator.
      * @return the fraction as a <tt>double</tt>
      */
+    @Pure
     @Override
     public double doubleValue() {
         return (double)numerator / (double)denominator;
@@ -328,6 +340,7 @@ public class Fraction
      *         <tt>null</tt>, not an instance of {@link Fraction}, or not equal
      *         to this fraction instance.
      */
+    @Pure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -348,6 +361,7 @@ public class Fraction
      * the numerator divided by denominator.
      * @return the fraction as a <tt>float</tt>
      */
+    @Pure
     @Override
     public float floatValue() {
         return (float)doubleValue();
@@ -357,6 +371,7 @@ public class Fraction
      * Access the denominator.
      * @return the denominator.
      */
+    @Pure
     public int getDenominator() {
         return denominator;
     }
@@ -365,6 +380,7 @@ public class Fraction
      * Access the numerator.
      * @return the numerator.
      */
+    @Pure
     public int getNumerator() {
         return numerator;
     }
@@ -373,6 +389,7 @@ public class Fraction
      * Gets a hashCode for the fraction.
      * @return a hash code value for this object
      */
+    @Pure
     @Override
     public int hashCode() {
         return 37 * (37 * 17 + numerator) + denominator;
@@ -383,6 +400,7 @@ public class Fraction
      * of the fraction.
      * @return the whole number fraction part
      */
+    @Pure
     @Override
     public int intValue() {
         return (int)doubleValue();
@@ -393,6 +411,7 @@ public class Fraction
      * of the fraction.
      * @return the whole number fraction part
      */
+    @Pure
     @Override
     public long longValue() {
         return (long)doubleValue();
@@ -402,6 +421,7 @@ public class Fraction
      * Return the additive inverse of this fraction.
      * @return the negation of this fraction.
      */
+    @Impure
     public Fraction negate() {
         if (numerator==Integer.MIN_VALUE) {
             throw new MathArithmeticException(LocalizedFormats.OVERFLOW_IN_FRACTION, numerator, denominator);
@@ -413,6 +433,7 @@ public class Fraction
      * Return the multiplicative inverse of this fraction.
      * @return the reciprocal fraction
      */
+    @Impure
     public Fraction reciprocal() {
         return new Fraction(denominator, numerator);
     }
@@ -427,6 +448,7 @@ public class Fraction
      * @throws MathArithmeticException if the resulting numerator or denominator exceeds
      *  {@code Integer.MAX_VALUE}
      */
+    @Impure
     public Fraction add(Fraction fraction) {
         return addSub(fraction, true /* add */);
     }
@@ -436,6 +458,7 @@ public class Fraction
      * @param i the <tt>integer</tt> to add.
      * @return this + i
      */
+    @Impure
     public Fraction add(final int i) {
         return new Fraction(numerator + i * denominator, denominator);
     }
@@ -450,6 +473,7 @@ public class Fraction
      * @throws MathArithmeticException if the resulting numerator or denominator
      *   cannot be represented in an {@code int}.
      */
+    @Impure
     public Fraction subtract(Fraction fraction) {
         return addSub(fraction, false /* subtract */);
     }
@@ -459,6 +483,7 @@ public class Fraction
      * @param i the <tt>integer</tt> to subtract.
      * @return this - i
      */
+    @Impure
     public Fraction subtract(final int i) {
         return new Fraction(numerator - i * denominator, denominator);
     }
@@ -473,6 +498,7 @@ public class Fraction
      * @throws MathArithmeticException if the resulting numerator or denominator
      *   cannot be represented in an {@code int}.
      */
+    @Impure
     private Fraction addSub(Fraction fraction, boolean isAdd) {
         if (fraction == null) {
             throw new NullArgumentException(LocalizedFormats.FRACTION);
@@ -530,6 +556,7 @@ public class Fraction
      * @throws MathArithmeticException if the resulting numerator or denominator exceeds
      *  {@code Integer.MAX_VALUE}
      */
+    @Impure
     public Fraction multiply(Fraction fraction) {
         if (fraction == null) {
             throw new NullArgumentException(LocalizedFormats.FRACTION);
@@ -551,6 +578,7 @@ public class Fraction
      * @param i the <tt>integer</tt> to multiply by.
      * @return this * i
      */
+    @Impure
     public Fraction multiply(final int i) {
         return new Fraction(numerator * i, denominator);
     }
@@ -565,6 +593,7 @@ public class Fraction
      * @throws MathArithmeticException if the resulting numerator or denominator exceeds
      *  {@code Integer.MAX_VALUE}
      */
+    @Impure
     public Fraction divide(Fraction fraction) {
         if (fraction == null) {
             throw new NullArgumentException(LocalizedFormats.FRACTION);
@@ -581,6 +610,7 @@ public class Fraction
      * @param i the <tt>integer</tt> to divide by.
      * @return this * i
      */
+    @Impure
     public Fraction divide(final int i) {
         return new Fraction(numerator, denominator * i);
     }
@@ -593,6 +623,7 @@ public class Fraction
      *
      * @return the fraction percentage as a <tt>double</tt>.
      */
+    @Pure
     public double percentageValue() {
         return 100 * doubleValue();
     }
@@ -608,6 +639,7 @@ public class Fraction
      * @return a new fraction instance, with the numerator and denominator reduced
      * @throws MathArithmeticException if the denominator is {@code zero}
      */
+    @Impure
     public static Fraction getReducedFraction(int numerator, int denominator) {
         if (denominator == 0) {
             throw new MathArithmeticException(LocalizedFormats.ZERO_DENOMINATOR_IN_FRACTION,
@@ -645,6 +677,7 @@ public class Fraction
      * @return a string representation of the fraction.
      * @see java.lang.Object#toString()
      */
+    @SideEffectFree
     @Override
     public String toString() {
         String str = null;
@@ -659,6 +692,8 @@ public class Fraction
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public FractionField getField() {
         return FractionField.getInstance();
     }

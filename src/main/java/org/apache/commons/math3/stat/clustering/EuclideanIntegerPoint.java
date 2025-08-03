@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.clustering;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
@@ -44,6 +47,7 @@ public class EuclideanIntegerPoint implements Clusterable<EuclideanIntegerPoint>
      * <p>The wrapped array is referenced, it is <em>not</em> copied.</p>
      * @param point the n-dimensional point in integer space
      */
+    @SideEffectFree
     public EuclideanIntegerPoint(final int[] point) {
         this.point = point;
     }
@@ -52,16 +56,20 @@ public class EuclideanIntegerPoint implements Clusterable<EuclideanIntegerPoint>
      * Get the n-dimensional point in integer space.
      * @return a reference (not a copy!) to the wrapped array
      */
+    @Pure
     public int[] getPoint() {
         return point;
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public double distanceFrom(final EuclideanIntegerPoint p) {
         return MathArrays.distance(point, p.getPoint());
     }
 
     /** {@inheritDoc} */
+    @Impure
     public EuclideanIntegerPoint centroidOf(final Collection<EuclideanIntegerPoint> points) {
         int[] centroid = new int[getPoint().length];
         for (EuclideanIntegerPoint p : points) {
@@ -76,6 +84,7 @@ public class EuclideanIntegerPoint implements Clusterable<EuclideanIntegerPoint>
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(final Object other) {
         if (!(other instanceof EuclideanIntegerPoint)) {
@@ -85,6 +94,7 @@ public class EuclideanIntegerPoint implements Clusterable<EuclideanIntegerPoint>
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         return Arrays.hashCode(point);
@@ -94,6 +104,7 @@ public class EuclideanIntegerPoint implements Clusterable<EuclideanIntegerPoint>
      * {@inheritDoc}
      * @since 2.1
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return Arrays.toString(point);

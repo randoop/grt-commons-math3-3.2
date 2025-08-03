@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.optim;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Base class for all convergence checker implementations.
@@ -41,6 +44,7 @@ public abstract class AbstractConvergenceChecker<PAIR>
      * @param relativeThreshold relative tolerance threshold
      * @param absoluteThreshold absolute tolerance threshold
      */
+    @SideEffectFree
     public AbstractConvergenceChecker(final double relativeThreshold,
                                       final double absoluteThreshold) {
         this.relativeThreshold = relativeThreshold;
@@ -50,6 +54,7 @@ public abstract class AbstractConvergenceChecker<PAIR>
     /**
      * @return the relative threshold.
      */
+    @Pure
     public double getRelativeThreshold() {
         return relativeThreshold;
     }
@@ -57,6 +62,7 @@ public abstract class AbstractConvergenceChecker<PAIR>
     /**
      * @return the absolute threshold.
      */
+    @Pure
     public double getAbsoluteThreshold() {
         return absoluteThreshold;
     }
@@ -64,6 +70,7 @@ public abstract class AbstractConvergenceChecker<PAIR>
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract boolean converged(int iteration,
                                       PAIR previous,
                                       PAIR current);

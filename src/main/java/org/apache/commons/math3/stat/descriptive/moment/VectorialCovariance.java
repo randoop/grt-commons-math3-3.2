@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -50,6 +53,7 @@ public class VectorialCovariance implements Serializable {
      * @param isBiasCorrected if true, computed the unbiased sample covariance,
      * otherwise computes the biased population covariance
      */
+    @SideEffectFree
     public VectorialCovariance(int dimension, boolean isBiasCorrected) {
         sums         = new double[dimension];
         productsSums = new double[dimension * (dimension + 1) / 2];
@@ -62,6 +66,7 @@ public class VectorialCovariance implements Serializable {
      * @param v vector to add
      * @throws DimensionMismatchException if the vector does not have the right dimension
      */
+    @Impure
     public void increment(double[] v) throws DimensionMismatchException {
         if (v.length != sums.length) {
             throw new DimensionMismatchException(v.length, sums.length);
@@ -80,6 +85,7 @@ public class VectorialCovariance implements Serializable {
      * Get the covariance matrix.
      * @return covariance matrix
      */
+    @Impure
     public RealMatrix getResult() {
 
         int dimension = sums.length;
@@ -105,6 +111,7 @@ public class VectorialCovariance implements Serializable {
      * Get the number of vectors in the sample.
      * @return number of vectors in the sample
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -112,6 +119,7 @@ public class VectorialCovariance implements Serializable {
     /**
      * Clears the internal state of the Statistic
      */
+    @Impure
     public void clear() {
         n = 0;
         Arrays.fill(sums, 0.0);
@@ -119,6 +127,7 @@ public class VectorialCovariance implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -131,6 +140,7 @@ public class VectorialCovariance implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

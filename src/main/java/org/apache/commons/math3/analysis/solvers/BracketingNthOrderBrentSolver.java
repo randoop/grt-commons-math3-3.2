@@ -17,6 +17,8 @@
 package org.apache.commons.math3.analysis.solvers;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.MathInternalError;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -67,6 +69,7 @@ public class BracketingNthOrderBrentSolver
     /**
      * Construct a solver with default accuracy and maximal order (1e-6 and 5 respectively)
      */
+    @Impure
     public BracketingNthOrderBrentSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY, DEFAULT_MAXIMAL_ORDER);
     }
@@ -78,6 +81,7 @@ public class BracketingNthOrderBrentSolver
      * @param maximalOrder maximal order.
      * @exception NumberIsTooSmallException if maximal order is lower than 2
      */
+    @Impure
     public BracketingNthOrderBrentSolver(final double absoluteAccuracy,
                                          final int maximalOrder)
         throws NumberIsTooSmallException {
@@ -97,6 +101,7 @@ public class BracketingNthOrderBrentSolver
      * @param maximalOrder maximal order.
      * @exception NumberIsTooSmallException if maximal order is lower than 2
      */
+    @Impure
     public BracketingNthOrderBrentSolver(final double relativeAccuracy,
                                          final double absoluteAccuracy,
                                          final int maximalOrder)
@@ -118,6 +123,7 @@ public class BracketingNthOrderBrentSolver
      * @param maximalOrder maximal order.
      * @exception NumberIsTooSmallException if maximal order is lower than 2
      */
+    @Impure
     public BracketingNthOrderBrentSolver(final double relativeAccuracy,
                                          final double absoluteAccuracy,
                                          final double functionValueAccuracy,
@@ -134,6 +140,7 @@ public class BracketingNthOrderBrentSolver
     /** Get the maximal order.
      * @return maximal order
      */
+    @Pure
     public int getMaximalOrder() {
         return maximalOrder;
     }
@@ -141,6 +148,7 @@ public class BracketingNthOrderBrentSolver
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws TooManyEvaluationsException,
@@ -368,6 +376,7 @@ public class BracketingNthOrderBrentSolver
      * @param end end index of the points to consider (exclusive)
      * @return guessed root (will be a NaN if two points share the same y)
      */
+    @Impure
     private double guessX(final double targetY, final double[] x, final double[] y,
                           final int start, final int end) {
 
@@ -390,6 +399,7 @@ public class BracketingNthOrderBrentSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(int maxEval, UnivariateFunction f, double min,
                         double max, AllowedSolution allowedSolution)
         throws TooManyEvaluationsException,
@@ -400,6 +410,7 @@ public class BracketingNthOrderBrentSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double solve(int maxEval, UnivariateFunction f, double min,
                         double max, double startValue,
                         AllowedSolution allowedSolution)

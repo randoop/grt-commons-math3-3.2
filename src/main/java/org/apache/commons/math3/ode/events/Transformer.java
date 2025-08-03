@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.events;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.Precision;
 
@@ -37,6 +39,7 @@ enum Transformer {
      */
     UNINITIALIZED {
         /**  {@inheritDoc} */
+        @Pure
         protected double transformed(final double g) {
             return 0;
         }
@@ -50,6 +53,7 @@ enum Transformer {
      */
     PLUS {
         /**  {@inheritDoc} */
+        @Pure
         protected double transformed(final double g) {
             return g;
         }
@@ -63,6 +67,7 @@ enum Transformer {
      */
     MINUS {
         /**  {@inheritDoc} */
+        @Pure
         protected double transformed(final double g) {
             return -g;
         }
@@ -76,6 +81,7 @@ enum Transformer {
      */
     MIN {
         /**  {@inheritDoc} */
+        @Impure
         protected double transformed(final double g) {
             return FastMath.min(-Precision.SAFE_MIN, FastMath.min(-g, +g));
         }
@@ -89,6 +95,7 @@ enum Transformer {
      */
     MAX {
         /**  {@inheritDoc} */
+        @Impure
         protected double transformed(final double g) {
             return FastMath.max(+Precision.SAFE_MIN, FastMath.max(-g, +g));
         }
@@ -98,6 +105,7 @@ enum Transformer {
      * @param g raw value of function g
      * @return transformed value of function g
      */
+    @Impure
     protected abstract double transformed(double g);
 
 }

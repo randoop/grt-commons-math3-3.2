@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -56,6 +57,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
      * @param sigma Standard deviation.
      * @throws NotStrictlyPositiveException if {@code sigma <= 0}.
      */
+    @Impure
     public Gaussian(double norm,
                     double mean,
                     double sigma)
@@ -77,6 +79,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
      * @param sigma Standard deviation.
      * @throws NotStrictlyPositiveException if {@code sigma <= 0}.
      */
+    @Impure
     public Gaussian(double mean,
                     double sigma)
         throws NotStrictlyPositiveException {
@@ -86,11 +89,13 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
     /**
      * Normalized gaussian with zero mean and unit standard deviation.
      */
+    @Impure
     public Gaussian() {
         this(0, 1);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return value(x - mean, norm, i2s2);
     }
@@ -98,6 +103,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -124,6 +130,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
          * not 3.
          * @throws NotStrictlyPositiveException if {@code param[2]} is negative.
          */
+        @Impure
         public double value(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -149,6 +156,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
          * not 3.
          * @throws NotStrictlyPositiveException if {@code param[2]} is negative.
          */
+        @Impure
         public double[] gradient(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -178,6 +186,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
          * not 3.
          * @throws NotStrictlyPositiveException if {@code param[2]} is negative.
          */
+        @Impure
         private void validateParameters(double[] param)
             throws NullArgumentException,
                    DimensionMismatchException,
@@ -200,6 +209,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
      * @param i2s2 Inverse of twice the square of the standard deviation.
      * @return the value of the Gaussian at {@code x}.
      */
+    @Impure
     private static double value(double xMinusMean,
                                 double norm,
                                 double i2s2) {
@@ -209,6 +219,7 @@ public class Gaussian implements UnivariateDifferentiableFunction, Differentiabl
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws DimensionMismatchException {
 

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Collection;
 
 import org.apache.commons.math3.analysis.solvers.UnivariateSolver;
@@ -36,6 +39,7 @@ public interface ODEIntegrator  {
     /** Get the name of the method.
      * @return name of the method
      */
+    @Pure
     String getName();
 
     /** Add a step handler to this integrator.
@@ -46,6 +50,7 @@ public interface ODEIntegrator  {
      * @see #clearStepHandlers()
      * @since 2.0
      */
+    @Impure
     void addStepHandler(StepHandler handler);
 
     /** Get all the step handlers that have been added to the integrator.
@@ -54,6 +59,7 @@ public interface ODEIntegrator  {
      * @see #clearStepHandlers()
      * @since 2.0
      */
+    @SideEffectFree
     Collection<StepHandler> getStepHandlers();
 
     /** Remove all the step handlers that have been added to the integrator.
@@ -61,6 +67,7 @@ public interface ODEIntegrator  {
      * @see #getStepHandlers()
      * @since 2.0
      */
+    @Impure
     void clearStepHandlers();
 
     /** Add an event handler to the integrator.
@@ -77,6 +84,7 @@ public interface ODEIntegrator  {
      * @see #getEventHandlers()
      * @see #clearEventHandlers()
      */
+    @Impure
     void addEventHandler(EventHandler handler, double maxCheckInterval,
                          double convergence, int maxIterationCount);
 
@@ -93,6 +101,7 @@ public interface ODEIntegrator  {
      * @see #getEventHandlers()
      * @see #clearEventHandlers()
      */
+    @Impure
     void addEventHandler(EventHandler handler, double maxCheckInterval,
                          double convergence, int maxIterationCount,
                          UnivariateSolver solver);
@@ -102,12 +111,14 @@ public interface ODEIntegrator  {
      * @see #addEventHandler(EventHandler, double, double, int)
      * @see #clearEventHandlers()
      */
+    @Impure
     Collection<EventHandler> getEventHandlers();
 
     /** Remove all the event handlers that have been added to the integrator.
      * @see #addEventHandler(EventHandler, double, double, int)
      * @see #getEventHandlers()
      */
+    @Impure
     void clearEventHandlers();
 
     /** Get the current value of the step start time t<sub>i</sub>.
@@ -119,6 +130,7 @@ public interface ODEIntegrator  {
      * calls to <code>integrate</code>.</p>
      * @return current value of the step start time t<sub>i</sub>
      */
+    @Pure
     double getCurrentStepStart();
 
     /** Get the current signed value of the integration stepsize.
@@ -130,6 +142,7 @@ public interface ODEIntegrator  {
      * calls to <code>integrate</code>.</p>
      * @return current signed value of the stepsize
      */
+    @Pure
     double getCurrentSignedStepsize();
 
     /** Set the maximal number of differential equations function evaluations.
@@ -140,11 +153,13 @@ public interface ODEIntegrator  {
      * values are silently converted to maximal integer value, thus representing
      * almost unlimited evaluations)
      */
+    @Impure
     void setMaxEvaluations(int maxEvaluations);
 
     /** Get the maximal number of functions evaluations.
      * @return maximal number of functions evaluations
      */
+    @Impure
     int getMaxEvaluations();
 
     /** Get the number of evaluations of the differential equations function.
@@ -154,6 +169,7 @@ public interface ODEIntegrator  {
      * </p>
      * @return number of evaluations of the differential equations function
      */
+    @Impure
     int getEvaluations();
 
 }

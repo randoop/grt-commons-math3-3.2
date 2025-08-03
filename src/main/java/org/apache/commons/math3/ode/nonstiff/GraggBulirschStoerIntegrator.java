@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.solvers.UnivariateSolver;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
@@ -166,6 +167,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param scalAbsoluteTolerance allowed absolute error
    * @param scalRelativeTolerance allowed relative error
    */
+  @Impure
   public GraggBulirschStoerIntegrator(final double minStep, final double maxStep,
                                       final double scalAbsoluteTolerance,
                                       final double scalRelativeTolerance) {
@@ -188,6 +190,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param vecAbsoluteTolerance allowed absolute error
    * @param vecRelativeTolerance allowed relative error
    */
+  @Impure
   public GraggBulirschStoerIntegrator(final double minStep, final double maxStep,
                                       final double[] vecAbsoluteTolerance,
                                       final double[] vecRelativeTolerance) {
@@ -217,6 +220,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * failure (the factor is reset to default if lower than 0.0001 or
    * greater than 0.9999)
    */
+  @Impure
   public void setStabilityCheck(final boolean performStabilityCheck,
                                 final int maxNumIter, final int maxNumChecks,
                                 final double stepsizeReductionFactor) {
@@ -257,6 +261,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param control4 fourth stepsize control factor (the factor
    * is reset to default if lower than 1.0001 or greater than 999.9)
    */
+  @Impure
   public void setControlFactors(final double control1, final double control2,
                                 final double control3, final double control4) {
 
@@ -309,6 +314,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param control2 second order control factor (the factor
    * is reset to default if lower than 0.0001 or greater than 0.9999)
    */
+  @Impure
   public void setOrderControl(final int maximalOrder,
                               final double control1, final double control2) {
 
@@ -334,6 +340,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void addStepHandler (final StepHandler handler) {
 
@@ -345,6 +352,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void addEventHandler(final EventHandler function,
                               final double maxCheckInterval,
@@ -360,6 +368,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
   }
 
   /** Initialize the integrator internal arrays. */
+  @Impure
   private void initializeArrays() {
 
     final int size = maxOrder / 2;
@@ -406,6 +415,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param mudifControlParameter interpolation order control parameter (the parameter
    * is reset to default if <= 0 or >= 7)
    */
+  @Impure
   public void setInterpolationControl(final boolean useInterpolationErrorForControl,
                                       final int mudifControlParameter) {
 
@@ -424,6 +434,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @param y2 second state vector to use for scaling
    * @param scale scaling array to update (can be shorter than state)
    */
+  @Impure
   private void rescale(final double[] y1, final double[] y2, final double[] scale) {
     if (vecAbsoluteTolerance == null) {
       for (int i = 0; i < scale.length; ++i) {
@@ -455,6 +466,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * @exception MaxCountExceededException if the number of functions evaluations is exceeded
    * @exception DimensionMismatchException if arrays dimensions do not match equations settings
    */
+  @Impure
   private boolean tryStep(final double t0, final double[] y0, final double step, final int k,
                           final double[] scale, final double[][] f,
                           final double[] yMiddle, final double[] yEnd,
@@ -525,6 +537,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
    * triangle, without the last element
    * @param last last element
    */
+  @Impure
   private void extrapolate(final int offset, final int k,
                            final double[][] diag, final double[] last) {
 
@@ -545,6 +558,7 @@ public class GraggBulirschStoerIntegrator extends AdaptiveStepsizeIntegrator {
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void integrate(final ExpandableStatefulODE equations, final double t)
       throws NumberIsTooSmallException, DimensionMismatchException,

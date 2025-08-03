@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.fraction;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -43,6 +44,7 @@ public class FractionFormat extends AbstractFormat {
      * Create an improper formatting instance with the default number format
      * for the numerator and denominator.
      */
+    @Impure
     public FractionFormat() {
     }
 
@@ -51,6 +53,7 @@ public class FractionFormat extends AbstractFormat {
      * both the numerator and denominator.
      * @param format the custom format for both the numerator and denominator.
      */
+    @Impure
     public FractionFormat(final NumberFormat format) {
         super(format);
     }
@@ -61,6 +64,7 @@ public class FractionFormat extends AbstractFormat {
      * @param numeratorFormat the custom format for the numerator.
      * @param denominatorFormat the custom format for the denominator.
      */
+    @Impure
     public FractionFormat(final NumberFormat numeratorFormat,
                           final NumberFormat denominatorFormat) {
         super(numeratorFormat, denominatorFormat);
@@ -71,6 +75,7 @@ public class FractionFormat extends AbstractFormat {
      * is the same set as the {@link NumberFormat} set.
      * @return available complex format locales.
      */
+    @Impure
     public static Locale[] getAvailableLocales() {
         return NumberFormat.getAvailableLocales();
     }
@@ -82,6 +87,7 @@ public class FractionFormat extends AbstractFormat {
      * @param f Fraction object to format
      * @return a formatted fraction in proper form.
      */
+    @Impure
     public static String formatFraction(Fraction f) {
         return getImproperInstance().format(f);
     }
@@ -90,6 +96,7 @@ public class FractionFormat extends AbstractFormat {
      * Returns the default complex format for the current locale.
      * @return the default complex format.
      */
+    @Impure
     public static FractionFormat getImproperInstance() {
         return getImproperInstance(Locale.getDefault());
     }
@@ -99,6 +106,7 @@ public class FractionFormat extends AbstractFormat {
      * @param locale the specific locale used by the format.
      * @return the complex format specific to the given locale.
      */
+    @Impure
     public static FractionFormat getImproperInstance(final Locale locale) {
         return new FractionFormat(getDefaultNumberFormat(locale));
     }
@@ -107,6 +115,7 @@ public class FractionFormat extends AbstractFormat {
      * Returns the default complex format for the current locale.
      * @return the default complex format.
      */
+    @Impure
     public static FractionFormat getProperInstance() {
         return getProperInstance(Locale.getDefault());
     }
@@ -116,6 +125,7 @@ public class FractionFormat extends AbstractFormat {
      * @param locale the specific locale used by the format.
      * @return the complex format specific to the given locale.
      */
+    @Impure
     public static FractionFormat getProperInstance(final Locale locale) {
         return new ProperFractionFormat(getDefaultNumberFormat(locale));
     }
@@ -126,6 +136,7 @@ public class FractionFormat extends AbstractFormat {
      * customizing is the maximum number of fraction digits, which is set to 0.
      * @return the default number format.
      */
+    @Impure
     protected static NumberFormat getDefaultNumberFormat() {
         return getDefaultNumberFormat(Locale.getDefault());
     }
@@ -140,6 +151,7 @@ public class FractionFormat extends AbstractFormat {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     public StringBuffer format(final Fraction fraction,
                                final StringBuffer toAppendTo, final FieldPosition pos) {
 
@@ -168,6 +180,7 @@ public class FractionFormat extends AbstractFormat {
      * @throws FractionConversionException if the number cannot be converted to a fraction
      * @throws MathIllegalArgumentException if <code>obj</code> is not a valid type.
      */
+    @Impure
     @Override
     public StringBuffer format(final Object obj,
                                final StringBuffer toAppendTo, final FieldPosition pos)
@@ -192,6 +205,7 @@ public class FractionFormat extends AbstractFormat {
      * @exception MathParseException if the beginning of the specified string
      *            cannot be parsed.
      */
+    @Impure
     @Override
     public Fraction parse(final String source) throws MathParseException {
         final ParsePosition parsePosition = new ParsePosition(0);
@@ -209,6 +223,7 @@ public class FractionFormat extends AbstractFormat {
      * @param pos input/output parsing parameter.
      * @return the parsed {@link Fraction} object.
      */
+    @Impure
     @Override
     public Fraction parse(final String source, final ParsePosition pos) {
         final int initialIndex = pos.getIndex();

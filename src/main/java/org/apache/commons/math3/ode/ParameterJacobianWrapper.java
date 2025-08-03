@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
@@ -47,6 +48,7 @@ class ParameterJacobianWrapper implements ParameterJacobianProvider {
      * @param paramsAndSteps parameters and steps to compute the Jacobians df/dp
      * @see JacobianMatrices#setParameterStep(String, double)
      */
+    @Impure
     public ParameterJacobianWrapper(final FirstOrderDifferentialEquations fode,
                                     final ParameterizedODE pode,
                                     final ParameterConfiguration[] paramsAndSteps) {
@@ -64,16 +66,19 @@ class ParameterJacobianWrapper implements ParameterJacobianProvider {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Collection<String> getParametersNames() {
         return pode.getParametersNames();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public boolean isSupported(String name) {
         return pode.isSupported(name);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void computeParameterJacobian(double t, double[] y, double[] yDot,
                                          String paramName, double[] dFdP)
         throws DimensionMismatchException, MaxCountExceededException {

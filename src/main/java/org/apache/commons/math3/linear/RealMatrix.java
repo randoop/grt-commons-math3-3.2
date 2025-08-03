@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
 import org.apache.commons.math3.exception.NotPositiveException;
@@ -47,6 +48,7 @@ public interface RealMatrix extends AnyMatrix {
      * positive.
      * @since 2.0
      */
+    @Impure
     RealMatrix createMatrix(int rowDimension, int columnDimension)
         throws NotStrictlyPositiveException;
 
@@ -55,6 +57,7 @@ public interface RealMatrix extends AnyMatrix {
      *
      * @return matrix copy
      */
+    @Impure
     RealMatrix copy();
 
     /**
@@ -65,6 +68,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     RealMatrix add(RealMatrix m)
         throws MatrixDimensionMismatchException;
 
@@ -76,6 +80,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     RealMatrix subtract(RealMatrix m)
         throws MatrixDimensionMismatchException;
 
@@ -85,6 +90,7 @@ public interface RealMatrix extends AnyMatrix {
      * @param d value to be added to each entry
      * @return {@code d + this}
      */
+    @Impure
     RealMatrix scalarAdd(double d);
 
     /**
@@ -94,6 +100,7 @@ public interface RealMatrix extends AnyMatrix {
      * @param d value to multiply all entries by
      * @return {@code d * this}
      */
+    @Impure
     RealMatrix scalarMultiply(double d);
 
     /**
@@ -104,6 +111,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if
      * {@code columnDimension(this) != rowDimension(m)}
      */
+    @Impure
     RealMatrix multiply(RealMatrix m)
         throws DimensionMismatchException;
 
@@ -115,6 +123,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if
      * {@code rowDimension(this) != columnDimension(m)}
      */
+    @Impure
     RealMatrix preMultiply(RealMatrix m)
         throws DimensionMismatchException;
 
@@ -128,6 +137,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws NotPositiveException if {@code p < 0}
      * @throws NonSquareMatrixException if the matrix is not square
      */
+    @Impure
     RealMatrix power(final int p)
         throws NotPositiveException, NonSquareMatrixException;
 
@@ -136,6 +146,7 @@ public interface RealMatrix extends AnyMatrix {
      *
      * @return 2-dimensional array of entries
      */
+    @Impure
     double[][] getData();
 
     /**
@@ -144,6 +155,7 @@ public interface RealMatrix extends AnyMatrix {
      *
      * @return norm
      */
+    @Impure
     double getNorm();
 
     /**
@@ -152,6 +164,7 @@ public interface RealMatrix extends AnyMatrix {
      *
      * @return norm
      */
+    @Impure
     double getFrobeniusNorm();
 
     /**
@@ -168,6 +181,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws NumberIsTooSmallException if {@code endRow < startRow} or
      * {@code endColumn < startColumn}.
      */
+    @Impure
     RealMatrix getSubMatrix(int startRow, int endRow, int startColumn,
                             int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -185,6 +199,7 @@ public interface RealMatrix extends AnyMatrix {
      * length).
      * @throws OutOfRangeException if the indices are not valid.
      */
+    @Impure
     RealMatrix getSubMatrix(int[] selectedRows, int[] selectedColumns)
         throws NullArgumentException, NoDataException, OutOfRangeException;
 
@@ -204,6 +219,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the destination array is too
      * small.
      */
+    @Impure
     void copySubMatrix(int startRow, int endRow, int startColumn,
                        int endColumn, double[][] destination)
         throws OutOfRangeException, NumberIsTooSmallException,
@@ -225,6 +241,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the destination array is too
      * small.
      */
+    @Impure
     void copySubMatrix(int[] selectedRows, int[] selectedColumns,
                        double[][] destination)
         throws OutOfRangeException, NullArgumentException, NoDataException,
@@ -258,6 +275,7 @@ public interface RealMatrix extends AnyMatrix {
     * @throws NullArgumentException if {@code subMatrix} is {@code null}.
     * @since 2.0
     */
+    @Impure
     void setSubMatrix(double[][] subMatrix, int row, int column)
         throws NoDataException, OutOfRangeException,
         DimensionMismatchException, NullArgumentException;
@@ -270,6 +288,7 @@ public interface RealMatrix extends AnyMatrix {
     * @return row Matrix.
     * @throws OutOfRangeException if the specified row index is invalid.
     */
+   @Impure
    RealMatrix getRowMatrix(int row) throws OutOfRangeException;
 
     /**
@@ -284,6 +303,7 @@ public interface RealMatrix extends AnyMatrix {
      * {@code matrix} is not {@code 1}, or the column dimensions of {@code this}
      * and {@code matrix} do not match.
      */
+    @Impure
     void setRowMatrix(int row, RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -295,6 +315,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return column Matrix.
      * @throws OutOfRangeException if the specified column index is invalid.
      */
+    @Impure
     RealMatrix getColumnMatrix(int column)
         throws OutOfRangeException;
 
@@ -310,6 +331,7 @@ public interface RealMatrix extends AnyMatrix {
      * {@code matrix} is not {@code 1}, or the row dimensions of {@code this}
      * and {@code matrix} do not match.
      */
+    @Impure
     void setColumnMatrix(int column, RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -321,6 +343,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return a row vector.
      * @throws OutOfRangeException if the specified row index is invalid.
      */
+    @Impure
     RealVector getRowVector(int row)
         throws OutOfRangeException;
 
@@ -335,6 +358,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the {@code vector} dimension
      * does not match the column dimension of {@code this} matrix.
      */
+    @Impure
     void setRowVector(int row, RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -346,6 +370,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return a column vector.
      * @throws OutOfRangeException if the specified column index is invalid
      */
+    @Impure
     RealVector getColumnVector(int column)
         throws OutOfRangeException;
 
@@ -360,6 +385,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the {@code vector} dimension
      * does not match the row dimension of {@code this} matrix.
      */
+    @Impure
     void setColumnVector(int column, RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -370,6 +396,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the array of entries in the row.
      * @throws OutOfRangeException if the specified row index is not valid.
      */
+    @Impure
     double[] getRow(int row) throws OutOfRangeException;
 
     /**
@@ -383,6 +410,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the {@code array} length does
      * not match the column dimension of {@code this} matrix.
      */
+    @Impure
     void setRow(int row, double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -394,6 +422,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the array of entries in the column.
      * @throws OutOfRangeException if the specified column index is not valid.
      */
+    @Impure
     double[] getColumn(int column) throws OutOfRangeException;
 
     /**
@@ -407,6 +436,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws MatrixDimensionMismatchException if the {@code array} length does
      * not match the row dimension of {@code this} matrix.
      */
+    @Impure
     void setColumn(int column, double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException;
 
@@ -419,6 +449,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the matrix entry at {@code (row, column)}.
      * @throws OutOfRangeException if the row or column index is not valid.
      */
+    @Impure
     double getEntry(int row, int column) throws OutOfRangeException;
 
     /**
@@ -431,6 +462,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid
      * @since 2.0
      */
+    @Impure
     void setEntry(int row, int column, double value) throws OutOfRangeException;
 
     /**
@@ -443,6 +475,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid.
      * @since 2.0
      */
+    @Impure
     void addToEntry(int row, int column, double increment) throws OutOfRangeException;
 
     /**
@@ -455,6 +488,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws OutOfRangeException if the row or column index is not valid.
      * @since 2.0
      */
+    @Impure
     void multiplyEntry(int row, int column, double factor) throws OutOfRangeException;
 
     /**
@@ -462,6 +496,7 @@ public interface RealMatrix extends AnyMatrix {
      *
      * @return transpose matrix
      */
+    @Impure
     RealMatrix transpose();
 
     /**
@@ -471,6 +506,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the trace.
      * @throws NonSquareMatrixException if the matrix is not square.
      */
+    @Impure
     double getTrace() throws NonSquareMatrixException;
 
     /**
@@ -481,6 +517,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if the length of {@code v} does not
      * match the column dimension of {@code this}.
      */
+    @Impure
     double[] operate(double[] v) throws DimensionMismatchException;
 
     /**
@@ -491,6 +528,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if the dimension of {@code v} does not
      * match the column dimension of {@code this}.
      */
+    @Impure
     RealVector operate(RealVector v) throws DimensionMismatchException;
 
     /**
@@ -501,6 +539,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if the length of {@code v} does not
      * match the row dimension of {@code this}.
      */
+    @Impure
     double[] preMultiply(double[] v) throws DimensionMismatchException;
 
     /**
@@ -511,6 +550,7 @@ public interface RealMatrix extends AnyMatrix {
      * @throws DimensionMismatchException if the dimension of {@code v} does not
      * match the row dimension of {@code this}.
      */
+    @Impure
     RealVector preMultiply(RealVector v) throws DimensionMismatchException;
 
     /**
@@ -533,6 +573,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInRowOrder(RealMatrixChangingVisitor visitor);
 
     /**
@@ -555,6 +596,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInRowOrder(RealMatrixPreservingVisitor visitor);
 
     /**
@@ -584,6 +626,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInRowOrder(RealMatrixChangingVisitor visitor, int startRow,
         int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -615,6 +658,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInRowOrder(RealMatrixPreservingVisitor visitor, int startRow,
         int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -639,6 +683,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInColumnOrder(RealMatrixChangingVisitor visitor);
 
     /**
@@ -661,6 +706,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInColumnOrder(RealMatrixPreservingVisitor visitor);
 
     /**
@@ -690,6 +736,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInColumnOrder(RealMatrixChangingVisitor visitor, int startRow,
         int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -721,6 +768,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInColumnOrder(RealMatrixPreservingVisitor visitor, int startRow,
         int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -744,6 +792,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInOptimizedOrder(RealMatrixChangingVisitor visitor);
 
     /**
@@ -765,6 +814,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInOptimizedOrder(RealMatrixPreservingVisitor visitor);
 
     /**
@@ -793,6 +843,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixChangingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInOptimizedOrder(RealMatrixChangingVisitor visitor,
         int startRow, int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;
@@ -823,6 +874,7 @@ public interface RealMatrix extends AnyMatrix {
      * @return the value returned by {@link RealMatrixPreservingVisitor#end()} at the end
      * of the walk
      */
+    @Impure
     double walkInOptimizedOrder(RealMatrixPreservingVisitor visitor,
         int startRow, int endRow, int startColumn, int endColumn)
         throws OutOfRangeException, NumberIsTooSmallException;

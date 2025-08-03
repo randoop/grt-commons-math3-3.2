@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.ml.clustering;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -81,6 +83,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @param minPts minimum number of points needed for a cluster
      * @throws NotPositiveException if {@code eps < 0.0} or {@code minPts < 0}
      */
+    @Impure
     public DBSCANClusterer(final double eps, final int minPts)
         throws NotPositiveException {
         this(eps, minPts, new EuclideanDistance());
@@ -94,6 +97,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @param measure the distance measure to use
      * @throws NotPositiveException if {@code eps < 0.0} or {@code minPts < 0}
      */
+    @Impure
     public DBSCANClusterer(final double eps, final int minPts, final DistanceMeasure measure)
         throws NotPositiveException {
         super(measure);
@@ -112,6 +116,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * Returns the maximum radius of the neighborhood to be considered.
      * @return maximum radius of the neighborhood
      */
+    @Pure
     public double getEps() {
         return eps;
     }
@@ -120,6 +125,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * Returns the minimum number of points needed for a cluster.
      * @return minimum number of points needed for a cluster
      */
+    @Pure
     public int getMinPts() {
         return minPts;
     }
@@ -131,6 +137,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @return the list of clusters
      * @throws NullArgumentException if the data points are null
      */
+    @Impure
     public List<Cluster<T>> cluster(final Collection<T> points) throws NullArgumentException {
 
         // sanity checks
@@ -166,6 +173,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @param visited the set of already visited points
      * @return the expanded cluster
      */
+    @Impure
     private Cluster<T> expandCluster(final Cluster<T> cluster,
                                      final T point,
                                      final List<T> neighbors,
@@ -204,6 +212,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @param points possible neighbors
      * @return the List of neighbors
      */
+    @Impure
     private List<T> getNeighbors(final T point, final Collection<T> points) {
         final List<T> neighbors = new ArrayList<T>();
         for (final T neighbor : points) {
@@ -221,6 +230,7 @@ public class DBSCANClusterer<T extends Clusterable> extends Clusterer<T> {
      * @param two second list
      * @return merged lists
      */
+    @Impure
     private List<T> merge(final List<T> one, final List<T> two) {
         final Set<T> oneSet = new HashSet<T>(one);
         for (T item : two) {

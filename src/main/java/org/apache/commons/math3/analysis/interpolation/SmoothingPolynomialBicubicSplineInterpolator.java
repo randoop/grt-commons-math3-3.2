@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
 import org.apache.commons.math3.exception.NonMonotonicSequenceException;
@@ -50,6 +51,7 @@ public class SmoothingPolynomialBicubicSplineInterpolator
     /**
      * Default constructor. The degree of the fitting polynomials is set to 3.
      */
+    @Impure
     public SmoothingPolynomialBicubicSplineInterpolator() {
         this(3);
     }
@@ -58,6 +60,7 @@ public class SmoothingPolynomialBicubicSplineInterpolator
      * @param degree Degree of the polynomial fitting functions.
      * @exception NotPositiveException if degree is not positive
      */
+    @Impure
     public SmoothingPolynomialBicubicSplineInterpolator(int degree)
         throws NotPositiveException {
         this(degree, degree);
@@ -70,6 +73,7 @@ public class SmoothingPolynomialBicubicSplineInterpolator
      * y-dimension.
      * @exception NotPositiveException if degrees are not positive
      */
+    @Impure
     public SmoothingPolynomialBicubicSplineInterpolator(int xDegree, int yDegree)
         throws NotPositiveException {
         if (xDegree < 0) {
@@ -92,6 +96,7 @@ public class SmoothingPolynomialBicubicSplineInterpolator
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public BicubicSplineInterpolatingFunction interpolate(final double[] xval,
                                                           final double[] yval,

@@ -17,6 +17,8 @@
 package org.apache.commons.math3.primes;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +73,7 @@ class SmallPrimes {
     /**
      * Hide utility class.
      */
+    @SideEffectFree
     private SmallPrimes() {
     }
 
@@ -80,6 +83,7 @@ class SmallPrimes {
      * @param factors the list where to add the factors.
      * @return the part of n which remains to be factored, it is either a prime or a semi-prime
      */
+    @Impure
     public static int smallTrialDivision(int n, final List<Integer> factors) {
         for (int p : PRIMES) {
             while (0 == n % p) {
@@ -97,6 +101,7 @@ class SmallPrimes {
      * @param factors the list where to add the factors.
      * @return  n or 1 if factorization is completed.
      */
+    @Impure
     public static int boundedTrialDivision(int n, int maxFactor, List<Integer> factors) {
         int f = PRIMES_LAST + 2;
         // no check is done about n >= f
@@ -125,6 +130,7 @@ class SmallPrimes {
      * @param n the number to factor
      * @return the list of prime factors of n
      */
+    @Impure
     public static List<Integer> trialDivision(int n){
         final List<Integer> factors = new ArrayList<Integer>(32);
         n = smallTrialDivision(n, factors);
@@ -146,6 +152,7 @@ class SmallPrimes {
      * @param n number to test: an odd integer &ge; 3
      * @return true if n is prime. false if n is definitely composite.
      */
+    @Impure
     public static boolean millerRabinPrimeTest(final int n) {
         final int nMinus1 = n - 1;
         final int s = Integer.numberOfTrailingZeros(nMinus1);

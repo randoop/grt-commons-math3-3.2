@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode.sampling;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.Precision;
@@ -123,6 +126,7 @@ public class StepNormalizer implements StepHandler {
      * @param h fixed time step (sign is not used)
      * @param handler fixed time step handler to wrap
      */
+    @Impure
     public StepNormalizer(final double h, final FixedStepHandler handler) {
         this(h, handler, StepNormalizerMode.INCREMENT,
              StepNormalizerBounds.FIRST);
@@ -135,6 +139,7 @@ public class StepNormalizer implements StepHandler {
      * @param mode step normalizer mode to use
      * @since 3.0
      */
+    @Impure
     public StepNormalizer(final double h, final FixedStepHandler handler,
                           final StepNormalizerMode mode) {
         this(h, handler, mode, StepNormalizerBounds.FIRST);
@@ -147,6 +152,7 @@ public class StepNormalizer implements StepHandler {
      * @param bounds step normalizer bounds setting to use
      * @since 3.0
      */
+    @Impure
     public StepNormalizer(final double h, final FixedStepHandler handler,
                           final StepNormalizerBounds bounds) {
         this(h, handler, StepNormalizerMode.INCREMENT, bounds);
@@ -159,6 +165,7 @@ public class StepNormalizer implements StepHandler {
      * @param bounds step normalizer bounds setting to use
      * @since 3.0
      */
+    @Impure
     public StepNormalizer(final double h, final FixedStepHandler handler,
                           final StepNormalizerMode mode,
                           final StepNormalizerBounds bounds) {
@@ -174,6 +181,7 @@ public class StepNormalizer implements StepHandler {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void init(double t0, double[] y0, double t) {
 
         firstTime       = Double.NaN;
@@ -200,6 +208,7 @@ public class StepNormalizer implements StepHandler {
      * @exception MaxCountExceededException if the interpolator throws one because
      * the number of functions evaluations is exceeded
      */
+    @Impure
     public void handleStep(final StepInterpolator interpolator, final boolean isLast)
         throws MaxCountExceededException {
         // The first time, update the last state with the start information.
@@ -263,6 +272,8 @@ public class StepNormalizer implements StepHandler {
      * @return value indicating whether the next normalized time is in the
      * current step
      */
+    @Pure
+    @Impure
     private boolean isNextInStep(double nextTime,
                                  StepInterpolator interpolator) {
         return forward ?
@@ -274,6 +285,8 @@ public class StepNormalizer implements StepHandler {
      * Invokes the underlying step handler for the current normalized step.
      * @param isLast true if the step is the last one
      */
+    @SideEffectFree
+    @Impure
     private void doNormalizedStep(boolean isLast) {
         if (!bounds.firstIncluded() && firstTime == lastTime) {
             return;
@@ -289,6 +302,7 @@ public class StepNormalizer implements StepHandler {
      * @exception MaxCountExceededException if the interpolator throws one because
      * the number of functions evaluations is exceeded
      */
+    @Impure
     private void storeStep(StepInterpolator interpolator, double t)
         throws MaxCountExceededException {
         lastTime = t;

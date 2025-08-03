@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.FastMath;
 
 
@@ -59,6 +61,7 @@ class BiDiagonalTransformer {
      * Build the transformation to bi-diagonal shape of a matrix.
      * @param matrix the matrix to transform.
      */
+    @Impure
     public BiDiagonalTransformer(RealMatrix matrix) {
 
         final int m = matrix.getRowDimension();
@@ -85,6 +88,7 @@ class BiDiagonalTransformer {
      * <p>U is an orthogonal matrix, i.e. its transpose is also its inverse.</p>
      * @return the U matrix
      */
+    @Impure
     public RealMatrix getU() {
 
         if (cachedU == null) {
@@ -134,6 +138,7 @@ class BiDiagonalTransformer {
      * Returns the bi-diagonal matrix B of the transform.
      * @return the B matrix
      */
+    @Impure
     public RealMatrix getB() {
 
         if (cachedB == null) {
@@ -166,6 +171,7 @@ class BiDiagonalTransformer {
      * <p>V is an orthogonal matrix, i.e. its transpose is also its inverse.</p>
      * @return the V matrix
      */
+    @Impure
     public RealMatrix getV() {
 
         if (cachedV == null) {
@@ -217,6 +223,7 @@ class BiDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the main diagonal elements of the B matrix
      */
+    @Pure
     double[][] getHouseholderVectorsRef() {
         return householderVectors;
     }
@@ -227,6 +234,7 @@ class BiDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the main diagonal elements of the B matrix
      */
+    @Pure
     double[] getMainDiagonalRef() {
         return main;
     }
@@ -237,6 +245,7 @@ class BiDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the secondary diagonal elements of the B matrix
      */
+    @Pure
     double[] getSecondaryDiagonalRef() {
         return secondary;
     }
@@ -245,6 +254,7 @@ class BiDiagonalTransformer {
      * Check if the matrix is transformed to upper bi-diagonal.
      * @return true if the matrix is transformed to upper bi-diagonal
      */
+    @Pure
     boolean isUpperBiDiagonal() {
         return householderVectors.length >=  householderVectors[0].length;
     }
@@ -254,6 +264,7 @@ class BiDiagonalTransformer {
      * <p>Transformation is done using alternate Householder transforms
      * on columns and rows.</p>
      */
+    @Impure
     private void transformToUpperBiDiagonal() {
 
         final int m = householderVectors.length;
@@ -318,6 +329,7 @@ class BiDiagonalTransformer {
      * <p>Transformation is done using alternate Householder transforms
      * on rows and columns.</p>
      */
+    @Impure
     private void transformToLowerBiDiagonal() {
 
         final int m = householderVectors.length;

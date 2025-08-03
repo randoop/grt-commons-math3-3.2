@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -50,6 +52,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      * Creates a Cauchy distribution with the median equal to zero and scale
      * equal to one.
      */
+    @Impure
     public CauchyDistribution() {
         this(0, 1);
     }
@@ -60,6 +63,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      * @param median Median for this distribution.
      * @param scale Scale parameter for this distribution.
      */
+    @Impure
     public CauchyDistribution(double median, double scale) {
         this(median, scale, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
     }
@@ -75,6 +79,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code scale <= 0}.
      * @since 2.1
      */
+    @Impure
     public CauchyDistribution(double median, double scale,
                               double inverseCumAccuracy) {
         this(new Well19937c(), median, scale, inverseCumAccuracy);
@@ -92,6 +97,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code scale <= 0}.
      * @since 3.1
      */
+    @Impure
     public CauchyDistribution(RandomGenerator rng,
                               double median,
                               double scale,
@@ -106,6 +112,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(double x) {
         return 0.5 + (FastMath.atan((x - median) / scale) / FastMath.PI);
     }
@@ -115,6 +122,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return the median for this distribution.
      */
+    @Pure
     public double getMedian() {
         return median;
     }
@@ -124,11 +132,13 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return the scale parameter for this distribution.
      */
+    @Pure
     public double getScale() {
         return scale;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double density(double x) {
         final double dev = x - median;
         return (1 / FastMath.PI) * (scale / (dev * dev + scale * scale));
@@ -140,6 +150,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      * Returns {@code Double.NEGATIVE_INFINITY} when {@code p == 0}
      * and {@code Double.POSITIVE_INFINITY} when {@code p == 1}.
      */
+    @Impure
     @Override
     public double inverseCumulativeProbability(double p) throws OutOfRangeException {
         double ret;
@@ -156,6 +167,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -168,6 +180,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return mean (always Double.NaN)
      */
+    @Pure
     public double getNumericalMean() {
         return Double.NaN;
     }
@@ -179,6 +192,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return variance (always Double.NaN)
      */
+    @Pure
     public double getNumericalVariance() {
         return Double.NaN;
     }
@@ -191,6 +205,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always Double.NEGATIVE_INFINITY)
      */
+    @Pure
     public double getSupportLowerBound() {
         return Double.NEGATIVE_INFINITY;
     }
@@ -203,16 +218,19 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support (always Double.POSITIVE_INFINITY)
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -224,6 +242,7 @@ public class CauchyDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

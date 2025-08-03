@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.correlation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -58,6 +61,7 @@ public class Covariance {
     /**
      * Create a Covariance with no data
      */
+    @SideEffectFree
     public Covariance() {
         super();
         covarianceMatrix = null;
@@ -81,6 +85,7 @@ public class Covariance {
      * @throws NotStrictlyPositiveException if the input data array is not
      * rectangular with at least one row and one column.
      */
+    @Impure
     public Covariance(double[][] data, boolean biasCorrected)
     throws MathIllegalArgumentException, NotStrictlyPositiveException {
         this(new BlockRealMatrix(data), biasCorrected);
@@ -99,6 +104,7 @@ public class Covariance {
      * @throws NotStrictlyPositiveException if the input data array is not
      * rectangular with at least one row and one column.
      */
+    @Impure
     public Covariance(double[][] data)
     throws MathIllegalArgumentException, NotStrictlyPositiveException {
         this(data, true);
@@ -118,6 +124,7 @@ public class Covariance {
      * @throws MathIllegalArgumentException if the input matrix does not have
      * at least two rows and one column
      */
+    @Impure
     public Covariance(RealMatrix matrix, boolean biasCorrected)
     throws MathIllegalArgumentException {
        checkSufficientData(matrix);
@@ -135,6 +142,7 @@ public class Covariance {
      * @throws MathIllegalArgumentException if the input matrix does not have
      * at least two rows and one column
      */
+    @Impure
     public Covariance(RealMatrix matrix) throws MathIllegalArgumentException {
         this(matrix, true);
     }
@@ -144,6 +152,7 @@ public class Covariance {
      *
      * @return covariance matrix
      */
+    @Impure
     public RealMatrix getCovarianceMatrix() {
         return covarianceMatrix;
     }
@@ -153,6 +162,7 @@ public class Covariance {
      *
      * @return number of observations
      */
+    @Deterministic
     public int getN() {
         return n;
     }
@@ -165,6 +175,7 @@ public class Covariance {
      * @return covariance matrix
      * @throws MathIllegalArgumentException if the matrix does not contain sufficient data
      */
+    @Impure
     protected RealMatrix computeCovarianceMatrix(RealMatrix matrix, boolean biasCorrected)
     throws MathIllegalArgumentException {
         int dimension = matrix.getColumnDimension();
@@ -189,6 +200,7 @@ public class Covariance {
      * @throws MathIllegalArgumentException if matrix does not contain sufficient data
      * @see #Covariance
      */
+    @Impure
     protected RealMatrix computeCovarianceMatrix(RealMatrix matrix)
     throws MathIllegalArgumentException {
         return computeCovarianceMatrix(matrix, true);
@@ -205,6 +217,7 @@ public class Covariance {
      * @throws NotStrictlyPositiveException if the input data array is not
      * rectangular with at least one row and one column.
      */
+    @Impure
     protected RealMatrix computeCovarianceMatrix(double[][] data, boolean biasCorrected)
     throws MathIllegalArgumentException, NotStrictlyPositiveException {
         return computeCovarianceMatrix(new BlockRealMatrix(data), biasCorrected);
@@ -220,6 +233,7 @@ public class Covariance {
      * rectangular with at least one row and one column.
      * @see #Covariance
      */
+    @Impure
     protected RealMatrix computeCovarianceMatrix(double[][] data)
     throws MathIllegalArgumentException, NotStrictlyPositiveException {
         return computeCovarianceMatrix(data, true);
@@ -237,6 +251,7 @@ public class Covariance {
      * @throws  MathIllegalArgumentException if the arrays lengths do not match or
      * there is insufficient data
      */
+    @Impure
     public double covariance(final double[] xArray, final double[] yArray, boolean biasCorrected)
         throws MathIllegalArgumentException {
         Mean mean = new Mean();
@@ -272,6 +287,7 @@ public class Covariance {
      * @throws  MathIllegalArgumentException if the arrays lengths do not match or
      * there is insufficient data
      */
+    @Impure
     public double covariance(final double[] xArray, final double[] yArray)
         throws MathIllegalArgumentException {
         return covariance(xArray, yArray, true);
@@ -284,6 +300,7 @@ public class Covariance {
      * @throws MathIllegalArgumentException if the matrix does not contain sufficient data
      * to compute covariance
      */
+    @Impure
     private void checkSufficientData(final RealMatrix matrix) throws MathIllegalArgumentException {
         int nRows = matrix.getRowDimension();
         int nCols = matrix.getColumnDimension();

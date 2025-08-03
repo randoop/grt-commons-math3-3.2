@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -29,6 +31,7 @@ public class ArgUtils {
     /**
      * Class contains only static methods.
      */
+    @SideEffectFree
     private ArgUtils() {}
 
     /**
@@ -38,6 +41,7 @@ public class ArgUtils {
      * @return a list of all the {@code Object} instances contained in
      * {@code array}.
      */
+    @Impure
     public static Object[] flatten(Object[] array) {
         final List<Object> list = new ArrayList<Object>();
         if (array != null) {

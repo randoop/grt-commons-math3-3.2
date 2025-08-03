@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -101,6 +104,7 @@ public class JacobianMatrices {
      * @exception DimensionMismatchException if there is a dimension mismatch between
      * the steps array {@code hY} and the equation dimension
      */
+    @Impure
     public JacobianMatrices(final FirstOrderDifferentialEquations fode, final double[] hY,
                             final String... parameters)
         throws DimensionMismatchException {
@@ -119,6 +123,7 @@ public class JacobianMatrices {
      * @param parameters parameters to consider for Jacobian matrices processing
      * (may be null if parameters Jacobians is not desired)
      */
+    @Impure
     public JacobianMatrices(final MainStateJacobianProvider jode,
                             final String... parameters) {
 
@@ -161,6 +166,7 @@ public class JacobianMatrices {
      * not match the one used to build the instance
      * @see ExpandableStatefulODE#addSecondaryEquations(SecondaryEquations)
      */
+    @Impure
     public void registerVariationalEquations(final ExpandableStatefulODE expandable)
         throws DimensionMismatchException, MismatchedEquations {
 
@@ -181,6 +187,7 @@ public class JacobianMatrices {
     /** Add a parameter Jacobian provider.
      * @param provider the parameter Jacobian provider to compute exactly the parameter Jacobian matrix
      */
+    @Impure
     public void addParameterJacobianProvider(final ParameterJacobianProvider provider) {
         jacobianProviders.add(provider);
     }
@@ -188,6 +195,7 @@ public class JacobianMatrices {
     /** Set a parameter Jacobian provider.
      * @param parameterizedOde the parameterized ODE to compute the parameter Jacobian matrix using finite differences
      */
+    @Impure
     public void setParameterizedODE(final ParameterizedODE parameterizedOde) {
         this.pode = parameterizedOde;
         dirtyParameter = true;
@@ -210,6 +218,7 @@ public class JacobianMatrices {
      * @see ParameterizedODE
      * @exception UnknownParameterException if the parameter is not supported
      */
+    @Impure
     public void setParameterStep(final String parameter, final double hP)
         throws UnknownParameterException {
 
@@ -233,6 +242,7 @@ public class JacobianMatrices {
      * @param dYdY0 initial Jacobian matrix w.r.t. state
      * @exception DimensionMismatchException if matrix dimensions are incorrect
      */
+    @Impure
     public void setInitialMainStateJacobian(final double[][] dYdY0)
         throws DimensionMismatchException {
 
@@ -263,6 +273,7 @@ public class JacobianMatrices {
      * @exception UnknownParameterException if a parameter is not supported
      * @throws DimensionMismatchException if the column vector does not match state dimension
      */
+    @Impure
     public void setInitialParameterJacobian(final String pName, final double[] dYdP)
         throws UnknownParameterException, DimensionMismatchException {
 
@@ -289,6 +300,8 @@ public class JacobianMatrices {
     /** Get the current value of the Jacobian matrix with respect to state.
      * @param dYdY0 current Jacobian matrix with respect to state.
      */
+    @SideEffectFree
+    @Impure
     public void getCurrentMainSetJacobian(final double[][] dYdY0) {
 
         // get current state for this set of equations from the expandable fode
@@ -306,6 +319,8 @@ public class JacobianMatrices {
      * @param pName name of the parameter for the computed Jacobian matrix
      * @param dYdP current Jacobian matrix with respect to the named parameter
      */
+    @SideEffectFree
+    @Impure
     public void getCurrentParameterJacobian(String pName, final double[] dYdP) {
 
         // get current state for this set of equations from the expandable fode
@@ -327,6 +342,7 @@ public class JacobianMatrices {
      * @param array (may be null if expected is 0)
      * @throws DimensionMismatchException if the array dimension does not match the expected one
      */
+    @Impure
     private void checkDimension(final int expected, final Object array)
         throws DimensionMismatchException {
         int arrayDimension = (array == null) ? 0 : Array.getLength(array);
@@ -344,11 +360,13 @@ public class JacobianMatrices {
     private class JacobiansSecondaryEquations implements SecondaryEquations {
 
         /** {@inheritDoc} */
+        @Pure
         public int getDimension() {
             return stateDim * (stateDim + paramDim);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void computeDerivatives(final double t, final double[] y, final double[] yDot,
                                        final double[] z, final double[] zDot)
             throws MaxCountExceededException, DimensionMismatchException {
@@ -433,6 +451,7 @@ public class JacobianMatrices {
          * @exception DimensionMismatchException if there is a dimension mismatch between
          * the steps array {@code hY} and the equation dimension
          */
+        @Impure
         public MainStateJacobianWrapper(final FirstOrderDifferentialEquations ode,
                                         final double[] hY)
             throws DimensionMismatchException {
@@ -444,17 +463,20 @@ public class JacobianMatrices {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public int getDimension() {
             return ode.getDimension();
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void computeDerivatives(double t, double[] y, double[] yDot)
             throws MaxCountExceededException, DimensionMismatchException {
             ode.computeDerivatives(t, y, yDot);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void computeMainStateJacobian(double t, double[] y, double[] yDot, double[][] dFdY)
             throws MaxCountExceededException, DimensionMismatchException {
 
@@ -484,6 +506,7 @@ public class JacobianMatrices {
         private static final long serialVersionUID = 20120902L;
 
         /** Simple constructor. */
+        @Impure
         public MismatchedEquations() {
             super(LocalizedFormats.UNMATCHED_ODE_IN_EXPANDED_SET);
         }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NoDataException;
@@ -50,6 +52,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * @return the X sample data.
      */
+    @Pure
     protected RealMatrix getX() {
         return xMatrix;
     }
@@ -57,6 +60,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * @return the Y sample data.
      */
+    @Pure
     protected RealVector getY() {
         return yVector;
     }
@@ -65,6 +69,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @return true if the model has no intercept term; false otherwise
      * @since 2.2
      */
+    @Pure
     public boolean isNoIntercept() {
         return noIntercept;
     }
@@ -73,6 +78,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @param noIntercept true means the model is to be estimated without an intercept term
      * @since 2.2
      */
+    @Impure
     public void setNoIntercept(boolean noIntercept) {
         this.noIntercept = noIntercept;
     }
@@ -112,6 +118,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @throws NumberIsTooSmallException if <code>nobs</code> is smaller than
      * <code>nvars</code>
      */
+    @Impure
     public void newSampleData(double[] data, int nobs, int nvars) {
         if (data == null) {
             throw new NullArgumentException();
@@ -146,6 +153,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @throws NullArgumentException if y is null
      * @throws NoDataException if y is empty
      */
+    @Impure
     protected void newYSampleData(double[] y) {
         if (y == null) {
             throw new NullArgumentException();
@@ -181,6 +189,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @throws NoDataException if x is empty
      * @throws DimensionMismatchException if x is not rectangular
      */
+    @Impure
     protected void newXSampleData(double[][] x) {
         if (x == null) {
             throw new NullArgumentException();
@@ -222,6 +231,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @throws MathIllegalArgumentException if the number of rows of {@code x}
      * is not larger than the number of columns + 1
      */
+    @Impure
     protected void validateSampleData(double[][] x, double[] y) throws MathIllegalArgumentException {
         if ((x == null) || (y == null)) {
             throw new NullArgumentException();
@@ -249,6 +259,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * to the number of rows in covariance
      * @throws NonSquareMatrixException if the covariance matrix is not square
      */
+    @Impure
     protected void validateCovarianceData(double[][] x, double[][] covariance) {
         if (x.length != covariance.length) {
             throw new DimensionMismatchException(x.length, covariance.length);
@@ -261,6 +272,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double[] estimateRegressionParameters() {
         RealVector b = calculateBeta();
         return b.toArray();
@@ -269,6 +281,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double[] estimateResiduals() {
         RealVector b = calculateBeta();
         RealVector e = yVector.subtract(xMatrix.operate(b));
@@ -278,6 +291,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double[][] estimateRegressionParametersVariance() {
         return calculateBetaVariance().getData();
     }
@@ -285,6 +299,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double[] estimateRegressionParametersStandardErrors() {
         double[][] betaVariance = estimateRegressionParametersVariance();
         double sigma = calculateErrorVariance();
@@ -299,6 +314,7 @@ public abstract class AbstractMultipleLinearRegression implements
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double estimateRegressandVariance() {
         return calculateYVariance();
     }
@@ -309,6 +325,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @return estimate of the error variance
      * @since 2.2
      */
+    @Impure
     public double estimateErrorVariance() {
         return calculateErrorVariance();
 
@@ -320,6 +337,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @return regression standard error
      * @since 2.2
      */
+    @Impure
     public double estimateRegressionStandardError() {
         return Math.sqrt(estimateErrorVariance());
     }
@@ -329,6 +347,7 @@ public abstract class AbstractMultipleLinearRegression implements
      *
      * @return beta
      */
+    @Impure
     protected abstract RealVector calculateBeta();
 
     /**
@@ -337,6 +356,7 @@ public abstract class AbstractMultipleLinearRegression implements
      *
      * @return beta variance
      */
+    @Impure
     protected abstract RealMatrix calculateBetaVariance();
 
 
@@ -345,6 +365,7 @@ public abstract class AbstractMultipleLinearRegression implements
      *
      * @return Y variance
      */
+    @Impure
     protected double calculateYVariance() {
         return new Variance().evaluate(yVector.toArray());
     }
@@ -360,6 +381,7 @@ public abstract class AbstractMultipleLinearRegression implements
      * @return error variance estimate
      * @since 2.2
      */
+    @Impure
     protected double calculateErrorVariance() {
         RealVector residuals = calculateResiduals();
         return residuals.dotProduct(residuals) /
@@ -376,6 +398,7 @@ public abstract class AbstractMultipleLinearRegression implements
      *
      * @return The residuals [n,1] matrix
      */
+    @Impure
     protected RealVector calculateResiduals() {
         RealVector b = calculateBeta();
         return yVector.subtract(xMatrix.operate(b));

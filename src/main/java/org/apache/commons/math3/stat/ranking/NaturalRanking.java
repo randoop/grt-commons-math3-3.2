@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.stat.ranking;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -88,6 +91,7 @@ public class NaturalRanking implements RankingAlgorithm {
     /**
      * Create a NaturalRanking with default strategies for handling ties and NaNs.
      */
+    @SideEffectFree
     public NaturalRanking() {
         super();
         tiesStrategy = DEFAULT_TIES_STRATEGY;
@@ -100,6 +104,8 @@ public class NaturalRanking implements RankingAlgorithm {
      *
      * @param tiesStrategy the TiesStrategy to use
      */
+    @SideEffectFree
+    @Impure
     public NaturalRanking(TiesStrategy tiesStrategy) {
         super();
         this.tiesStrategy = tiesStrategy;
@@ -112,6 +118,7 @@ public class NaturalRanking implements RankingAlgorithm {
      *
      * @param nanStrategy the NaNStrategy to use
      */
+    @SideEffectFree
     public NaturalRanking(NaNStrategy nanStrategy) {
         super();
         this.nanStrategy = nanStrategy;
@@ -125,6 +132,8 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param nanStrategy NaNStrategy to use
      * @param tiesStrategy TiesStrategy to use
      */
+    @SideEffectFree
+    @Impure
     public NaturalRanking(NaNStrategy nanStrategy, TiesStrategy tiesStrategy) {
         super();
         this.nanStrategy = nanStrategy;
@@ -138,6 +147,8 @@ public class NaturalRanking implements RankingAlgorithm {
      *
      * @param randomGenerator source of random data
      */
+    @SideEffectFree
+    @Impure
     public NaturalRanking(RandomGenerator randomGenerator) {
         super();
         this.tiesStrategy = TiesStrategy.RANDOM;
@@ -153,6 +164,8 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param nanStrategy NaNStrategy to use
      * @param randomGenerator source of random data
      */
+    @SideEffectFree
+    @Impure
     public NaturalRanking(NaNStrategy nanStrategy,
             RandomGenerator randomGenerator) {
         super();
@@ -166,6 +179,7 @@ public class NaturalRanking implements RankingAlgorithm {
      *
      * @return returns the NaNStrategy
      */
+    @Pure
     public NaNStrategy getNanStrategy() {
         return nanStrategy;
     }
@@ -175,6 +189,7 @@ public class NaturalRanking implements RankingAlgorithm {
      *
      * @return the TiesStrategy
      */
+    @Pure
     public TiesStrategy getTiesStrategy() {
         return tiesStrategy;
     }
@@ -189,6 +204,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @throws NotANumberException if the selected {@link NaNStrategy} is {@code FAILED}
      * and a {@link Double#NaN} is encountered in the input data
      */
+    @Impure
     public double[] rank(double[] data) {
 
         // Array recording initial positions of data to be ranked
@@ -263,6 +279,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param ranks input array
      * @return array with NaN-valued entries removed
      */
+    @Impure
     private IntDoublePair[] removeNaNs(IntDoublePair[] ranks) {
         if (!containsNaNs(ranks)) {
             return ranks;
@@ -293,6 +310,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param ranks array to recode
      * @param value the value to replace NaNs with
      */
+    @Impure
     private void recodeNaNs(IntDoublePair[] ranks, double value) {
         for (int i = 0; i < ranks.length; i++) {
             if (Double.isNaN(ranks[i].getValue())) {
@@ -308,6 +326,8 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param ranks array to be searched for NaNs
      * @return true iff ranks contains one or more NaNs
      */
+    @Pure
+    @Impure
     private boolean containsNaNs(IntDoublePair[] ranks) {
         for (int i = 0; i < ranks.length; i++) {
             if (Double.isNaN(ranks[i].getValue())) {
@@ -331,6 +351,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * -- that is, for any i and j in TiesTrace, <code> ranks[i] == ranks[j]
      * </code>
      */
+    @Impure
     private void resolveTie(double[] ranks, List<Integer> tiesTrace) {
 
         // constant value of ranks over tiesTrace
@@ -379,6 +400,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param tiesTrace list of index values to set
      * @param value value to set
      */
+    @Impure
     private void fill(double[] data, List<Integer> tiesTrace, double value) {
         Iterator<Integer> iterator = tiesTrace.iterator();
         while (iterator.hasNext()) {
@@ -392,6 +414,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param ranks array to modify
      * @param nanPositions list of index values to set to <code>Double.NaN</code>
      */
+    @Impure
     private void restoreNaNs(double[] ranks, List<Integer> nanPositions) {
         if (nanPositions.size() == 0) {
             return;
@@ -409,6 +432,7 @@ public class NaturalRanking implements RankingAlgorithm {
      * @param ranks array to search for <code>NaNs</code>
      * @return list of indexes i such that <code>ranks[i] = NaN</code>
      */
+    @Impure
     private List<Integer> getNanPositions(IntDoublePair[] ranks) {
         ArrayList<Integer> out = new ArrayList<Integer>();
         for (int i = 0; i < ranks.length; i++) {
@@ -438,6 +462,7 @@ public class NaturalRanking implements RankingAlgorithm {
          * @param value the value of the pair
          * @param position the original position
          */
+        @SideEffectFree
         public IntDoublePair(double value, int position) {
             this.value = value;
             this.position = position;
@@ -450,6 +475,7 @@ public class NaturalRanking implements RankingAlgorithm {
          * @param other the other pair to compare this to
          * @return result of <code>Double.compare(value, other.value)</code>
          */
+        @Pure
         public int compareTo(IntDoublePair other) {
             return Double.compare(value, other.value);
         }
@@ -460,6 +486,7 @@ public class NaturalRanking implements RankingAlgorithm {
          * Returns the value of the pair.
          * @return value
          */
+        @Pure
         public double getValue() {
             return value;
         }
@@ -468,6 +495,7 @@ public class NaturalRanking implements RankingAlgorithm {
          * Returns the original position of the pair.
          * @return position
          */
+        @Pure
         public int getPosition() {
             return position;
         }

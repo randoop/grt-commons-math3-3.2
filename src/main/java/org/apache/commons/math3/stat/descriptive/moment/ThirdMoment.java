@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -65,6 +67,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
     /**
      * Create a FourthMoment instance
      */
+    @Impure
     public ThirdMoment() {
         super();
         m3 = Double.NaN;
@@ -78,6 +81,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
      * @param original the {@code ThirdMoment} instance to copy
      * @throws NullArgumentException if orginal is null
      */
+    @Impure
     public ThirdMoment(ThirdMoment original) throws NullArgumentException {
         copy(original, this);
     }
@@ -85,6 +89,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (n < 1) {
@@ -101,6 +106,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return m3;
@@ -109,6 +115,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         super.clear();
@@ -119,6 +126,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public ThirdMoment copy() {
         ThirdMoment result = new ThirdMoment();
@@ -135,6 +143,7 @@ class ThirdMoment extends SecondMoment implements Serializable {
      * @param dest ThirdMoment to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(ThirdMoment source, ThirdMoment dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

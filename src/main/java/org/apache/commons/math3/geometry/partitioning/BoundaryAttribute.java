@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.geometry.Space;
 
 /** Class holding boundary attributes.
@@ -53,6 +55,7 @@ public class BoundaryAttribute<S extends Space> {
      * belongs to the boundary and has the inside of the region on the
      * plus side of its underlying hyperplane (may be null)
      */
+    @SideEffectFree
     public BoundaryAttribute(final SubHyperplane<S> plusOutside,
                              final SubHyperplane<S> plusInside) {
         this.plusOutside = plusOutside;
@@ -66,6 +69,7 @@ public class BoundaryAttribute<S extends Space> {
      * boundary and has the outside of the region on the plus side of
      * its underlying hyperplane
      */
+    @Pure
     public SubHyperplane<S> getPlusOutside() {
         return plusOutside;
     }
@@ -77,6 +81,7 @@ public class BoundaryAttribute<S extends Space> {
      * boundary and has the inside of the region on the plus side of
      * its underlying hyperplane
      */
+    @Pure
     public SubHyperplane<S> getPlusInside() {
         return plusInside;
     }

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 
 /** This interface enables to process any parameterizable object.
@@ -30,6 +31,7 @@ public interface Parameterizable {
      * @return parameters names
      * @see #isSupported(String)
      */
+    @Impure
     Collection<String> getParametersNames();
 
     /** Check if a parameter is supported.
@@ -38,6 +40,7 @@ public interface Parameterizable {
      * @return true if the parameter is supported
      * @see #getParametersNames()
      */
+    @Impure
     boolean isSupported(String name);
 
 }

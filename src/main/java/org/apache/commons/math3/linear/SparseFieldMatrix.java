@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.Field;
 import org.apache.commons.math3.FieldElement;
 import org.apache.commons.math3.util.OpenIntToFieldHashMap;
@@ -47,6 +49,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
      *
      * @param field Field to which the elements belong.
      */
+    @Impure
     public SparseFieldMatrix(final Field<T> field) {
         super(field);
         rows = 0;
@@ -64,6 +67,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
      * @throws org.apache.commons.math3.exception.NotStrictlyPositiveException
      * if row or column dimension is not positive.
      */
+    @Impure
     public SparseFieldMatrix(final Field<T> field,
                              final int rowDimension, final int columnDimension) {
         super(field, rowDimension, columnDimension);
@@ -77,6 +81,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
      *
      * @param other Instance to copy.
      */
+    @Impure
     public SparseFieldMatrix(SparseFieldMatrix<T> other) {
         super(other.getField(), other.getRowDimension(), other.getColumnDimension());
         rows = other.getRowDimension();
@@ -89,6 +94,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
      *
      * @param other Instance to copy.
      */
+    @Impure
     public SparseFieldMatrix(FieldMatrix<T> other){
         super(other.getField(), other.getRowDimension(), other.getColumnDimension());
         rows = other.getRowDimension();
@@ -102,6 +108,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(int row, int column, T increment) {
         checkRowIndex(row);
@@ -116,24 +123,28 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> copy() {
         return new SparseFieldMatrix<T>(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public FieldMatrix<T> createMatrix(int rowDimension, int columnDimension) {
         return new SparseFieldMatrix<T>(getField(), rowDimension, columnDimension);
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return columns;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public T getEntry(int row, int column) {
         checkRowIndex(row);
@@ -142,12 +153,14 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return rows;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(int row, int column, T factor) {
         checkRowIndex(row);
@@ -163,6 +176,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(int row, int column, T value) {
         checkRowIndex(row);
@@ -181,6 +195,7 @@ public class SparseFieldMatrix<T extends FieldElement<T>> extends AbstractFieldM
      * @param column Column index of the matrix element.
      * @return the key within the map to access the matrix element.
      */
+    @Pure
     private int computeKey(int row, int column) {
         return row * columns + column;
     }

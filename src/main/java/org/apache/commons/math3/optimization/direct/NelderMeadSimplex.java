@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Comparator;
 
 import org.apache.commons.math3.optimization.PointValuePair;
@@ -55,6 +56,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      *
      * @param n Dimension of the simplex.
      */
+    @Impure
     public NelderMeadSimplex(final int n) {
         this(n, 1d);
     }
@@ -68,6 +70,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param sideLength Length of the sides of the default (hypercube)
      * simplex. See {@link AbstractSimplex#AbstractSimplex(int,double)}.
      */
+    @Impure
     public NelderMeadSimplex(final int n, double sideLength) {
         this(n, sideLength,
              DEFAULT_RHO, DEFAULT_KHI, DEFAULT_GAMMA, DEFAULT_SIGMA);
@@ -85,6 +88,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param gamma Contraction coefficient.
      * @param sigma Shrinkage coefficient.
      */
+    @Impure
     public NelderMeadSimplex(final int n, double sideLength,
                              final double rho, final double khi,
                              final double gamma, final double sigma) {
@@ -106,6 +110,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param gamma Contraction coefficient.
      * @param sigma Shrinkage coefficient.
      */
+    @Impure
     public NelderMeadSimplex(final int n,
                              final double rho, final double khi,
                              final double gamma, final double sigma) {
@@ -120,6 +125,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param steps Steps along the canonical axes representing box edges.
      * They may be negative but not zero. See
      */
+    @Impure
     public NelderMeadSimplex(final double[] steps) {
         this(steps, DEFAULT_RHO, DEFAULT_KHI, DEFAULT_GAMMA, DEFAULT_SIGMA);
     }
@@ -136,6 +142,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param sigma Shrinkage coefficient.
      * @throws IllegalArgumentException if one of the steps is zero.
      */
+    @Impure
     public NelderMeadSimplex(final double[] steps,
                              final double rho, final double khi,
                              final double gamma, final double sigma) {
@@ -155,6 +162,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @param referenceSimplex Reference simplex. See
      * {@link AbstractSimplex#AbstractSimplex(double[][])}.
      */
+    @Impure
     public NelderMeadSimplex(final double[][] referenceSimplex) {
         this(referenceSimplex, DEFAULT_RHO, DEFAULT_KHI, DEFAULT_GAMMA, DEFAULT_SIGMA);
     }
@@ -173,6 +181,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
      * @throws org.apache.commons.math3.exception.DimensionMismatchException
      * if there is a dimension mismatch in the reference simplex.
      */
+    @Impure
     public NelderMeadSimplex(final double[][] referenceSimplex,
                              final double rho, final double khi,
                              final double gamma, final double sigma) {
@@ -185,6 +194,7 @@ public class NelderMeadSimplex extends AbstractSimplex {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void iterate(final MultivariateFunction evaluationFunction,
                         final Comparator<PointValuePair> comparator) {

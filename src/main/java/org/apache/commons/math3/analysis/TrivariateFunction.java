@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a trivariate real function.
@@ -32,5 +34,7 @@ public interface TrivariateFunction {
      * @param z z-coordinate for which the function value should be computed.
      * @return the value.
      */
+    @Deterministic
+    @Impure
     double value(double x, double y, double z);
 }

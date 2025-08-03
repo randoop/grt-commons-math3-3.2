@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
 import org.apache.commons.math3.exception.NonMonotonicSequenceException;
@@ -33,6 +35,7 @@ public class TricubicSplineInterpolator
     /**
      * {@inheritDoc}
      */
+    @Impure
     public TricubicSplineInterpolatingFunction interpolate(final double[] xval,
                                                            final double[] yval,
                                                            final double[] zval,
@@ -182,6 +185,7 @@ public class TricubicSplineInterpolator
      * @param max Upper limit of the array
      * @return the next index
      */
+    @Pure
     private int nextIndex(int i, int max) {
         final int index = i + 1;
         return index < max ? index : index - 1;
@@ -193,6 +197,7 @@ public class TricubicSplineInterpolator
      * @param i Index
      * @return the previous index
      */
+    @Pure
     private int previousIndex(int i) {
         final int index = i - 1;
         return index >= 0 ? index : 0;

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Extension of {@link MultivariateVectorFunction} representing a differentiable
@@ -32,6 +33,7 @@ public interface DifferentiableMultivariateVectorFunction
      * Returns the jacobian function.
      * @return the jacobian function
      */
+    @Impure
     MultivariateMatrixFunction jacobian();
 
 }

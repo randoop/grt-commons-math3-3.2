@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Space;
 import org.apache.commons.math3.geometry.Vector;
 
@@ -74,6 +76,8 @@ public interface Region<S extends Space> {
      * @param newTree inside/outside BSP tree representing the new region
      * @return the built region
      */
+    @SideEffectFree
+    @Impure
     Region<S> buildNew(BSPTree<S> newTree);
 
     /** Copy the instance.
@@ -83,11 +87,13 @@ public interface Region<S extends Space> {
      * attributes and immutable objects).</p>
      * @return a new region, copy of the instance
      */
+    @Impure
     Region<S> copySelf();
 
     /** Check if the instance is empty.
      * @return true if the instance is empty
      */
+    @Impure
     boolean isEmpty();
 
     /** Check if the sub-tree starting at a given node is empty.
@@ -97,12 +103,14 @@ public interface Region<S extends Space> {
      * property)
      * @return true if the sub-tree starting at the given node is empty
      */
+    @Impure
     boolean isEmpty(final BSPTree<S> node);
 
     /** Check if the instance entirely contains another region.
      * @param region region to check against the instance
      * @return true if the instance contains the specified tree
      */
+    @Impure
     boolean contains(final Region<S> region);
 
     /** Check a point with respect to the region.
@@ -110,6 +118,7 @@ public interface Region<S extends Space> {
      * @return a code representing the point status: either {@link
      * Location#INSIDE}, {@link Location#OUTSIDE} or {@link Location#BOUNDARY}
      */
+    @Impure
     Location checkPoint(final Vector<S> point);
 
     /** Get the underlying BSP tree.
@@ -151,23 +160,27 @@ public interface Region<S extends Space> {
      * @return underlying BSP tree
      * @see BoundaryAttribute
      */
+    @Impure
     BSPTree<S> getTree(final boolean includeBoundaryAttributes);
 
     /** Get the size of the boundary.
      * @return the size of the boundary (this is 0 in 1D, a length in
      * 2D, an area in 3D ...)
      */
+    @Impure
     double getBoundarySize();
 
     /** Get the size of the instance.
      * @return the size of the instance (this is a length in 1D, an area
      * in 2D, a volume in 3D ...)
      */
+    @Impure
     double getSize();
 
     /** Get the barycenter of the instance.
      * @return an object representing the barycenter
      */
+    @Impure
     Vector<S> getBarycenter();
 
     /** Compute the relative position of the instance with respect to an
@@ -178,6 +191,7 @@ public interface Region<S extends Space> {
      * Side.HYPER} (the latter result can occur only if the tree
      * contains only one cut hyperplane)
      */
+    @Impure
     Side side(final Hyperplane<S> hyperplane);
 
     /** Get the parts of a sub-hyperplane that are contained in the region.
@@ -186,6 +200,7 @@ public interface Region<S extends Space> {
      * @param sub sub-hyperplane traversing the region
      * @return filtered sub-hyperplane
      */
+    @Impure
     SubHyperplane<S> intersection(final SubHyperplane<S> sub);
 
 }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.util.MathUtils;
 import org.apache.commons.math3.util.MathArrays;
@@ -55,6 +57,7 @@ public class UnivariatePeriodicInterpolator
      * number of sample points which the original {@code interpolator} needs
      * on each side of the interpolated point.
      */
+    @SideEffectFree
     public UnivariatePeriodicInterpolator(UnivariateInterpolator interpolator,
                                           double period,
                                           int extend) {
@@ -71,6 +74,8 @@ public class UnivariatePeriodicInterpolator
      * @param interpolator Interpolator.
      * @param period Period.
      */
+    @SideEffectFree
+    @Impure
     public UnivariatePeriodicInterpolator(UnivariateInterpolator interpolator,
                                           double period) {
         this(interpolator, period, DEFAULT_EXTEND);
@@ -82,6 +87,7 @@ public class UnivariatePeriodicInterpolator
      * @throws NumberIsTooSmallException if the number of extension points
      * is larger than the size of {@code xval}.
      */
+    @Impure
     public UnivariateFunction interpolate(double[] xval,
                                           double[] yval)
         throws NumberIsTooSmallException, NonMonotonicSequenceException {
@@ -116,6 +122,7 @@ public class UnivariatePeriodicInterpolator
 
         final UnivariateFunction f = interpolator.interpolate(x, y);
         return new UnivariateFunction() {
+            @Impure
             public double value(final double x) throws MathIllegalArgumentException {
                 return f.value(MathUtils.reduce(x, period, offset));
             }

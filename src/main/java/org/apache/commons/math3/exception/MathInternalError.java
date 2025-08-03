@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -34,6 +35,7 @@ public class MathInternalError extends MathIllegalStateException {
     /**
      * Simple constructor.
      */
+    @Impure
     public MathInternalError() {
         getContext().addMessage(LocalizedFormats.INTERNAL_ERROR, REPORT_URL);
     }
@@ -42,6 +44,7 @@ public class MathInternalError extends MathIllegalStateException {
      * Simple constructor.
      * @param cause root cause
      */
+    @Impure
     public MathInternalError(final Throwable cause) {
         super(cause, LocalizedFormats.INTERNAL_ERROR, REPORT_URL);
     }
@@ -52,6 +55,7 @@ public class MathInternalError extends MathIllegalStateException {
      * @param pattern Message pattern explaining the cause of the error.
      * @param args Arguments.
      */
+    @Impure
     public MathInternalError(Localizable pattern, Object ... args) {
         super(pattern, args);
     }

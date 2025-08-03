@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
@@ -55,6 +56,7 @@ public class MultiStartMultivariateOptimizer
      * is {@code null}.
      * @throws NotStrictlyPositiveException if {@code starts < 1}.
      */
+    @Impure
     public MultiStartMultivariateOptimizer(final MultivariateOptimizer optimizer,
                                            final int starts,
                                            final RandomVectorGenerator generator)
@@ -67,6 +69,7 @@ public class MultiStartMultivariateOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public PointValuePair[] getOptima() {
         Collections.sort(optima, getPairComparator());
@@ -76,6 +79,7 @@ public class MultiStartMultivariateOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void store(PointValuePair optimum) {
         optima.add(optimum);
@@ -84,6 +88,7 @@ public class MultiStartMultivariateOptimizer
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected void clear() {
         optima.clear();
@@ -92,8 +97,10 @@ public class MultiStartMultivariateOptimizer
     /**
      * @return a comparator for sorting the optima.
      */
+    @Impure
     private Comparator<PointValuePair> getPairComparator() {
         return new Comparator<PointValuePair>() {
+            @Impure
             public int compare(final PointValuePair o1,
                                final PointValuePair o2) {
                 if (o1 == null) {

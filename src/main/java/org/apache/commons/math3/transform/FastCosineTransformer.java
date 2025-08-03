@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -78,6 +80,7 @@ public class FastCosineTransformer implements RealTransformer, Serializable {
      * @param normalization the type of normalization to be applied to the
      * transformed data
      */
+    @SideEffectFree
     public FastCosineTransformer(final DctNormalization normalization) {
         this.normalization = normalization;
     }
@@ -88,6 +91,7 @@ public class FastCosineTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the length of the data array is
      * not a power of two plus one
      */
+    @Impure
     public double[] transform(final double[] f, final TransformType type)
       throws MathIllegalArgumentException {
         if (type == TransformType.FORWARD) {
@@ -117,6 +121,7 @@ public class FastCosineTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the number of sample points is
      * not a power of two plus one
      */
+    @Impure
     public double[] transform(final UnivariateFunction f,
         final double min, final double max, final int n,
         final TransformType type) throws MathIllegalArgumentException {
@@ -133,6 +138,7 @@ public class FastCosineTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the length of the data array is
      * not a power of two plus one
      */
+    @Impure
     protected double[] fct(double[] f)
         throws MathIllegalArgumentException {
 

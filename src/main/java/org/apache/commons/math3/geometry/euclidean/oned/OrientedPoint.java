@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.oned;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.geometry.Vector;
 import org.apache.commons.math3.geometry.partitioning.Hyperplane;
 
@@ -39,6 +42,7 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
      * @param direct if true, the plus side of the hyperplane is towards
      * abscissas greater than {@code location}
      */
+    @SideEffectFree
     public OrientedPoint(final Vector1D location, final boolean direct) {
         this.location = location;
         this.direct   = direct;
@@ -49,11 +53,14 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
      * the instance.</p>
      * @return the instance itself
      */
+    @Pure
     public OrientedPoint copySelf() {
         return this;
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public double getOffset(final Vector<Euclidean1D> point) {
         final double delta = ((Vector1D) point).getX() - location.getX();
         return direct ? delta : -delta;
@@ -70,6 +77,8 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
      * <em>not</em> be used otherwise.</p>
      * @return a dummy sub hyperplane
      */
+    @SideEffectFree
+    @Impure
     public SubOrientedPoint wholeHyperplane() {
         return new SubOrientedPoint(this, null);
     }
@@ -78,11 +87,14 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
      * @return a region containing the instance (really an {@link
      * IntervalsSet IntervalsSet} instance)
      */
+    @SideEffectFree
+    @Impure
     public IntervalsSet wholeSpace() {
         return new IntervalsSet();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean sameOrientationAs(final Hyperplane<Euclidean1D> other) {
         return !(direct ^ ((OrientedPoint) other).direct);
     }
@@ -90,6 +102,7 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
     /** Get the hyperplane location on the real line.
      * @return the hyperplane location
      */
+    @Pure
     public Vector1D getLocation() {
         return location;
     }
@@ -98,12 +111,14 @@ public class OrientedPoint implements Hyperplane<Euclidean1D> {
      * @return true if the plus side of the hyperplane is towards
      * abscissae greater than hyperplane location
      */
+    @Pure
     public boolean isDirect() {
         return direct;
     }
 
     /** Revert the instance.
      */
+    @Impure
     public void revertSelf() {
         direct = !direct;
     }

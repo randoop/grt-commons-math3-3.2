@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.fitting;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,6 +68,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @param optimizer optimizer to use for the fitting
      * @deprecated as of 3.1 replaced by {@link #CurveFitter(MultivariateDifferentiableVectorOptimizer)}
      */
+    @SideEffectFree
     public CurveFitter(final DifferentiableMultivariateVectorOptimizer optimizer) {
         this.oldOptimizer = optimizer;
         this.optimizer    = null;
@@ -76,6 +79,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @param optimizer optimizer to use for the fitting
      * @since 3.1
      */
+    @SideEffectFree
     public CurveFitter(final MultivariateDifferentiableVectorOptimizer optimizer) {
         this.oldOptimizer = null;
         this.optimizer    = optimizer;
@@ -92,6 +96,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @see #addObservedPoint(WeightedObservedPoint)
      * @see #getObservations()
      */
+    @Impure
     public void addObservedPoint(double x, double y) {
         addObservedPoint(1.0, x, y);
     }
@@ -105,6 +110,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @see #addObservedPoint(WeightedObservedPoint)
      * @see #getObservations()
      */
+    @Impure
     public void addObservedPoint(double weight, double x, double y) {
         observations.add(new WeightedObservedPoint(weight, x, y));
     }
@@ -115,6 +121,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @see #addObservedPoint(double, double, double)
      * @see #getObservations()
      */
+    @Impure
     public void addObservedPoint(WeightedObservedPoint observed) {
         observations.add(observed);
     }
@@ -125,6 +132,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @see #addObservedPoint(double, double, double)
      * @see #addObservedPoint(WeightedObservedPoint)
      */
+    @SideEffectFree
     public WeightedObservedPoint[] getObservations() {
         return observations.toArray(new WeightedObservedPoint[observations.size()]);
     }
@@ -132,6 +140,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
     /**
      * Remove all observations.
      */
+    @Impure
     public void clearObservations() {
         observations.clear();
     }
@@ -149,6 +158,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * @throws org.apache.commons.math3.exception.DimensionMismatchException
      * if the start point dimension is wrong.
      */
+    @Impure
     public double[] fit(T f, final double[] initialGuess) {
         return fit(Integer.MAX_VALUE, f, initialGuess);
     }
@@ -170,6 +180,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
      * if the start point dimension is wrong.
      * @since 3.0
      */
+    @Impure
     public double[] fit(int maxEval, T f,
                         final double[] initialGuess) {
         // prepare least squares problem
@@ -207,13 +218,16 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
         /** Simple constructor.
          * @param f function to fit.
          */
+        @SideEffectFree
         public OldTheoreticalValuesFunction(final ParametricUnivariateFunction f) {
             this.f = f;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public MultivariateMatrixFunction jacobian() {
             return new MultivariateMatrixFunction() {
+                @Impure
                 public double[][] value(double[] point) {
                     final double[][] jacobian = new double[observations.size()][];
 
@@ -228,6 +242,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double[] value(double[] point) {
             // compute the residuals
             final double[] values = new double[observations.size()];
@@ -249,11 +264,13 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
         /** Simple constructor.
          * @param f function to fit.
          */
+        @SideEffectFree
         public TheoreticalValuesFunction(final ParametricUnivariateFunction f) {
             this.f = f;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double[] value(double[] point) {
             // compute the residuals
             final double[] values = new double[observations.size()];
@@ -266,6 +283,7 @@ public class CurveFitter<T extends ParametricUnivariateFunction> {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public DerivativeStructure[] value(DerivativeStructure[] point) {
 
             // extract parameters

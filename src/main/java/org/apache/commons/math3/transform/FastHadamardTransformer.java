@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.analysis.FunctionUtils;
@@ -48,6 +49,7 @@ public class FastHadamardTransformer implements RealTransformer, Serializable {
      * @throws MathIllegalArgumentException if the length of the data array is
      * not a power of two
      */
+    @Impure
     public double[] transform(final double[] f, final TransformType type) {
         if (type == TransformType.FORWARD) {
             return fht(f);
@@ -64,6 +66,7 @@ public class FastHadamardTransformer implements RealTransformer, Serializable {
      *   if the number of sample points is negative
      * @throws MathIllegalArgumentException if the number of sample points is not a power of two
      */
+    @Impure
     public double[] transform(final UnivariateFunction f,
         final double min, final double max, final int n,
         final TransformType type) {
@@ -80,6 +83,7 @@ public class FastHadamardTransformer implements RealTransformer, Serializable {
      * @return the integer transformed array (spectrum)
      * @throws MathIllegalArgumentException if the length of the data array is not a power of two
      */
+    @Impure
     public int[] transform(final int[] f) {
         return fht(f);
     }
@@ -226,6 +230,7 @@ public class FastHadamardTransformer implements RealTransformer, Serializable {
      * @return the real transformed array, {@code y}
      * @throws MathIllegalArgumentException if the length of the data array is not a power of two
      */
+    @Impure
     protected double[] fht(double[] x) throws MathIllegalArgumentException {
 
         final int n     = x.length;
@@ -277,6 +282,7 @@ public class FastHadamardTransformer implements RealTransformer, Serializable {
      * @return the integer transformed array, {@code y}
      * @throws MathIllegalArgumentException if the length of the data array is not a power of two
      */
+    @Impure
     protected int[] fht(int[] x) throws MathIllegalArgumentException {
 
         final int n     = x.length;

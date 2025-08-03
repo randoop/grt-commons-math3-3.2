@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -38,27 +40,32 @@ public class ComplexField implements Field<Complex>, Serializable  {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private ComplexField() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static ComplexField getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Complex getOne() {
         return Complex.ONE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Complex getZero() {
         return Complex.ZERO;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Class<? extends FieldElement<Complex>> getRuntimeClass() {
         return Complex.class;
     }
@@ -76,6 +83,7 @@ public class ComplexField implements Field<Complex>, Serializable  {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.NotPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -48,6 +50,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      * @throws NotPositiveException if {@code trials < 0}.
      * @throws OutOfRangeException if {@code p < 0} or {@code p > 1}.
      */
+    @Impure
     public BinomialDistribution(int trials, double p) {
         this(new Well19937c(), trials, p);
     }
@@ -62,6 +65,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      * @throws OutOfRangeException if {@code p < 0} or {@code p > 1}.
      * @since 3.1
      */
+    @Impure
     public BinomialDistribution(RandomGenerator rng,
                                 int trials,
                                 double p) {
@@ -84,6 +88,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      *
      * @return the number of trials.
      */
+    @Pure
     public int getNumberOfTrials() {
         return numberOfTrials;
     }
@@ -93,11 +98,13 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      *
      * @return the probability of success.
      */
+    @Pure
     public double getProbabilityOfSuccess() {
         return probabilityOfSuccess;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double probability(int x) {
         double ret;
         if (x < 0 || x > numberOfTrials) {
@@ -111,6 +118,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(int x) {
         double ret;
         if (x < 0) {
@@ -130,6 +138,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      * For {@code n} trials and probability parameter {@code p}, the mean is
      * {@code n * p}.
      */
+    @Pure
     public double getNumericalMean() {
         return numberOfTrials * probabilityOfSuccess;
     }
@@ -140,6 +149,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      * For {@code n} trials and probability parameter {@code p}, the variance is
      * {@code n * p * (1 - p)}.
      */
+    @Pure
     public double getNumericalVariance() {
         final double p = probabilityOfSuccess;
         return numberOfTrials * p * (1 - p);
@@ -153,6 +163,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support (0 or the number of trials)
      */
+    @Pure
     public int getSupportLowerBound() {
         return probabilityOfSuccess < 1.0 ? 0 : numberOfTrials;
     }
@@ -165,6 +176,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      *
      * @return upper bound of the support (number of trials or 0)
      */
+    @Pure
     public int getSupportUpperBound() {
         return probabilityOfSuccess > 0.0 ? numberOfTrials : 0;
     }
@@ -176,6 +188,7 @@ public class BinomialDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

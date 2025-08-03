@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.events;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 /** Wrapper used to detect only increasing or decreasing events.
@@ -80,6 +82,7 @@ public class EventFilter implements EventHandler {
      * @param rawHandler event handler to wrap
      * @param filter filter to use
      */
+    @SideEffectFree
     public EventFilter(final EventHandler rawHandler, final FilterType filter) {
         this.rawHandler   = rawHandler;
         this.filter       = filter;
@@ -88,6 +91,7 @@ public class EventFilter implements EventHandler {
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public void init(double t0, double[] y0, double t) {
 
         // delegate to raw handler
@@ -102,6 +106,7 @@ public class EventFilter implements EventHandler {
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public double g(double t, double[] y) {
 
         final double rawG = rawHandler.g(t, y);
@@ -191,12 +196,14 @@ public class EventFilter implements EventHandler {
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public Action eventOccurred(double t, double[] y, boolean increasing) {
         // delegate to raw handler, fixing increasing status on the fly
         return rawHandler.eventOccurred(t, y, filter.getTriggeredIncreasing());
     }
 
     /**  {@inheritDoc} */
+    @Impure
     public void resetState(double t, double[] y) {
         // delegate to raw handler
         rawHandler.resetState(t, y);

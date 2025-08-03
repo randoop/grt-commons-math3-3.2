@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.fitting;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.optimization.DifferentiableMultivariateVectorOptimizer;
 import org.apache.commons.math3.analysis.function.HarmonicOscillator;
 import org.apache.commons.math3.exception.ZeroException;
@@ -44,6 +47,8 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
      * Simple constructor.
      * @param optimizer Optimizer to use for the fitting.
      */
+    @SideEffectFree
+    @Impure
     public HarmonicFitter(final DifferentiableMultivariateVectorOptimizer optimizer) {
         super(optimizer);
     }
@@ -60,6 +65,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
      * @return the parameters of the harmonic function that best fits the
      * observed points (in the same order as above).
      */
+    @Impure
     public double[] fit(double[] initialGuess) {
         return fit(new HarmonicOscillator.Parametric(), initialGuess);
     }
@@ -75,6 +81,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
      * @throws ZeroException if the first guess cannot be computed because
      * the abscissa range is zero.
      */
+    @Impure
     public double[] fit() {
         return fit((new ParameterGuesser(getObservations())).guess());
     }
@@ -195,6 +202,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
          * @throws MathIllegalStateException when the guessing procedure cannot
          * produce sensible results.
          */
+        @Impure
         public ParameterGuesser(WeightedObservedPoint[] observations) {
             if (observations.length < 4) {
                 throw new NumberIsTooSmallException(LocalizedFormats.INSUFFICIENT_OBSERVED_POINTS_IN_SAMPLE,
@@ -220,6 +228,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
          *  <li>Phase</li>
          * </ul>
          */
+        @Pure
         public double[] guess() {
             return new double[] { a, omega, phi };
         }
@@ -230,6 +239,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
          * @param unsorted Input observations.
          * @return the input observations, sorted.
          */
+        @Impure
         private WeightedObservedPoint[] sortObservations(WeightedObservedPoint[] unsorted) {
             final WeightedObservedPoint[] observations = unsorted.clone();
 
@@ -270,6 +280,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
          * @return the guessed amplitude (at index 0) and circular frequency
          * (at index 1).
          */
+        @Impure
         private double[] guessAOmega(WeightedObservedPoint[] observations) {
             final double[] aOmega = new double[2];
 
@@ -357,6 +368,7 @@ public class HarmonicFitter extends CurveFitter<HarmonicOscillator.Parametric> {
          * @param observations Observations, sorted w.r.t. abscissa.
          * @return the guessed phase.
          */
+        @Impure
         private double guessPhi(WeightedObservedPoint[] observations) {
             // initialize the means
             double fcMean = 0;

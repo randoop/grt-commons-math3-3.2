@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
 /**
@@ -35,5 +36,6 @@ public interface CrossoverPolicy {
      * @return the pair of new chromosomes that resulted from the crossover.
      * @throws MathIllegalArgumentException if the given chromosomes are not compatible with this {@link CrossoverPolicy}
      */
+    @Impure
     ChromosomePair crossover(Chromosome first, Chromosome second) throws MathIllegalArgumentException;
 }

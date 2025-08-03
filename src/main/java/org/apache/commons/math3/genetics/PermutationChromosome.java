@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 
 /**
@@ -36,6 +37,7 @@ public interface PermutationChromosome<T> {
      * @param sequence the unpermuted (original) sequence of objects
      * @return permutation of <code>sequence</code> represented by this permutation
      */
+    @Impure
     List<T> decode(List<T> sequence);
 
 }

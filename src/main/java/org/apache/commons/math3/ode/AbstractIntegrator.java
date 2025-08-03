@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -81,6 +84,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
     /** Build an instance.
      * @param name name of the method
      */
+    @Impure
     public AbstractIntegrator(final String name) {
         this.name = name;
         stepHandlers = new ArrayList<StepHandler>();
@@ -95,31 +99,37 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
 
     /** Build an instance with a null name.
      */
+    @Impure
     protected AbstractIntegrator() {
         this(null);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public String getName() {
         return name;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void addStepHandler(final StepHandler handler) {
         stepHandlers.add(handler);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public Collection<StepHandler> getStepHandlers() {
         return Collections.unmodifiableCollection(stepHandlers);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void clearStepHandlers() {
         stepHandlers.clear();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void addEventHandler(final EventHandler handler,
                                 final double maxCheckInterval,
                                 final double convergence,
@@ -130,6 +140,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void addEventHandler(final EventHandler handler,
                                 final double maxCheckInterval,
                                 final double convergence,
@@ -140,6 +151,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Collection<EventHandler> getEventHandlers() {
         final List<EventHandler> list = new ArrayList<EventHandler>();
         for (EventState state : eventsStates) {
@@ -149,31 +161,37 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void clearEventHandlers() {
         eventsStates.clear();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getCurrentStepStart() {
         return stepStart;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getCurrentSignedStepsize() {
         return stepSize;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setMaxEvaluations(int maxEvaluations) {
         evaluations.setMaximalCount((maxEvaluations < 0) ? Integer.MAX_VALUE : maxEvaluations);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
@@ -183,6 +201,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @param y0 array containing the start value of the state vector
      * @param t target time for the integration
      */
+    @Impure
     protected void initIntegration(final double t0, final double[] y0, final double t) {
 
         evaluations.resetCount();
@@ -202,6 +221,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
     /** Set the equations.
      * @param equations equations to set
      */
+    @Impure
     protected void setEquations(final ExpandableStatefulODE equations) {
         this.expandable = equations;
     }
@@ -210,6 +230,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @return differential equations to integrate
      * @since 3.2
      */
+    @Pure
     protected ExpandableStatefulODE getExpandable() {
         return expandable;
     }
@@ -218,11 +239,13 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @return evaluations counter
      * @since 3.2
      */
+    @Pure
     protected Incrementor getEvaluationsCounter() {
         return evaluations;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double integrate(final FirstOrderDifferentialEquations equations,
                             final double t0, final double[] y0, final double t, final double[] y)
         throws DimensionMismatchException, NumberIsTooSmallException,
@@ -268,6 +291,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception NoBracketingException if the location of an event cannot be bracketed
      */
+    @Impure
     public abstract void integrate(ExpandableStatefulODE equations, double t)
         throws NumberIsTooSmallException, DimensionMismatchException,
                MaxCountExceededException, NoBracketingException;
@@ -279,6 +303,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      */
+    @Impure
     public void computeDerivatives(final double t, final double[] y, final double[] yDot)
         throws MaxCountExceededException, DimensionMismatchException {
         evaluations.incrementCount();
@@ -292,6 +317,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @param stateInitialized new value for the flag
      * @since 2.2
      */
+    @Impure
     protected void setStateInitialized(final boolean stateInitialized) {
         this.statesInitialized = stateInitialized;
     }
@@ -309,6 +335,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @exception DimensionMismatchException if arrays dimensions do not match equations settings
      * @since 2.2
      */
+    @Impure
     protected double acceptStep(final AbstractStepInterpolator interpolator,
                                 final double[] y, final double[] yDot, final double tEnd)
         throws MaxCountExceededException, DimensionMismatchException, NoBracketingException {
@@ -435,6 +462,7 @@ public abstract class AbstractIntegrator implements FirstOrderIntegrator {
      * @exception DimensionMismatchException if adaptive step size integrators
      * tolerance arrays dimensions are not compatible with equations settings
      */
+    @Impure
     protected void sanityChecks(final ExpandableStatefulODE equations, final double t)
         throws NumberIsTooSmallException, DimensionMismatchException {
 

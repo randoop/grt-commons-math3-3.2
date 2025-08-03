@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.ml.clustering;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A Cluster used by centroid-based clustering algorithms.
@@ -38,6 +41,8 @@ public class CentroidCluster<T extends Clusterable> extends Cluster<T> {
      * Build a cluster centered at a specified point.
      * @param center the point which is to be the center of this cluster
      */
+    @SideEffectFree
+    @Impure
     public CentroidCluster(final Clusterable center) {
         super();
         this.center = center;
@@ -47,6 +52,7 @@ public class CentroidCluster<T extends Clusterable> extends Cluster<T> {
      * Get the point chosen to be the center of this cluster.
      * @return chosen cluster center
      */
+    @Pure
     public Clusterable getCenter() {
         return center;
     }

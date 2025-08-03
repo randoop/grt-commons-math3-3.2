@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -55,6 +57,7 @@ public class OneWayAnova {
     /**
      * Default constructor.
      */
+    @SideEffectFree
     public OneWayAnova() {
     }
 
@@ -85,6 +88,7 @@ public class OneWayAnova {
      * array is less than 2 or a contained <code>double[]</code> array does not have
      * at least two values
      */
+    @Impure
     public double anovaFValue(final Collection<double[]> categoryData)
         throws NullArgumentException, DimensionMismatchException {
 
@@ -121,6 +125,7 @@ public class OneWayAnova {
      * @throws ConvergenceException if the p-value can not be computed due to a convergence error
      * @throws MaxCountExceededException if the maximum number of iterations is exceeded
      */
+    @Impure
     public double anovaPValue(final Collection<double[]> categoryData)
         throws NullArgumentException, DimensionMismatchException,
         ConvergenceException, MaxCountExceededException {
@@ -162,6 +167,7 @@ public class OneWayAnova {
      * @throws MaxCountExceededException if the maximum number of iterations is exceeded
      * @since 3.2
      */
+    @Impure
     public double anovaPValue(final Collection<SummaryStatistics> categoryData,
                               final boolean allowOneElementData)
         throws NullArgumentException, DimensionMismatchException,
@@ -188,6 +194,7 @@ public class OneWayAnova {
      *             than 2 or a contained <code>double[]</code> array does not
      *             contain at least two values
      */
+    @Impure
     private AnovaStats anovaStats(final Collection<double[]> categoryData)
         throws NullArgumentException, DimensionMismatchException {
 
@@ -243,6 +250,7 @@ public class OneWayAnova {
      * @throws ConvergenceException if the p-value can not be computed due to a convergence error
      * @throws MaxCountExceededException if the maximum number of iterations is exceeded
      */
+    @Impure
     public boolean anovaTest(final Collection<double[]> categoryData,
                              final double alpha)
         throws NullArgumentException, DimensionMismatchException,
@@ -270,6 +278,7 @@ public class OneWayAnova {
      * categories is less than 2 or a contained SummaryStatistics does not contain
      * at least two values
      */
+    @Impure
     private AnovaStats anovaStats(final Collection<SummaryStatistics> categoryData,
                                   final boolean allowOneElementData)
         throws NullArgumentException, DimensionMismatchException {
@@ -344,6 +353,7 @@ public class OneWayAnova {
          * @param dfwg degrees of freedom in denominator (within groups)
          * @param F statistic
          */
+        @SideEffectFree
         private AnovaStats(int dfbg, int dfwg, double F) {
             this.dfbg = dfbg;
             this.dfwg = dfwg;

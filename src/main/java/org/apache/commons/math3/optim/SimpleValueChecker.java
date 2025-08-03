@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 
@@ -61,6 +63,8 @@ public class SimpleValueChecker
      * @param relativeThreshold relative tolerance threshold
      * @param absoluteThreshold absolute tolerance threshold
      */
+    @SideEffectFree
+    @Impure
     public SimpleValueChecker(final double relativeThreshold,
                               final double absoluteThreshold) {
         super(relativeThreshold, absoluteThreshold);
@@ -81,6 +85,7 @@ public class SimpleValueChecker
      *
      * @since 3.1
      */
+    @Impure
     public SimpleValueChecker(final double relativeThreshold,
                               final double absoluteThreshold,
                               final int maxIter) {
@@ -108,6 +113,7 @@ public class SimpleValueChecker
      * @param current Best point in the current iteration.
      * @return {@code true} if the algorithm has converged.
      */
+    @Impure
     @Override
     public boolean converged(final int iteration,
                              final PointValuePair previous,

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.geometry.Space;
@@ -34,22 +37,27 @@ public class Euclidean3D implements Serializable, Space {
 
     /** Private constructor for the singleton.
      */
+    @SideEffectFree
     private Euclidean3D() {
     }
 
     /** Get the unique instance.
      * @return the unique instance
      */
+    @Pure
     public static Euclidean3D getInstance() {
         return LazyHolder.INSTANCE;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getDimension() {
         return 3;
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public Euclidean2D getSubSpace() {
         return Euclidean2D.getInstance();
     }
@@ -67,6 +75,7 @@ public class Euclidean3D implements Serializable, Space {
     /** Handle deserialization of the singleton.
      * @return the singleton instance
      */
+    @Pure
     private Object readResolve() {
         // return the singleton instance
         return LazyHolder.INSTANCE;

@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -41,6 +45,7 @@ public abstract class ContinuedFraction {
     /**
      * Default constructor.
      */
+    @SideEffectFree
     protected ContinuedFraction() {
         super();
     }
@@ -52,6 +57,7 @@ public abstract class ContinuedFraction {
      * @param x the evaluation point.
      * @return the n-th a coefficient.
      */
+    @Pure
     protected abstract double getA(int n, double x);
 
     /**
@@ -61,6 +67,7 @@ public abstract class ContinuedFraction {
      * @param x the evaluation point.
      * @return the n-th b coefficient.
      */
+    @Pure
     protected abstract double getB(int n, double x);
 
     /**
@@ -69,6 +76,8 @@ public abstract class ContinuedFraction {
      * @return the value of the continued fraction evaluated at x.
      * @throws ConvergenceException if the algorithm fails to converge.
      */
+    @Deterministic
+    @Impure
     public double evaluate(double x) throws ConvergenceException {
         return evaluate(x, DEFAULT_EPSILON, Integer.MAX_VALUE);
     }
@@ -80,6 +89,8 @@ public abstract class ContinuedFraction {
      * @return the value of the continued fraction evaluated at x.
      * @throws ConvergenceException if the algorithm fails to converge.
      */
+    @Deterministic
+    @Impure
     public double evaluate(double x, double epsilon) throws ConvergenceException {
         return evaluate(x, epsilon, Integer.MAX_VALUE);
     }
@@ -92,6 +103,8 @@ public abstract class ContinuedFraction {
      * @throws ConvergenceException if the algorithm fails to converge.
      * @throws MaxCountExceededException if maximal number of iterations is reached
      */
+    @Deterministic
+    @Impure
     public double evaluate(double x, int maxIterations)
         throws ConvergenceException, MaxCountExceededException {
         return evaluate(x, DEFAULT_EPSILON, maxIterations);
@@ -120,6 +133,8 @@ public abstract class ContinuedFraction {
      * @throws ConvergenceException if the algorithm fails to converge.
      * @throws MaxCountExceededException if maximal number of iterations is reached
      */
+    @Deterministic
+    @Impure
     public double evaluate(double x, double epsilon, int maxIterations)
         throws ConvergenceException, MaxCountExceededException {
         final double small = 1e-50;

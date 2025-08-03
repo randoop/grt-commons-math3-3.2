@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Interface representing a <a href="http://mathworld.wolfram.com/Field.html">field</a>.
@@ -36,6 +37,7 @@ public interface Field<T> {
      * </p>
      * @return additive identity of the field
      */
+    @Pure
     T getZero();
 
     /** Get the multiplicative identity of the field.
@@ -46,6 +48,7 @@ public interface Field<T> {
      * </p>
      * @return multiplicative identity of the field
      */
+    @Pure
     T getOne();
 
     /**
@@ -54,6 +57,7 @@ public interface Field<T> {
      * @return The {@code Class} object that represents the runtime
      *         class of this object.
      */
+    @Pure
     Class<? extends FieldElement<T>> getRuntimeClass();
 
 }

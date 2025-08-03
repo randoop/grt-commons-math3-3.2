@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.special;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.util.ContinuedFraction;
@@ -99,6 +102,7 @@ public class Beta {
     /**
      * Default constructor.  Prohibit instantiation.
      */
+    @SideEffectFree
     private Beta() {}
 
     /**
@@ -113,6 +117,7 @@ public class Beta {
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedBeta(double x, double a, double b) {
         return regularizedBeta(x, a, b, DEFAULT_EPSILON, Integer.MAX_VALUE);
     }
@@ -132,6 +137,7 @@ public class Beta {
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedBeta(double x,
                                          double a, double b,
                                          double epsilon) {
@@ -149,6 +155,7 @@ public class Beta {
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedBeta(double x,
                                          double a, double b,
                                          int maxIterations) {
@@ -179,6 +186,7 @@ public class Beta {
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedBeta(double x,
                                          final double a, final double b,
                                          double epsilon, int maxIterations) {
@@ -197,6 +205,7 @@ public class Beta {
         } else {
             ContinuedFraction fraction = new ContinuedFraction() {
 
+                @Pure
                 @Override
                 protected double getB(int n, double x) {
                     double ret;
@@ -213,6 +222,7 @@ public class Beta {
                     return ret;
                 }
 
+                @Pure
                 @Override
                 protected double getA(int n, double x) {
                     return 1.0;
@@ -245,6 +255,7 @@ public class Beta {
      * removed in version 4.0. Current implementation of this method
      * internally calls {@link #logBeta(double, double)}.
      */
+    @Impure
     @Deprecated
     public static double logBeta(double a, double b,
                                  double epsilon,
@@ -266,6 +277,7 @@ public class Beta {
      * @throws OutOfRangeException if {@code a} or {@code b} is lower than
      * {@code 1.0} or greater than {@code 2.0}.
      */
+    @Impure
     private static double logGammaSum(final double a, final double b)
         throws OutOfRangeException {
 
@@ -298,6 +310,7 @@ public class Beta {
      * @return the value of {@code log(Gamma(b) / Gamma(a + b))}.
      * @throws NumberIsTooSmallException if {@code a < 0.0} or {@code b < 10.0}.
      */
+    @Impure
     private static double logGammaMinusLogGammaSum(final double a,
                                                    final double b)
         throws NumberIsTooSmallException {
@@ -338,6 +351,7 @@ public class Beta {
      * @throws OutOfRangeException if {@code a < 0} or {@code a > b}
      * @throws NumberIsTooSmallException if {@code b < 10}
      */
+    @Impure
     private static double deltaMinusDeltaSum(final double a,
                                              final double b)
         throws OutOfRangeException, NumberIsTooSmallException {
@@ -385,6 +399,7 @@ public class Beta {
      * @return the value of {@code Delta(p) + Delta(q) - Delta(p + q)}.
      * @throws NumberIsTooSmallException if {@code p < 10.0} or {@code q < 10.0}.
      */
+    @Impure
     private static double sumDeltaMinusDeltaSum(final double p,
                                                 final double q) {
 
@@ -416,6 +431,7 @@ public class Beta {
      * @return the value of {@code log(Beta(p, q))}, {@code NaN} if
      * {@code p <= 0} or {@code q <= 0}.
      */
+    @Impure
     public static double logBeta(final double p, final double q) {
         if (Double.isNaN(p) || Double.isNaN(q) || (p <= 0.0) || (q <= 0.0)) {
             return Double.NaN;

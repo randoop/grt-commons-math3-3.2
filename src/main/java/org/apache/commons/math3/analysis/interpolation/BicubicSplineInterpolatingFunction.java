@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.BivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
@@ -89,6 +92,7 @@ public class BicubicSplineInterpolatingFunction
      * not strictly increasing.
      * @throws NoDataException if any of the arrays has zero length.
      */
+    @Impure
     public BicubicSplineInterpolatingFunction(double[] x,
                                               double[] y,
                                               double[][] f,
@@ -158,6 +162,8 @@ public class BicubicSplineInterpolatingFunction
     /**
      * {@inheritDoc}
      */
+    @Deterministic
+    @Impure
     public double value(double x, double y)
         throws OutOfRangeException {
         final int i = searchIndex(x, xval);
@@ -184,6 +190,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     public double partialDerivativeX(double x, double y)
         throws OutOfRangeException {
         return partialDerivative(0, x, y);
@@ -197,6 +204,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     public double partialDerivativeY(double x, double y)
         throws OutOfRangeException {
         return partialDerivative(1, x, y);
@@ -210,6 +218,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     public double partialDerivativeXX(double x, double y)
         throws OutOfRangeException {
         return partialDerivative(2, x, y);
@@ -223,6 +232,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     public double partialDerivativeYY(double x, double y)
         throws OutOfRangeException {
         return partialDerivative(3, x, y);
@@ -235,6 +245,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     public double partialDerivativeXY(double x, double y)
         throws OutOfRangeException {
         return partialDerivative(4, x, y);
@@ -249,6 +260,7 @@ public class BicubicSplineInterpolatingFunction
      * the range defined by the boundary values of {@code xval} (resp.
      * {@code yval}).
      */
+    @Impure
     private double partialDerivative(int which, double x, double y)
         throws OutOfRangeException {
         if (partialDerivatives == null) {
@@ -273,6 +285,7 @@ public class BicubicSplineInterpolatingFunction
     /**
      * Compute all partial derivatives.
      */
+    @Impure
     private void computePartialDerivatives() {
         final int lastI = xval.length - 1;
         final int lastJ = yval.length - 1;
@@ -297,6 +310,7 @@ public class BicubicSplineInterpolatingFunction
      * containing {@code c}, or {@code -1} if {@code c} is out of the
      * range defined by the boundary values of {@code val}.
      */
+    @Pure
     private int searchIndex(double c, double[] val) {
         if (c < val[0]) {
             return -1;
@@ -341,6 +355,7 @@ public class BicubicSplineInterpolatingFunction
      * values.
      * @return the spline coefficients.
      */
+    @Impure
     private double[] computeSplineCoefficients(double[] beta) {
         final double[] a = new double[16];
 
@@ -390,6 +405,7 @@ class BicubicSplineFunction
      * Simple constructor.
      * @param a Spline coefficients
      */
+    @Impure
     public BicubicSplineFunction(double[] a) {
         this.a = new double[N][N];
         for (int i = 0; i < N; i++) {
@@ -402,6 +418,8 @@ class BicubicSplineFunction
     /**
      * {@inheritDoc}
      */
+    @Deterministic
+    @Impure
     public double value(double x, double y) {
         if (x < 0 || x > 1) {
             throw new OutOfRangeException(x, 0, 1);
@@ -429,6 +447,7 @@ class BicubicSplineFunction
      * @param coeff Spline coefficients.
      * @return the interpolated value.
      */
+    @Pure
     private double apply(double[] pX, double[] pY, double[][] coeff) {
         double result = 0;
         for (int i = 0; i < N; i++) {
@@ -443,6 +462,7 @@ class BicubicSplineFunction
     /**
      * @return the partial derivative wrt {@code x}.
      */
+    @Impure
     public BivariateFunction partialDerivativeX() {
         if (partialDerivativeX == null) {
             computePartialDerivatives();
@@ -453,6 +473,7 @@ class BicubicSplineFunction
     /**
      * @return the partial derivative wrt {@code y}.
      */
+    @Impure
     public BivariateFunction partialDerivativeY() {
         if (partialDerivativeY == null) {
             computePartialDerivatives();
@@ -463,6 +484,7 @@ class BicubicSplineFunction
     /**
      * @return the second partial derivative wrt {@code x}.
      */
+    @Impure
     public BivariateFunction partialDerivativeXX() {
         if (partialDerivativeXX == null) {
             computePartialDerivatives();
@@ -473,6 +495,7 @@ class BicubicSplineFunction
     /**
      * @return the second partial derivative wrt {@code y}.
      */
+    @Impure
     public BivariateFunction partialDerivativeYY() {
         if (partialDerivativeYY == null) {
             computePartialDerivatives();
@@ -483,6 +506,7 @@ class BicubicSplineFunction
     /**
      * @return the second partial cross-derivative.
      */
+    @Impure
     public BivariateFunction partialDerivativeXY() {
         if (partialDerivativeXY == null) {
             computePartialDerivatives();
@@ -494,6 +518,7 @@ class BicubicSplineFunction
     /**
      * Compute all partial derivatives functions.
      */
+    @Impure
     private void computePartialDerivatives() {
         final double[][] aX = new double[N][N];
         final double[][] aY = new double[N][N];
@@ -513,6 +538,8 @@ class BicubicSplineFunction
         }
 
         partialDerivativeX = new BivariateFunction() {
+                @Pure
+                @Impure
                 public double value(double x, double y)  {
                     final double x2 = x * x;
                     final double[] pX = {0, 1, x, x2};
@@ -525,6 +552,8 @@ class BicubicSplineFunction
                 }
             };
         partialDerivativeY = new BivariateFunction() {
+                @Pure
+                @Impure
                 public double value(double x, double y)  {
                     final double x2 = x * x;
                     final double x3 = x2 * x;
@@ -537,6 +566,8 @@ class BicubicSplineFunction
                 }
             };
         partialDerivativeXX = new BivariateFunction() {
+                @Pure
+                @Impure
                 public double value(double x, double y)  {
                     final double[] pX = {0, 0, 1, x};
 
@@ -548,6 +579,8 @@ class BicubicSplineFunction
                 }
             };
         partialDerivativeYY = new BivariateFunction() {
+                @Pure
+                @Impure
                 public double value(double x, double y)  {
                     final double x2 = x * x;
                     final double x3 = x2 * x;
@@ -559,6 +592,8 @@ class BicubicSplineFunction
                 }
             };
         partialDerivativeXY = new BivariateFunction() {
+                @Pure
+                @Impure
                 public double value(double x, double y)  {
                     final double x2 = x * x;
                     final double[] pX = {0, 1, x, x2};

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -35,6 +36,7 @@ public class NonSquareOperatorException extends DimensionMismatchException {
      * @param wrong Row dimension.
      * @param expected Column dimension.
      */
+    @Impure
     public NonSquareOperatorException(int wrong, int expected) {
         super(LocalizedFormats.NON_SQUARE_OPERATOR, wrong, expected);
     }

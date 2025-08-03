@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -112,6 +113,7 @@ public class MultivariateSummaryStatistics
      * covariance is computed, otherwise the biased population covariance
      * is computed
      */
+    @Impure
     public MultivariateSummaryStatistics(int k, boolean isCovarianceBiasCorrected) {
         this.k = k;
 
@@ -145,6 +147,7 @@ public class MultivariateSummaryStatistics
      * @throws DimensionMismatchException if the length of the array
      * does not match the one used at construction
      */
+    @Impure
     public void addValue(double[] value) throws DimensionMismatchException {
         checkDimension(value.length);
         for (int i = 0; i < k; ++i) {
@@ -165,6 +168,7 @@ public class MultivariateSummaryStatistics
      * Returns the dimension of the data
      * @return The dimension of the data
      */
+    @Impure
     public int getDimension() {
         return k;
     }
@@ -173,6 +177,7 @@ public class MultivariateSummaryStatistics
      * Returns the number of available values
      * @return The number of available values
      */
+    @Impure
     public long getN() {
         return n;
     }
@@ -182,6 +187,7 @@ public class MultivariateSummaryStatistics
      * @param stats univariate statistic array
      * @return results array
      */
+    @Impure
     private double[] getResults(StorelessUnivariateStatistic[] stats) {
         double[] results = new double[stats.length];
         for (int i = 0; i < results.length; ++i) {
@@ -197,6 +203,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component sums
      */
+    @Impure
     public double[] getSum() {
         return getResults(sumImpl);
     }
@@ -208,6 +215,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component sums of squares
      */
+    @Impure
     public double[] getSumSq() {
         return getResults(sumSqImpl);
     }
@@ -219,6 +227,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component log sums
      */
+    @Impure
     public double[] getSumLog() {
         return getResults(sumLogImpl);
     }
@@ -230,6 +239,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component means
      */
+    @Impure
     public double[] getMean() {
         return getResults(meanImpl);
     }
@@ -241,6 +251,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component standard deviations
      */
+    @Impure
     public double[] getStandardDeviation() {
         double[] stdDev = new double[k];
         if (getN() < 1) {
@@ -261,6 +272,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the covariance matrix
      */
+    @Impure
     public RealMatrix getCovariance() {
         return covarianceImpl.getResult();
     }
@@ -272,6 +284,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component maxima
      */
+    @Impure
     public double[] getMax() {
         return getResults(maxImpl);
     }
@@ -283,6 +296,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component minima
      */
+    @Impure
     public double[] getMin() {
         return getResults(minImpl);
     }
@@ -294,6 +308,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the array of component geometric means
      */
+    @Impure
     public double[] getGeometricMean() {
         return getResults(geoMeanImpl);
     }
@@ -304,6 +319,7 @@ public class MultivariateSummaryStatistics
      * have been added.
      * @return String with line feeds displaying statistics
      */
+    @Impure
     @Override
     public String toString() {
         final String separator = ", ";
@@ -330,6 +346,7 @@ public class MultivariateSummaryStatistics
      * @param separator elements separator
      * @param suffix text suffix
      */
+    @Impure
     private void append(StringBuilder buffer, double[] data,
                         String prefix, String separator, String suffix) {
         buffer.append(prefix);
@@ -345,6 +362,7 @@ public class MultivariateSummaryStatistics
     /**
      * Resets all statistics and storage
      */
+    @Impure
     public void clear() {
         this.n = 0;
         for (int i = 0; i < k; ++i) {
@@ -365,6 +383,7 @@ public class MultivariateSummaryStatistics
      * @param object the object to test equality against.
      * @return true if object equals this
      */
+    @Impure
     @Override
     public boolean equals(Object object) {
         if (object == this ) {
@@ -390,6 +409,7 @@ public class MultivariateSummaryStatistics
      *
      * @return hash code
      */
+    @Impure
     @Override
     public int hashCode() {
         int result = 31 + MathUtils.hash(getGeometricMean());
@@ -415,6 +435,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      * (i.e. if n > 0)
      */
+    @Impure
     private void setImpl(StorelessUnivariateStatistic[] newImpl,
                          StorelessUnivariateStatistic[] oldImpl) throws MathIllegalStateException,
                          DimensionMismatchException {
@@ -428,6 +449,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the sum
      */
+    @Impure
     public StorelessUnivariateStatistic[] getSumImpl() {
         return sumImpl.clone();
     }
@@ -445,6 +467,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setSumImpl(StorelessUnivariateStatistic[] sumImpl)
     throws MathIllegalStateException, DimensionMismatchException {
         setImpl(sumImpl, this.sumImpl);
@@ -455,6 +478,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the sum of squares
      */
+    @Impure
     public StorelessUnivariateStatistic[] getSumsqImpl() {
         return sumSqImpl.clone();
     }
@@ -472,6 +496,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setSumsqImpl(StorelessUnivariateStatistic[] sumsqImpl)
     throws MathIllegalStateException, DimensionMismatchException {
         setImpl(sumsqImpl, this.sumSqImpl);
@@ -482,6 +507,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the minimum
      */
+    @Impure
     public StorelessUnivariateStatistic[] getMinImpl() {
         return minImpl.clone();
     }
@@ -499,6 +525,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setMinImpl(StorelessUnivariateStatistic[] minImpl)
     throws MathIllegalStateException, DimensionMismatchException {
         setImpl(minImpl, this.minImpl);
@@ -509,6 +536,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the maximum
      */
+    @Impure
     public StorelessUnivariateStatistic[] getMaxImpl() {
         return maxImpl.clone();
     }
@@ -526,6 +554,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setMaxImpl(StorelessUnivariateStatistic[] maxImpl)
     throws MathIllegalStateException, DimensionMismatchException{
         setImpl(maxImpl, this.maxImpl);
@@ -536,6 +565,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the log sum
      */
+    @Impure
     public StorelessUnivariateStatistic[] getSumLogImpl() {
         return sumLogImpl.clone();
     }
@@ -553,6 +583,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setSumLogImpl(StorelessUnivariateStatistic[] sumLogImpl)
     throws MathIllegalStateException, DimensionMismatchException{
         setImpl(sumLogImpl, this.sumLogImpl);
@@ -563,6 +594,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the geometric mean
      */
+    @Impure
     public StorelessUnivariateStatistic[] getGeoMeanImpl() {
         return geoMeanImpl.clone();
     }
@@ -580,6 +612,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setGeoMeanImpl(StorelessUnivariateStatistic[] geoMeanImpl)
     throws MathIllegalStateException, DimensionMismatchException {
         setImpl(geoMeanImpl, this.geoMeanImpl);
@@ -590,6 +623,7 @@ public class MultivariateSummaryStatistics
      *
      * @return the StorelessUnivariateStatistic implementing the mean
      */
+    @Impure
     public StorelessUnivariateStatistic[] getMeanImpl() {
         return meanImpl.clone();
     }
@@ -607,6 +641,7 @@ public class MultivariateSummaryStatistics
      * @throws MathIllegalStateException if data has already been added
      *  (i.e if n > 0)
      */
+    @Impure
     public void setMeanImpl(StorelessUnivariateStatistic[] meanImpl)
     throws MathIllegalStateException, DimensionMismatchException{
         setImpl(meanImpl, this.meanImpl);
@@ -616,6 +651,7 @@ public class MultivariateSummaryStatistics
      * Throws MathIllegalStateException if the statistic is not empty.
      * @throws MathIllegalStateException if n > 0.
      */
+    @Impure
     private void checkEmpty() throws MathIllegalStateException {
         if (n > 0) {
             throw new MathIllegalStateException(
@@ -628,6 +664,7 @@ public class MultivariateSummaryStatistics
      * @param dimension dimension to check
      * @throws DimensionMismatchException if dimension != k
      */
+    @Impure
     private void checkDimension(int dimension) throws DimensionMismatchException {
         if (dimension != k) {
             throw new DimensionMismatchException(dimension, k);

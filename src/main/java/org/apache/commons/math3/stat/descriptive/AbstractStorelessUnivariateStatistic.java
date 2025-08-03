@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -56,6 +57,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if values is null
      * @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])
      */
+    @Impure
     @Override
     public double evaluate(final double[] values) throws MathIllegalArgumentException {
         if (values == null) {
@@ -86,6 +88,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if the array is null or the indices are not valid
      * @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[], int, int)
      */
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin,
             final int length) throws MathIllegalArgumentException {
@@ -99,22 +102,26 @@ public abstract class AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public abstract StorelessUnivariateStatistic copy();
 
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract void clear();
 
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract double getResult();
 
     /**
      * {@inheritDoc}
      */
+    @Impure
     public abstract void increment(final double d);
 
     /**
@@ -127,6 +134,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if values is null
      * @see org.apache.commons.math3.stat.descriptive.StorelessUnivariateStatistic#incrementAll(double[])
      */
+    @Impure
     public void incrementAll(double[] values) throws MathIllegalArgumentException {
         if (values == null) {
             throw new NullArgumentException(LocalizedFormats.INPUT_ARRAY);
@@ -146,6 +154,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      * @throws MathIllegalArgumentException if values is null
      * @see org.apache.commons.math3.stat.descriptive.StorelessUnivariateStatistic#incrementAll(double[], int, int)
      */
+    @Impure
     public void incrementAll(double[] values, int begin, int length) throws MathIllegalArgumentException {
         if (test(values, begin, length)) {
             int k = begin + length;
@@ -162,6 +171,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      * @param object object to test equality against.
      * @return true if object returns the same value as this
      */
+    @Impure
     @Override
     public boolean equals(Object object) {
         if (object == this ) {
@@ -180,6 +190,7 @@ public abstract class AbstractStorelessUnivariateStatistic
      *
      * @return hash code
      */
+    @Impure
     @Override
     public int hashCode() {
         return 31* (31 + MathUtils.hash(getResult())) + MathUtils.hash(getN());

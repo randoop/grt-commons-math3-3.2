@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.descriptive.rank;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -40,6 +41,7 @@ public class Median extends Percentile implements Serializable {
     /**
      * Default constructor.
      */
+    @Impure
     public Median() {
         // No try-catch or advertised exception - arg is valid
         super(50.0);
@@ -52,6 +54,7 @@ public class Median extends Percentile implements Serializable {
      * @param original the {@code Median} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Median(Median original) throws NullArgumentException {
         super(original);
     }

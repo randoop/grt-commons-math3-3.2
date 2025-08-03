@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.twod;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.NumberFormat;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -65,6 +68,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @see #getX()
      * @see #getY()
      */
+    @SideEffectFree
     public Vector2D(double x, double y) {
         this.x = x;
         this.y = y;
@@ -76,6 +80,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @exception DimensionMismatchException if array does not have 2 elements
      * @see #toArray()
      */
+    @Impure
     public Vector2D(double[] v) throws DimensionMismatchException {
         if (v.length != 2) {
             throw new DimensionMismatchException(v.length, 2);
@@ -90,6 +95,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param a scale factor
      * @param u base (unscaled) vector
      */
+    @SideEffectFree
     public Vector2D(double a, Vector2D u) {
         this.x = a * u.x;
         this.y = a * u.y;
@@ -103,6 +109,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param a2 second scale factor
      * @param u2 second base (unscaled) vector
      */
+    @SideEffectFree
     public Vector2D(double a1, Vector2D u1, double a2, Vector2D u2) {
         this.x = a1 * u1.x + a2 * u2.x;
         this.y = a1 * u1.y + a2 * u2.y;
@@ -118,6 +125,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param a3 third scale factor
      * @param u3 third base (unscaled) vector
      */
+    @SideEffectFree
     public Vector2D(double a1, Vector2D u1, double a2, Vector2D u2,
                    double a3, Vector2D u3) {
         this.x = a1 * u1.x + a2 * u2.x + a3 * u3.x;
@@ -136,6 +144,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param a4 fourth scale factor
      * @param u4 fourth base (unscaled) vector
      */
+    @SideEffectFree
     public Vector2D(double a1, Vector2D u1, double a2, Vector2D u2,
                    double a3, Vector2D u3, double a4, Vector2D u4) {
         this.x = a1 * u1.x + a2 * u2.x + a3 * u3.x + a4 * u4.x;
@@ -146,6 +155,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @return abscissa of the vector
      * @see #Vector2D(double, double)
      */
+    @Pure
     public double getX() {
         return x;
     }
@@ -154,6 +164,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @return ordinate of the vector
      * @see #Vector2D(double, double)
      */
+    @Pure
     public double getY() {
         return y;
     }
@@ -162,65 +173,82 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @return vector coordinates
      * @see #Vector2D(double[])
      */
+    @Pure
     public double[] toArray() {
         return new double[] { x, y };
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public Space getSpace() {
         return Euclidean2D.getInstance();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Vector2D getZero() {
         return ZERO;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm1() {
         return FastMath.abs(x) + FastMath.abs(y);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNorm() {
         return FastMath.sqrt (x * x + y * y);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getNormSq() {
         return x * x + y * y;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getNormInf() {
         return FastMath.max(FastMath.abs(x), FastMath.abs(y));
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D add(Vector<Euclidean2D> v) {
         Vector2D v2 = (Vector2D) v;
         return new Vector2D(x + v2.getX(), y + v2.getY());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D add(double factor, Vector<Euclidean2D> v) {
         Vector2D v2 = (Vector2D) v;
         return new Vector2D(x + factor * v2.getX(), y + factor * v2.getY());
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D subtract(Vector<Euclidean2D> p) {
         Vector2D p3 = (Vector2D) p;
         return new Vector2D(x - p3.x, y - p3.y);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D subtract(double factor, Vector<Euclidean2D> v) {
         Vector2D v2 = (Vector2D) v;
         return new Vector2D(x - factor * v2.getX(), y - factor * v2.getY());
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Vector2D normalize() throws MathArithmeticException {
         double s = getNorm();
         if (s == 0) {
@@ -229,26 +257,34 @@ public class Vector2D implements Vector<Euclidean2D> {
         return scalarMultiply(1 / s);
     }
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D negate() {
         return new Vector2D(-x, -y);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public Vector2D scalarMultiply(double a) {
         return new Vector2D(a * x, a * y);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isNaN() {
         return Double.isNaN(x) || Double.isNaN(y);
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public boolean isInfinite() {
         return !isNaN() && (Double.isInfinite(x) || Double.isInfinite(y));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance1(Vector<Euclidean2D> p) {
         Vector2D p3 = (Vector2D) p;
         final double dx = FastMath.abs(p3.x - x);
@@ -257,6 +293,7 @@ public class Vector2D implements Vector<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distance(Vector<Euclidean2D> p) {
         Vector2D p3 = (Vector2D) p;
         final double dx = p3.x - x;
@@ -265,6 +302,7 @@ public class Vector2D implements Vector<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double distanceInf(Vector<Euclidean2D> p) {
         Vector2D p3 = (Vector2D) p;
         final double dx = FastMath.abs(p3.x - x);
@@ -273,6 +311,7 @@ public class Vector2D implements Vector<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double distanceSq(Vector<Euclidean2D> p) {
         Vector2D p3 = (Vector2D) p;
         final double dx = p3.x - x;
@@ -281,6 +320,7 @@ public class Vector2D implements Vector<Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double dotProduct(final Vector<Euclidean2D> v) {
         final Vector2D v2 = (Vector2D) v;
         return x * v2.x + y * v2.y;
@@ -294,6 +334,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param p2 second vector
      * @return the distance between p1 and p2 according to the L<sub>2</sub> norm
      */
+    @Impure
     public static double distance(Vector2D p1, Vector2D p2) {
         return p1.distance(p2);
     }
@@ -306,6 +347,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param p2 second vector
      * @return the distance between p1 and p2 according to the L<sub>&infin;</sub> norm
      */
+    @Impure
     public static double distanceInf(Vector2D p1, Vector2D p2) {
         return p1.distanceInf(p2);
     }
@@ -318,6 +360,8 @@ public class Vector2D implements Vector<Euclidean2D> {
      * @param p2 second vector
      * @return the square of the distance between p1 and p2
      */
+    @Pure
+    @Impure
     public static double distanceSq(Vector2D p1, Vector2D p2) {
         return p1.distanceSq(p2);
     }
@@ -341,6 +385,8 @@ public class Vector2D implements Vector<Euclidean2D> {
      *         not equal to this Vector2D instance
      *
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object other) {
 
@@ -366,6 +412,7 @@ public class Vector2D implements Vector<Euclidean2D> {
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN()) {
@@ -377,12 +424,14 @@ public class Vector2D implements Vector<Euclidean2D> {
     /** Get a string representation of this vector.
      * @return a string representation of this vector
      */
+    @Impure
     @Override
     public String toString() {
         return Vector2DFormat.getInstance().format(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public String toString(final NumberFormat format) {
         return new Vector2DFormat(format).format(this);
     }

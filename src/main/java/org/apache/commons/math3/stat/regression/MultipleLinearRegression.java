@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.stat.regression;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * The multiple linear regression can be represented in matrix-notation.
@@ -37,6 +38,7 @@ public interface MultipleLinearRegression {
      *
      * @return The [k,1] array representing b
      */
+    @Impure
     double[] estimateRegressionParameters();
 
     /**
@@ -44,6 +46,7 @@ public interface MultipleLinearRegression {
      *
      * @return The [k,k] array representing the variance of b
      */
+    @Impure
     double[][] estimateRegressionParametersVariance();
 
     /**
@@ -51,6 +54,7 @@ public interface MultipleLinearRegression {
      *
      * @return The [n,1] array representing the residuals
      */
+    @Impure
     double[] estimateResiduals();
 
     /**
@@ -58,6 +62,7 @@ public interface MultipleLinearRegression {
      *
      * @return The double representing the variance of y
      */
+    @Impure
     double estimateRegressandVariance();
 
     /**
@@ -65,6 +70,7 @@ public interface MultipleLinearRegression {
      *
      * @return standard errors of estimated regression parameters
      */
+     @Impure
      double[] estimateRegressionParametersStandardErrors();
 
 }

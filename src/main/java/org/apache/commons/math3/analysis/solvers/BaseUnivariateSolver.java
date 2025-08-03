@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -43,6 +45,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      *
      * @return the maximum number of function evaluations.
      */
+    @Impure
     int getMaxEvaluations();
 
     /**
@@ -53,6 +56,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      *
      * @return the number of evaluations of the objective function.
      */
+    @Impure
     int getEvaluations();
 
     /**
@@ -64,6 +68,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      *
      * @return the absolute accuracy.
      */
+    @Pure
     double getAbsoluteAccuracy();
 
     /**
@@ -76,6 +81,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      *
      * @return the relative accuracy.
      */
+    @Pure
     double getRelativeAccuracy();
 
     /**
@@ -86,6 +92,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      *
      * @return the function value accuracy.
      */
+    @Pure
     double getFunctionValueAccuracy();
 
     /**
@@ -104,6 +111,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      * @throws TooManyEvaluationsException if
      * the allowed number of evaluations is exceeded.
      */
+    @Impure
     double solve(int maxEval, FUNC f, double min, double max)
         throws MathIllegalArgumentException, TooManyEvaluationsException;
 
@@ -124,6 +132,7 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      * @throws TooManyEvaluationsException if
      * the allowed number of evaluations is exceeded.
      */
+    @Impure
     double solve(int maxEval, FUNC f, double min, double max, double startValue)
         throws MathIllegalArgumentException, TooManyEvaluationsException;
 
@@ -139,5 +148,6 @@ public interface BaseUnivariateSolver<FUNC extends UnivariateFunction> {
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException if
      * the allowed number of evaluations is exceeded.
      */
+    @Impure
     double solve(int maxEval, FUNC f, double startValue);
 }

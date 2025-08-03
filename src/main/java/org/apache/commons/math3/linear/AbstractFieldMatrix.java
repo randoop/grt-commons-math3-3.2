@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 
 import org.apache.commons.math3.Field;
@@ -49,6 +52,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     /**
      * Constructor for use with Serializable
      */
+    @SideEffectFree
     protected AbstractFieldMatrix() {
         field = null;
     }
@@ -57,6 +61,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * Creates a matrix with no data
      * @param field field to which the elements belong
      */
+    @SideEffectFree
     protected AbstractFieldMatrix(final Field<T> field) {
         this.field = field;
     }
@@ -70,6 +75,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws NotStrictlyPositiveException if row or column dimension is not
      * positive.
      */
+    @Impure
     protected AbstractFieldMatrix(final Field<T> field,
                                   final int rowDimension,
                                   final int columnDimension)
@@ -94,6 +100,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws NullArgumentException if the array is {@code null}.
      * @throws NoDataException if the array is empty.
      */
+    @Impure
     protected static <T extends FieldElement<T>> Field<T> extractField(final T[][] d)
         throws NoDataException, NullArgumentException {
         if (d == null) {
@@ -116,6 +123,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @return the field to which the array elements belong.
      * @throws NoDataException if array is empty.
      */
+    @Impure
     protected static <T extends FieldElement<T>> Field<T> extractField(final T[] d)
         throws NoDataException {
         if (d.length == 0) {
@@ -136,6 +144,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @return a new array
      * @deprecated as of 3.2, replaced by {@link MathArrays#buildArray(Field, int, int)}
      */
+    @Impure
     @Deprecated
     protected static <T extends FieldElement<T>> T[][] buildArray(final Field<T> field,
                                                                   final int rows,
@@ -153,6 +162,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @return a new array
      * @deprecated as of 3.2, replaced by {@link MathArrays#buildArray(Field, int)}
      */
+    @Impure
     @Deprecated
     protected static <T extends FieldElement<T>> T[] buildArray(final Field<T> field,
                                                                 final int length) {
@@ -160,19 +170,23 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Field<T> getField() {
         return field;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public abstract FieldMatrix<T> createMatrix(final int rowDimension,
                                                 final int columnDimension)
         throws NotStrictlyPositiveException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract FieldMatrix<T> copy();
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> add(FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -191,6 +205,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> subtract(final FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -209,6 +224,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> scalarAdd(final T d) {
 
         final int rowCount    = getRowDimension();
@@ -224,6 +240,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> scalarMultiply(final T d) {
         final int rowCount    = getRowDimension();
         final int columnCount = getColumnDimension();
@@ -238,6 +255,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> multiply(final FieldMatrix<T> m)
         throws DimensionMismatchException {
         // safety check
@@ -261,12 +279,14 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> preMultiply(final FieldMatrix<T> m)
         throws DimensionMismatchException {
         return m.multiply(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> power(final int p) throws NonSquareMatrixException,
     NotPositiveException {
         if (p < 0) {
@@ -326,6 +346,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[][] getData() {
         final T[][] data = MathArrays.buildArray(field, getRowDimension(), getColumnDimension());
 
@@ -340,6 +361,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> getSubMatrix(final int startRow, final int endRow,
                                        final int startColumn, final int endColumn)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -358,6 +380,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> getSubMatrix(final int[] selectedRows,
                                        final int[] selectedColumns)
     throws NoDataException, NullArgumentException, OutOfRangeException {
@@ -371,6 +394,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
         subMatrix.walkInOptimizedOrder(new DefaultFieldMatrixChangingVisitor<T>(field.getZero()) {
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public T visit(final int row, final int column, final T value) {
                 return getEntry(selectedRows[row], selectedColumns[column]);
@@ -383,6 +407,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void copySubMatrix(final int startRow, final int endRow,
                               final int startColumn, final int endColumn,
                               final T[][] destination)
@@ -409,6 +434,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
             private int startColumn;
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void start(final int rows, final int columns,
                               final int startRow, final int endRow,
@@ -418,6 +444,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void visit(final int row, final int column, final T value) {
                 destination[row - startRow][column - startColumn] = value;
@@ -428,6 +455,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void copySubMatrix(int[] selectedRows, int[] selectedColumns, T[][] destination)
         throws MatrixDimensionMismatchException, NoDataException,
         NullArgumentException, OutOfRangeException {
@@ -452,6 +480,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSubMatrix(final T[][] subMatrix, final int row,
                              final int column)
         throws DimensionMismatchException, OutOfRangeException,
@@ -488,6 +517,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> getRowMatrix(final int row) throws OutOfRangeException {
         checkRowIndex(row);
         final int nCols = getColumnDimension();
@@ -501,6 +531,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRowMatrix(final int row, final FieldMatrix<T> matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         checkRowIndex(row);
@@ -518,6 +549,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> getColumnMatrix(final int column)
     throws OutOfRangeException {
 
@@ -533,6 +565,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumnMatrix(final int column, final FieldMatrix<T> matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         checkColumnIndex(column);
@@ -550,12 +583,14 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> getRowVector(final int row)
         throws OutOfRangeException {
         return new ArrayFieldVector<T>(field, getRow(row), false);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRowVector(final int row, final FieldVector<T> vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         checkRowIndex(row);
@@ -571,12 +606,14 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> getColumnVector(final int column)
         throws OutOfRangeException {
         return new ArrayFieldVector<T>(field, getColumn(column), false);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumnVector(final int column, final FieldVector<T> vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
 
@@ -593,6 +630,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[] getRow(final int row) throws OutOfRangeException {
         checkRowIndex(row);
         final int nCols = getColumnDimension();
@@ -606,6 +644,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setRow(final int row, final T[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         checkRowIndex(row);
@@ -620,6 +659,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[] getColumn(final int column) throws OutOfRangeException {
         checkColumnIndex(column);
         final int nRows = getRowDimension();
@@ -633,6 +673,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setColumn(final int column, final T[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         checkColumnIndex(column);
@@ -646,24 +687,30 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public abstract T getEntry(int row, int column) throws OutOfRangeException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void setEntry(int row, int column, T value) throws OutOfRangeException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void addToEntry(int row, int column, T increment) throws OutOfRangeException;
 
     /** {@inheritDoc} */
+    @Impure
     public abstract void multiplyEntry(int row, int column, T factor) throws OutOfRangeException;
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> transpose() {
         final int nRows = getRowDimension();
         final int nCols = getColumnDimension();
         final FieldMatrix<T> out = createMatrix(nCols, nRows);
         walkInOptimizedOrder(new DefaultFieldMatrixPreservingVisitor<T>(field.getZero()) {
             /** {@inheritDoc} */
+            @Impure
             @Override
             public void visit(final int row, final int column, final T value) {
                 out.setEntry(column, row, value);
@@ -674,17 +721,22 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public boolean isSquare() {
         return getColumnDimension() == getRowDimension();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public abstract int getRowDimension();
 
     /** {@inheritDoc} */
+    @Pure
     public abstract int getColumnDimension();
 
     /** {@inheritDoc} */
+    @Impure
     public T getTrace() throws NonSquareMatrixException {
         final int nRows = getRowDimension();
         final int nCols = getColumnDimension();
@@ -699,6 +751,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[] operate(final T[] v) throws DimensionMismatchException {
 
         final int nRows = getRowDimension();
@@ -720,6 +773,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> operate(final FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -745,6 +799,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[] preMultiply(final T[] v) throws DimensionMismatchException {
 
         final int nRows = getRowDimension();
@@ -766,6 +821,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> preMultiply(final FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -791,6 +847,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -806,6 +863,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -819,6 +877,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInRowOrder(final FieldMatrixChangingVisitor<T> visitor,
                             final int startRow, final int endRow,
                             final int startColumn, final int endColumn)
@@ -837,6 +896,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInRowOrder(final FieldMatrixPreservingVisitor<T> visitor,
                             final int startRow, final int endRow,
                             final int startColumn, final int endColumn)
@@ -853,6 +913,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInColumnOrder(final FieldMatrixChangingVisitor<T> visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -868,6 +929,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInColumnOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         final int rows    = getRowDimension();
         final int columns = getColumnDimension();
@@ -881,6 +943,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInColumnOrder(final FieldMatrixChangingVisitor<T> visitor,
                                final int startRow, final int endRow,
                                final int startColumn, final int endColumn)
@@ -899,6 +962,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInColumnOrder(final FieldMatrixPreservingVisitor<T> visitor,
                                final int startRow, final int endRow,
                                final int startColumn, final int endColumn)
@@ -915,16 +979,19 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInOptimizedOrder(final FieldMatrixChangingVisitor<T> visitor) {
         return walkInRowOrder(visitor);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInOptimizedOrder(final FieldMatrixPreservingVisitor<T> visitor) {
         return walkInRowOrder(visitor);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInOptimizedOrder(final FieldMatrixChangingVisitor<T> visitor,
                                   final int startRow, final int endRow,
                                   final int startColumn, final int endColumn)
@@ -933,6 +1000,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T walkInOptimizedOrder(final FieldMatrixPreservingVisitor<T> visitor,
                                   final int startRow, final int endRow,
                                   final int startColumn, final int endColumn)
@@ -944,6 +1012,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * Get a string representation for this matrix.
      * @return a string representation for this matrix
      */
+    @Impure
     @Override
     public String toString() {
         final int nRows = getRowDimension();
@@ -979,6 +1048,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @param object the object to test equality against.
      * @return true if object equals this
      */
+    @Impure
     @Override
     public boolean equals(final Object object) {
         if (object == this ) {
@@ -1008,6 +1078,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      *
      * @return hashcode for matrix
      */
+    @Impure
     @Override
     public int hashCode() {
         int ret = 322562;
@@ -1029,6 +1100,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @param row Row index to check.
      * @throws OutOfRangeException if {@code index} is not valid.
      */
+    @Impure
     protected void checkRowIndex(final int row) throws OutOfRangeException {
         if (row < 0 || row >= getRowDimension()) {
             throw new OutOfRangeException(LocalizedFormats.ROW_INDEX,
@@ -1042,6 +1114,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @param column Column index to check.
      * @throws OutOfRangeException if {@code index} is not valid.
      */
+    @Impure
     protected void checkColumnIndex(final int column)
         throws OutOfRangeException {
         if (column < 0 || column >= getColumnDimension()) {
@@ -1062,6 +1135,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws NumberIsTooSmallException if {@code endRow < startRow} or
      * {@code endColumn < startColumn}.
      */
+    @Impure
     protected void checkSubMatrixIndex(final int startRow, final int endRow,
                                        final int startColumn, final int endColumn)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -1090,6 +1164,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws NoDataException if the arrays have zero length.
      * @throws OutOfRangeException if row or column selections are not valid.
      */
+    @Impure
     protected void checkSubMatrixIndex(final int[] selectedRows, final int[] selectedColumns)
         throws NoDataException, NullArgumentException, OutOfRangeException {
         if (selectedRows == null ||
@@ -1116,6 +1191,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws MatrixDimensionMismatchException if the matrix is not
      * addition-compatible with instance.
      */
+    @Impure
     protected void checkAdditionCompatible(final FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         if ((getRowDimension() != m.getRowDimension()) ||
@@ -1132,6 +1208,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws MatrixDimensionMismatchException if the matrix is not
      * subtraction-compatible with instance.
      */
+    @Impure
     protected void checkSubtractionCompatible(final FieldMatrix<T> m)
         throws MatrixDimensionMismatchException {
         if ((getRowDimension() != m.getRowDimension()) ||
@@ -1148,6 +1225,7 @@ public abstract class AbstractFieldMatrix<T extends FieldElement<T>>
      * @throws DimensionMismatchException if the matrix is not
      * multiplication-compatible with instance.
      */
+    @Impure
     protected void checkMultiplicationCompatible(final FieldMatrix<T> m)
         throws DimensionMismatchException {
         if (getColumnDimension() != m.getRowDimension()) {

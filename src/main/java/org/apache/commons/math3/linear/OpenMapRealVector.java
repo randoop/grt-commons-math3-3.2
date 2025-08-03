@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -59,6 +62,7 @@ public class OpenMapRealVector extends SparseRealVector
      * or one of the {@code append} method ({@link #append(double)},
      * {@link #append(RealVector)}) to gather data into this vector.
      */
+    @Impure
     public OpenMapRealVector() {
         this(0, DEFAULT_ZERO_TOLERANCE);
     }
@@ -68,6 +72,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @param dimension Size of the vector.
      */
+    @Impure
     public OpenMapRealVector(int dimension) {
         this(dimension, DEFAULT_ZERO_TOLERANCE);
     }
@@ -78,6 +83,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param dimension Size of the vector.
      * @param epsilon Tolerance below which a value considered zero.
      */
+    @Impure
     public OpenMapRealVector(int dimension, double epsilon) {
         virtualSize = dimension;
         entries = new OpenIntToDoubleHashMap(0.0);
@@ -90,6 +96,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param v Original vector.
      * @param resize Amount to add.
      */
+    @Impure
     protected OpenMapRealVector(OpenMapRealVector v, int resize) {
         virtualSize = v.getDimension() + resize;
         entries = new OpenIntToDoubleHashMap(v.entries);
@@ -102,6 +109,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param dimension Size of the vector.
      * @param expectedSize The expected number of non-zero entries.
      */
+    @Impure
     public OpenMapRealVector(int dimension, int expectedSize) {
         this(dimension, expectedSize, DEFAULT_ZERO_TOLERANCE);
     }
@@ -114,6 +122,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param expectedSize Expected number of non-zero entries.
      * @param epsilon Tolerance below which a value is considered zero.
      */
+    @Impure
     public OpenMapRealVector(int dimension, int expectedSize, double epsilon) {
         virtualSize = dimension;
         entries = new OpenIntToDoubleHashMap(expectedSize, 0.0);
@@ -126,6 +135,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @param values Set of values to create from.
      */
+    @Impure
     public OpenMapRealVector(double[] values) {
         this(values, DEFAULT_ZERO_TOLERANCE);
     }
@@ -137,6 +147,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param values Set of values to create from.
      * @param epsilon Tolerance below which a value is considered zero.
      */
+    @Impure
     public OpenMapRealVector(double[] values, double epsilon) {
         virtualSize = values.length;
         entries = new OpenIntToDoubleHashMap(0.0);
@@ -155,6 +166,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @param values The set of values to create from
      */
+    @Impure
     public OpenMapRealVector(Double[] values) {
         this(values, DEFAULT_ZERO_TOLERANCE);
     }
@@ -166,6 +178,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param values Set of values to create from.
      * @param epsilon Tolerance below which a value is considered zero.
      */
+    @Impure
     public OpenMapRealVector(Double[] values, double epsilon) {
         virtualSize = values.length;
         entries = new OpenIntToDoubleHashMap(0.0);
@@ -183,6 +196,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @param v Instance to copy from.
      */
+    @Impure
     public OpenMapRealVector(OpenMapRealVector v) {
         virtualSize = v.getDimension();
         entries = new OpenIntToDoubleHashMap(v.getEntries());
@@ -194,6 +208,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @param v Instance to copy from.
      */
+    @Impure
     public OpenMapRealVector(RealVector v) {
         virtualSize = v.getDimension();
         entries = new OpenIntToDoubleHashMap(0.0);
@@ -211,6 +226,7 @@ public class OpenMapRealVector extends SparseRealVector
      *
      * @return the entries of this instance.
      */
+    @Pure
     private OpenIntToDoubleHashMap getEntries() {
         return entries;
     }
@@ -223,11 +239,13 @@ public class OpenMapRealVector extends SparseRealVector
      * {@code false} otherwise.
      * @since 2.1
      */
+    @Impure
     protected boolean isDefaultValue(double value) {
         return FastMath.abs(value) < epsilon;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector add(RealVector v)
         throws DimensionMismatchException {
@@ -247,6 +265,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @return the sum of {@code this} and {@code v}.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     public OpenMapRealVector add(OpenMapRealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -271,6 +290,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @param v vector to append
      * @return The result of appending {@code v} to self
      */
+    @Impure
     public OpenMapRealVector append(OpenMapRealVector v) {
         OpenMapRealVector res = new OpenMapRealVector(this, v.getDimension());
         Iterator iter = v.entries.iterator();
@@ -282,6 +302,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector append(RealVector v) {
         if (v instanceof OpenMapRealVector) {
@@ -296,6 +317,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector append(double d) {
         OpenMapRealVector res = new OpenMapRealVector(this, 1);
@@ -307,6 +329,7 @@ public class OpenMapRealVector extends SparseRealVector
      * {@inheritDoc}
      * @since 2.1
      */
+    @Impure
     @Override
     public OpenMapRealVector copy() {
         return new OpenMapRealVector(this);
@@ -329,6 +352,7 @@ public class OpenMapRealVector extends SparseRealVector
      * performed by the parent class. The method must be kept to maintain
      * backwards compatibility.
      */
+    @Impure
     @Deprecated
     public double dotProduct(OpenMapRealVector v)
         throws DimensionMismatchException {
@@ -336,6 +360,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector ebeDivide(RealVector v)
         throws DimensionMismatchException {
@@ -354,6 +379,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector ebeMultiply(RealVector v)
         throws DimensionMismatchException {
@@ -387,6 +413,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector getSubVector(int index, int n)
         throws NotPositiveException, OutOfRangeException {
@@ -409,6 +436,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getDimension() {
         return virtualSize;
@@ -421,6 +449,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @return the distance from {@code this} and {@code v}.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     public double getDistance(OpenMapRealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -446,6 +475,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getDistance(RealVector v) throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -457,6 +487,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(int index) throws OutOfRangeException {
         checkIndex(index);
@@ -473,6 +504,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @return distance between this vector and {@code v}.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     public double getL1Distance(OpenMapRealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -496,6 +528,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getL1Distance(RealVector v)
         throws DimensionMismatchException {
@@ -514,6 +547,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @return the LInfDistance.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     private double getLInfDistance(OpenMapRealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -538,6 +572,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getLInfDistance(RealVector v)
         throws DimensionMismatchException {
@@ -550,6 +585,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public boolean isInfinite() {
         boolean infiniteFound = false;
@@ -568,6 +604,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public boolean isNaN() {
         Iterator iter = entries.iterator();
@@ -581,12 +618,14 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector mapAdd(double d) {
         return copy().mapAddToSelf(d);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector mapAddToSelf(double d) {
         for (int i = 0; i < virtualSize; i++) {
@@ -596,6 +635,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(int index, double value)
         throws OutOfRangeException {
@@ -608,6 +648,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubVector(int index, RealVector v)
         throws OutOfRangeException {
@@ -619,6 +660,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void set(double value) {
         for (int i = 0; i < virtualSize; i++) {
@@ -633,6 +675,7 @@ public class OpenMapRealVector extends SparseRealVector
      * @return the difference of {@code this} and {@code v}.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     public OpenMapRealVector subtract(OpenMapRealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -651,6 +694,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector subtract(RealVector v)
         throws DimensionMismatchException {
@@ -663,6 +707,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealVector unitVector() throws MathArithmeticException {
         OpenMapRealVector res = copy();
@@ -671,6 +716,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void unitize() throws MathArithmeticException {
         double norm = getNorm();
@@ -685,6 +731,7 @@ public class OpenMapRealVector extends SparseRealVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] toArray() {
         double[] res = new double[virtualSize];
@@ -702,6 +749,7 @@ public class OpenMapRealVector extends SparseRealVector
      * it is possible for {@code a.subtract(b)} to be the zero vector, while
      * {@code a.hashCode() != b.hashCode()}.
      */
+    @Impure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -725,6 +773,7 @@ public class OpenMapRealVector extends SparseRealVector
      * it is possible for {@code a.subtract(b}} to be the zero vector, while
      * {@code  a.equals(b) == false}.
      */
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -765,11 +814,13 @@ public class OpenMapRealVector extends SparseRealVector
      * @return the percentage of none zero elements as a decimal percent.
      * @since 2.2
      */
+    @Impure
     public double getSparsity() {
         return (double)entries.size()/(double)getDimension();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public java.util.Iterator<Entry> sparseIterator() {
         return new OpenMapSparseIterator();
@@ -789,23 +840,27 @@ public class OpenMapRealVector extends SparseRealVector
          *
          * @param iter Iterator pointing to the entry.
          */
+        @Impure
         protected OpenMapEntry(Iterator iter) {
             this.iter = iter;
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public double getValue() {
             return iter.value();
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void setValue(double value) {
             entries.put(iter.key(), value);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public int getIndex() {
             return iter.key();
@@ -825,23 +880,27 @@ public class OpenMapRealVector extends SparseRealVector
         private final Entry current;
 
         /** Simple constructor. */
+        @Impure
         protected OpenMapSparseIterator() {
             iter = entries.iterator();
             current = new OpenMapEntry(iter);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public boolean hasNext() {
             return iter.hasNext();
         }
 
         /** {@inheritDoc} */
+        @Impure
         public Entry next() {
             iter.advance();
             return current;
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void remove() {
             throw new UnsupportedOperationException("Not supported");
         }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.commons.math3.util.MathUtils;
@@ -41,6 +43,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * Construct an instance with infinite window
      */
+    @Impure
     public SynchronizedDescriptiveStatistics() {
         // no try-catch or advertized IAE because arg is valid
         this(INFINITE_WINDOW);
@@ -52,6 +55,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
      * @throws MathIllegalArgumentException if window size is less than 1 but
      * not equal to {@link #INFINITE_WINDOW}
      */
+    @Impure
     public SynchronizedDescriptiveStatistics(int window) throws MathIllegalArgumentException {
         super(window);
     }
@@ -62,6 +66,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
      * @param original the {@code SynchronizedDescriptiveStatistics} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public SynchronizedDescriptiveStatistics(SynchronizedDescriptiveStatistics original)
     throws NullArgumentException {
         copy(original, this);
@@ -70,6 +75,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized void addValue(double v) {
         super.addValue(v);
@@ -78,6 +84,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized double apply(UnivariateStatistic stat) {
         return super.apply(stat);
@@ -86,6 +93,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized void clear() {
         super.clear();
@@ -94,6 +102,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized double getElement(int index) {
         return super.getElement(index);
@@ -102,6 +111,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized long getN() {
         return super.getN();
@@ -110,6 +120,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized double getStandardDeviation() {
         return super.getStandardDeviation();
@@ -118,6 +129,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized double[] getValues() {
         return super.getValues();
@@ -126,6 +138,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized int getWindowSize() {
         return super.getWindowSize();
@@ -134,6 +147,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public synchronized void setWindowSize(int windowSize) throws MathIllegalArgumentException {
         super.setWindowSize(windowSize);
@@ -142,6 +156,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
     /**
      * {@inheritDoc}
      */
+    @SideEffectFree
     @Override
     public synchronized String toString() {
         return super.toString();
@@ -153,6 +168,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
      *
      * @return a copy of this
      */
+    @Impure
     @Override
     public synchronized SynchronizedDescriptiveStatistics copy() {
         SynchronizedDescriptiveStatistics result =
@@ -171,6 +187,7 @@ public class SynchronizedDescriptiveStatistics extends DescriptiveStatistics {
      * @param dest SynchronizedDescriptiveStatistics to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(SynchronizedDescriptiveStatistics source,
                             SynchronizedDescriptiveStatistics dest)
         throws NullArgumentException {

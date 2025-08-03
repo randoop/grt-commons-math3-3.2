@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -82,6 +84,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * respectively. In other words, the scale of the returned distribution is
      * {@code 0}, while its shape is {@code 1}.
      */
+    @Impure
     public LogNormalDistribution() {
         this(0, 1);
     }
@@ -93,6 +96,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * @param shape the shape parameter of this distribution
      * @throws NotStrictlyPositiveException if {@code shape <= 0}.
      */
+    @Impure
     public LogNormalDistribution(double scale, double shape)
         throws NotStrictlyPositiveException {
         this(scale, shape, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
@@ -107,6 +111,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * @param inverseCumAccuracy Inverse cumulative probability accuracy.
      * @throws NotStrictlyPositiveException if {@code shape <= 0}.
      */
+    @Impure
     public LogNormalDistribution(double scale, double shape, double inverseCumAccuracy)
         throws NotStrictlyPositiveException {
         this(new Well19937c(), scale, shape, inverseCumAccuracy);
@@ -122,6 +127,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code shape <= 0}.
      * @since 3.1
      */
+    @Impure
     public LogNormalDistribution(RandomGenerator rng,
                                  double scale,
                                  double shape,
@@ -143,6 +149,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      *
      * @return the scale parameter
      */
+    @Pure
     public double getScale() {
         return scale;
     }
@@ -152,6 +159,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      *
      * @return the shape parameter
      */
+    @Pure
     public double getShape() {
         return shape;
     }
@@ -167,6 +175,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * otherwise.</li>
      * </ul>
      */
+    @Impure
     public double density(double x) {
         if (x <= 0) {
             return 0;
@@ -191,6 +200,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * <li>{@code 0.5 + 0.5 * erf((ln(x) - m) / (s * sqrt(2))} otherwise.</li>
      * </ul>
      */
+    @Impure
     public double cumulativeProbability(double x)  {
         if (x <= 0) {
             return 0;
@@ -207,6 +217,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      *
      * @deprecated See {@link RealDistribution#cumulativeProbability(double,double)}
      */
+    @Impure
     @Override@Deprecated
     public double cumulativeProbability(double x0, double x1)
         throws NumberIsTooLargeException {
@@ -214,6 +225,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double probability(double x0,
                               double x1)
@@ -232,6 +244,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -243,6 +256,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * For scale {@code m} and shape {@code s}, the mean is
      * {@code exp(m + s^2 / 2)}.
      */
+    @Impure
     public double getNumericalMean() {
         double s = shape;
         return FastMath.exp(scale + (s * s / 2));
@@ -254,6 +268,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * For scale {@code m} and shape {@code s}, the variance is
      * {@code (exp(s^2) - 1) * exp(2 * m + s^2)}.
      */
+    @Impure
     public double getNumericalVariance() {
         final double s = shape;
         final double ss = s * s;
@@ -267,6 +282,7 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -280,16 +296,19 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      * @return upper bound of the support (always
      * {@code Double.POSITIVE_INFINITY})
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -301,11 +320,13 @@ public class LogNormalDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double sample()  {
         final double n = random.nextGaussian();

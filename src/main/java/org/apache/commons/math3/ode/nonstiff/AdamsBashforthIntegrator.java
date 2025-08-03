@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -158,6 +159,7 @@ public class AdamsBashforthIntegrator extends AdamsIntegrator {
      * @param scalRelativeTolerance allowed relative error
      * @exception NumberIsTooSmallException if order is 1 or less
      */
+    @Impure
     public AdamsBashforthIntegrator(final int nSteps,
                                     final double minStep, final double maxStep,
                                     final double scalAbsoluteTolerance,
@@ -180,6 +182,7 @@ public class AdamsBashforthIntegrator extends AdamsIntegrator {
      * @param vecRelativeTolerance allowed relative error
      * @exception IllegalArgumentException if order is 1 or less
      */
+    @Impure
     public AdamsBashforthIntegrator(final int nSteps,
                                     final double minStep, final double maxStep,
                                     final double[] vecAbsoluteTolerance,
@@ -190,6 +193,7 @@ public class AdamsBashforthIntegrator extends AdamsIntegrator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void integrate(final ExpandableStatefulODE equations, final double t)
         throws NumberIsTooSmallException, DimensionMismatchException,

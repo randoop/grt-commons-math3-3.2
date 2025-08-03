@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NoBracketingException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -55,6 +57,8 @@ public class MullerSolver2 extends AbstractUnivariateSolver {
     /**
      * Construct a solver with default accuracy (1e-6).
      */
+    @SideEffectFree
+    @Impure
     public MullerSolver2() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -63,6 +67,8 @@ public class MullerSolver2 extends AbstractUnivariateSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public MullerSolver2(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -72,6 +78,8 @@ public class MullerSolver2 extends AbstractUnivariateSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public MullerSolver2(double relativeAccuracy,
                         double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -80,6 +88,7 @@ public class MullerSolver2 extends AbstractUnivariateSolver {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws TooManyEvaluationsException,

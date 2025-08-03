@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 
 /**
@@ -58,6 +59,7 @@ public interface BaseMultivariateVectorOptimizer<FUNC extends MultivariateVector
      * @deprecated As of 3.1. In 4.0, this will be replaced by the declaration
      * corresponding to this {@link org.apache.commons.math3.optimization.direct.BaseAbstractMultivariateVectorOptimizer#optimize(int,MultivariateVectorFunction,OptimizationData[]) method}.
      */
+    @Impure
     @Deprecated
     PointVectorValuePair optimize(int maxEval, FUNC f, double[] target,
                                      double[] weight, double[] startPoint);

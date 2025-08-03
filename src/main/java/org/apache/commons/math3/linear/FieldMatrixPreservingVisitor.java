@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.FieldElement;
 
 /**
@@ -37,6 +39,7 @@ public interface FieldMatrixPreservingVisitor<T extends FieldElement<?>> {
      * @param startColumn Initial column index
      * @param endColumn Final column index (inclusive)
      */
+    @Impure
     void start(int rows, int columns,
                int startRow, int endRow, int startColumn, int endColumn);
 
@@ -46,6 +49,7 @@ public interface FieldMatrixPreservingVisitor<T extends FieldElement<?>> {
      * @param column column index of the entry
      * @param value current value of the entry
      */
+    @Impure
     void visit(int row, int column, T value);
 
     /**
@@ -53,5 +57,6 @@ public interface FieldMatrixPreservingVisitor<T extends FieldElement<?>> {
      * <p>This method is called once after all entries of the matrix have been visited.</p>
      * @return the value that the <code>walkInXxxOrder</code> must return
      */
+    @Pure
     T end();
 }

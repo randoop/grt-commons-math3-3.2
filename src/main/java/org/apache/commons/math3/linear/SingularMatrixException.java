@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -32,6 +33,7 @@ public class SingularMatrixException extends MathIllegalArgumentException {
     /**
      * Construct an exception.
      */
+    @Impure
     public SingularMatrixException() {
         super(LocalizedFormats.SINGULAR_MATRIX);
     }

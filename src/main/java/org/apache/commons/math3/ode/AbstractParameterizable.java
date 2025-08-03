@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -33,6 +35,7 @@ public abstract class AbstractParameterizable implements Parameterizable {
     /** Simple constructor.
      * @param names names of the supported parameters
      */
+    @Impure
     protected AbstractParameterizable(final String ... names) {
         parametersNames = new ArrayList<String>();
         for (final String name : names) {
@@ -43,17 +46,20 @@ public abstract class AbstractParameterizable implements Parameterizable {
     /** Simple constructor.
      * @param names names of the supported parameters
      */
+    @Impure
     protected AbstractParameterizable(final Collection<String> names) {
         parametersNames = new ArrayList<String>();
         parametersNames.addAll(names);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Collection<String> getParametersNames() {
         return parametersNames;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupported(final String name) {
         for (final String supportedName : parametersNames) {
             if (supportedName.equals(name)) {
@@ -68,6 +74,7 @@ public abstract class AbstractParameterizable implements Parameterizable {
      * @exception UnknownParameterException if the parameter is not supported
      * @see #isSupported(String)
      */
+    @Impure
     public void complainIfNotSupported(final String name)
         throws UnknownParameterException {
         if (!isSupported(name)) {

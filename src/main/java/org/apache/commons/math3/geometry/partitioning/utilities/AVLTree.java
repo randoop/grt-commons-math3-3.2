@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.geometry.partitioning.utilities;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** This class implements AVL trees.
  *
@@ -51,6 +54,7 @@ public class AVLTree<T extends Comparable<T>> {
 
     /** Build an empty tree.
      */
+    @SideEffectFree
     public AVLTree() {
         top = null;
     }
@@ -58,6 +62,7 @@ public class AVLTree<T extends Comparable<T>> {
     /** Insert an element in the tree.
      * @param element element to insert (silently ignored if null)
      */
+    @Impure
     public void insert(final T element) {
         if (element != null) {
             if (top == null) {
@@ -78,6 +83,7 @@ public class AVLTree<T extends Comparable<T>> {
      * @param element element to delete (silently ignored if null)
      * @return true if the element was deleted from the tree
      */
+    @Impure
     public boolean delete(final T element) {
         if (element != null) {
             for (Node node = getNotSmaller(element); node != null; node = node.getNext()) {
@@ -99,6 +105,7 @@ public class AVLTree<T extends Comparable<T>> {
     /** Check if the tree is empty.
      * @return true if the tree is empty
      */
+    @Pure
     public boolean isEmpty() {
         return top == null;
     }
@@ -107,6 +114,7 @@ public class AVLTree<T extends Comparable<T>> {
     /** Get the number of elements of the tree.
      * @return number of elements contained in the tree
      */
+    @Impure
     public int size() {
         return (top == null) ? 0 : top.size();
     }
@@ -120,6 +128,8 @@ public class AVLTree<T extends Comparable<T>> {
      * @see Node#getPrevious
      * @see Node#getNext
      */
+    @Pure
+    @Impure
     public Node getSmallest() {
         return (top == null) ? null : top.getSmallest();
     }
@@ -133,6 +143,8 @@ public class AVLTree<T extends Comparable<T>> {
      * @see Node#getPrevious
      * @see Node#getNext
      */
+    @Pure
+    @Impure
     public Node getLargest() {
         return (top == null) ? null : top.getLargest();
     }
@@ -148,6 +160,7 @@ public class AVLTree<T extends Comparable<T>> {
      * @see Node#getPrevious
      * @see Node#getNext
      */
+    @Pure
     public Node getNotSmaller(final T reference) {
         Node candidate = null;
         for (Node node = top; node != null;) {
@@ -179,6 +192,7 @@ public class AVLTree<T extends Comparable<T>> {
      * @see Node#getPrevious
      * @see Node#getNext
      */
+    @Pure
     public Node getNotLarger(final T reference) {
         Node candidate = null;
         for (Node node = top; node != null;) {
@@ -242,6 +256,7 @@ public class AVLTree<T extends Comparable<T>> {
          * @param element element
          * @param parent parent node
          */
+        @SideEffectFree
         Node(final T element, final Node parent) {
             this.element = element;
             left         = null;
@@ -253,6 +268,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Get the contained element.
          * @return element contained in the node
          */
+        @Pure
         public T getElement() {
             return element;
         }
@@ -260,6 +276,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Get the number of elements of the tree rooted at this node.
          * @return number of elements contained in the tree rooted at this node
          */
+        @Impure
         int size() {
             return 1 + ((left  == null) ? 0 : left.size()) + ((right == null) ? 0 : right.size());
         }
@@ -270,6 +287,7 @@ public class AVLTree<T extends Comparable<T>> {
          * tree rooted at this node or null if the tree is empty
          * @see #getLargest
          */
+        @Pure
         Node getSmallest() {
             Node node = this;
             while (node.left != null) {
@@ -284,6 +302,7 @@ public class AVLTree<T extends Comparable<T>> {
          * tree rooted at this node or null if the tree is empty
          * @see #getSmallest
          */
+        @Pure
         Node getLargest() {
             Node node = this;
             while (node.right != null) {
@@ -297,6 +316,8 @@ public class AVLTree<T extends Comparable<T>> {
          * null if there is no smaller or equal element in the tree
          * @see #getNext
          */
+        @Pure
+        @Impure
         public Node getPrevious() {
 
             if (left != null) {
@@ -322,6 +343,8 @@ public class AVLTree<T extends Comparable<T>> {
          * there is no larger or equal element in the tree
          * @see #getPrevious
          */
+        @Pure
+        @Impure
         public Node getNext() {
 
             if (right != null) {
@@ -345,6 +368,7 @@ public class AVLTree<T extends Comparable<T>> {
          * @param newElement element to insert
          * @return true if the parent tree should be re-Skew.BALANCED
          */
+        @Impure
         boolean insert(final T newElement) {
             if (newElement.compareTo(this.element) < 0) {
                 // the inserted element is smaller than the node
@@ -366,6 +390,7 @@ public class AVLTree<T extends Comparable<T>> {
 
         /** Delete the node from the tree.
          */
+        @Impure
         public void delete() {
             if ((parent == null) && (left == null) && (right == null)) {
                 // this was the last node, the tree is now empty
@@ -412,6 +437,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Re-balance the instance as left sub-tree has grown.
          * @return true if the parent tree should be reSkew.BALANCED too
          */
+        @Impure
         private boolean rebalanceLeftGrown() {
             switch (skew) {
             case LEFT_HIGH:
@@ -451,6 +477,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Re-balance the instance as right sub-tree has grown.
          * @return true if the parent tree should be reSkew.BALANCED too
          */
+        @Impure
         private boolean rebalanceRightGrown() {
             switch (skew) {
             case LEFT_HIGH:
@@ -490,6 +517,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Re-balance the instance as left sub-tree has shrunk.
          * @return true if the parent tree should be reSkew.BALANCED too
          */
+        @Impure
         private boolean rebalanceLeftShrunk() {
             switch (skew) {
             case LEFT_HIGH:
@@ -535,6 +563,7 @@ public class AVLTree<T extends Comparable<T>> {
         /** Re-balance the instance as right sub-tree has shrunk.
          * @return true if the parent tree should be reSkew.BALANCED too
          */
+        @Impure
         private boolean rebalanceRightShrunk() {
             switch (skew) {
             case RIGHT_HIGH:
@@ -581,6 +610,7 @@ public class AVLTree<T extends Comparable<T>> {
          * <p>The skew factor are not updated by this method, they
          * <em>must</em> be updated by the caller</p>
          */
+        @Impure
         private void rotateCW() {
 
             final T tmpElt       = element;
@@ -606,6 +636,7 @@ public class AVLTree<T extends Comparable<T>> {
          * <p>The skew factor are not updated by this method, they
          * <em>must</em> be updated by the caller</p>
          */
+        @Impure
         private void rotateCCW() {
 
             final T tmpElt        = element;

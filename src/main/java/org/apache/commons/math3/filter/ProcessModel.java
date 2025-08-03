@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.filter;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.linear.RealVector;
 
@@ -31,6 +32,7 @@ public interface ProcessModel {
      *
      * @return the state transition matrix
      */
+    @Pure
     RealMatrix getStateTransitionMatrix();
 
     /**
@@ -38,6 +40,7 @@ public interface ProcessModel {
      *
      * @return the control matrix
      */
+    @Pure
     RealMatrix getControlMatrix();
 
     /**
@@ -50,6 +53,7 @@ public interface ProcessModel {
      * @see KalmanFilter#predict(double[])
      * @see KalmanFilter#predict(RealVector)
      */
+    @Pure
     RealMatrix getProcessNoise();
 
     /**
@@ -60,6 +64,7 @@ public interface ProcessModel {
      *
      * @return the initial state estimation vector
      */
+    @Pure
     RealVector getInitialStateEstimate();
 
     /**
@@ -70,5 +75,6 @@ public interface ProcessModel {
      *
      * @return the initial error covariance matrix
      */
+    @Pure
     RealMatrix getInitialErrorCovariance();
 }

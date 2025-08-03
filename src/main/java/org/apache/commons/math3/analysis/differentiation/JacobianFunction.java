@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateMatrixFunction;
 
 /** Class representing the Jacobian of a multivariate vector function.
@@ -36,11 +38,13 @@ public class JacobianFunction implements MultivariateMatrixFunction {
     /** Simple constructor.
      * @param f underlying vector-valued function
      */
+    @SideEffectFree
     public JacobianFunction(final MultivariateDifferentiableVectorFunction f) {
         this.f = f;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[][] value(double[] point) {
 
         // set up parameters

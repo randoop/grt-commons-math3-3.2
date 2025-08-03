@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.clustering;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Arrays;
@@ -45,11 +48,13 @@ public class EuclideanDoublePoint implements Clusterable<EuclideanDoublePoint>, 
      *
      * @param point the n-dimensional point in integer space
      */
+    @SideEffectFree
     public EuclideanDoublePoint(final double[] point) {
         this.point = point;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public EuclideanDoublePoint centroidOf(final Collection<EuclideanDoublePoint> points) {
         final double[] centroid = new double[getPoint().length];
         for (final EuclideanDoublePoint p : points) {
@@ -64,11 +69,14 @@ public class EuclideanDoublePoint implements Clusterable<EuclideanDoublePoint>, 
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public double distanceFrom(final EuclideanDoublePoint p) {
         return MathArrays.distance(point, p.getPoint());
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(final Object other) {
         if (!(other instanceof EuclideanDoublePoint)) {
@@ -82,17 +90,20 @@ public class EuclideanDoublePoint implements Clusterable<EuclideanDoublePoint>, 
      *
      * @return a reference (not a copy!) to the wrapped array
      */
+    @Pure
     public double[] getPoint() {
         return point;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         return Arrays.hashCode(point);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     @Override
     public String toString() {
         return Arrays.toString(point);

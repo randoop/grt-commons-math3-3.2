@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface representing a real function that depends on one independent
@@ -32,6 +33,7 @@ public interface ParametricUnivariateFunction {
      * @param parameters Function parameters.
      * @return the value.
      */
+    @Impure
     double value(double x, double ... parameters);
 
     /**
@@ -41,5 +43,6 @@ public interface ParametricUnivariateFunction {
      * @param parameters Function parameters.
      * @return the value.
      */
+    @Impure
     double[] gradient(double x, double ... parameters);
 }

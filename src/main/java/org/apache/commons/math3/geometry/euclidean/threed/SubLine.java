@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +43,7 @@ public class SubLine {
      * @param line underlying line
      * @param remainingRegion remaining region of the line
      */
+    @SideEffectFree
     public SubLine(final Line line, final IntervalsSet remainingRegion) {
         this.line            = line;
         this.remainingRegion = remainingRegion;
@@ -51,6 +54,7 @@ public class SubLine {
      * @param end end point
      * @exception MathIllegalArgumentException if the points are equal
      */
+    @Impure
     public SubLine(final Vector3D start, final Vector3D end)
         throws MathIllegalArgumentException {
         this(new Line(start, end), buildIntervalSet(start, end));
@@ -60,6 +64,7 @@ public class SubLine {
      * @param segment single segment forming the sub-line
      * @exception MathIllegalArgumentException if the segment endpoints are equal
      */
+    @Impure
     public SubLine(final Segment segment) throws MathIllegalArgumentException {
         this(segment.getLine(), buildIntervalSet(segment.getStart(), segment.getEnd()));
     }
@@ -78,6 +83,7 @@ public class SubLine {
      * </p>
      * @return list of segments endpoints
      */
+    @Impure
     public List<Segment> getSegments() {
 
         final List<Interval> list = remainingRegion.asList();
@@ -107,6 +113,7 @@ public class SubLine {
      * occurring on endpoints lead to null being returned
      * @return the intersection point if there is one, null if the sub-lines don't intersect
      */
+    @Impure
     public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {
 
         // compute the intersection on infinite line
@@ -132,6 +139,7 @@ public class SubLine {
      * @return an interval set
      * @exception MathIllegalArgumentException if the points are equal
      */
+    @Impure
     private static IntervalsSet buildIntervalSet(final Vector3D start, final Vector3D end)
         throws MathIllegalArgumentException {
         final Line line = new Line(start, end);

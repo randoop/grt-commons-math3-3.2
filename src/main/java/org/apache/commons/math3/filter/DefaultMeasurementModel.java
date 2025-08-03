@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.filter;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -56,6 +59,7 @@ public class DefaultMeasurementModel implements MeasurementModel {
      * @throws DimensionMismatchException
      *             if any of the input matrices is non-rectangular
      */
+    @Impure
     public DefaultMeasurementModel(final double[][] measMatrix, final double[][] measNoise)
             throws NullArgumentException, NoDataException, DimensionMismatchException {
         this(new Array2DRowRealMatrix(measMatrix), new Array2DRowRealMatrix(measNoise));
@@ -68,17 +72,20 @@ public class DefaultMeasurementModel implements MeasurementModel {
      * @param measMatrix the measurement matrix
      * @param measNoise the measurement noise matrix
      */
+    @SideEffectFree
     public DefaultMeasurementModel(final RealMatrix measMatrix, final RealMatrix measNoise) {
         this.measurementMatrix = measMatrix;
         this.measurementNoise = measNoise;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getMeasurementMatrix() {
         return measurementMatrix;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getMeasurementNoise() {
         return measurementNoise;
     }

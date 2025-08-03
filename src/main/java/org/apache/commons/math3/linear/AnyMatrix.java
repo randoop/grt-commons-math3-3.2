@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -29,6 +31,8 @@ public interface AnyMatrix {
      * Is this a square matrix?
      * @return true if the matrix is square (rowDimension = columnDimension)
      */
+    @Pure
+    @Impure
     boolean isSquare();
 
     /**
@@ -36,6 +40,7 @@ public interface AnyMatrix {
      *
      * @return rowDimension
      */
+    @Pure
     int getRowDimension();
 
     /**
@@ -43,6 +48,7 @@ public interface AnyMatrix {
      *
      * @return columnDimension
      */
+    @Pure
     int getColumnDimension();
 
 }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.ExceptionContext;
@@ -41,6 +43,7 @@ public class MathIllegalStateException extends IllegalStateException
      * @param pattern Message pattern explaining the cause of the error.
      * @param args Arguments.
      */
+    @Impure
     public MathIllegalStateException(Localizable pattern,
                                      Object ... args) {
         context = new ExceptionContext(this);
@@ -54,6 +57,7 @@ public class MathIllegalStateException extends IllegalStateException
      * @param pattern Message pattern explaining the cause of the error.
      * @param args Arguments.
      */
+    @Impure
     public MathIllegalStateException(Throwable cause,
                                      Localizable pattern,
                                      Object ... args) {
@@ -65,22 +69,26 @@ public class MathIllegalStateException extends IllegalStateException
     /**
      * Default constructor.
      */
+    @Impure
     public MathIllegalStateException() {
         this(LocalizedFormats.ILLEGAL_STATE);
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ExceptionContext getContext() {
         return context;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getMessage() {
         return context.getMessage();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String getLocalizedMessage() {
         return context.getLocalizedMessage();

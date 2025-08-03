@@ -17,6 +17,10 @@
 
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.OutOfRangeException;
@@ -82,6 +86,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
          * Create an iterator
          * @see #iterator()
          */
+        @Impure
         Iterator() {
             counter[last] = -1;
         }
@@ -89,6 +94,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public boolean hasNext() {
             for (int i = 0; i < dimension; i++) {
                 if (counter[i] != size[i] - 1) {
@@ -102,6 +108,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
          * @return the unidimensional count after the counter has been
          * incremented by {@code 1}.
          */
+        @Impure
         public Integer next() {
             for (int i = last; i >= 0; i--) {
                 if (counter[i] == size[i] - 1) {
@@ -120,6 +127,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
          *
          * @return the index within the unidimensionl counter.
          */
+        @Pure
         public int getCount() {
             return count;
         }
@@ -128,6 +136,8 @@ public class MultidimensionalCounter implements Iterable<Integer> {
          *
          * @return the indices within the multidimensional counter.
          */
+        @SideEffectFree
+        @Impure
         public int[] getCounts() {
             return MathArrays.copyOf(counter);
         }
@@ -143,6 +153,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
          * {@link MultidimensionalCounter#MultidimensionalCounter(int[])
          * constructor of the enclosing class}).
          */
+        @Pure
         public int getCount(int dim) {
             return counter[dim];
         }
@@ -150,6 +161,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
         /**
          * @throws UnsupportedOperationException
          */
+        @SideEffectFree
         public void remove() {
             throw new UnsupportedOperationException();
         }
@@ -162,6 +174,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      * @throws NotStrictlyPositiveException if one of the sizes is
      * negative or zero.
      */
+    @Impure
     public MultidimensionalCounter(int ... size) throws NotStrictlyPositiveException {
         dimension = size.length;
         this.size = MathArrays.copyOf(size);
@@ -192,6 +205,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      *
      * @return the iterator.
      */
+    @Impure
     public Iterator iterator() {
         return new Iterator();
     }
@@ -201,6 +215,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      *
      * @return the number of dimensions.
      */
+    @Pure
     public int getDimension() {
         return dimension;
     }
@@ -213,6 +228,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      * @throws OutOfRangeException if {@code index} is not between
      * {@code 0} and the value returned by {@link #getSize()} (excluded).
      */
+    @Impure
     public int[] getCounts(int index) throws OutOfRangeException {
         if (index < 0 ||
             index >= totalSize) {
@@ -250,6 +266,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      * the range of the corresponding dimension, as defined in the
      * {@link MultidimensionalCounter#MultidimensionalCounter(int...) constructor}.
      */
+    @Deterministic
     public int getCount(int ... c)
         throws OutOfRangeException, DimensionMismatchException {
         if (c.length != dimension) {
@@ -272,6 +289,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      *
      * @return the total size of the unidimensional counter.
      */
+    @Pure
     public int getSize() {
         return totalSize;
     }
@@ -280,6 +298,8 @@ public class MultidimensionalCounter implements Iterable<Integer> {
      *
      * @return the sizes of the multidimensional counter in each dimension.
      */
+    @SideEffectFree
+    @Impure
     public int[] getSizes() {
         return MathArrays.copyOf(size);
     }
@@ -287,6 +307,7 @@ public class MultidimensionalCounter implements Iterable<Integer> {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder();

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.special.Beta;
@@ -59,6 +61,7 @@ public class FDistribution extends AbstractRealDistribution {
      * {@code numeratorDegreesOfFreedom <= 0} or
      * {@code denominatorDegreesOfFreedom <= 0}.
      */
+    @Impure
     public FDistribution(double numeratorDegreesOfFreedom,
                          double denominatorDegreesOfFreedom)
         throws NotStrictlyPositiveException {
@@ -79,6 +82,7 @@ public class FDistribution extends AbstractRealDistribution {
      * {@code denominatorDegreesOfFreedom <= 0}.
      * @since 2.1
      */
+    @Impure
     public FDistribution(double numeratorDegreesOfFreedom,
                          double denominatorDegreesOfFreedom,
                          double inverseCumAccuracy)
@@ -100,6 +104,7 @@ public class FDistribution extends AbstractRealDistribution {
      * {@code denominatorDegreesOfFreedom <= 0}.
      * @since 3.1
      */
+    @Impure
     public FDistribution(RandomGenerator rng,
                          double numeratorDegreesOfFreedom,
                          double denominatorDegreesOfFreedom,
@@ -125,6 +130,7 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @since 2.1
      */
+    @Impure
     public double density(double x) {
         final double nhalf = numeratorDegreesOfFreedom / 2;
         final double mhalf = denominatorDegreesOfFreedom / 2;
@@ -149,6 +155,7 @@ public class FDistribution extends AbstractRealDistribution {
      *  </li>
      * </ul>
      */
+    @Impure
     public double cumulativeProbability(double x)  {
         double ret;
         if (x <= 0) {
@@ -169,6 +176,7 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return the numerator degrees of freedom.
      */
+    @Pure
     public double getNumeratorDegreesOfFreedom() {
         return numeratorDegreesOfFreedom;
     }
@@ -178,11 +186,13 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return the denominator degrees of freedom.
      */
+    @Pure
     public double getDenominatorDegreesOfFreedom() {
         return denominatorDegreesOfFreedom;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -197,6 +207,8 @@ public class FDistribution extends AbstractRealDistribution {
      *  <li>else undefined ({@code Double.NaN}).
      * </ul>
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         final double denominatorDF = getDenominatorDegreesOfFreedom();
 
@@ -220,6 +232,7 @@ public class FDistribution extends AbstractRealDistribution {
      *  <li>else undefined ({@code Double.NaN}).
      * </ul>
      */
+    @Impure
     public double getNumericalVariance() {
         if (!numericalVarianceIsCalculated) {
             numericalVariance = calculateNumericalVariance();
@@ -233,6 +246,8 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return the variance of this distribution
      */
+    @Pure
+    @Impure
     protected double calculateNumericalVariance() {
         final double denominatorDF = getDenominatorDegreesOfFreedom();
 
@@ -254,6 +269,7 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -266,16 +282,19 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support (always Double.POSITIVE_INFINITY)
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -287,6 +306,7 @@ public class FDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

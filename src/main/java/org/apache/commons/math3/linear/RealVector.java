@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -63,6 +66,7 @@ public abstract class RealVector {
      *
      * @return the size of this vector.
      */
+    @Impure
     public abstract int getDimension();
 
     /**
@@ -73,6 +77,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the index is not valid.
      * @see #setEntry(int, double)
      */
+    @Impure
     public abstract double getEntry(int index) throws OutOfRangeException;
 
     /**
@@ -83,6 +88,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the index is not valid.
      * @see #getEntry(int)
      */
+    @Impure
     public abstract void setEntry(int index, double value)
         throws OutOfRangeException;
 
@@ -94,6 +100,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the index is not valid.
      * @since 3.0
      */
+    @Impure
     public void addToEntry(int index, double increment)
         throws OutOfRangeException {
         setEntry(index, getEntry(index) + increment);
@@ -105,6 +112,7 @@ public abstract class RealVector {
      * @param v vector to append to this one.
      * @return a new vector.
      */
+    @Impure
     public abstract RealVector append(RealVector v);
 
     /**
@@ -113,6 +121,7 @@ public abstract class RealVector {
      * @param d double to append.
      * @return a new vector.
      */
+    @Impure
     public abstract RealVector append(double d);
 
     /**
@@ -124,6 +133,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the index is not valid.
      * @throws NotPositiveException if the number of elements is not positive.
      */
+    @Impure
     public abstract RealVector getSubVector(int index, int n)
         throws NotPositiveException, OutOfRangeException;
 
@@ -134,6 +144,7 @@ public abstract class RealVector {
      * @param v vector containing the values to set.
      * @throws OutOfRangeException if the index is not valid.
      */
+    @Impure
     public abstract void setSubVector(int index, RealVector v)
         throws OutOfRangeException;
 
@@ -143,6 +154,7 @@ public abstract class RealVector {
      * @return {@code true} if any coordinate of this vector is {@code NaN},
      * {@code false} otherwise.
      */
+    @Impure
     public abstract boolean isNaN();
 
     /**
@@ -151,6 +163,7 @@ public abstract class RealVector {
      * @return {@code true} if any coordinate of this vector is infinite and
      * none are {@code NaN}, {@code false} otherwise.
      */
+    @Impure
     public abstract boolean isInfinite();
 
     /**
@@ -160,6 +173,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if the vectors do not
      * have the same dimension.
      */
+    @Impure
     protected void checkVectorDimensions(RealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -172,6 +186,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if the dimension is
      * inconsistent with the vector size.
      */
+    @Impure
     protected void checkVectorDimensions(int n)
         throws DimensionMismatchException {
         int d = getDimension();
@@ -186,6 +201,7 @@ public abstract class RealVector {
      * @param index Index to check.
      * @exception OutOfRangeException if {@code index} is not valid.
      */
+    @Impure
     protected void checkIndex(final int index) throws OutOfRangeException {
         if (index < 0 ||
             index >= getDimension()) {
@@ -203,6 +219,7 @@ public abstract class RealVector {
      * @throws NumberIsTooSmallException if {@code end < start}
      * @since 3.1
      */
+    @Impure
     protected void checkIndices(final int start, final int end)
         throws NumberIsTooSmallException, OutOfRangeException {
         final int dim = getDimension();
@@ -230,6 +247,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public RealVector add(RealVector v) throws DimensionMismatchException {
         checkVectorDimensions(v);
         RealVector result = v.copy();
@@ -251,6 +269,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public RealVector subtract(RealVector v) throws DimensionMismatchException {
         checkVectorDimensions(v);
         RealVector result = v.mapMultiply(-1d);
@@ -270,6 +289,7 @@ public abstract class RealVector {
      * @param d Value to be added to each entry.
      * @return {@code this} + {@code d}.
      */
+    @Impure
     public RealVector mapAdd(double d) {
         return copy().mapAddToSelf(d);
     }
@@ -281,6 +301,7 @@ public abstract class RealVector {
      * @param d Value to be added to each entry.
      * @return {@code this}.
      */
+    @Impure
     public RealVector mapAddToSelf(double d) {
         if (d != 0) {
             return mapToSelf(FunctionUtils.fix2ndArgument(new Add(), d));
@@ -293,6 +314,7 @@ public abstract class RealVector {
      *
      * @return a vector copy.
      */
+    @Impure
     public abstract RealVector copy();
 
     /**
@@ -303,6 +325,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public double dotProduct(RealVector v) throws DimensionMismatchException {
         checkVectorDimensions(v);
         double d = 0;
@@ -324,6 +347,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if the dimensions of {@code this} and
      * {@code v} do not match
      */
+    @Impure
     public double cosine(RealVector v) throws DimensionMismatchException,
         MathArithmeticException {
         final double norm = getNorm();
@@ -353,6 +377,7 @@ public abstract class RealVector {
      * {@link RealVectorPreservingVisitor} (possibly ignoring corner cases for
      * the sake of efficiency).
      */
+    @Impure
     @Deprecated
     public abstract RealVector ebeDivide(RealVector v)
         throws DimensionMismatchException;
@@ -374,6 +399,7 @@ public abstract class RealVector {
      * {@link RealVectorPreservingVisitor} (possibly ignoring corner cases for
      * the sake of efficiency).
      */
+    @Impure
     @Deprecated
     public abstract RealVector ebeMultiply(RealVector v)
         throws DimensionMismatchException;
@@ -392,6 +418,7 @@ public abstract class RealVector {
      * @see #getLInfDistance(RealVector)
      * @see #getNorm()
      */
+    @Impure
     public double getDistance(RealVector v) throws DimensionMismatchException {
         checkVectorDimensions(v);
         double d = 0;
@@ -414,6 +441,7 @@ public abstract class RealVector {
      * @see #getLInfNorm()
      * @see #getDistance(RealVector)
      */
+    @Impure
     public double getNorm() {
         double sum = 0;
         Iterator<Entry> it = iterator();
@@ -435,6 +463,7 @@ public abstract class RealVector {
      * @see #getLInfNorm()
      * @see #getL1Distance(RealVector)
      */
+    @Impure
     public double getL1Norm() {
         double norm = 0;
         Iterator<Entry> it = iterator();
@@ -455,6 +484,7 @@ public abstract class RealVector {
      * @see #getL1Norm()
      * @see #getLInfDistance(RealVector)
      */
+    @Impure
     public double getLInfNorm() {
         double norm = 0;
         Iterator<Entry> it = iterator();
@@ -476,6 +506,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public double getL1Distance(RealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v);
@@ -502,6 +533,7 @@ public abstract class RealVector {
      * @see #getL1Distance(RealVector)
      * @see #getLInfNorm()
      */
+    @Impure
     public double getLInfDistance(RealVector v)
         throws DimensionMismatchException {
         checkVectorDimensions(v);
@@ -520,6 +552,7 @@ public abstract class RealVector {
      * @return the index of the minimum entry or -1 if vector length is 0
      * or all entries are {@code NaN}.
      */
+    @Impure
     public int getMinIndex() {
         int minIndex    = -1;
         double minValue = Double.POSITIVE_INFINITY;
@@ -540,6 +573,7 @@ public abstract class RealVector {
      * @return the value of the minimum entry or {@code NaN} if all
      * entries are {@code NaN}.
      */
+    @Impure
     public double getMinValue() {
         final int minIndex = getMinIndex();
         return minIndex < 0 ? Double.NaN : getEntry(minIndex);
@@ -551,6 +585,7 @@ public abstract class RealVector {
      * @return the index of the maximum entry or -1 if vector length is 0
      * or all entries are {@code NaN}
      */
+    @Impure
     public int getMaxIndex() {
         int maxIndex    = -1;
         double maxValue = Double.NEGATIVE_INFINITY;
@@ -571,6 +606,7 @@ public abstract class RealVector {
      * @return the value of the maximum entry or {@code NaN} if all
      * entries are {@code NaN}.
      */
+    @Impure
     public double getMaxValue() {
         final int maxIndex = getMaxIndex();
         return maxIndex < 0 ? Double.NaN : getEntry(maxIndex);
@@ -584,6 +620,7 @@ public abstract class RealVector {
      * @param d Multiplication factor.
      * @return {@code this} * {@code d}.
      */
+    @Impure
     public RealVector mapMultiply(double d) {
         return copy().mapMultiplyToSelf(d);
     }
@@ -595,6 +632,7 @@ public abstract class RealVector {
      * @param d Multiplication factor.
      * @return {@code this}.
      */
+    @Impure
     public RealVector mapMultiplyToSelf(double d){
         return mapToSelf(FunctionUtils.fix2ndArgument(new Multiply(), d));
     }
@@ -606,6 +644,7 @@ public abstract class RealVector {
      * @param d Value to be subtracted.
      * @return {@code this} - {@code d}.
      */
+    @Impure
     public RealVector mapSubtract(double d) {
         return copy().mapSubtractToSelf(d);
     }
@@ -617,6 +656,7 @@ public abstract class RealVector {
      * @param d Value to be subtracted.
      * @return {@code this}.
      */
+    @Impure
     public RealVector mapSubtractToSelf(double d){
         return mapAddToSelf(-d);
     }
@@ -628,6 +668,7 @@ public abstract class RealVector {
      * @param d Value to divide by.
      * @return {@code this} / {@code d}.
      */
+    @Impure
     public RealVector mapDivide(double d) {
         return copy().mapDivideToSelf(d);
     }
@@ -639,6 +680,7 @@ public abstract class RealVector {
      * @param d Value to divide by.
      * @return {@code this}.
      */
+    @Impure
     public RealVector mapDivideToSelf(double d){
         return mapToSelf(FunctionUtils.fix2ndArgument(new Divide(), d));
     }
@@ -649,6 +691,7 @@ public abstract class RealVector {
      * @param v Vector with which outer product should be computed.
      * @return the matrix outer product between this instance and {@code v}.
      */
+    @Impure
     public RealMatrix outerProduct(RealVector v) {
         final int m = this.getDimension();
         final int n = v.getDimension();
@@ -676,6 +719,7 @@ public abstract class RealVector {
      * @throws MathArithmeticException if {@code this} or {@code v} is the null
      * vector
      */
+    @Impure
     public RealVector projection(final RealVector v)
         throws DimensionMismatchException, MathArithmeticException {
         final double norm2 = v.dotProduct(v);
@@ -690,6 +734,7 @@ public abstract class RealVector {
      *
      * @param value Single value to set for all elements.
      */
+    @Impure
     public void set(double value) {
         Iterator<Entry> it = iterator();
         while (it.hasNext()) {
@@ -705,6 +750,7 @@ public abstract class RealVector {
      *
      * @return an array containing a copy of the vector elements.
      */
+    @Impure
     public double[] toArray() {
         int dim = getDimension();
         double[] values = new double[dim];
@@ -721,6 +767,7 @@ public abstract class RealVector {
      * @return a unit vector pointing in direction of this vector.
      * @throws MathArithmeticException if the norm is zero.
      */
+    @Impure
     public RealVector unitVector() throws MathArithmeticException {
         final double norm = getNorm();
         if (norm == 0) {
@@ -735,6 +782,7 @@ public abstract class RealVector {
      *
      * @throws MathArithmeticException if the norm is zero.
      */
+    @Impure
     public void unitize() throws MathArithmeticException {
         final double norm = getNorm();
         if (norm == 0) {
@@ -762,6 +810,7 @@ public abstract class RealVector {
      * <a href="https://issues.apache.org/jira/browse/MATH-875">JIRA MATH-875</a>).
      * This method will be completely removed in 4.0.
      */
+    @Impure
     @Deprecated
     public Iterator<Entry> sparseIterator() {
         return new SparseEntryIterator();
@@ -777,6 +826,7 @@ public abstract class RealVector {
      *
      * @return a dense iterator.
      */
+    @Impure
     public Iterator<Entry> iterator() {
         final int dim = getDimension();
         return new Iterator<Entry>() {
@@ -788,11 +838,13 @@ public abstract class RealVector {
             private Entry e = new Entry();
 
             /** {@inheritDoc} */
+            @Pure
             public boolean hasNext() {
                 return i < dim;
             }
 
             /** {@inheritDoc} */
+            @Impure
             public Entry next() {
                 if (i < dim) {
                     e.setIndex(i++);
@@ -807,6 +859,7 @@ public abstract class RealVector {
              *
              * @throws MathUnsupportedOperationException in all circumstances.
              */
+            @Impure
             public void remove() throws MathUnsupportedOperationException {
                 throw new MathUnsupportedOperationException();
             }
@@ -823,6 +876,7 @@ public abstract class RealVector {
      * @param function Function to apply to each entry.
      * @return a new vector.
      */
+    @Impure
     public RealVector map(UnivariateFunction function) {
         return copy().mapToSelf(function);
     }
@@ -840,6 +894,7 @@ public abstract class RealVector {
      * @param function Function to apply to each entry.
      * @return a reference to this vector.
      */
+    @Impure
     public RealVector mapToSelf(UnivariateFunction function) {
         Iterator<Entry> it = iterator();
         while (it.hasNext()) {
@@ -862,6 +917,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code y} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public RealVector combine(double a, double b, RealVector y)
         throws DimensionMismatchException {
         return copy().combineToSelf(a, b, y);
@@ -879,6 +935,7 @@ public abstract class RealVector {
      * @throws DimensionMismatchException if {@code y} is not the same size as
      * {@code this} vector.
      */
+    @Impure
     public RealVector combineToSelf(double a, double b, RealVector y)
         throws DimensionMismatchException {
         checkVectorDimensions(y);
@@ -900,6 +957,7 @@ public abstract class RealVector {
      * at the end of the walk
      * @since 3.1
      */
+    @Impure
     public double walkInDefaultOrder(final RealVectorPreservingVisitor visitor) {
         final int dim = getDimension();
         visitor.start(dim, 0, dim - 1);
@@ -922,6 +980,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the indices are not valid.
      * @since 3.1
      */
+    @Impure
     public double walkInDefaultOrder(final RealVectorPreservingVisitor visitor,
                                      final int start, final int end)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -945,6 +1004,7 @@ public abstract class RealVector {
      * at the end of the walk
      * @since 3.1
      */
+    @Impure
     public double walkInOptimizedOrder(final RealVectorPreservingVisitor visitor) {
         return walkInDefaultOrder(visitor);
     }
@@ -964,6 +1024,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the indices are not valid.
      * @since 3.1
      */
+    @Impure
     public double walkInOptimizedOrder(final RealVectorPreservingVisitor visitor,
                                        final int start, final int end)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -980,6 +1041,7 @@ public abstract class RealVector {
      * at the end of the walk
      * @since 3.1
      */
+    @Impure
     public double walkInDefaultOrder(final RealVectorChangingVisitor visitor) {
         final int dim = getDimension();
         visitor.start(dim, 0, dim - 1);
@@ -1002,6 +1064,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the indices are not valid.
      * @since 3.1
      */
+    @Impure
     public double walkInDefaultOrder(final RealVectorChangingVisitor visitor,
                               final int start, final int end)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -1025,6 +1088,7 @@ public abstract class RealVector {
      * at the end of the walk
      * @since 3.1
      */
+    @Impure
     public double walkInOptimizedOrder(final RealVectorChangingVisitor visitor) {
         return walkInDefaultOrder(visitor);
     }
@@ -1044,6 +1108,7 @@ public abstract class RealVector {
      * @throws OutOfRangeException if the indices are not valid.
      * @since 3.1
      */
+    @Impure
     public double walkInOptimizedOrder(final RealVectorChangingVisitor visitor,
                                        final int start, final int end)
         throws NumberIsTooSmallException, OutOfRangeException {
@@ -1056,6 +1121,7 @@ public abstract class RealVector {
         private int index;
 
         /** Simple constructor. */
+        @Impure
         public Entry() {
             setIndex(0);
         }
@@ -1065,6 +1131,7 @@ public abstract class RealVector {
          *
          * @return the value of the entry.
          */
+        @Impure
         public double getValue() {
             return getEntry(getIndex());
         }
@@ -1074,6 +1141,7 @@ public abstract class RealVector {
          *
          * @param value New value for the entry.
          */
+        @Impure
         public void setValue(double value) {
             setEntry(getIndex(), value);
         }
@@ -1083,6 +1151,7 @@ public abstract class RealVector {
          *
          * @return the index of the entry.
          */
+        @Impure
         public int getIndex() {
             return index;
         }
@@ -1092,6 +1161,7 @@ public abstract class RealVector {
          *
          * @param index New index for the entry.
          */
+        @Impure
         public void setIndex(int index) {
             this.index = index;
         }
@@ -1119,6 +1189,7 @@ public abstract class RealVector {
      * @throws MathUnsupportedOperationException if this method is not
      * overridden.
      */
+    @Impure
     @Override
     public boolean equals(Object other)
         throws MathUnsupportedOperationException {
@@ -1133,6 +1204,7 @@ public abstract class RealVector {
      * @throws MathUnsupportedOperationException if this method is not
      * overridden.
      */
+    @Impure
     @Override
     public int hashCode() throws MathUnsupportedOperationException {
         throw new MathUnsupportedOperationException();
@@ -1166,6 +1238,7 @@ public abstract class RealVector {
         private Entry next;
 
         /** Simple constructor. */
+        @Impure
         protected SparseEntryIterator() {
             dim = getDimension();
             current = new Entry();
@@ -1180,6 +1253,7 @@ public abstract class RealVector {
          *
          * @param e entry to advance.
          */
+        @Impure
         protected void advance(Entry e) {
             if (e == null) {
                 return;
@@ -1193,11 +1267,13 @@ public abstract class RealVector {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public boolean hasNext() {
             return next.getIndex() >= 0;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public Entry next() {
             int index = next.getIndex();
             if (index < 0) {
@@ -1213,6 +1289,7 @@ public abstract class RealVector {
          *
          * @throws MathUnsupportedOperationException in all circumstances.
          */
+        @Impure
         public void remove() throws MathUnsupportedOperationException {
             throw new MathUnsupportedOperationException();
         }
@@ -1236,6 +1313,7 @@ public abstract class RealVector {
      * @param v Vector for which an unmodifiable view is to be returned.
      * @return an unmodifiable view of {@code v}.
      */
+    @Impure
     public static RealVector unmodifiableRealVector(final RealVector v) {
         /**
          * This anonymous class is an implementation of {@link RealVector}
@@ -1252,6 +1330,7 @@ public abstract class RealVector {
              *
              * @throws MathUnsupportedOperationException in all circumstances.
              */
+            @Deterministic
             @Override
             public RealVector mapToSelf(UnivariateFunction function)
                 throws MathUnsupportedOperationException {
@@ -1259,12 +1338,14 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector map(UnivariateFunction function) {
                 return v.map(function);
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public Iterator<Entry> iterator() {
                 final Iterator<Entry> i = v.iterator();
@@ -1273,11 +1354,13 @@ public abstract class RealVector {
                     private final UnmodifiableEntry e = new UnmodifiableEntry();
 
                     /** {@inheritDoc} */
+                    @Pure
                     public boolean hasNext() {
                         return i.hasNext();
                     }
 
                     /** {@inheritDoc} */
+                    @Impure
                     public Entry next() {
                         e.setIndex(i.next().getIndex());
                         return e;
@@ -1289,6 +1372,7 @@ public abstract class RealVector {
                      * @throws MathUnsupportedOperationException in all
                      * circumstances.
                      */
+                    @Impure
                     public void remove() throws MathUnsupportedOperationException {
                         throw new MathUnsupportedOperationException();
                     }
@@ -1296,6 +1380,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public Iterator<Entry> sparseIterator() {
                 final Iterator<Entry> i = v.sparseIterator();
@@ -1305,11 +1390,13 @@ public abstract class RealVector {
                     private final UnmodifiableEntry e = new UnmodifiableEntry();
 
                     /** {@inheritDoc} */
+                    @Pure
                     public boolean hasNext() {
                         return i.hasNext();
                     }
 
                     /** {@inheritDoc} */
+                    @Impure
                     public Entry next() {
                         e.setIndex(i.next().getIndex());
                         return e;
@@ -1321,6 +1408,7 @@ public abstract class RealVector {
                      * @throws MathUnsupportedOperationException in all
                      * circumstances.
                      */
+                    @Impure
                     public void remove()
                         throws MathUnsupportedOperationException {
                         throw new MathUnsupportedOperationException();
@@ -1329,12 +1417,14 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector copy() {
                 return v.copy();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector add(RealVector w)
                 throws DimensionMismatchException {
@@ -1342,6 +1432,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector subtract(RealVector w)
                 throws DimensionMismatchException {
@@ -1349,6 +1440,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector mapAdd(double d) {
                 return v.mapAdd(d);
@@ -1360,6 +1452,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Deterministic
             @Override
             public RealVector mapAddToSelf(double d)
                 throws MathUnsupportedOperationException {
@@ -1367,6 +1460,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector mapSubtract(double d) {
                 return v.mapSubtract(d);
@@ -1378,6 +1472,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Deterministic
             @Override
             public RealVector mapSubtractToSelf(double d)
                 throws MathUnsupportedOperationException {
@@ -1385,6 +1480,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector mapMultiply(double d) {
                 return v.mapMultiply(d);
@@ -1396,6 +1492,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Deterministic
             @Override
             public RealVector mapMultiplyToSelf(double d)
                 throws MathUnsupportedOperationException {
@@ -1403,6 +1500,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector mapDivide(double d) {
                 return v.mapDivide(d);
@@ -1414,6 +1512,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Deterministic
             @Override
             public RealVector mapDivideToSelf(double d)
                 throws MathUnsupportedOperationException {
@@ -1421,6 +1520,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector ebeMultiply(RealVector w)
                 throws DimensionMismatchException {
@@ -1428,6 +1528,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector ebeDivide(RealVector w)
                 throws DimensionMismatchException {
@@ -1435,6 +1536,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double dotProduct(RealVector w)
                 throws DimensionMismatchException {
@@ -1442,6 +1544,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double cosine(RealVector w)
                 throws DimensionMismatchException, MathArithmeticException {
@@ -1449,24 +1552,28 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getNorm() {
                 return v.getNorm();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getL1Norm() {
                 return v.getL1Norm();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getLInfNorm() {
                 return v.getLInfNorm();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getDistance(RealVector w)
                 throws DimensionMismatchException {
@@ -1474,6 +1581,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getL1Distance(RealVector w)
                 throws DimensionMismatchException {
@@ -1481,6 +1589,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getLInfDistance(RealVector w)
                 throws DimensionMismatchException {
@@ -1488,6 +1597,7 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector unitVector() throws MathArithmeticException {
                 return v.unitVector();
@@ -1499,18 +1609,21 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Impure
             @Override
             public void unitize() throws MathUnsupportedOperationException {
                 throw new MathUnsupportedOperationException();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealMatrix outerProduct(RealVector w) {
                 return v.outerProduct(w);
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double getEntry(int index) throws OutOfRangeException {
                 return v.getEntry(index);
@@ -1522,6 +1635,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Impure
             @Override
             public void setEntry(int index, double value)
                 throws MathUnsupportedOperationException {
@@ -1534,6 +1648,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Impure
             @Override
             public void addToEntry(int index, double value)
                 throws MathUnsupportedOperationException {
@@ -1541,24 +1656,28 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public int getDimension() {
                 return v.getDimension();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector append(RealVector w) {
                 return v.append(w);
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector append(double d) {
                 return v.append(d);
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector getSubVector(int index, int n)
                 throws OutOfRangeException, NotPositiveException {
@@ -1571,6 +1690,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Impure
             @Override
             public void setSubVector(int index, RealVector w)
                 throws MathUnsupportedOperationException {
@@ -1583,6 +1703,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Impure
             @Override
             public void set(double value)
                 throws MathUnsupportedOperationException {
@@ -1590,24 +1711,28 @@ public abstract class RealVector {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public double[] toArray() {
                 return v.toArray();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public boolean isNaN() {
                 return v.isNaN();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public boolean isInfinite() {
                 return v.isInfinite();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector combine(double a, double b, RealVector y)
                 throws DimensionMismatchException {
@@ -1620,6 +1745,7 @@ public abstract class RealVector {
              * @throws MathUnsupportedOperationException in all
              * circumstances.
              */
+            @Deterministic
             @Override
             public RealVector combineToSelf(double a, double b, RealVector y)
                 throws MathUnsupportedOperationException {
@@ -1629,6 +1755,7 @@ public abstract class RealVector {
             /** An entry in the vector. */
             class UnmodifiableEntry extends Entry {
                 /** {@inheritDoc} */
+                @Impure
                 @Override
                 public double getValue() {
                     return v.getEntry(getIndex());
@@ -1640,6 +1767,7 @@ public abstract class RealVector {
                  * @throws MathUnsupportedOperationException in all
                  * circumstances.
                  */
+                @Impure
                 @Override
                 public void setValue(double value)
                     throws MathUnsupportedOperationException {

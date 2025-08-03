@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.util.Incrementor;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -75,6 +77,7 @@ public class BracketFinder {
      * Constructor with default values {@code 100, 50} (see the
      * {@link #BracketFinder(double,int) other constructor}).
      */
+    @Impure
     public BracketFinder() {
         this(100, 50);
     }
@@ -86,6 +89,7 @@ public class BracketFinder {
      * @param maxEvaluations Maximum number of evaluations allowed for finding
      * a bracketing interval.
      */
+    @Impure
     public BracketFinder(double growLimit,
                          int maxEvaluations) {
         if (growLimit <= 0) {
@@ -109,6 +113,7 @@ public class BracketFinder {
      * @throws TooManyEvaluationsException if the maximum number of evaluations
      * is exceeded.
      */
+    @Impure
     public void search(UnivariateFunction func, GoalType goal, double xA, double xB) {
         evaluations.resetCount();
         final boolean isMinim = goal == GoalType.MINIMIZE;
@@ -210,6 +215,7 @@ public class BracketFinder {
     /**
      * @return the number of evalutations.
      */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
@@ -217,6 +223,7 @@ public class BracketFinder {
     /**
      * @return the number of evalutations.
      */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
@@ -225,6 +232,7 @@ public class BracketFinder {
      * @return the lower bound of the bracket.
      * @see #getFLo()
      */
+    @Pure
     public double getLo() {
         return lo;
     }
@@ -233,6 +241,7 @@ public class BracketFinder {
      * Get function value at {@link #getLo()}.
      * @return function value at {@link #getLo()}
      */
+    @Pure
     public double getFLo() {
         return fLo;
     }
@@ -241,6 +250,7 @@ public class BracketFinder {
      * @return the higher bound of the bracket.
      * @see #getFHi()
      */
+    @Pure
     public double getHi() {
         return hi;
     }
@@ -249,6 +259,7 @@ public class BracketFinder {
      * Get function value at {@link #getHi()}.
      * @return function value at {@link #getHi()}
      */
+    @Pure
     public double getFHi() {
         return fHi;
     }
@@ -257,6 +268,7 @@ public class BracketFinder {
      * @return a point in the middle of the bracket.
      * @see #getFMid()
      */
+    @Pure
     public double getMid() {
         return mid;
     }
@@ -265,6 +277,7 @@ public class BracketFinder {
      * Get function value at {@link #getMid()}.
      * @return function value at {@link #getMid()}
      */
+    @Pure
     public double getFMid() {
         return fMid;
     }
@@ -276,6 +289,7 @@ public class BracketFinder {
      * @throws TooManyEvaluationsException if the maximal number of evaluations is
      * exceeded.
      */
+    @Impure
     private double eval(UnivariateFunction f, double x) {
         try {
             evaluations.incrementCount();

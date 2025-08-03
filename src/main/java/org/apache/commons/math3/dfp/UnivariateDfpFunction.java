@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.dfp;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An interface representing a univariate {@link Dfp} function.
@@ -35,6 +36,7 @@ public interface UnivariateDfpFunction {
      * it is the result of argument checking of actual parameters immediately
      * passed to a method.
      */
+    @Pure
     Dfp value(Dfp x);
 
 }

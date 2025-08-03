@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -45,6 +48,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     /**
      * Creates a matrix with no data
      */
+    @Impure
     public Array2DRowRealMatrix() {}
 
     /**
@@ -55,6 +59,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws NotStrictlyPositiveException if the row or column dimension is
      * not positive.
      */
+    @Impure
     public Array2DRowRealMatrix(final int rowDimension,
                                 final int columnDimension)
         throws NotStrictlyPositiveException {
@@ -75,6 +80,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #Array2DRowRealMatrix(double[][], boolean)
      */
+    @Impure
     public Array2DRowRealMatrix(final double[][] d)
         throws DimensionMismatchException, NoDataException, NullArgumentException {
         copyIn(d);
@@ -96,6 +102,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #Array2DRowRealMatrix(double[][])
      */
+    @Impure
     public Array2DRowRealMatrix(final double[][] d, final boolean copyArray)
         throws DimensionMismatchException, NoDataException,
         NullArgumentException {
@@ -129,6 +136,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      *
      * @param v Column vector holding data for new matrix.
      */
+    @Impure
     public Array2DRowRealMatrix(final double[] v) {
         final int nRows = v.length;
         data = new double[nRows][1];
@@ -138,6 +146,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealMatrix createMatrix(final int rowDimension,
                                    final int columnDimension)
@@ -146,6 +155,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealMatrix copy() {
         return new Array2DRowRealMatrix(copyOut(), false);
@@ -159,6 +169,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public Array2DRowRealMatrix add(final Array2DRowRealMatrix m)
         throws MatrixDimensionMismatchException {
         // Safety check.
@@ -187,6 +198,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public Array2DRowRealMatrix subtract(final Array2DRowRealMatrix m)
         throws MatrixDimensionMismatchException {
         MatrixUtils.checkSubtractionCompatible(this, m);
@@ -214,6 +226,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws DimensionMismatchException if
      * {@code columnDimension(this) != rowDimension(m)}
      */
+    @Impure
     public Array2DRowRealMatrix multiply(final Array2DRowRealMatrix m)
         throws DimensionMismatchException {
         MatrixUtils.checkMultiplicationCompatible(this, m);
@@ -249,6 +262,8 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public double[][] getData() {
         return copyOut();
@@ -259,11 +274,13 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      *
      * @return 2-dimensional array of entries.
      */
+    @Pure
     public double[][] getDataRef() {
         return data;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubMatrix(final double[][] subMatrix, final int row,
                              final int column)
@@ -300,6 +317,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(final int row, final int column)
         throws OutOfRangeException {
@@ -308,6 +326,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(final int row, final int column, final double value)
         throws OutOfRangeException {
@@ -316,6 +335,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(final int row, final int column,
                            final double increment)
@@ -325,6 +345,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(final int row, final int column,
                               final double factor)
@@ -334,18 +355,21 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return (data == null) ? 0 : data.length;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return ((data == null) || (data[0] == null)) ? 0 : data[0].length;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] operate(final double[] v)
         throws DimensionMismatchException {
@@ -367,6 +391,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] preMultiply(final double[] v)
         throws DimensionMismatchException {
@@ -390,6 +415,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor) {
         final int rows    = getRowDimension();
@@ -405,6 +431,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor) {
         final int rows    = getRowDimension();
@@ -420,6 +447,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor,
                                  final int startRow, final int endRow,
@@ -438,6 +466,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor,
                                  final int startRow, final int endRow,
@@ -456,6 +485,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInColumnOrder(final RealMatrixChangingVisitor visitor) {
         final int rows    = getRowDimension();
@@ -471,6 +501,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInColumnOrder(final RealMatrixPreservingVisitor visitor) {
         final int rows    = getRowDimension();
@@ -485,6 +516,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInColumnOrder(final RealMatrixChangingVisitor visitor,
                                     final int startRow, final int endRow,
@@ -503,6 +535,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInColumnOrder(final RealMatrixPreservingVisitor visitor,
                                     final int startRow, final int endRow,
@@ -524,6 +557,8 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      *
      * @return a copy of the underlying data array.
      */
+    @SideEffectFree
+    @Impure
     private double[][] copyOut() {
         final int nRows = this.getRowDimension();
         final double[][] out = new double[nRows][this.getColumnDimension()];
@@ -542,6 +577,7 @@ public class Array2DRowRealMatrix extends AbstractRealMatrix implements Serializ
      * @throws DimensionMismatchException if the input array is not rectangular.
      * @throws NullArgumentException if the input array is {@code null}.
      */
+    @Impure
     private void copyIn(final double[][] in)
         throws DimensionMismatchException, NoDataException, NullArgumentException {
         setSubMatrix(in, 0, 0);

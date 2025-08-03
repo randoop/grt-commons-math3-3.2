@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.util.FastMath;
 
@@ -72,6 +75,7 @@ public class LUDecomposition {
      * @param matrix Matrix to decompose.
      * @throws NonSquareMatrixException if matrix is not square.
      */
+    @Impure
     public LUDecomposition(RealMatrix matrix) {
         this(matrix, DEFAULT_TOO_SMALL);
     }
@@ -83,6 +87,7 @@ public class LUDecomposition {
      * under which a matrix is considered singular
      * @throws NonSquareMatrixException if matrix is not square
      */
+    @Impure
     public LUDecomposition(RealMatrix matrix, double singularityThreshold) {
         if (!matrix.isSquare()) {
             throw new NonSquareMatrixException(matrix.getRowDimension(),
@@ -169,6 +174,7 @@ public class LUDecomposition {
      * <p>L is a lower-triangular matrix</p>
      * @return the L matrix (or null if decomposed matrix is singular)
      */
+    @Impure
     public RealMatrix getL() {
         if ((cachedL == null) && !singular) {
             final int m = pivot.length;
@@ -189,6 +195,7 @@ public class LUDecomposition {
      * <p>U is an upper-triangular matrix</p>
      * @return the U matrix (or null if decomposed matrix is singular)
      */
+    @Impure
     public RealMatrix getU() {
         if ((cachedU == null) && !singular) {
             final int m = pivot.length;
@@ -212,6 +219,7 @@ public class LUDecomposition {
      * @return the P rows permutation matrix (or null if decomposed matrix is singular)
      * @see #getPivot()
      */
+    @Impure
     public RealMatrix getP() {
         if ((cachedP == null) && !singular) {
             final int m = pivot.length;
@@ -228,6 +236,7 @@ public class LUDecomposition {
      * @return the pivot permutation vector
      * @see #getP()
      */
+    @SideEffectFree
     public int[] getPivot() {
         return pivot.clone();
     }
@@ -236,6 +245,7 @@ public class LUDecomposition {
      * Return the determinant of the matrix
      * @return determinant of the matrix
      */
+    @Pure
     public double getDeterminant() {
         if (singular) {
             return 0;
@@ -254,6 +264,8 @@ public class LUDecomposition {
      * sense.
      * @return a solver
      */
+    @SideEffectFree
+    @Impure
     public DecompositionSolver getSolver() {
         return new Solver(lu, pivot, singular);
     }
@@ -276,6 +288,7 @@ public class LUDecomposition {
          * @param pivot pivot permutation associated with LU decomposition
          * @param singular singularity indicator
          */
+        @SideEffectFree
         private Solver(final double[][] lu, final int[] pivot, final boolean singular) {
             this.lu       = lu;
             this.pivot    = pivot;
@@ -283,11 +296,13 @@ public class LUDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Pure
         public boolean isNonSingular() {
             return !singular;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealVector solve(RealVector b) {
             final int m = pivot.length;
             if (b.getDimension() != m) {
@@ -325,6 +340,7 @@ public class LUDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix solve(RealMatrix b) {
 
             final int m = pivot.length;
@@ -379,6 +395,7 @@ public class LUDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix getInverse() {
             return solve(MatrixUtils.createRealIdentityMatrix(pivot.length));
         }

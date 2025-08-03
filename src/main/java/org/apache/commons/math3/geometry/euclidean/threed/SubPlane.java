@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.euclidean.oned.Vector1D;
 import org.apache.commons.math3.geometry.euclidean.twod.Euclidean2D;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
@@ -37,12 +39,16 @@ public class SubPlane extends AbstractSubHyperplane<Euclidean3D, Euclidean2D> {
      * @param hyperplane underlying hyperplane
      * @param remainingRegion remaining region of the hyperplane
      */
+    @SideEffectFree
+    @Impure
     public SubPlane(final Hyperplane<Euclidean3D> hyperplane,
                     final Region<Euclidean2D> remainingRegion) {
         super(hyperplane, remainingRegion);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     protected AbstractSubHyperplane<Euclidean3D, Euclidean2D> buildNew(final Hyperplane<Euclidean3D> hyperplane,
                                                                        final Region<Euclidean2D> remainingRegion) {
@@ -50,6 +56,7 @@ public class SubPlane extends AbstractSubHyperplane<Euclidean3D, Euclidean2D> {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Side side(Hyperplane<Euclidean3D> hyperplane) {
 
@@ -93,6 +100,7 @@ public class SubPlane extends AbstractSubHyperplane<Euclidean3D, Euclidean2D> {
      * on the plus side of the instance and the part of the
      * instance on the minus side of the instance
      */
+    @Impure
     @Override
     public SplitSubHyperplane<Euclidean3D> split(Hyperplane<Euclidean3D> hyperplane) {
 

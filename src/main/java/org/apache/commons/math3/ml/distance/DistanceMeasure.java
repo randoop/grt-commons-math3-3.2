@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.ml.distance;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 /**
@@ -35,5 +36,6 @@ public interface DistanceMeasure extends Serializable {
      * @param b the second vector
      * @return the distance between the two vectors
      */
+    @Impure
     double compute(double[] a, double[] b);
 }

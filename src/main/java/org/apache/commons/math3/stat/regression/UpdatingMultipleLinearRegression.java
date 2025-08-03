@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.NoDataException;
 
@@ -35,6 +37,7 @@ public interface UpdatingMultipleLinearRegression {
      *
      * @return true if constant exists, false otherwise
      */
+    @Pure
     boolean hasIntercept();
 
     /**
@@ -42,6 +45,7 @@ public interface UpdatingMultipleLinearRegression {
      *
      * @return Number of observations
      */
+    @Pure
     long getN();
 
     /**
@@ -52,6 +56,7 @@ public interface UpdatingMultipleLinearRegression {
      * @throws ModelSpecificationException if the length of {@code x} does not equal
      * the number of independent variables in the model
      */
+    @Impure
     void addObservation(double[] x, double y) throws ModelSpecificationException;
 
     /**
@@ -64,12 +69,14 @@ public interface UpdatingMultipleLinearRegression {
      * @throws ModelSpecificationException if {@code x} is not rectangular, does not match
      * the length of {@code y} or does not contain sufficient data to estimate the model
      */
+    @Impure
     void addObservations(double[][] x, double[] y) throws ModelSpecificationException;
 
     /**
      * Clears internal buffers and resets the regression model. This means all
      * data and derived values are initialized
      */
+    @Impure
     void clear();
 
 
@@ -80,6 +87,7 @@ public interface UpdatingMultipleLinearRegression {
      * @throws NoDataException if there is not sufficient data in the model to
      * estimate the regression parameters
      */
+    @Impure
     RegressionResults regress() throws ModelSpecificationException, NoDataException;
 
     /**
@@ -90,5 +98,6 @@ public interface UpdatingMultipleLinearRegression {
      * @throws ModelSpecificationException if the model is not correctly specified
      * @throws MathIllegalArgumentException if the variablesToInclude array is null or zero length
      */
+    @Impure
     RegressionResults regress(int[] variablesToInclude) throws ModelSpecificationException, MathIllegalArgumentException;
 }

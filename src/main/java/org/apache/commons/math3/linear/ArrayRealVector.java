@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -53,6 +56,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * or one of the {@code append} method ({@link #append(double)},
      * {@link #append(ArrayRealVector)}) to gather data into this vector.
      */
+    @Impure
     public ArrayRealVector() {
         data = new double[0];
     }
@@ -62,6 +66,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * @param size Size of the vector.
      */
+    @Impure
     public ArrayRealVector(int size) {
         data = new double[size];
     }
@@ -72,6 +77,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param size Size of the vector
      * @param preset All entries will be set with this value.
      */
+    @Impure
     public ArrayRealVector(int size, double preset) {
         data = new double[size];
         Arrays.fill(data, preset);
@@ -82,6 +88,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * @param d Array.
      */
+    @Impure
     public ArrayRealVector(double[] d) {
         data = d.clone();
     }
@@ -100,6 +107,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #ArrayRealVector(double[])
      */
+    @Impure
     public ArrayRealVector(double[] d, boolean copyArray)
         throws NullArgumentException {
         if (d == null) {
@@ -118,6 +126,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws NumberIsTooLargeException if the size of {@code d} is less
      * than {@code pos + size}.
      */
+    @Impure
     public ArrayRealVector(double[] d, int pos, int size)
         throws NullArgumentException, NumberIsTooLargeException {
         if (d == null) {
@@ -135,6 +144,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * @param d Array of {@code Double}s.
      */
+    @Impure
     public ArrayRealVector(Double[] d) {
         data = new double[d.length];
         for (int i = 0; i < d.length; i++) {
@@ -152,6 +162,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws NumberIsTooLargeException if the size of {@code d} is less
      * than {@code pos + size}.
      */
+    @Impure
     public ArrayRealVector(Double[] d, int pos, int size)
         throws NullArgumentException, NumberIsTooLargeException {
         if (d == null) {
@@ -172,6 +183,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v vector to copy.
      * @throws NullArgumentException if {@code v} is {@code null}.
      */
+    @Impure
     public ArrayRealVector(RealVector v) throws NullArgumentException {
         if (v == null) {
             throw new NullArgumentException();
@@ -188,6 +200,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v Vector to copy.
      * @throws NullArgumentException if {@code v} is {@code null}.
      */
+    @Impure
     public ArrayRealVector(ArrayRealVector v) throws NullArgumentException {
         this(v, true);
     }
@@ -199,6 +212,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param deep If {@code true} perform a deep copy, otherwise perform a
      * shallow copy.
      */
+    @Impure
     public ArrayRealVector(ArrayRealVector v, boolean deep) {
         data = deep ? v.data.clone() : v.data;
     }
@@ -208,6 +222,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 First vector (will be put in front of the new vector).
      * @param v2 Second vector (will be put at back of the new vector).
      */
+    @Impure
     public ArrayRealVector(ArrayRealVector v1, ArrayRealVector v2) {
         data = new double[v1.data.length + v2.data.length];
         System.arraycopy(v1.data, 0, data, 0, v1.data.length);
@@ -219,6 +234,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 First vector (will be put in front of the new vector).
      * @param v2 Second vector (will be put at back of the new vector).
      */
+    @Impure
     public ArrayRealVector(ArrayRealVector v1, RealVector v2) {
         final int l1 = v1.data.length;
         final int l2 = v2.getDimension();
@@ -234,6 +250,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 First vector (will be put in front of the new vector).
      * @param v2 Second vector (will be put at back of the new vector).
      */
+    @Impure
     public ArrayRealVector(RealVector v1, ArrayRealVector v2) {
         final int l1 = v1.getDimension();
         final int l2 = v2.data.length;
@@ -249,6 +266,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 First vector (will be put in front of the new vector).
      * @param v2 Second vector (will be put at back of the new vector).
      */
+    @Impure
     public ArrayRealVector(ArrayRealVector v1, double[] v2) {
         final int l1 = v1.getDimension();
         final int l2 = v2.length;
@@ -262,6 +280,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 First vector (will be put in front of the new vector).
      * @param v2 Second vector (will be put at back of the new vector).
      */
+    @Impure
     public ArrayRealVector(double[] v1, ArrayRealVector v2) {
         final int l1 = v1.length;
         final int l2 = v2.getDimension();
@@ -275,6 +294,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v1 first vector (will be put in front of the new vector)
      * @param v2 second vector (will be put at back of the new vector)
      */
+    @Impure
     public ArrayRealVector(double[] v1, double[] v2) {
         final int l1 = v1.length;
         final int l2 = v2.length;
@@ -284,12 +304,14 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector copy() {
         return new ArrayRealVector(this, true);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector add(RealVector v)
         throws DimensionMismatchException {
@@ -316,6 +338,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector subtract(RealVector v)
         throws DimensionMismatchException {
@@ -342,12 +365,14 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector map(UnivariateFunction function) {
         return copy().mapToSelf(function);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector mapToSelf(UnivariateFunction function) {
         for (int i = 0; i < data.length; i++) {
@@ -357,6 +382,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector mapAddToSelf(double d) {
         for (int i = 0; i < data.length; i++) {
@@ -366,6 +392,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector mapSubtractToSelf(double d) {
         for (int i = 0; i < data.length; i++) {
@@ -375,6 +402,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector mapMultiplyToSelf(double d) {
         for (int i = 0; i < data.length; i++) {
@@ -384,6 +412,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector mapDivideToSelf(double d) {
         for (int i = 0; i < data.length; i++) {
@@ -393,6 +422,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector ebeMultiply(RealVector v)
         throws DimensionMismatchException {
@@ -417,6 +447,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector ebeDivide(RealVector v)
         throws DimensionMismatchException {
@@ -446,11 +477,13 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * @return the array of entries.
      */
+    @Pure
     public double[] getDataRef() {
         return data;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double dotProduct(RealVector v) throws DimensionMismatchException {
         if (v instanceof ArrayRealVector) {
@@ -466,6 +499,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getNorm() {
         double sum = 0;
@@ -476,6 +510,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getL1Norm() {
         double sum = 0;
@@ -486,6 +521,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getLInfNorm() {
         double max = 0;
@@ -496,6 +532,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getDistance(RealVector v) throws DimensionMismatchException {
         if (v instanceof ArrayRealVector) {
@@ -519,6 +556,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getL1Distance(RealVector v)
         throws DimensionMismatchException {
@@ -543,6 +581,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getLInfDistance(RealVector v)
         throws DimensionMismatchException {
@@ -567,6 +606,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealMatrix outerProduct(RealVector v) {
         if (v instanceof ArrayRealVector) {
@@ -594,6 +634,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(int index) throws OutOfRangeException {
         try {
@@ -605,12 +646,14 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getDimension() {
         return data.length;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector append(RealVector v) {
         try {
@@ -626,11 +669,13 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @param v Vector to append to this one.
      * @return a new vector.
      */
+    @Impure
     public ArrayRealVector append(ArrayRealVector v) {
         return new ArrayRealVector(this, v);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector append(double in) {
         final double[] out = new double[data.length + 1];
@@ -640,6 +685,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector getSubVector(int index, int n)
         throws OutOfRangeException, NotPositiveException {
@@ -657,6 +703,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(int index, double value) throws OutOfRangeException {
         try {
@@ -667,6 +714,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(int index, double increment)
         throws OutOfRangeException {
@@ -679,6 +727,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubVector(int index, RealVector v)
         throws OutOfRangeException {
@@ -704,6 +753,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws OutOfRangeException if the index is inconsistent with the vector
      * size.
      */
+    @Impure
     public void setSubVector(int index, double[] v)
         throws OutOfRangeException {
         try {
@@ -715,18 +765,21 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void set(double value) {
         Arrays.fill(data, value);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     @Override
     public double[] toArray(){
         return data.clone();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public String toString(){
         return DEFAULT_FORMAT.format(this);
@@ -739,6 +792,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws DimensionMismatchException if the vectors do not
      * have the same dimension.
      */
+    @Impure
     @Override
     protected void checkVectorDimensions(RealVector v)
         throws DimensionMismatchException {
@@ -752,6 +806,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @throws DimensionMismatchException if the dimension is
      * inconsistent with vector size.
      */
+    @Impure
     @Override
     protected void checkVectorDimensions(int n)
         throws DimensionMismatchException {
@@ -766,6 +821,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @return {@code true} if any coordinate of this vector is {@code NaN},
      * {@code false} otherwise.
      */
+    @Pure
     @Override
     public boolean isNaN() {
         for (double v : data) {
@@ -783,6 +839,8 @@ public class ArrayRealVector extends RealVector implements Serializable {
      * @return {@code true} if any coordinate of this vector is infinite and
      * none are {@code NaN}, {@code false} otherwise.
      */
+    @Pure
+    @Impure
     @Override
     public boolean isInfinite() {
         if (isNaN()) {
@@ -799,6 +857,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -829,6 +888,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     /**
      * {@inheritDoc} All {@code NaN} values have the same hash code.
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN()) {
@@ -838,6 +898,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector combine(double a, double b, RealVector y)
         throws DimensionMismatchException {
@@ -845,6 +906,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public ArrayRealVector combineToSelf(double a, double b, RealVector y)
         throws DimensionMismatchException {
@@ -864,6 +926,8 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public double walkInDefaultOrder(final RealVectorPreservingVisitor visitor) {
         visitor.start(data.length, 0, data.length - 1);
@@ -874,6 +938,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInDefaultOrder(final RealVectorPreservingVisitor visitor,
         final int start, final int end) throws NumberIsTooSmallException,
@@ -891,6 +956,8 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * In this implementation, the optimized order is the default order.
      */
+    @SideEffectFree
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealVectorPreservingVisitor visitor) {
         return walkInDefaultOrder(visitor);
@@ -901,6 +968,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * In this implementation, the optimized order is the default order.
      */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealVectorPreservingVisitor visitor,
         final int start, final int end) throws NumberIsTooSmallException,
@@ -909,6 +977,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInDefaultOrder(final RealVectorChangingVisitor visitor) {
         visitor.start(data.length, 0, data.length - 1);
@@ -919,6 +988,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInDefaultOrder(final RealVectorChangingVisitor visitor,
         final int start, final int end) throws NumberIsTooSmallException,
@@ -936,6 +1006,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * In this implementation, the optimized order is the default order.
      */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealVectorChangingVisitor visitor) {
         return walkInDefaultOrder(visitor);
@@ -946,6 +1017,7 @@ public class ArrayRealVector extends RealVector implements Serializable {
      *
      * In this implementation, the optimized order is the default order.
      */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealVectorChangingVisitor visitor,
         final int start, final int end) throws NumberIsTooSmallException,

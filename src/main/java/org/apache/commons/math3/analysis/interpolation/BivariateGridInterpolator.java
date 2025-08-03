@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.BivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
@@ -45,6 +46,7 @@ public interface BivariateGridInterpolator {
      * @throws NumberIsTooSmallException if the number of points is too small for
      * the order of the interpolation
      */
+    @Impure
     BivariateFunction interpolate(double[] xval, double[] yval,
                                   double[][] fval)
         throws NoDataException, DimensionMismatchException,

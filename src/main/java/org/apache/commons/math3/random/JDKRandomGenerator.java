@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Random;
 
 /**
@@ -31,11 +32,13 @@ public class JDKRandomGenerator extends Random implements RandomGenerator {
     private static final long serialVersionUID = -7745277476784028798L;
 
     /** {@inheritDoc} */
+    @Impure
     public void setSeed(int seed) {
         setSeed((long) seed);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSeed(int[] seed) {
         // the following number is the largest prime that fits in 32 bits (it is 2^32 - 5)
         final long prime = 4294967291l;

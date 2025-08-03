@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.rank;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -54,6 +57,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * Create a Max instance
      */
+    @Impure
     public Max() {
         n = 0;
         value = Double.NaN;
@@ -66,6 +70,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
      * @param original the {@code Max} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public Max(Max original) throws NullArgumentException {
         copy(original, this);
     }
@@ -73,6 +78,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         if (d > value || Double.isNaN(value)) {
@@ -84,6 +90,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         value = Double.NaN;
@@ -93,6 +100,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return value;
@@ -101,6 +109,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -127,6 +136,8 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -145,6 +156,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Max copy() {
         Max result = new Max();
@@ -161,6 +173,7 @@ public class Max extends AbstractStorelessUnivariateStatistic implements Seriali
      * @param dest Max to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Max source, Max dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

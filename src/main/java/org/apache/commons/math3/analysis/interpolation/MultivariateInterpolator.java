@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -46,6 +47,7 @@ public interface MultivariateInterpolator {
      * @throws NoDataException if an array has zero-length.
      * @throws NullArgumentException if the arguments are {@code null}.
      */
+    @Impure
     MultivariateFunction interpolate(double[][] xval, double[] yval)
         throws MathIllegalArgumentException, DimensionMismatchException,
                NoDataException, NullArgumentException;

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.NoBracketingException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
@@ -33,6 +36,7 @@ public class UnivariateSolverUtils {
     /**
      * Class contains only static methods.
      */
+    @SideEffectFree
     private UnivariateSolverUtils() {}
 
     /**
@@ -47,6 +51,7 @@ public class UnivariateSolverUtils {
      * endpoints.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static double solve(UnivariateFunction function, double x0, double x1)
         throws NullArgumentException,
                NoBracketingException {
@@ -70,6 +75,7 @@ public class UnivariateSolverUtils {
      * endpoints.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static double solve(UnivariateFunction function,
                                double x0, double x1,
                                double absoluteAccuracy)
@@ -98,6 +104,7 @@ public class UnivariateSolverUtils {
      * @throws NoBracketingException if the function has the same sign at the
      * endpoints.
      */
+    @Impure
     public static double forceSide(final int maxEval, final UnivariateFunction f,
                                    final BracketedUnivariateSolver<UnivariateFunction> bracketing,
                                    final double baseRoot, final double min, final double max,
@@ -209,6 +216,7 @@ public class UnivariateSolverUtils {
      * @throws NotStrictlyPositiveException if {@code maximumIterations <= 0}.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static double[] bracket(UnivariateFunction function,
                                    double initial,
                                    double lowerBound, double upperBound)
@@ -250,6 +258,7 @@ public class UnivariateSolverUtils {
      * @throws NotStrictlyPositiveException if {@code maximumIterations <= 0}.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static double[] bracket(UnivariateFunction function,
                                    double initial,
                                    double lowerBound, double upperBound,
@@ -298,6 +307,7 @@ public class UnivariateSolverUtils {
      * @param b second value.
      * @return the midpoint.
      */
+    @Pure
     public static double midpoint(double a, double b) {
         return (a + b) * 0.5;
     }
@@ -314,6 +324,7 @@ public class UnivariateSolverUtils {
      * given points.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static boolean isBracketing(UnivariateFunction function,
                                        final double lower,
                                        final double upper)
@@ -334,6 +345,7 @@ public class UnivariateSolverUtils {
      * @param end Third number.
      * @return {@code true} if the arguments form an increasing sequence.
      */
+    @Pure
     public static boolean isSequence(final double start,
                                      final double mid,
                                      final double end) {
@@ -347,6 +359,7 @@ public class UnivariateSolverUtils {
      * @param upper Upper endpoint.
      * @throws NumberIsTooLargeException if {@code lower >= upper}.
      */
+    @Impure
     public static void verifyInterval(final double lower,
                                       final double upper)
         throws NumberIsTooLargeException {
@@ -365,6 +378,7 @@ public class UnivariateSolverUtils {
      * @throws NumberIsTooLargeException if {@code lower >= initial} or
      * {@code initial >= upper}.
      */
+    @Impure
     public static void verifySequence(final double lower,
                                       final double initial,
                                       final double upper)
@@ -384,6 +398,7 @@ public class UnivariateSolverUtils {
      * endpoints.
      * @throws NullArgumentException if {@code function} is {@code null}.
      */
+    @Impure
     public static void verifyBracketing(UnivariateFunction function,
                                         final double lower,
                                         final double upper)

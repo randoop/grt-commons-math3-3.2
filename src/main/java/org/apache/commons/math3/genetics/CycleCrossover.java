@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -71,6 +74,8 @@ public class CycleCrossover<T> implements CrossoverPolicy {
     /**
      * Creates a new {@link CycleCrossover} policy.
      */
+    @SideEffectFree
+    @Impure
     public CycleCrossover() {
         this(false);
     }
@@ -80,6 +85,7 @@ public class CycleCrossover<T> implements CrossoverPolicy {
      *
      * @param randomStart whether the start index shall be chosen randomly or be set to 0
      */
+    @SideEffectFree
     public CycleCrossover(final boolean randomStart) {
         this.randomStart = randomStart;
     }
@@ -89,6 +95,7 @@ public class CycleCrossover<T> implements CrossoverPolicy {
      *
      * @return {@code true} if the starting index is chosen randomly, {@code false} otherwise
      */
+    @Pure
     public boolean isRandomStart() {
         return randomStart;
     }
@@ -99,6 +106,7 @@ public class CycleCrossover<T> implements CrossoverPolicy {
      * @throws MathIllegalArgumentException if the chromosomes are not an instance of {@link AbstractListChromosome}
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     @SuppressWarnings("unchecked")
     public ChromosomePair crossover(final Chromosome first, final Chromosome second)
         throws DimensionMismatchException, MathIllegalArgumentException {
@@ -117,6 +125,7 @@ public class CycleCrossover<T> implements CrossoverPolicy {
      * @return the pair of new chromosomes that resulted from the crossover
      * @throws DimensionMismatchException if the length of the two chromosomes is different
      */
+    @Impure
     protected ChromosomePair mate(final AbstractListChromosome<T> first, final AbstractListChromosome<T> second)
         throws DimensionMismatchException {
 

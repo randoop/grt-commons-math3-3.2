@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.FieldElement;
 
 
@@ -47,6 +49,7 @@ public interface FieldDecompositionSolver<T extends FieldElement<T>> {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     FieldVector<T> solve(final FieldVector<T> b);
 
     /** Solve the linear equation A &times; X = B for matrices A.
@@ -59,12 +62,14 @@ public interface FieldDecompositionSolver<T extends FieldElement<T>> {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     FieldMatrix<T> solve(final FieldMatrix<T> b);
 
     /**
      * Check if the decomposed matrix is non-singular.
      * @return true if the decomposed matrix is non-singular
      */
+    @Pure
     boolean isNonSingular();
 
     /** Get the inverse (or pseudo-inverse) of the decomposed matrix.
@@ -72,5 +77,6 @@ public interface FieldDecompositionSolver<T extends FieldElement<T>> {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     FieldMatrix<T> getInverse();
 }

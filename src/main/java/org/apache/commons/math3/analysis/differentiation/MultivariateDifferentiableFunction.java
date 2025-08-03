@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.differentiation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 
@@ -37,6 +38,7 @@ public interface MultivariateDifferentiableFunction extends MultivariateFunction
      * satisfy the function's constraints (wrong dimension, argument out of bound,
      * or unsupported derivative order for example)
      */
+    @Impure
     DerivativeStructure value(DerivativeStructure[] point)
         throws MathIllegalArgumentException;
 

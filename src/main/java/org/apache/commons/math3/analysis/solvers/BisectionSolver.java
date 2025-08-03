@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
 
@@ -34,6 +36,8 @@ public class BisectionSolver extends AbstractUnivariateSolver {
     /**
      * Construct a solver with default accuracy (1e-6).
      */
+    @SideEffectFree
+    @Impure
     public BisectionSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -42,6 +46,8 @@ public class BisectionSolver extends AbstractUnivariateSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public BisectionSolver(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -51,6 +57,8 @@ public class BisectionSolver extends AbstractUnivariateSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public BisectionSolver(double relativeAccuracy,
                            double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -59,6 +67,7 @@ public class BisectionSolver extends AbstractUnivariateSolver {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws TooManyEvaluationsException {

@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -57,6 +58,7 @@ abstract class RungeKuttaStepInterpolator
    * pattern to create the step interpolators by cloning an
    * uninitialized model and latter initializing the copy.
    */
+  @Impure
   protected RungeKuttaStepInterpolator() {
     previousState = null;
     yDotK         = null;
@@ -80,6 +82,7 @@ abstract class RungeKuttaStepInterpolator
   * @param interpolator interpolator to copy from.
 
   */
+  @Impure
   public RungeKuttaStepInterpolator(final RungeKuttaStepInterpolator interpolator) {
 
     super(interpolator);
@@ -127,6 +130,7 @@ abstract class RungeKuttaStepInterpolator
    * @param primaryMapper equations mapper for the primary equations set
    * @param secondaryMappers equations mappers for the secondary equations sets
    */
+  @Impure
   public void reinitialize(final AbstractIntegrator rkIntegrator,
                            final double[] y, final double[][] yDotArray, final boolean forward,
                            final EquationsMapper primaryMapper,
@@ -138,6 +142,7 @@ abstract class RungeKuttaStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void shift() {
     previousState = currentState.clone();
@@ -145,6 +150,7 @@ abstract class RungeKuttaStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void writeExternal(final ObjectOutput out)
     throws IOException {
@@ -171,6 +177,7 @@ abstract class RungeKuttaStepInterpolator
   }
 
   /** {@inheritDoc} */
+  @Impure
   @Override
   public void readExternal(final ObjectInput in)
     throws IOException, ClassNotFoundException {

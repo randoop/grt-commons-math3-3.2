@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.polynomials;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -86,6 +89,7 @@ public class PolynomialsUtils {
     /**
      * Private constructor, to prevent instantiation.
      */
+    @SideEffectFree
     private PolynomialsUtils() {
     }
 
@@ -102,11 +106,13 @@ public class PolynomialsUtils {
      * @param degree degree of the polynomial
      * @return Chebyshev polynomial of specified degree
      */
+    @Impure
     public static PolynomialFunction createChebyshevPolynomial(final int degree) {
         return buildPolynomial(degree, CHEBYSHEV_COEFFICIENTS,
                 new RecurrenceCoefficientsGenerator() {
             private final BigFraction[] coeffs = { BigFraction.ZERO, BigFraction.TWO, BigFraction.ONE };
             /** {@inheritDoc} */
+            @Pure
             public BigFraction[] generate(int k) {
                 return coeffs;
             }
@@ -127,10 +133,12 @@ public class PolynomialsUtils {
      * @param degree degree of the polynomial
      * @return Hermite polynomial of specified degree
      */
+    @Impure
     public static PolynomialFunction createHermitePolynomial(final int degree) {
         return buildPolynomial(degree, HERMITE_COEFFICIENTS,
                 new RecurrenceCoefficientsGenerator() {
             /** {@inheritDoc} */
+            @Impure
             public BigFraction[] generate(int k) {
                 return new BigFraction[] {
                         BigFraction.ZERO,
@@ -153,10 +161,12 @@ public class PolynomialsUtils {
      * @param degree degree of the polynomial
      * @return Laguerre polynomial of specified degree
      */
+    @Impure
     public static PolynomialFunction createLaguerrePolynomial(final int degree) {
         return buildPolynomial(degree, LAGUERRE_COEFFICIENTS,
                 new RecurrenceCoefficientsGenerator() {
             /** {@inheritDoc} */
+            @Impure
             public BigFraction[] generate(int k) {
                 final int kP1 = k + 1;
                 return new BigFraction[] {
@@ -180,10 +190,12 @@ public class PolynomialsUtils {
      * @param degree degree of the polynomial
      * @return Legendre polynomial of specified degree
      */
+    @Impure
     public static PolynomialFunction createLegendrePolynomial(final int degree) {
         return buildPolynomial(degree, LEGENDRE_COEFFICIENTS,
                                new RecurrenceCoefficientsGenerator() {
             /** {@inheritDoc} */
+            @Impure
             public BigFraction[] generate(int k) {
                 final int kP1 = k + 1;
                 return new BigFraction[] {
@@ -211,6 +223,7 @@ public class PolynomialsUtils {
      * @param w second exponent
      * @return Jacobi polynomial of specified degree
      */
+    @Impure
     public static PolynomialFunction createJacobiPolynomial(final int degree, final int v, final int w) {
 
         // select the appropriate list
@@ -234,6 +247,7 @@ public class PolynomialsUtils {
         return buildPolynomial(degree, JACOBI_COEFFICIENTS.get(key),
                                new RecurrenceCoefficientsGenerator() {
             /** {@inheritDoc} */
+            @Impure
             public BigFraction[] generate(int k) {
                 k++;
                 final int kvw      = k + v + w;
@@ -265,6 +279,7 @@ public class PolynomialsUtils {
          * @param v first exponent
          * @param w second exponent
          */
+        @SideEffectFree
         public JacobiKey(final int v, final int w) {
             this.v = v;
             this.w = w;
@@ -273,6 +288,7 @@ public class PolynomialsUtils {
         /** Get hash code.
          * @return hash code
          */
+        @Pure
         @Override
         public int hashCode() {
             return (v << 16) ^ w;
@@ -282,6 +298,7 @@ public class PolynomialsUtils {
          * @param key other key
          * @return true if the instance and the other key refer to the same polynomial
          */
+        @Pure
         @Override
         public boolean equals(final Object key) {
 
@@ -319,6 +336,7 @@ public class PolynomialsUtils {
      * @return the coefficients <code>b<sub>i</sub></code> of the shifted
      * polynomial.
      */
+    @Impure
     public static double[] shift(final double[] coefficients,
                                  final double shift) {
         final int dp1 = coefficients.length;
@@ -356,6 +374,7 @@ public class PolynomialsUtils {
      * @param generator recurrence coefficients generator
      * @return coefficients array
      */
+    @Impure
     private static PolynomialFunction buildPolynomial(final int degree,
                                                       final List<BigFraction> coefficients,
                                                       final RecurrenceCoefficientsGenerator generator) {
@@ -393,6 +412,7 @@ public class PolynomialsUtils {
      * @param generator recurrence coefficients generator
      * @param coefficients list where the computed coefficients should be appended
      */
+    @Impure
     private static void computeUpToDegree(final int degree, final int maxDegree,
                                           final RecurrenceCoefficientsGenerator generator,
                                           final List<BigFraction> coefficients) {
@@ -441,6 +461,7 @@ public class PolynomialsUtils {
          * @return an array of three coefficients such that
          * P<sub>k+1</sub>(X) = (a[0] + a[1] X) P<sub>k</sub>(X) - a[2] P<sub>k-1</sub>(X)
          */
+        @Impure
         BigFraction[] generate(int k);
     }
 

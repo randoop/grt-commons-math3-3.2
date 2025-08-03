@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ml.clustering;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Collection;
 import java.util.List;
 
@@ -43,6 +46,8 @@ public class MultiKMeansPlusPlusClusterer<T extends Clusterable> extends Cluster
      * @param clusterer the k-means clusterer to use
      * @param numTrials number of trial runs
      */
+    @SideEffectFree
+    @Impure
     public MultiKMeansPlusPlusClusterer(final KMeansPlusPlusClusterer<T> clusterer,
                                         final int numTrials) {
         super(clusterer.getDistanceMeasure());
@@ -54,6 +59,7 @@ public class MultiKMeansPlusPlusClusterer<T extends Clusterable> extends Cluster
      * Returns the embedded k-means clusterer used by this instance.
      * @return the embedded clusterer
      */
+    @Pure
     public KMeansPlusPlusClusterer<T> getClusterer() {
         return clusterer;
     }
@@ -62,6 +68,7 @@ public class MultiKMeansPlusPlusClusterer<T extends Clusterable> extends Cluster
      * Returns the number of trials this instance will do.
      * @return the number of trials
      */
+    @Pure
     public int getNumTrials() {
         return numTrials;
     }
@@ -77,6 +84,7 @@ public class MultiKMeansPlusPlusClusterer<T extends Clusterable> extends Cluster
      *   underlying {@link KMeansPlusPlusClusterer} has its
      *   {@link KMeansPlusPlusClusterer.EmptyClusterStrategy} is set to {@code ERROR}.
      */
+    @Impure
     public List<CentroidCluster<T>> cluster(final Collection<T> points)
         throws MathIllegalArgumentException, ConvergenceException {
 

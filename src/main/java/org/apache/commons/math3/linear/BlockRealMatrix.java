@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -93,6 +96,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @throws NotStrictlyPositiveException if row or column dimension is not
      * positive.
      */
+    @Impure
     public BlockRealMatrix(final int rows, final int columns)
         throws NotStrictlyPositiveException {
         super(rows, columns);
@@ -122,6 +126,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * positive.
      * @see #BlockRealMatrix(int, int, double[][], boolean)
      */
+    @Impure
     public BlockRealMatrix(final double[][] rawData)
         throws DimensionMismatchException, NotStrictlyPositiveException {
         this(rawData.length, rawData[0].length, toBlocksLayout(rawData), false);
@@ -143,6 +148,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @see #toBlocksLayout(double[][])
      * @see #BlockRealMatrix(double[][])
      */
+    @Impure
     public BlockRealMatrix(final int rows, final int columns,
                            final double[][] blockData, final boolean copyArray)
         throws DimensionMismatchException, NotStrictlyPositiveException {
@@ -198,6 +204,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @see #createBlocksLayout(int, int)
      * @see #BlockRealMatrix(int, int, double[][], boolean)
      */
+    @Impure
     public static double[][] toBlocksLayout(final double[][] rawData)
         throws DimensionMismatchException {
         final int rows = rawData.length;
@@ -254,6 +261,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @see #toBlocksLayout(double[][])
      * @see #BlockRealMatrix(int, int, double[][], boolean)
      */
+    @Impure
     public static double[][] createBlocksLayout(final int rows, final int columns) {
         final int blockRows = (rows    + BLOCK_SIZE - 1) / BLOCK_SIZE;
         final int blockColumns = (columns + BLOCK_SIZE - 1) / BLOCK_SIZE;
@@ -277,6 +285,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix createMatrix(final int rowDimension,
                                         final int columnDimension)
@@ -285,6 +294,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix copy() {
         // create an empty matrix
@@ -299,6 +309,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix add(final RealMatrix m)
         throws MatrixDimensionMismatchException {
@@ -346,6 +357,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as this matrix.
      */
+    @Impure
     public BlockRealMatrix add(final BlockRealMatrix m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -367,6 +379,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix subtract(final RealMatrix m)
         throws MatrixDimensionMismatchException {
@@ -414,6 +427,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @throws MatrixDimensionMismatchException if {@code m} is not the
      * same size as this matrix.
      */
+    @Impure
     public BlockRealMatrix subtract(final BlockRealMatrix m)
         throws MatrixDimensionMismatchException {
         // safety check
@@ -435,6 +449,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix scalarAdd(final double d) {
 
@@ -453,6 +468,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealMatrix scalarMultiply(final double d) {
         final BlockRealMatrix out = new BlockRealMatrix(rows, columns);
@@ -470,6 +486,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix multiply(final RealMatrix m)
         throws DimensionMismatchException {
@@ -531,6 +548,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @return {@code this} * m.
      * @throws DimensionMismatchException if the matrices are not compatible.
      */
+    @Impure
     public BlockRealMatrix multiply(BlockRealMatrix m)
         throws DimensionMismatchException {
         // safety check
@@ -593,6 +611,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[][] getData() {
         final double[][] data = new double[getRowDimension()][getColumnDimension()];
@@ -621,6 +640,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getNorm() {
         final double[] colSums = new double[BLOCK_SIZE];
@@ -647,6 +667,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getFrobeniusNorm() {
         double sum2 = 0;
@@ -659,6 +680,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix getSubMatrix(final int startRow, final int endRow,
                                         final int startColumn,
@@ -769,6 +791,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @param dstStartRow start row in the destination block
      * @param dstStartColumn start column in the destination block
      */
+    @SideEffectFree
     private void copyBlockPart(final double[] srcBlock, final int srcWidth,
                                final int srcStartRow, final int srcEndRow,
                                final int srcStartColumn, final int srcEndColumn,
@@ -785,6 +808,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setSubMatrix(final double[][] subMatrix, final int row,
                              final int column)
@@ -838,6 +862,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix getRowMatrix(final int row)
         throws OutOfRangeException {
@@ -869,6 +894,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRowMatrix(final int row, final RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -890,6 +916,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @throws MatrixDimensionMismatchException if the matrix dimensions do
      * not match one instance row.
      */
+    @Impure
     public void setRowMatrix(final int row, final BlockRealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkRowIndex(this, row);
@@ -924,6 +951,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix getColumnMatrix(final int column)
         throws OutOfRangeException {
@@ -953,6 +981,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumnMatrix(final int column, final RealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -974,6 +1003,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @throws MatrixDimensionMismatchException if the matrix dimensions do
      * not match one instance column.
      */
+    @Impure
     void setColumnMatrix(final int column, final BlockRealMatrix matrix)
         throws OutOfRangeException, MatrixDimensionMismatchException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -1006,6 +1036,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector getRowVector(final int row)
         throws OutOfRangeException {
@@ -1027,6 +1058,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRowVector(final int row, final RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1038,6 +1070,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector getColumnVector(final int column)
         throws OutOfRangeException {
@@ -1061,6 +1094,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumnVector(final int column, final RealVector vector)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1072,6 +1106,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] getRow(final int row) throws OutOfRangeException {
         MatrixUtils.checkRowIndex(this, row);
@@ -1092,6 +1127,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setRow(final int row, final double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1114,6 +1150,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] getColumn(final int column) throws OutOfRangeException {
         MatrixUtils.checkColumnIndex(this, column);
@@ -1136,6 +1173,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setColumn(final int column, final double[] array)
         throws OutOfRangeException, MatrixDimensionMismatchException {
@@ -1160,6 +1198,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(final int row, final int column)
         throws OutOfRangeException {
@@ -1172,6 +1211,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(final int row, final int column, final double value)
         throws OutOfRangeException {
@@ -1184,6 +1224,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(final int row, final int column,
                            final double increment)
@@ -1197,6 +1238,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(final int row, final int column,
                               final double factor)
@@ -1210,6 +1252,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public BlockRealMatrix transpose() {
         final int nRows = getRowDimension();
@@ -1246,18 +1289,21 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return rows;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return columns;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] operate(final double[] v)
         throws DimensionMismatchException {
@@ -1298,6 +1344,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double[] preMultiply(final double[] v)
         throws DimensionMismatchException {
@@ -1343,6 +1390,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1367,6 +1415,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1391,6 +1440,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixChangingVisitor visitor,
                                  final int startRow, final int endRow,
@@ -1421,6 +1471,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInRowOrder(final RealMatrixPreservingVisitor visitor,
                                  final int startRow, final int endRow,
@@ -1451,6 +1502,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealMatrixChangingVisitor visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1476,6 +1528,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealMatrixPreservingVisitor visitor) {
         visitor.start(rows, columns, 0, rows - 1, 0, columns - 1);
@@ -1501,6 +1554,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealMatrixChangingVisitor visitor,
                                        final int startRow, final int endRow,
@@ -1532,6 +1586,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double walkInOptimizedOrder(final RealMatrixPreservingVisitor visitor,
                                        final int startRow, final int endRow,
@@ -1567,6 +1622,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @param blockRow row index (in block sense) of the block
      * @return height (number of rows) of the block
      */
+    @Pure
     private int blockHeight(final int blockRow) {
         return (blockRow == blockRows - 1) ? rows - blockRow * BLOCK_SIZE : BLOCK_SIZE;
     }
@@ -1576,6 +1632,7 @@ public class BlockRealMatrix extends AbstractRealMatrix implements Serializable 
      * @param blockColumn column index (in block sense) of the block
      * @return width (number of columns) of the block
      */
+    @Pure
     private int blockWidth(final int blockColumn) {
         return (blockColumn == blockColumns - 1) ? columns - blockColumn * BLOCK_SIZE : BLOCK_SIZE;
     }

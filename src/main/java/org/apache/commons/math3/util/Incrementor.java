@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NullArgumentException;
 
@@ -49,6 +51,7 @@ public class Incrementor {
      * For the new instance to be useful, the maximal count must be set
      * by calling {@link #setMaximalCount(int) setMaximalCount}.
      */
+    @Impure
     public Incrementor() {
         this(0);
     }
@@ -58,10 +61,12 @@ public class Incrementor {
      *
      * @param max Maximal count.
      */
+    @Impure
     public Incrementor(int max) {
         this(max,
              new MaxCountExceededCallback() {
                  /** {@inheritDoc} */
+                 @Impure
                  public void trigger(int max) throws MaxCountExceededException {
                      throw new MaxCountExceededException(max);
                  }
@@ -76,6 +81,7 @@ public class Incrementor {
      * @param cb Function to be called when the maximal count has been reached.
      * @throws NullArgumentException if {@code cb} is {@code null}
      */
+    @Impure
     public Incrementor(int max, MaxCountExceededCallback cb)
         throws NullArgumentException {
         if (cb == null){
@@ -92,6 +98,7 @@ public class Incrementor {
      *
      * @param max Upper limit of the counter.
      */
+    @Impure
     public void setMaximalCount(int max) {
         maximalCount = max;
     }
@@ -101,6 +108,7 @@ public class Incrementor {
      *
      * @return the counter upper limit.
      */
+    @Pure
     public int getMaximalCount() {
         return maximalCount;
     }
@@ -110,6 +118,7 @@ public class Incrementor {
      *
      * @return the current count.
      */
+    @Pure
     public int getCount() {
         return count;
     }
@@ -121,6 +130,7 @@ public class Incrementor {
      * incrementCount} will trigger a {@code MaxCountExceededException},
      * {@code true} otherwise.
      */
+    @Pure
     public boolean canIncrement() {
         return count < maximalCount;
     }
@@ -132,6 +142,7 @@ public class Incrementor {
      * @param value Number of increments.
      * @throws MaxCountExceededException at counter exhaustion.
      */
+    @Impure
     public void incrementCount(int value) throws MaxCountExceededException {
         for (int i = 0; i < value; i++) {
             incrementCount();
@@ -151,6 +162,7 @@ public class Incrementor {
      * custom {@link MaxCountExceededCallback callback} has been set at
      * construction.
      */
+    @Impure
     public void incrementCount() throws MaxCountExceededException {
         if (++count > maximalCount) {
             maxCountCallback.trigger(maximalCount);
@@ -160,6 +172,7 @@ public class Incrementor {
     /**
      * Resets the counter to 0.
      */
+    @Impure
     public void resetCount() {
         count = 0;
     }
@@ -175,6 +188,7 @@ public class Incrementor {
          * @param maximalCount Maximal count.
          * @throws MaxCountExceededException at counter exhaustion
          */
+        @Impure
         void trigger(int maximalCount) throws MaxCountExceededException;
     }
 }

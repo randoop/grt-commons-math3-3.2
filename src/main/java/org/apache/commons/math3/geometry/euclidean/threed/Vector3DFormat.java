@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.text.ParsePosition;
@@ -47,6 +49,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * <p>The instance uses the default prefix, suffix and separator:
      * "{", "}", and "; " and the default number format for components.</p>
      */
+    @Impure
     public Vector3DFormat() {
         super(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR,
               CompositeFormat.getDefaultNumberFormat());
@@ -56,6 +59,8 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * Create an instance with a custom number format for components.
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     public Vector3DFormat(final NumberFormat format) {
         super(DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_SEPARATOR, format);
     }
@@ -66,6 +71,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * @param suffix suffix to use instead of the default "}"
      * @param separator separator to use instead of the default "; "
      */
+    @Impure
     public Vector3DFormat(final String prefix, final String suffix,
                          final String separator) {
         super(prefix, suffix, separator, CompositeFormat.getDefaultNumberFormat());
@@ -79,6 +85,8 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * @param separator separator to use instead of the default "; "
      * @param format the custom format for components.
      */
+    @SideEffectFree
+    @Impure
     public Vector3DFormat(final String prefix, final String suffix,
                          final String separator, final NumberFormat format) {
         super(prefix, suffix, separator, format);
@@ -88,6 +96,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * Returns the default 3D vector format for the current locale.
      * @return the default 3D vector format.
      */
+    @Impure
     public static Vector3DFormat getInstance() {
         return getInstance(Locale.getDefault());
     }
@@ -97,6 +106,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * @param locale the specific locale used by the format.
      * @return the 3D vector format specific to the given locale.
      */
+    @Impure
     public static Vector3DFormat getInstance(final Locale locale) {
         return new Vector3DFormat(CompositeFormat.getDefaultNumberFormat(locale));
     }
@@ -109,6 +119,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      *            offsets of the alignment field
      * @return the value passed in as toAppendTo.
      */
+    @Impure
     @Override
     public StringBuffer format(final Vector<Euclidean3D> vector, final StringBuffer toAppendTo,
                                final FieldPosition pos) {
@@ -123,6 +134,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * @throws MathParseException if the beginning of the specified string
      * cannot be parsed.
      */
+    @Impure
     @Override
     public Vector3D parse(final String source) throws MathParseException {
         ParsePosition parsePosition = new ParsePosition(0);
@@ -141,6 +153,7 @@ public class Vector3DFormat extends VectorFormat<Euclidean3D> {
      * @param pos input/ouput parsing parameter.
      * @return the parsed {@link Vector3D} object.
      */
+    @Impure
     @Override
     public Vector3D parse(final String source, final ParsePosition pos) {
         final double[] coordinates = parseCoordinates(3, source, pos);

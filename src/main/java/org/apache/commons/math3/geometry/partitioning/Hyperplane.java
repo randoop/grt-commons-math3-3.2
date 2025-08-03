@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Vector;
 import org.apache.commons.math3.geometry.Space;
 
@@ -43,6 +45,7 @@ public interface Hyperplane<S extends Space> {
      * shared (except for immutable objects).</p>
      * @return a new hyperplane, copy of the instance
      */
+    @Impure
     Hyperplane<S> copySelf();
 
     /** Get the offset (oriented distance) of a point.
@@ -53,6 +56,7 @@ public interface Hyperplane<S extends Space> {
      * @param point point to check
      * @return offset of the point
      */
+    @Impure
     double getOffset(Vector<S> point);
 
     /** Check if the instance has the same orientation as another hyperplane.
@@ -64,16 +68,21 @@ public interface Hyperplane<S extends Space> {
      * @return true if the instance and the other hyperplane have
      * the same orientation
      */
+    @Impure
     boolean sameOrientationAs(Hyperplane<S> other);
 
     /** Build a sub-hyperplane covering the whole hyperplane.
      * @return a sub-hyperplane covering the whole hyperplane
      */
+    @SideEffectFree
+    @Impure
     SubHyperplane<S> wholeHyperplane();
 
     /** Build a region covering the whole space.
      * @return a region containing the instance
      */
+    @SideEffectFree
+    @Impure
     Region<S> wholeSpace();
 
 }

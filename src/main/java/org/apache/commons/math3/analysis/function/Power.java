@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
@@ -37,11 +39,13 @@ public class Power implements UnivariateDifferentiableFunction, DifferentiableUn
     /**
      * @param p Power.
      */
+    @SideEffectFree
     public Power(double p) {
         this.p = p;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return FastMath.pow(x, p);
     }
@@ -49,6 +53,7 @@ public class Power implements UnivariateDifferentiableFunction, DifferentiableUn
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -57,6 +62,7 @@ public class Power implements UnivariateDifferentiableFunction, DifferentiableUn
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         return t.pow(p);
     }

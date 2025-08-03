@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -77,6 +79,7 @@ public class QRDecomposition {
      *
      * @see #QRDecomposition(RealMatrix,double)
      */
+    @Impure
     public QRDecomposition(RealMatrix matrix) {
         this(matrix, 0d);
     }
@@ -87,6 +90,7 @@ public class QRDecomposition {
      * @param matrix The matrix to decompose.
      * @param threshold Singularity threshold.
      */
+    @Impure
     public QRDecomposition(RealMatrix matrix,
                            double threshold) {
         this.threshold = threshold;
@@ -108,6 +112,7 @@ public class QRDecomposition {
      * @param matrix transposed matrix
      * @since 3.2
      */
+    @Impure
     protected void decompose(double[][] matrix) {
         for (int minor = 0; minor < FastMath.min(qrt.length, qrt[0].length); minor++) {
             performHouseholderReflection(minor, qrt);
@@ -119,6 +124,7 @@ public class QRDecomposition {
      * @param matrix transposed matrix
      * @since 3.2
      */
+    @Impure
     protected void performHouseholderReflection(int minor, double[][] matrix) {
 
         final double[] qrtMinor = qrt[minor];
@@ -184,6 +190,7 @@ public class QRDecomposition {
      * <p>R is an upper-triangular matrix</p>
      * @return the R matrix
      */
+    @Impure
     public RealMatrix getR() {
 
         if (cachedR == null) {
@@ -211,6 +218,7 @@ public class QRDecomposition {
      * <p>Q is an orthogonal matrix</p>
      * @return the Q matrix
      */
+    @Impure
     public RealMatrix getQ() {
         if (cachedQ == null) {
             cachedQ = getQT().transpose();
@@ -223,6 +231,7 @@ public class QRDecomposition {
      * <p>Q is an orthogonal matrix</p>
      * @return the transpose of the Q matrix, Q<sup>T</sup>
      */
+    @Impure
     public RealMatrix getQT() {
         if (cachedQT == null) {
 
@@ -271,6 +280,7 @@ public class QRDecomposition {
      * to compute Q.</p>
      * @return a matrix containing the Householder reflector vectors
      */
+    @Impure
     public RealMatrix getH() {
         if (cachedH == null) {
 
@@ -293,6 +303,7 @@ public class QRDecomposition {
      * Get a solver for finding the A &times; X = B solution in least square sense.
      * @return a solver
      */
+    @Impure
     public DecompositionSolver getSolver() {
         return new Solver(qrt, rDiag, threshold);
     }
@@ -318,6 +329,7 @@ public class QRDecomposition {
          * @param rDiag Diagonal elements of R.
          * @param threshold Singularity threshold.
          */
+        @SideEffectFree
         private Solver(final double[][] qrt,
                        final double[] rDiag,
                        final double threshold) {
@@ -327,6 +339,7 @@ public class QRDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public boolean isNonSingular() {
             for (double diag : rDiag) {
                 if (FastMath.abs(diag) <= threshold) {
@@ -337,6 +350,7 @@ public class QRDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealVector solve(RealVector b) {
             final int n = qrt.length;
             final int m = qrt[0].length;
@@ -380,6 +394,7 @@ public class QRDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix solve(RealMatrix b) {
             final int n = qrt.length;
             final int m = qrt[0].length;
@@ -459,6 +474,7 @@ public class QRDecomposition {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public RealMatrix getInverse() {
             return solve(MatrixUtils.createRealIdentityMatrix(rDiag.length));
         }

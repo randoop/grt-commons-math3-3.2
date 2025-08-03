@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -41,6 +43,7 @@ public abstract class IterativeLinearSolver {
      *
      * @param maxIterations the maximum number of iterations
      */
+    @Impure
     public IterativeLinearSolver(final int maxIterations) {
         this.manager = new IterationManager(maxIterations);
     }
@@ -51,6 +54,7 @@ public abstract class IterativeLinearSolver {
      * @param manager the custom iteration manager
      * @throws NullArgumentException if {@code manager} is {@code null}
      */
+    @Impure
     public IterativeLinearSolver(final IterationManager manager)
         throws NullArgumentException {
         MathUtils.checkNotNull(manager);
@@ -71,6 +75,7 @@ public abstract class IterativeLinearSolver {
      * @throws DimensionMismatchException if {@code b} or {@code x0} have
      * dimensions inconsistent with {@code a}
      */
+    @Impure
     protected static void checkParameters(final RealLinearOperator a,
         final RealVector b, final RealVector x0) throws
         NullArgumentException, NonSquareOperatorException,
@@ -97,6 +102,7 @@ public abstract class IterativeLinearSolver {
      *
      * @return the manager
      */
+    @Pure
     public IterationManager getIterationManager() {
         return manager;
     }
@@ -117,6 +123,7 @@ public abstract class IterativeLinearSolver {
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public RealVector solve(final RealLinearOperator a, final RealVector b)
         throws NullArgumentException, NonSquareOperatorException,
         DimensionMismatchException, MaxCountExceededException {
@@ -143,6 +150,7 @@ public abstract class IterativeLinearSolver {
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public RealVector solve(RealLinearOperator a, RealVector b, RealVector x0)
         throws NullArgumentException, NonSquareOperatorException,
         DimensionMismatchException, MaxCountExceededException {
@@ -168,6 +176,7 @@ public abstract class IterativeLinearSolver {
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public abstract RealVector solveInPlace(RealLinearOperator a, RealVector b,
         RealVector x0) throws NullArgumentException, NonSquareOperatorException,
         DimensionMismatchException, MaxCountExceededException;

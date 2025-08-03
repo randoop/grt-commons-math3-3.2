@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -38,6 +39,7 @@ public class CardanEulerSingularityException
      * @param isCardan if true, the rotation is related to Cardan angles,
      * if false it is related to EulerAngles
      */
+    @Impure
     public CardanEulerSingularityException(boolean isCardan) {
         super(isCardan ? LocalizedFormats.CARDAN_ANGLES_SINGULARITY : LocalizedFormats.EULER_ANGLES_SINGULARITY);
     }

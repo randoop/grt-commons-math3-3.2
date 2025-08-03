@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.Field;
@@ -61,6 +63,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      *
      * @param field Field to which the elements belong.
      */
+    @Impure
     public SparseFieldVector(Field<T> field) {
         this(field, 0);
     }
@@ -72,6 +75,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param field Field to which the elements belong.
      * @param dimension Size of the vector.
      */
+    @Impure
     public SparseFieldVector(Field<T> field, int dimension) {
         this.field = field;
         virtualSize = dimension;
@@ -84,6 +88,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param v Original vector
      * @param resize Amount to add.
      */
+    @Impure
     protected SparseFieldVector(SparseFieldVector<T> v, int resize) {
         field = v.field;
         virtualSize = v.getDimension() + resize;
@@ -98,6 +103,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param dimension Size of the vector.
      * @param expectedSize Expected number of non-zero entries.
      */
+    @Impure
     public SparseFieldVector(Field<T> field, int dimension, int expectedSize) {
         this.field = field;
         virtualSize = dimension;
@@ -112,6 +118,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param values Set of values to create from.
      * @exception NullArgumentException if values is null
      */
+    @Impure
     public SparseFieldVector(Field<T> field, T[] values) throws NullArgumentException {
         MathUtils.checkNotNull(values);
         this.field = field;
@@ -128,6 +135,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      *
      * @param v Instance to copy.
      */
+    @Impure
     public SparseFieldVector(SparseFieldVector<T> v) {
         field = v.field;
         virtualSize = v.getDimension();
@@ -139,6 +147,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      *
      * @return the entries of this instance
      */
+    @Pure
     private OpenIntToFieldHashMap<T> getEntries() {
         return entries;
     }
@@ -151,6 +160,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}.
      */
+    @Impure
     public FieldVector<T> add(SparseFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -176,6 +186,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param v Vector to append to this one.
      * @return a new vector.
      */
+    @Impure
     public FieldVector<T> append(SparseFieldVector<T> v) {
         SparseFieldVector<T> res = new SparseFieldVector<T>(this, v.getDimension());
         OpenIntToFieldHashMap<T>.Iterator iter = v.entries.iterator();
@@ -187,6 +198,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> append(FieldVector<T> v) {
         if (v instanceof SparseFieldVector<?>) {
             return append((SparseFieldVector<T>) v);
@@ -203,6 +215,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     /** {@inheritDoc}
      * @exception NullArgumentException if d is null
      */
+    @Impure
     public FieldVector<T> append(T d) throws NullArgumentException {
         MathUtils.checkNotNull(d);
         FieldVector<T> res = new SparseFieldVector<T>(this, 1);
@@ -211,11 +224,13 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> copy() {
         return new SparseFieldVector<T>(this);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T dotProduct(FieldVector<T> v) throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
         T res = field.getZero();
@@ -228,6 +243,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> ebeDivide(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         checkVectorDimensions(v.getDimension());
@@ -241,6 +257,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> ebeMultiply(FieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -258,28 +275,33 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      *
      * @deprecated as of 3.1, to be removed in 4.0. Please use the {@link #toArray()} method instead.
      */
+    @Impure
     @Deprecated
     public T[] getData() {
         return toArray();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getDimension() {
         return virtualSize;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T getEntry(int index) throws OutOfRangeException {
         checkIndex(index);
         return entries.get(index);
    }
 
     /** {@inheritDoc} */
+    @Pure
     public Field<T> getField() {
         return field;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> getSubVector(int index, int n)
         throws OutOfRangeException, NotPositiveException {
         if (n < 0) {
@@ -301,11 +323,13 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapAdd(T d) throws NullArgumentException {
         return copy().mapAddToSelf(d);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapAddToSelf(T d) throws NullArgumentException {
         for (int i = 0; i < virtualSize; i++) {
             setEntry(i, getEntry(i).add(d));
@@ -314,12 +338,14 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapDivide(T d)
         throws NullArgumentException, MathArithmeticException {
         return copy().mapDivideToSelf(d);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapDivideToSelf(T d)
         throws NullArgumentException, MathArithmeticException {
         OpenIntToFieldHashMap<T>.Iterator iter = entries.iterator();
@@ -331,11 +357,13 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapInv() throws MathArithmeticException {
         return copy().mapInvToSelf();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapInvToSelf() throws MathArithmeticException {
         for (int i = 0; i < virtualSize; i++) {
             setEntry(i, field.getOne().divide(getEntry(i)));
@@ -344,11 +372,13 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapMultiply(T d) throws NullArgumentException {
         return copy().mapMultiplyToSelf(d);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapMultiplyToSelf(T d) throws NullArgumentException {
         OpenIntToFieldHashMap<T>.Iterator iter = entries.iterator();
         while (iter.hasNext()) {
@@ -359,11 +389,13 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapSubtract(T d) throws NullArgumentException {
         return copy().mapSubtractToSelf(d);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapSubtractToSelf(T d) throws NullArgumentException {
         return mapAddToSelf(field.getZero().subtract(d));
     }
@@ -373,6 +405,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param v vector with which outer product should be computed
      * @return the matrix outer product between instance and v
      */
+    @Impure
     public FieldMatrix<T> outerProduct(SparseFieldVector<T> v) {
         final int n = v.getDimension();
         SparseFieldMatrix<T> res = new SparseFieldMatrix<T>(field, virtualSize, n);
@@ -389,6 +422,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> outerProduct(FieldVector<T> v) {
         if (v instanceof SparseFieldVector<?>) {
             return outerProduct((SparseFieldVector<T>)v);
@@ -409,6 +443,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> projection(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         checkVectorDimensions(v.getDimension());
@@ -418,6 +453,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     /** {@inheritDoc}
      * @exception NullArgumentException if value is null
      */
+    @Impure
     public void set(T value) {
         MathUtils.checkNotNull(value);
         for (int i = 0; i < virtualSize; i++) {
@@ -428,6 +464,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     /** {@inheritDoc}
      * @exception NullArgumentException if value is null
      */
+    @Impure
     public void setEntry(int index, T value) throws NullArgumentException, OutOfRangeException {
         MathUtils.checkNotNull(value);
         checkIndex(index);
@@ -435,6 +472,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSubVector(int index, FieldVector<T> v)
         throws OutOfRangeException {
         checkIndex(index);
@@ -452,6 +490,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}.
      */
+    @Impure
     public SparseFieldVector<T> subtract(SparseFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -470,6 +509,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> subtract(FieldVector<T> v)
         throws DimensionMismatchException {
         if (v instanceof SparseFieldVector<?>) {
@@ -490,6 +530,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T[] toArray() {
         T[] res = MathArrays.buildArray(field, virtualSize);
         OpenIntToFieldHashMap<T>.Iterator iter = entries.iterator();
@@ -506,6 +547,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param index Index to check.
      * @throws OutOfRangeException if the index is not valid.
      */
+    @Impure
     private void checkIndex(final int index) throws OutOfRangeException {
         if (index < 0 || index >= getDimension()) {
             throw new OutOfRangeException(index, 0, getDimension() - 1);
@@ -518,6 +560,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
      * @param n Expected dimension.
      * @throws DimensionMismatchException if the dimensions do not match.
      */
+    @Impure
     protected void checkVectorDimensions(int n)
         throws DimensionMismatchException {
         if (getDimension() != n) {
@@ -526,6 +569,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> add(FieldVector<T> v) throws DimensionMismatchException {
         if (v instanceof SparseFieldVector<?>) {
             return add((SparseFieldVector<T>) v);
@@ -542,6 +586,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -559,6 +604,7 @@ public class SparseFieldVector<T extends FieldElement<T>> implements FieldVector
 
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public boolean equals(Object obj) {
 

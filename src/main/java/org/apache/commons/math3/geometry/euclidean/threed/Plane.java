@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathArithmeticException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.geometry.Vector;
@@ -52,6 +55,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param normal normal direction to the plane
      * @exception MathArithmeticException if the normal norm is too small
      */
+    @Impure
     public Plane(final Vector3D normal) throws MathArithmeticException {
         setNormal(normal);
         originOffset = 0;
@@ -63,6 +67,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param normal normal direction to the plane
      * @exception MathArithmeticException if the normal norm is too small
      */
+    @Impure
     public Plane(final Vector3D p, final Vector3D normal) throws MathArithmeticException {
         setNormal(normal);
         originOffset = -p.dotProduct(w);
@@ -77,6 +82,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param p3 third point belonging to the plane
      * @exception MathArithmeticException if the points do not constitute a plane
      */
+    @Impure
     public Plane(final Vector3D p1, final Vector3D p2, final Vector3D p3)
         throws MathArithmeticException {
         this(p1, p2.subtract(p1).crossProduct(p3.subtract(p1)));
@@ -88,6 +94,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * shared.</p>
      * @param plane plane to copy
      */
+    @SideEffectFree
     public Plane(final Plane plane) {
         originOffset = plane.originOffset;
         origin = plane.origin;
@@ -102,6 +109,8 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * shared (except for immutable objects).</p>
      * @return a new hyperplane, copy of the instance
      */
+    @SideEffectFree
+    @Impure
     public Plane copySelf() {
         return new Plane(this);
     }
@@ -111,6 +120,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param normal normal direction to the plane
      * @exception MathArithmeticException if the normal norm is too small
      */
+    @Impure
     public void reset(final Vector3D p, final Vector3D normal) throws MathArithmeticException {
         setNormal(normal);
         originOffset = -p.dotProduct(w);
@@ -123,6 +133,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * shared.</p>
      * @param original plane to reset from
      */
+    @Impure
     public void reset(final Plane original) {
         originOffset = original.originOffset;
         origin       = original.origin;
@@ -135,6 +146,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param normal normal direction to the plane (will be copied)
      * @exception MathArithmeticException if the normal norm is too small
      */
+    @Impure
     private void setNormal(final Vector3D normal) throws MathArithmeticException {
         final double norm = normal.getNorm();
         if (norm < 1.0e-10) {
@@ -145,6 +157,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
 
     /** Reset the plane frame.
      */
+    @Impure
     private void setFrame() {
         origin = new Vector3D(-originOffset, w);
         u = w.orthogonal();
@@ -157,6 +170,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return the origin point of the plane frame (point closest to the
      * 3D-space origin)
      */
+    @Pure
     public Vector3D getOrigin() {
         return origin;
     }
@@ -169,6 +183,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @see #getU
      * @see #getV
      */
+    @Pure
     public Vector3D getNormal() {
         return w;
     }
@@ -181,6 +196,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @see #getV
      * @see #getNormal
      */
+    @Pure
     public Vector3D getU() {
         return u;
     }
@@ -193,6 +209,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @see #getU
      * @see #getNormal
      */
+    @Pure
     public Vector3D getV() {
         return v;
     }
@@ -208,6 +225,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * and the {@code w} vector returned by the {@link #getNormal} method is
      * reversed.</p>
      */
+    @Impure
     public void revertSelf() {
         final Vector3D tmp = u;
         u = v;
@@ -223,6 +241,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * org.apache.commons.math3.geometry.euclidean.twod.Vector2D Vector2D} instance)
      * @see #toSpace
      */
+    @Impure
     public Vector2D toSubSpace(final Vector<Euclidean3D> point) {
         return new Vector2D(point.dotProduct(u), point.dotProduct(v));
     }
@@ -233,6 +252,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return 3D space point (really a {@link Vector3D Vector3D} instance)
      * @see #toSubSpace
      */
+    @Impure
     public Vector3D toSpace(final Vector<Euclidean2D> point) {
         final Vector2D p2D = (Vector2D) point;
         return new Vector3D(p2D.getX(), u, p2D.getY(), v, -originOffset, w);
@@ -245,6 +265,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return one point in the 3D-space, with given coordinates and offset
      * relative to the plane
      */
+    @Impure
     public Vector3D getPointAt(final Vector2D inPlane, final double offset) {
         return new Vector3D(inPlane.getX(), u, inPlane.getY(), v, offset - originOffset, w);
     }
@@ -256,6 +277,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param plane plane to which the instance is compared
      * @return true if the planes are similar
      */
+    @Impure
     public boolean isSimilarTo(final Plane plane) {
         final double angle = Vector3D.angle(w, plane.w);
         return ((angle < 1.0e-10) && (FastMath.abs(originOffset - plane.originOffset) < 1.0e-10)) ||
@@ -268,6 +290,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param rotation vectorial rotation operator
      * @return a new plane
      */
+    @Impure
     public Plane rotate(final Vector3D center, final Rotation rotation) {
 
         final Vector3D delta = origin.subtract(center);
@@ -287,6 +310,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param translation translation to apply
      * @return a new plane
      */
+    @Impure
     public Plane translate(final Vector3D translation) {
 
         final Plane plane = new Plane(origin.add(translation), w);
@@ -304,6 +328,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return intersection point between between the line and the
      * instance (null if the line is parallel to the instance)
      */
+    @Impure
     public Vector3D intersection(final Line line) {
         final Vector3D direction = line.getDirection();
         final double   dot       = w.dotProduct(direction);
@@ -320,6 +345,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return line at the intersection of the instance and the
      * other plane (really a {@link Line Line} instance)
      */
+    @Impure
     public Line intersection(final Plane other) {
         final Vector3D direction = Vector3D.crossProduct(w, other.w);
         if (direction.getNorm() < 1.0e-10) {
@@ -335,6 +361,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param plane3 third plane2
      * @return intersection point of three planes, null if some planes are parallel
      */
+    @Impure
     public static Vector3D intersection(final Plane plane1, final Plane plane2, final Plane plane3) {
 
         // coefficients of the three planes linear equations
@@ -374,6 +401,8 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
     /** Build a region covering the whole hyperplane.
      * @return a region covering the whole hyperplane
      */
+    @SideEffectFree
+    @Impure
     public SubPlane wholeHyperplane() {
         return new SubPlane(this, new PolygonsSet());
     }
@@ -382,6 +411,8 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return a region containing the instance (really a {@link
      * PolyhedronsSet PolyhedronsSet} instance)
      */
+    @SideEffectFree
+    @Impure
     public PolyhedronsSet wholeSpace() {
         return new PolyhedronsSet();
     }
@@ -390,6 +421,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param p point to check
      * @return true if p belongs to the plane
      */
+    @Impure
     public boolean contains(final Vector3D p) {
         return FastMath.abs(getOffset(p)) < 1.0e-10;
     }
@@ -404,6 +436,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param plane plane to check
      * @return offset of the plane
      */
+    @Impure
     public double getOffset(final Plane plane) {
         return originOffset + (sameOrientationAs(plane) ? -plane.originOffset : plane.originOffset);
     }
@@ -416,6 +449,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @param point point to check
      * @return offset of the point
      */
+    @Impure
     public double getOffset(final Vector<Euclidean3D> point) {
         return point.dotProduct(w) + originOffset;
     }
@@ -425,6 +459,7 @@ public class Plane implements Hyperplane<Euclidean3D>, Embedding<Euclidean3D, Eu
      * @return true if the instance and the other hyperplane have
      * the same orientation
      */
+    @Impure
     public boolean sameOrientationAs(final Hyperplane<Euclidean3D> other) {
         return (((Plane) other).w).dotProduct(w) > 0.0;
     }

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.integration.gauss;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NonMonotonicSequenceException;
@@ -47,6 +49,7 @@ public class GaussIntegrator {
      * sorted in increasing order.
      * @throws DimensionMismatchException if points and weights don't have the same length
      */
+    @Impure
     public GaussIntegrator(double[] points,
                            double[] weights)
         throws NonMonotonicSequenceException, DimensionMismatchException {
@@ -71,6 +74,7 @@ public class GaussIntegrator {
      *
      * @see #GaussIntegrator(double[], double[])
      */
+    @Impure
     public GaussIntegrator(Pair<double[], double[]> pointsAndWeights)
         throws NonMonotonicSequenceException {
         this(pointsAndWeights.getFirst(), pointsAndWeights.getSecond());
@@ -86,6 +90,7 @@ public class GaussIntegrator {
      * @param f Function to integrate.
      * @return the integral of the weighted function.
      */
+    @Impure
     public double integrate(UnivariateFunction f) {
         double s = 0;
         double c = 0;
@@ -104,6 +109,7 @@ public class GaussIntegrator {
      * @return the order of the integration rule (the number of integration
      * points).
      */
+    @Pure
     public int getNumberOfPoints() {
         return points.length;
     }

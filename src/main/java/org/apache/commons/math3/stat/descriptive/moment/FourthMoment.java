@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -64,6 +66,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
     /**
      * Create a FourthMoment instance
      */
+    @Impure
     public FourthMoment() {
         super();
         m4 = Double.NaN;
@@ -76,6 +79,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
      * @param original the {@code FourthMoment} instance to copy
      * @throws NullArgumentException if original is null
      */
+     @Impure
      public FourthMoment(FourthMoment original) throws NullArgumentException {
          super();
          copy(original, this);
@@ -84,6 +88,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
     /**
      * {@inheritDoc}
      */
+     @Impure
      @Override
     public void increment(final double d) {
         if (n < 1) {
@@ -107,6 +112,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return m4;
@@ -115,6 +121,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         super.clear();
@@ -124,6 +131,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public FourthMoment copy() {
         FourthMoment result = new FourthMoment();
@@ -140,6 +148,7 @@ class FourthMoment extends ThirdMoment implements Serializable{
      * @param dest FourthMoment to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(FourthMoment source, FourthMoment dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

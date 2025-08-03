@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -55,6 +56,7 @@ public class StableRandomGenerator implements NormalizedRandomGenerator {
      * @throws OutOfRangeException if {@code alpha <= 0} or {@code alpha > 2}
      * or {@code beta < -1} or {@code beta > 1}
      */
+    @Impure
     public StableRandomGenerator(final RandomGenerator generator,
                                  final double alpha, final double beta)
         throws NullArgumentException, OutOfRangeException {
@@ -87,6 +89,7 @@ public class StableRandomGenerator implements NormalizedRandomGenerator {
      *
      * @return a random scalar with zero location and unit scale
      */
+    @Impure
     public double nextNormalizedDouble() {
         // we need 2 uniform random numbers to calculate omega and phi
         double omega = -FastMath.log(generator.nextDouble());

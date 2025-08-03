@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.PrintStream;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -86,6 +88,7 @@ class FastMathCalc {
     /**
      * Private Constructor.
      */
+    @SideEffectFree
     private FastMathCalc() {
     }
 
@@ -98,6 +101,7 @@ class FastMathCalc {
      * @param TANGENT_TABLE_A table of the most significant part of the tangents
      * @param TANGENT_TABLE_B table of the most significant part of the tangents
      */
+    @Impure
     @SuppressWarnings("unused")
     private static void buildSinCosTables(double[] SINE_TABLE_A, double[] SINE_TABLE_B,
                                           double[] COSINE_TABLE_A, double[] COSINE_TABLE_B,
@@ -203,6 +207,7 @@ class FastMathCalc {
      * (may be null)
      * @return cos(x)
      */
+    @Impure
     static double slowCos(final double x, final double result[]) {
 
         final double xs[] = new double[2];
@@ -248,6 +253,7 @@ class FastMathCalc {
      * (may be null)
      * @return sin(x)
      */
+    @Impure
     static double slowSin(final double x, final double result[]) {
         final double xs[] = new double[2];
         final double ys[] = new double[2];
@@ -292,6 +298,7 @@ class FastMathCalc {
      *  for extra precision (i.e. exp(x) = result[0] + result[1]
      *  @return exp(x)
      */
+    @Impure
     static double slowexp(final double x, final double result[]) {
         final double xs[] = new double[2];
         final double ys[] = new double[2];
@@ -326,6 +333,7 @@ class FastMathCalc {
      * @param d number to split
      * @param split placeholder where to place the result
      */
+    @Impure
     private static void split(final double d, final double split[]) {
         if (d < 8e298 && d > -8e298) {
             final double a = d * HEX_40000000;
@@ -342,6 +350,7 @@ class FastMathCalc {
      * @param a input/out array containing the split, changed
      * on output
      */
+    @Impure
     private static void resplit(final double a[]) {
         final double c = a[0] + a[1];
         final double d = -(c - a[0] - a[1]);
@@ -362,6 +371,7 @@ class FastMathCalc {
      * @param b second term of multiplication
      * @param ans placeholder where to put the result
      */
+    @Impure
     private static void splitMult(double a[], double b[], double ans[]) {
         ans[0] = a[0] * b[0];
         ans[1] = a[0] * b[1] + a[1] * b[0] + a[1] * b[1];
@@ -375,6 +385,7 @@ class FastMathCalc {
      * @param b second term of addition
      * @param ans placeholder where to put the result
      */
+    @Impure
     private static void splitAdd(final double a[], final double b[], final double ans[]) {
         ans[0] = a[0] + b[0];
         ans[1] = a[1] + b[1];
@@ -400,6 +411,7 @@ class FastMathCalc {
      *  @param in initial number, in split form
      *  @param result placeholder where to put the result
      */
+    @Impure
     static void splitReciprocal(final double in[], final double result[]) {
         final double b = 1.0/4194304.0;
         final double a = 1.0 - b;
@@ -435,6 +447,7 @@ class FastMathCalc {
      * @param b second term of the multiplication
      * @param result placeholder where to put the result
      */
+    @Impure
     private static void quadMult(final double a[], final double b[], final double result[]) {
         final double xs[] = new double[2];
         final double ys[] = new double[2];
@@ -489,6 +502,7 @@ class FastMathCalc {
      * @param result placeholder where to put the result in extended precision
      * @return exp(p) in standard precision (equal to result[0] + result[1])
      */
+    @Impure
     static double expint(int p, final double result[]) {
         //double x = M_E;
         final double xs[] = new double[2];
@@ -547,6 +561,7 @@ class FastMathCalc {
      * @param xi number from which log is requested
      * @return log(xi)
      */
+    @Impure
     static double[] slowLog(double xi) {
         double x[] = new double[2];
         double x2[] = new double[2];
@@ -599,6 +614,7 @@ class FastMathCalc {
      * @param expectedLen expected length of the array
      * @param array2d array data
      */
+    @Impure
     static void printarray(PrintStream out, String name, int expectedLen, double[][] array2d) {
         out.println(name);
         checkLen(expectedLen, array2d.length);
@@ -621,6 +637,7 @@ class FastMathCalc {
      * @param expectedLen expected length of the array
      * @param array array data
      */
+    @Impure
     static void printarray(PrintStream out, String name, int expectedLen, double[] array) {
         out.println(name + "=");
         checkLen(expectedLen, array.length);
@@ -635,6 +652,7 @@ class FastMathCalc {
      * @param d double number to format
      * @return formatted number
      */
+    @SideEffectFree
     static String format(double d) {
         if (d != d) {
             return "Double.NaN,";
@@ -649,6 +667,7 @@ class FastMathCalc {
      * @param actual actual length
      * @exception DimensionMismatchException if the two lengths are not equal
      */
+    @Impure
     private static void checkLen(int expectedLen, int actual)
         throws DimensionMismatchException {
         if (expectedLen != actual) {

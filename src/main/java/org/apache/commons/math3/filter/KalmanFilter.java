@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.filter;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
@@ -118,6 +119,7 @@ public class KalmanFilter {
      * @throws MatrixDimensionMismatchException
      *             if the matrix dimensions do not fit together
      */
+    @Impure
     public KalmanFilter(final ProcessModel process, final MeasurementModel measurement)
             throws NullArgumentException, NonSquareMatrixException, DimensionMismatchException,
                    MatrixDimensionMismatchException {
@@ -217,6 +219,7 @@ public class KalmanFilter {
      *
      * @return the state dimension
      */
+    @Impure
     public int getStateDimension() {
         return stateEstimation.getDimension();
     }
@@ -226,6 +229,7 @@ public class KalmanFilter {
      *
      * @return the measurement vector dimension
      */
+    @Impure
     public int getMeasurementDimension() {
         return measurementMatrix.getRowDimension();
     }
@@ -235,6 +239,7 @@ public class KalmanFilter {
      *
      * @return the state estimation vector
      */
+    @Impure
     public double[] getStateEstimation() {
         return stateEstimation.toArray();
     }
@@ -244,6 +249,7 @@ public class KalmanFilter {
      *
      * @return the state estimation vector
      */
+    @Impure
     public RealVector getStateEstimationVector() {
         return stateEstimation.copy();
     }
@@ -253,6 +259,7 @@ public class KalmanFilter {
      *
      * @return the error covariance matrix
      */
+    @Impure
     public double[][] getErrorCovariance() {
         return errorCovariance.getData();
     }
@@ -262,6 +269,7 @@ public class KalmanFilter {
      *
      * @return the error covariance matrix
      */
+    @Impure
     public RealMatrix getErrorCovarianceMatrix() {
         return errorCovariance.copy();
     }
@@ -269,6 +277,7 @@ public class KalmanFilter {
     /**
      * Predict the internal state estimation one time step ahead.
      */
+    @Impure
     public void predict() {
         predict((RealVector) null);
     }
@@ -281,6 +290,7 @@ public class KalmanFilter {
      * @throws DimensionMismatchException
      *             if the dimension of the control vector does not fit
      */
+    @Impure
     public void predict(final double[] u) throws DimensionMismatchException {
         predict(new ArrayRealVector(u));
     }
@@ -293,6 +303,7 @@ public class KalmanFilter {
      * @throws DimensionMismatchException
      *             if the dimension of the control vector does not match
      */
+    @Impure
     public void predict(final RealVector u) throws DimensionMismatchException {
         // sanity checks
         if (u != null &&
@@ -329,6 +340,7 @@ public class KalmanFilter {
      * @throws SingularMatrixException
      *             if the covariance matrix could not be inverted
      */
+    @Impure
     public void correct(final double[] z)
             throws NullArgumentException, DimensionMismatchException, SingularMatrixException {
         correct(new ArrayRealVector(z));
@@ -346,6 +358,7 @@ public class KalmanFilter {
      * @throws SingularMatrixException
      *             if the covariance matrix could not be inverted
      */
+    @Impure
     public void correct(final RealVector z)
             throws NullArgumentException, DimensionMismatchException, SingularMatrixException {
 

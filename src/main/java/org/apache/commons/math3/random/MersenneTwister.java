@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.util.FastMath;
@@ -103,6 +104,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * <p>The instance is initialized using the current time plus the
      * system identity hash code of this instance as the seed.</p>
      */
+    @Impure
     public MersenneTwister() {
         mt = new int[N];
         setSeed(System.currentTimeMillis() + System.identityHashCode(this));
@@ -111,6 +113,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
     /** Creates a new random number generator using a single int seed.
      * @param seed the initial seed (32 bits integer)
      */
+    @Impure
     public MersenneTwister(int seed) {
         mt = new int[N];
         setSeed(seed);
@@ -120,6 +123,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * @param seed the initial seed (32 bits integers array), if null
      * the seed of the generator will be related to the current time
      */
+    @Impure
     public MersenneTwister(int[] seed) {
         mt = new int[N];
         setSeed(seed);
@@ -128,6 +132,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
     /** Creates a new random number generator using a single long seed.
      * @param seed the initial seed (64 bits integer)
      */
+    @Impure
     public MersenneTwister(long seed) {
         mt = new int[N];
         setSeed(seed);
@@ -138,6 +143,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * generator built with the same seed.</p>
      * @param seed the initial seed (32 bits integer)
      */
+    @Impure
     @Override
     public void setSeed(int seed) {
         // we use a long masked by 0xffffffffL as a poor man unsigned int
@@ -161,6 +167,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * the seed of the generator will be the current system time plus the
      * system identity hash code of this instance
      */
+    @Impure
     @Override
     public void setSeed(int[] seed) {
 
@@ -211,6 +218,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * generator built with the same seed.</p>
      * @param seed the initial seed (64 bits integer)
      */
+    @Impure
     @Override
     public void setSeed(long seed) {
         setSeed(new int[] { (int) (seed >>> 32), (int) (seed & 0xffffffffl) });
@@ -225,6 +233,7 @@ public class MersenneTwister extends BitsStreamGenerator implements Serializable
      * @param bits number of random bits to produce
      * @return random bits generated
      */
+    @Impure
     @Override
     protected int next(int bits) {
 

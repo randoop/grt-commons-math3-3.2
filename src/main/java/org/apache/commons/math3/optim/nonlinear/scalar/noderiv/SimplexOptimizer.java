@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.scalar.noderiv;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Comparator;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -93,6 +94,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
     /**
      * @param checker Convergence checker.
      */
+    @Impure
     public SimplexOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -101,6 +103,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
      * @param rel Relative threshold.
      * @param abs Absolute threshold.
      */
+    @Impure
     public SimplexOptimizer(double rel, double abs) {
         this(new SimpleValueChecker(rel, abs));
     }
@@ -116,6 +119,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
      * </ul>
      * @return {@inheritDoc}
      */
+    @Impure
     @Override
     public PointValuePair optimize(OptimizationData... optData) {
         // Set up base class and perform computation.
@@ -123,6 +127,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         checkParameters();
@@ -131,6 +136,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
         // evaluations counter.
         final MultivariateFunction evalFunc
             = new MultivariateFunction() {
+                @Impure
                 public double value(double[] point) {
                     return computeObjectiveValue(point);
                 }
@@ -139,6 +145,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
         final boolean isMinim = getGoalType() == GoalType.MINIMIZE;
         final Comparator<PointValuePair> comparator
             = new Comparator<PointValuePair>() {
+            @Impure
             public int compare(final PointValuePair o1,
                                final PointValuePair o2) {
                 final double v1 = o1.getValue();
@@ -186,6 +193,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
      *  <li>{@link AbstractSimplex}</li>
      * </ul>
      */
+    @Impure
     @Override
     protected void parseOptimizationData(OptimizationData... optData) {
         // Allow base class to register its own data.
@@ -209,6 +217,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
      * @throws NullArgumentException if no initial simplex was passed to the
      * {@link #optimize(OptimizationData[]) optimize} method.
      */
+    @Impure
     private void checkParameters() {
         if (simplex == null) {
             throw new NullArgumentException();

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.special.Beta;
@@ -50,6 +52,7 @@ public class TDistribution extends AbstractRealDistribution {
      * @param degreesOfFreedom Degrees of freedom.
      * @throws NotStrictlyPositiveException if {@code degreesOfFreedom <= 0}
      */
+    @Impure
     public TDistribution(double degreesOfFreedom)
         throws NotStrictlyPositiveException {
         this(degreesOfFreedom, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
@@ -66,6 +69,7 @@ public class TDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code degreesOfFreedom <= 0}
      * @since 2.1
      */
+    @Impure
     public TDistribution(double degreesOfFreedom, double inverseCumAccuracy)
         throws NotStrictlyPositiveException {
         this(new Well19937c(), degreesOfFreedom, inverseCumAccuracy);
@@ -82,6 +86,7 @@ public class TDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code degreesOfFreedom <= 0}
      * @since 3.1
      */
+    @Impure
     public TDistribution(RandomGenerator rng,
                          double degreesOfFreedom,
                          double inverseCumAccuracy)
@@ -101,11 +106,13 @@ public class TDistribution extends AbstractRealDistribution {
      *
      * @return the degrees of freedom.
      */
+    @Pure
     public double getDegreesOfFreedom() {
         return degreesOfFreedom;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         final double n = degreesOfFreedom;
         final double nPlus1Over2 = (n + 1) / 2;
@@ -117,6 +124,7 @@ public class TDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(double x) {
         double ret;
         if (x == 0) {
@@ -138,6 +146,7 @@ public class TDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -152,6 +161,8 @@ public class TDistribution extends AbstractRealDistribution {
      * <li>else undefined ({@code Double.NaN}).</li>
      * </ul>
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         final double df = getDegreesOfFreedom();
 
@@ -173,6 +184,8 @@ public class TDistribution extends AbstractRealDistribution {
      *  <li>else undefined ({@code Double.NaN}).</li>
      * </ul>
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         final double df = getDegreesOfFreedom();
 
@@ -196,6 +209,7 @@ public class TDistribution extends AbstractRealDistribution {
      * @return lower bound of the support (always
      * {@code Double.NEGATIVE_INFINITY})
      */
+    @Pure
     public double getSupportLowerBound() {
         return Double.NEGATIVE_INFINITY;
     }
@@ -209,16 +223,19 @@ public class TDistribution extends AbstractRealDistribution {
      * @return upper bound of the support (always
      * {@code Double.POSITIVE_INFINITY})
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -230,6 +247,7 @@ public class TDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

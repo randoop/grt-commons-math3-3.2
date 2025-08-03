@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.function;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.DifferentiableUnivariateFunction;
 import org.apache.commons.math3.analysis.FunctionUtils;
 import org.apache.commons.math3.analysis.ParametricUnivariateFunction;
@@ -49,6 +51,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
      * @param omega Angular frequency.
      * @param phase Phase.
      */
+    @SideEffectFree
     public HarmonicOscillator(double amplitude,
                               double omega,
                               double phase) {
@@ -58,6 +61,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double value(double x) {
         return value(omega * x + phase, amplitude);
     }
@@ -65,6 +69,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
     /** {@inheritDoc}
      * @deprecated as of 3.1, replaced by {@link #value(DerivativeStructure)}
      */
+    @Impure
     @Deprecated
     public UnivariateFunction derivative() {
         return FunctionUtils.toDifferentiableUnivariateFunction(this).derivative();
@@ -90,6 +95,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 3.
          */
+        @Impure
         public double value(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -110,6 +116,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 3.
          */
+        @Impure
         public double[] gradient(double x, double ... param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -137,6 +144,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
          * @throws DimensionMismatchException if the size of {@code param} is
          * not 3.
          */
+        @Impure
         private void validateParameters(double[] param)
             throws NullArgumentException,
                    DimensionMismatchException {
@@ -154,6 +162,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
      * @param amplitude Amplitude.
      * @return the value of the harmonic oscillator function at {@code x}.
      */
+    @Impure
     private static double value(double xTimesOmegaPlusPhase,
                                 double amplitude) {
         return amplitude * FastMath.cos(xTimesOmegaPlusPhase);
@@ -162,6 +171,7 @@ public class HarmonicOscillator implements UnivariateDifferentiableFunction, Dif
     /** {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws DimensionMismatchException {
         final double x = t.getValue();

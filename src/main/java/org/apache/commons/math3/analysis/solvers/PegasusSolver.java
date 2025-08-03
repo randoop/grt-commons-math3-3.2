@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.analysis.solvers;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Implements the <em>Pegasus</em> method for root-finding (approximating
@@ -46,6 +48,8 @@ package org.apache.commons.math3.analysis.solvers;
 public class PegasusSolver extends BaseSecantSolver {
 
     /** Construct a solver with default accuracy (1e-6). */
+    @SideEffectFree
+    @Impure
     public PegasusSolver() {
         super(DEFAULT_ABSOLUTE_ACCURACY, Method.PEGASUS);
     }
@@ -55,6 +59,8 @@ public class PegasusSolver extends BaseSecantSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public PegasusSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy, Method.PEGASUS);
     }
@@ -65,6 +71,8 @@ public class PegasusSolver extends BaseSecantSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public PegasusSolver(final double relativeAccuracy,
                          final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy, Method.PEGASUS);
@@ -77,6 +85,8 @@ public class PegasusSolver extends BaseSecantSolver {
      * @param absoluteAccuracy Absolute accuracy.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     public PegasusSolver(final double relativeAccuracy,
                          final double absoluteAccuracy,
                          final double functionValueAccuracy) {

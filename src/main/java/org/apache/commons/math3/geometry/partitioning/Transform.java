@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Vector;
 import org.apache.commons.math3.geometry.Space;
 
@@ -58,12 +59,14 @@ public interface Transform<S extends Space, T extends Space> {
      * @param point point to transform
      * @return a new object representing the transformed point
      */
+    @Impure
     Vector<S> apply(Vector<S> point);
 
     /** Transform an hyperplane of a space.
      * @param hyperplane hyperplane to transform
      * @return a new object representing the transformed hyperplane
      */
+    @Impure
     Hyperplane<S> apply(Hyperplane<S> hyperplane);
 
     /** Transform a sub-hyperplane embedded in an hyperplane.
@@ -76,6 +79,7 @@ public interface Transform<S extends Space, T extends Space> {
      * <em>has</em> been applied to it)
      * @return a new object representing the transformed sub-hyperplane
      */
+    @Impure
     SubHyperplane<T> apply(SubHyperplane<T> sub, Hyperplane<S> original, Hyperplane<S> transformed);
 
 }

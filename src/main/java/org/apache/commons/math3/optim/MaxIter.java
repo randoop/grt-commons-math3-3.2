@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 
 /**
@@ -32,6 +34,7 @@ public class MaxIter implements OptimizationData {
      * @param max Allowed number of iterations.
      * @throws NotStrictlyPositiveException if {@code max <= 0}.
      */
+    @Impure
     public MaxIter(int max) {
         if (max <= 0) {
             throw new NotStrictlyPositiveException(max);
@@ -45,6 +48,7 @@ public class MaxIter implements OptimizationData {
      *
      * @return the allowed number of evaluations.
      */
+    @Pure
     public int getMaxIter() {
         return maxIter;
     }
@@ -56,6 +60,7 @@ public class MaxIter implements OptimizationData {
      * @return a new instance suitable for allowing {@link Integer#MAX_VALUE}
      * evaluations.
      */
+    @Impure
     public static MaxIter unlimited() {
         return new MaxIter(Integer.MAX_VALUE);
     }

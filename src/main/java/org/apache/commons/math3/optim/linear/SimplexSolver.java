@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.math3.exception.TooManyIterationsException;
@@ -78,6 +79,7 @@ public class SimplexSolver extends LinearOptimizer {
     /**
      * Builds a simplex solver with default settings.
      */
+    @Impure
     public SimplexSolver() {
         this(DEFAULT_EPSILON, DEFAULT_ULPS, DEFAULT_CUT_OFF);
     }
@@ -87,6 +89,7 @@ public class SimplexSolver extends LinearOptimizer {
      *
      * @param epsilon Amount of error to accept for algorithm convergence.
      */
+    @Impure
     public SimplexSolver(final double epsilon) {
         this(epsilon, DEFAULT_ULPS, DEFAULT_CUT_OFF);
     }
@@ -97,6 +100,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @param epsilon Amount of error to accept for algorithm convergence.
      * @param maxUlps Amount of error to accept in floating point comparisons.
      */
+    @Impure
     public SimplexSolver(final double epsilon, final int maxUlps) {
         this(epsilon, maxUlps, DEFAULT_CUT_OFF);
     }
@@ -108,6 +112,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @param maxUlps Amount of error to accept in floating point comparisons.
      * @param cutOff Values smaller than the cutOff are treated as zero.
      */
+    @Impure
     public SimplexSolver(final double epsilon, final int maxUlps, final double cutOff) {
         this.epsilon = epsilon;
         this.maxUlps = maxUlps;
@@ -120,6 +125,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @param tableau Simple tableau for the problem.
      * @return the column with the most negative coefficient.
      */
+    @Impure
     private Integer getPivotColumn(SimplexTableau tableau) {
         double minValue = 0;
         Integer minPos = null;
@@ -142,6 +148,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @param col Column to test the ratio of (see {@link #getPivotColumn(SimplexTableau)}).
      * @return the row with the minimum ratio.
      */
+    @Impure
     private Integer getPivotRow(SimplexTableau tableau, final int col) {
         // create a list of all the rows that tie for the lowest score in the minimum ratio test
         List<Integer> minRatioPositions = new ArrayList<Integer>();
@@ -219,6 +226,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @throws TooManyIterationsException if the allowed number of iterations has been exhausted.
      * @throws UnboundedSolutionException if the model is found not to have a bounded solution.
      */
+    @Impure
     protected void doIteration(final SimplexTableau tableau)
         throws TooManyIterationsException,
                UnboundedSolutionException {
@@ -252,6 +260,7 @@ public class SimplexSolver extends LinearOptimizer {
      * @throws UnboundedSolutionException if the model is found not to have a bounded solution.
      * @throws NoFeasibleSolutionException if there is no feasible solution?
      */
+    @Impure
     protected void solvePhase1(final SimplexTableau tableau)
         throws TooManyIterationsException,
                UnboundedSolutionException,
@@ -273,6 +282,7 @@ public class SimplexSolver extends LinearOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public PointValuePair doOptimize()
         throws TooManyIterationsException,

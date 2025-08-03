@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.genetics;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * A pair of {@link Chromosome} objects.
@@ -35,6 +38,7 @@ public class ChromosomePair {
      * @param c1 the first chromosome.
      * @param c2 the second chromosome.
      */
+    @SideEffectFree
     public ChromosomePair(final Chromosome c1, final Chromosome c2) {
         super();
         first = c1;
@@ -46,6 +50,7 @@ public class ChromosomePair {
      *
      * @return the first chromosome.
      */
+    @Pure
     public Chromosome getFirst() {
         return first;
     }
@@ -55,10 +60,13 @@ public class ChromosomePair {
      *
      * @return the second chromosome.
      */
+    @Pure
     public Chromosome getSecond() {
         return second;
     }
 
+    @SideEffectFree
+    @Impure
     @Override
     public String toString() {
         return String.format("(%s,%s)", getFirst(), getSecond());

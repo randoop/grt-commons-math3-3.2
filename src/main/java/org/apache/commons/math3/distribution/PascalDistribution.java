@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
@@ -79,6 +81,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      * @throws OutOfRangeException if the probability of success is not in the
      * range {@code [0, 1]}.
      */
+    @Impure
     public PascalDistribution(int r, double p)
         throws NotStrictlyPositiveException, OutOfRangeException {
         this(new Well19937c(), r, p);
@@ -96,6 +99,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      * range {@code [0, 1]}.
      * @since 3.1
      */
+    @Impure
     public PascalDistribution(RandomGenerator rng,
                               int r,
                               double p)
@@ -119,6 +123,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      *
      * @return the number of successes.
      */
+    @Pure
     public int getNumberOfSuccesses() {
         return numberOfSuccesses;
     }
@@ -128,11 +133,13 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      *
      * @return the probability of success.
      */
+    @Pure
     public double getProbabilityOfSuccess() {
         return probabilityOfSuccess;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double probability(int x) {
         double ret;
         if (x < 0) {
@@ -147,6 +154,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(int x) {
         double ret;
         if (x < 0) {
@@ -164,6 +172,8 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      * For number of successes {@code r} and probability of success {@code p},
      * the mean is {@code r * (1 - p) / p}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         final double p = getProbabilityOfSuccess();
         final double r = getNumberOfSuccesses();
@@ -176,6 +186,8 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      * For number of successes {@code r} and probability of success {@code p},
      * the variance is {@code r * (1 - p) / p^2}.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         final double p = getProbabilityOfSuccess();
         final double r = getNumberOfSuccesses();
@@ -189,6 +201,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public int getSupportLowerBound() {
         return 0;
     }
@@ -202,6 +215,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      * @return upper bound of the support (always {@code Integer.MAX_VALUE}
      * for positive infinity)
      */
+    @Pure
     public int getSupportUpperBound() {
         return Integer.MAX_VALUE;
     }
@@ -213,6 +227,7 @@ public class PascalDistribution extends AbstractIntegerDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

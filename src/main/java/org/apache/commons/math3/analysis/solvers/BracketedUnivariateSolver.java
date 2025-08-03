@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 
 /** Interface for {@link UnivariateSolver (univariate real) root-finding
@@ -65,6 +66,7 @@ public interface BracketedUnivariateSolver<FUNC extends UnivariateFunction>
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException if
      * the allowed number of evaluations is exceeded.
      */
+    @Impure
     double solve(int maxEval, FUNC f, double min, double max,
                  AllowedSolution allowedSolution);
 
@@ -87,6 +89,7 @@ public interface BracketedUnivariateSolver<FUNC extends UnivariateFunction>
      * @throws org.apache.commons.math3.exception.TooManyEvaluationsException if
      * the allowed number of evaluations is exceeded.
      */
+    @Impure
     double solve(int maxEval, FUNC f, double min, double max, double startValue,
                  AllowedSolution allowedSolution);
 

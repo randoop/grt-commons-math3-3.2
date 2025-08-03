@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalStateException;
@@ -120,6 +123,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
     /**
      * Construct a SummaryStatistics instance
      */
+    @SideEffectFree
     public SummaryStatistics() {
     }
 
@@ -129,6 +133,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @param original the {@code SummaryStatistics} instance to copy
      * @throws NullArgumentException if original is null
      */
+    @Impure
     public SummaryStatistics(SummaryStatistics original) throws NullArgumentException {
         copy(original, this);
     }
@@ -138,6 +143,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * statistics.
      * @return Current values of statistics
      */
+    @Impure
     public StatisticalSummary getSummary() {
         return new StatisticalSummaryValues(getMean(), getVariance(), getN(),
                 getMax(), getMin(), getSum());
@@ -147,6 +153,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * Add a value to the data
      * @param value the value to add
      */
+    @Impure
     public void addValue(double value) {
         sumImpl.increment(value);
         sumsqImpl.increment(value);
@@ -172,6 +179,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * Returns the number of available values
      * @return The number of available values
      */
+    @Impure
     public long getN() {
         return n;
     }
@@ -180,6 +188,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * Returns the sum of the values that have been added
      * @return The sum or <code>Double.NaN</code> if no values have been added
      */
+    @Impure
     public double getSum() {
         return sumImpl.getResult();
     }
@@ -191,6 +200,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return The sum of squares
      */
+    @Impure
     public double getSumsq() {
         return sumsqImpl.getResult();
     }
@@ -202,6 +212,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return the mean
      */
+    @Impure
     public double getMean() {
         return meanImpl.getResult();
     }
@@ -213,6 +224,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return the standard deviation
      */
+    @Impure
     public double getStandardDeviation() {
         double stdDev = Double.NaN;
         if (getN() > 0) {
@@ -236,6 +248,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      *
      * @return the variance
      */
+    @Impure
     public double getVariance() {
         return varianceImpl.getResult();
     }
@@ -248,6 +261,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      *
      * @return the population variance
      */
+    @Impure
     public double getPopulationVariance() {
         Variance populationVariance = new Variance(secondMoment);
         populationVariance.setBiasCorrected(false);
@@ -261,6 +275,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return the maximum
      */
+    @Impure
     public double getMax() {
         return maxImpl.getResult();
     }
@@ -272,6 +287,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return the minimum
      */
+    @Impure
     public double getMin() {
         return minImpl.getResult();
     }
@@ -283,6 +299,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * </p>
      * @return the geometric mean
      */
+    @Impure
     public double getGeometricMean() {
         return geoMeanImpl.getResult();
     }
@@ -295,6 +312,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the sum of logs
      * @since 1.2
      */
+    @Impure
     public double getSumOfLogs() {
         return sumLogImpl.getResult();
     }
@@ -310,6 +328,8 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return second central moment statistic
      * @since 2.0
      */
+    @Pure
+    @Impure
     public double getSecondMoment() {
         return secondMoment.getResult();
     }
@@ -320,6 +340,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return String with line feeds displaying statistics
      * @since 1.2
      */
+    @Impure
     @Override
     public String toString() {
         StringBuilder outBuffer = new StringBuilder();
@@ -342,6 +363,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
     /**
      * Resets all statistics and storage
      */
+    @Impure
     public void clear() {
         this.n = 0;
         minImpl.clear();
@@ -366,6 +388,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @param object the object to test equality against.
      * @return true if object equals this
      */
+    @Impure
     @Override
     public boolean equals(Object object) {
         if (object == this) {
@@ -389,6 +412,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * Returns hash code based on values of statistics
      * @return hash code
      */
+    @Impure
     @Override
     public int hashCode() {
         int result = 31 + MathUtils.hash(getGeometricMean());
@@ -409,6 +433,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the sum
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getSumImpl() {
         return sumImpl;
     }
@@ -427,6 +452,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n >0)
      * @since 1.2
      */
+    @Impure
     public void setSumImpl(StorelessUnivariateStatistic sumImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -438,6 +464,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the sum of squares
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getSumsqImpl() {
         return sumsqImpl;
     }
@@ -456,6 +483,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setSumsqImpl(StorelessUnivariateStatistic sumsqImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -467,6 +495,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the minimum
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getMinImpl() {
         return minImpl;
     }
@@ -485,6 +514,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setMinImpl(StorelessUnivariateStatistic minImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -496,6 +526,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the maximum
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getMaxImpl() {
         return maxImpl;
     }
@@ -514,6 +545,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setMaxImpl(StorelessUnivariateStatistic maxImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -525,6 +557,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the log sum
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getSumLogImpl() {
         return sumLogImpl;
     }
@@ -543,6 +576,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setSumLogImpl(StorelessUnivariateStatistic sumLogImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -555,6 +589,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the geometric mean
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getGeoMeanImpl() {
         return geoMeanImpl;
     }
@@ -573,6 +608,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setGeoMeanImpl(StorelessUnivariateStatistic geoMeanImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -584,6 +620,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the mean
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getMeanImpl() {
         return meanImpl;
     }
@@ -602,6 +639,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setMeanImpl(StorelessUnivariateStatistic meanImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -613,6 +651,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @return the StorelessUnivariateStatistic implementing the variance
      * @since 1.2
      */
+    @Impure
     public StorelessUnivariateStatistic getVarianceImpl() {
         return varianceImpl;
     }
@@ -631,6 +670,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @throws MathIllegalStateException if data has already been added (i.e if n > 0)
      * @since 1.2
      */
+    @Impure
     public void setVarianceImpl(StorelessUnivariateStatistic varianceImpl)
     throws MathIllegalStateException {
         checkEmpty();
@@ -641,6 +681,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * Throws IllegalStateException if n > 0.
      * @throws MathIllegalStateException if data has been added
      */
+    @Impure
     private void checkEmpty() throws MathIllegalStateException {
         if (n > 0) {
             throw new MathIllegalStateException(
@@ -653,6 +694,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      *
      * @return a copy of this
      */
+    @Impure
     public SummaryStatistics copy() {
         SummaryStatistics result = new SummaryStatistics();
         // No try-catch or advertised exception because arguments are guaranteed non-null
@@ -668,6 +710,7 @@ public class SummaryStatistics implements StatisticalSummary, Serializable {
      * @param dest SummaryStatistics to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(SummaryStatistics source, SummaryStatistics dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

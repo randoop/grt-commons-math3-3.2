@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optim;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Starting point (first guess) of the optimization procedure.
@@ -32,6 +33,7 @@ public class InitialGuess implements OptimizationData {
     /**
      * @param startPoint Initial guess.
      */
+    @SideEffectFree
     public InitialGuess(double[] startPoint) {
         init = startPoint.clone();
     }
@@ -41,6 +43,7 @@ public class InitialGuess implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getInitialGuess() {
         return init.clone();
     }

@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -34,6 +35,7 @@ public interface RandomGenerator {
      * </p>
      * @param seed the seed value
      */
+    @Impure
     void setSeed(int seed);
 
     /**
@@ -44,6 +46,7 @@ public interface RandomGenerator {
      * </p>
      * @param seed the seed value
      */
+    @Impure
     void setSeed(int[] seed);
 
     /**
@@ -54,6 +57,7 @@ public interface RandomGenerator {
      * </p>
      * @param seed the seed value
      */
+    @Impure
     void setSeed(long seed);
 
     /**
@@ -64,6 +68,7 @@ public interface RandomGenerator {
      * @param bytes the non-null byte array in which to put the
      * random bytes
      */
+    @Impure
     void nextBytes(byte[] bytes);
 
     /**
@@ -75,6 +80,7 @@ public interface RandomGenerator {
      * @return the next pseudorandom, uniformly distributed <code>int</code>
      *  value from this random number generator's sequence
      */
+    @Impure
     int nextInt();
 
     /**
@@ -88,6 +94,7 @@ public interface RandomGenerator {
      * value between 0 (inclusive) and n (exclusive).
      * @throws IllegalArgumentException  if n is not positive.
      */
+    @Impure
     int nextInt(int n);
 
     /**
@@ -99,6 +106,7 @@ public interface RandomGenerator {
      * @return  the next pseudorandom, uniformly distributed <code>long</code>
      *value from this random number generator's sequence
      */
+    @Impure
     long nextLong();
 
     /**
@@ -110,6 +118,7 @@ public interface RandomGenerator {
      * <code>boolean</code> value from this random number generator's
      * sequence
      */
+    @Impure
     boolean nextBoolean();
 
     /**
@@ -121,6 +130,7 @@ public interface RandomGenerator {
      * value between <code>0.0</code> and <code>1.0</code> from this
      * random number generator's sequence
      */
+    @Impure
     float nextFloat();
 
     /**
@@ -132,6 +142,7 @@ public interface RandomGenerator {
      *  <code>double</code> value between <code>0.0</code> and
      *  <code>1.0</code> from this random number generator's sequence
      */
+    @Impure
     double nextDouble();
 
     /**
@@ -144,5 +155,6 @@ public interface RandomGenerator {
      * standard deviation <code>1.0</code> from this random number
      *  generator's sequence
      */
+    @Impure
     double nextGaussian();
 }

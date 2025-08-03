@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.analysis;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Extension of {@link UnivariateFunction} representing a differentiable univariate real function.
@@ -31,6 +32,7 @@ public interface DifferentiableUnivariateFunction
      *
      * @return  the derivative function
      */
+    @Impure
     UnivariateFunction derivative();
 
 }

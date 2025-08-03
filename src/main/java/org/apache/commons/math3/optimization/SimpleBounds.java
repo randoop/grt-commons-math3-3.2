@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optimization;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Simple optimization constraints: lower and upper bounds.
@@ -39,6 +40,7 @@ public class SimpleBounds implements OptimizationData {
      * @param lB Lower bounds.
      * @param uB Upper bounds.
      */
+    @SideEffectFree
     public SimpleBounds(double[] lB,
                         double[] uB) {
         lower = lB.clone();
@@ -50,6 +52,7 @@ public class SimpleBounds implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getLower() {
         return lower.clone();
     }
@@ -58,6 +61,7 @@ public class SimpleBounds implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getUpper() {
         return upper.clone();
     }

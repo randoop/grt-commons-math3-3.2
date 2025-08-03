@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.linear.LUDecomposition;
 import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
@@ -53,6 +54,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @param x x values of the sample
      * @param covariance array representing the covariance matrix
      */
+    @Impure
     public void newSampleData(double[] y, double[][] x, double[][] covariance) {
         validateSampleData(x, y);
         newYSampleData(y);
@@ -66,6 +68,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      *
      * @param omega the [n,n] array representing the covariance
      */
+    @Impure
     protected void newCovarianceData(double[][] omega){
         this.Omega = new Array2DRowRealMatrix(omega);
         this.OmegaInverse = null;
@@ -76,6 +79,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * <p>The inverse of the covariance matrix is lazily evaluated and cached.</p>
      * @return inverse of the covariance
      */
+    @Impure
     protected RealMatrix getOmegaInverse() {
         if (OmegaInverse == null) {
             OmegaInverse = new LUDecomposition(Omega).getSolver().getInverse();
@@ -90,6 +94,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * </pre>
      * @return beta
      */
+    @Impure
     @Override
     protected RealVector calculateBeta() {
         RealMatrix OI = getOmegaInverse();
@@ -106,6 +111,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * </pre>
      * @return The beta variance matrix
      */
+    @Impure
     @Override
     protected RealMatrix calculateBetaVariance() {
         RealMatrix OI = getOmegaInverse();
@@ -125,6 +131,7 @@ public class GLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @return error variance
      * @since 2.2
      */
+    @Impure
     @Override
     protected double calculateErrorVariance() {
         RealVector residuals = calculateResiduals();

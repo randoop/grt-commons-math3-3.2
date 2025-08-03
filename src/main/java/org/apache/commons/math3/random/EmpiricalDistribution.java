@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -140,6 +143,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
     /**
      * Creates a new EmpiricalDistribution with the default bin count.
      */
+    @Impure
     public EmpiricalDistribution() {
         this(DEFAULT_BIN_COUNT);
     }
@@ -149,6 +153,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @param binCount number of bins
      */
+    @Impure
     public EmpiricalDistribution(int binCount) {
         this(binCount, new RandomDataGenerator());
     }
@@ -161,6 +166,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param generator random data generator (may be null, resulting in default JDK generator)
      * @since 3.0
      */
+    @Impure
     public EmpiricalDistribution(int binCount, RandomGenerator generator) {
         this(binCount, new RandomDataGenerator(generator));
     }
@@ -172,6 +178,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param generator random data generator (may be null, resulting in default JDK generator)
      * @since 3.0
      */
+    @Impure
     public EmpiricalDistribution(RandomGenerator generator) {
         this(DEFAULT_BIN_COUNT, generator);
     }
@@ -185,6 +192,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @since 3.0
      * @deprecated As of 3.1. Please use {@link #EmpiricalDistribution(int,RandomGenerator)} instead.
      */
+    @Impure
     @Deprecated
     public EmpiricalDistribution(int binCount, RandomDataImpl randomData) {
         this(binCount, randomData.getDelegate());
@@ -198,6 +206,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @since 3.0
      * @deprecated As of 3.1. Please use {@link #EmpiricalDistribution(RandomGenerator)} instead.
      */
+    @Impure
     @Deprecated
     public EmpiricalDistribution(RandomDataImpl randomData) {
         this(DEFAULT_BIN_COUNT, randomData);
@@ -210,6 +219,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param binCount number of bins
      * @param randomData Random data generator.
      */
+    @Impure
     private EmpiricalDistribution(int binCount,
                                   RandomDataGenerator randomData) {
         super(null);
@@ -225,6 +235,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param in the input data array
      * @exception NullArgumentException if in is null
      */
+    @Impure
     public void load(double[] in) throws NullArgumentException {
         DataAdapter da = new ArrayDataAdapter(in);
         try {
@@ -251,6 +262,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @throws NullArgumentException if url is null
      * @throws ZeroException if URL contains no data
      */
+    @Impure
     public void load(URL url) throws IOException, NullArgumentException, ZeroException {
         MathUtils.checkNotNull(url);
         Charset charset = Charset.forName(FILE_CHARSET);
@@ -285,6 +297,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @throws IOException if an IO error occurs
      * @throws NullArgumentException if file is null
      */
+    @Impure
     public void load(File file) throws IOException, NullArgumentException {
         MathUtils.checkNotNull(file);
         Charset charset = Charset.forName(FILE_CHARSET);
@@ -318,6 +331,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
          *
          * @throws IOException  if an error occurs computing bin stats
          */
+        @Impure
         public abstract void computeBinStats() throws IOException;
 
         /**
@@ -325,6 +339,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
          *
          * @throws IOException if an error occurs computing sample stats
          */
+        @Impure
         public abstract void computeStats() throws IOException;
 
     }
@@ -342,12 +357,14 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
          *
          * @param in BufferedReader input stream
          */
+        @Impure
         public StreamDataAdapter(BufferedReader in){
             super();
             inputStream = in;
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void computeBinStats() throws IOException {
             String str = null;
@@ -363,6 +380,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void computeStats() throws IOException {
             String str = null;
@@ -391,6 +409,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
          * @param in double[] array holding the data
          * @throws NullArgumentException if in is null
          */
+        @Impure
         public ArrayDataAdapter(double[] in) throws NullArgumentException {
             super();
             MathUtils.checkNotNull(in);
@@ -398,6 +417,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void computeStats() throws IOException {
             sampleStats = new SummaryStatistics();
@@ -407,6 +427,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void computeBinStats() throws IOException {
             for (int i = 0; i < inputArray.length; i++) {
@@ -423,6 +444,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param da object providing access to the data
      * @throws IOException  if an IO error occurs
      */
+    @Impure
     private void fillBinStats(final DataAdapter da)
         throws IOException {
         // Set up grid
@@ -459,6 +481,8 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param value  the value whose bin we are trying to find
      * @return the index of the bin containing the value
      */
+    @Pure
+    @Impure
     private int findBin(double value) {
         return FastMath.min(
                 FastMath.max((int) FastMath.ceil((value - min) / delta) - 1, 0),
@@ -472,6 +496,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @return the random value.
      * @throws MathIllegalStateException if the distribution has not been loaded
      */
+    @Impure
     public double getNextValue() throws MathIllegalStateException {
 
         if (!loaded) {
@@ -505,6 +530,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @return the sample statistics
      * @throws IllegalStateException if the distribution has not been loaded
      */
+    @Pure
     public StatisticalSummary getSampleStats() {
         return sampleStats;
     }
@@ -514,6 +540,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @return the number of bins.
      */
+    @Pure
     public int getBinCount() {
         return binCount;
     }
@@ -525,6 +552,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @return List of bin statistics.
      */
+    @Pure
     public List<SummaryStatistics> getBinStats() {
         return binStats;
     }
@@ -542,6 +570,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @return array of bin upper bounds
      * @since 2.1
      */
+    @Impure
     public double[] getUpperBounds() {
         double[] binUpperBounds = new double[binCount];
         for (int i = 0; i < binCount - 1; i++) {
@@ -562,6 +591,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @since 2.1
      * @return array of upper bounds of subintervals used in data generation
      */
+    @SideEffectFree
     public double[] getGeneratorUpperBounds() {
         int len = upperBounds.length;
         double[] out = new double[len];
@@ -574,6 +604,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @return true if the distribution has been loaded
      */
+    @Pure
     public boolean isLoaded() {
         return loaded;
     }
@@ -584,6 +615,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param seed random generator seed
      * @since 3.0
      */
+    @Impure
     public void reSeed(long seed) {
         randomData.reSeed(seed);
     }
@@ -594,6 +626,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public double probability(double x) {
         return 0;
     }
@@ -612,6 +645,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * and P(B) is the mass of B.</li></ol></p>
      * @since 3.1
      */
+    @Impure
     public double density(double x) {
         if (x < min || x > max) {
             return 0d;
@@ -634,6 +668,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @since 3.1
      */
+    @Impure
     public double cumulativeProbability(double x) {
         if (x < min) {
             return 0d;
@@ -672,6 +707,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      *
      * @since 3.1
      */
+    @Impure
     public double inverseCumulativeProbability(final double p) throws OutOfRangeException {
         if (p < 0.0 || p > 1.0) {
             throw new OutOfRangeException(p, 0, 1);
@@ -708,6 +744,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public double getNumericalMean() {
        return sampleStats.getMean();
     }
@@ -716,6 +753,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public double getNumericalVariance() {
         return sampleStats.getVariance();
     }
@@ -724,6 +762,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public double getSupportLowerBound() {
        return min;
     }
@@ -732,6 +771,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public double getSupportUpperBound() {
         return max;
     }
@@ -740,6 +780,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
@@ -748,6 +789,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return true;
     }
@@ -756,6 +798,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
@@ -764,6 +807,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     @Override
     public double sample() {
         return getNextValue();
@@ -773,6 +817,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     @Override
     public void reseedRandomGenerator(long seed) {
         randomData.reSeed(seed);
@@ -784,6 +829,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param i the index of the bin
      * @return the probability that selection begins in bin i
      */
+    @Pure
     private double pB(int i) {
         return i == 0 ? upperBounds[0] :
             upperBounds[i] - upperBounds[i - 1];
@@ -795,6 +841,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param i the index of the bin
      * @return the probability that selection begins in a bin below bin i.
      */
+    @Pure
     private double pBminus(int i) {
         return i == 0 ? 0 : upperBounds[i - 1];
     }
@@ -806,6 +853,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @return the difference in the within-bin kernel cdf between the
      * upper and lower endpoints of bin i
      */
+    @Impure
     @SuppressWarnings("deprecation")
     private double kB(int i) {
         final double[] binBounds = getUpperBounds();
@@ -820,6 +868,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param x the value to locate within a bin
      * @return the within-bin kernel of the bin containing x
      */
+    @Impure
     private RealDistribution k(double x) {
         final int binIndex = findBin(x);
         return getKernel(binStats.get(binIndex));
@@ -831,6 +880,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param binIndex maximum bin index
      * @return sum of the probabilities of bins through binIndex
      */
+    @Pure
     private double cumBinP(int binIndex) {
         return upperBounds[binIndex];
     }
@@ -841,6 +891,7 @@ public class EmpiricalDistribution extends AbstractRealDistribution {
      * @param bStats summary statistics for the bin
      * @return within-bin kernel parameterized by bStats
      */
+    @Impure
     protected RealDistribution getKernel(SummaryStatistics bStats) {
         // Default to Gaussian
         return new NormalDistribution(randomData.getRandomGenerator(),

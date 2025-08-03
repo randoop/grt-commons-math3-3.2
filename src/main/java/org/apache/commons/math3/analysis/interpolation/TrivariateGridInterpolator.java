@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.TrivariateFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
@@ -48,6 +49,7 @@ public interface TrivariateGridInterpolator {
      * @throws NumberIsTooSmallException if the number of points is too small for
      * the order of the interpolation
      */
+    @Impure
     TrivariateFunction interpolate(double[] xval, double[] yval, double[] zval,
                                    double[][][] fval)
         throws NoDataException, NumberIsTooSmallException,

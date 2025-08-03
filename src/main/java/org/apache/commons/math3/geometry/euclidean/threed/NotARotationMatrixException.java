@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.geometry.euclidean.threed;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.Localizable;
 
@@ -41,6 +42,7 @@ public class NotARotationMatrixException
      * @param parts to insert in the format (no translation)
      * @since 2.2
      */
+    @Impure
     public NotARotationMatrixException(Localizable specifier, Object ... parts) {
         super(specifier, parts);
     }

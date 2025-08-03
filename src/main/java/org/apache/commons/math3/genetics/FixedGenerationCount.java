@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 
 /**
@@ -39,6 +41,7 @@ public class FixedGenerationCount implements StoppingCondition {
      * @param maxGenerations number of generations to evolve
      * @throws NumberIsTooSmallException if the number of generations is &lt; 1
      */
+    @Impure
     public FixedGenerationCount(final int maxGenerations) throws NumberIsTooSmallException {
         if (maxGenerations <= 0) {
             throw new NumberIsTooSmallException(maxGenerations, 1, true);
@@ -53,6 +56,7 @@ public class FixedGenerationCount implements StoppingCondition {
      * @param population ignored (no impact on result)
      * @return <code>true</code> IFF the maximum number of generations has been exceeded
      */
+    @Impure
     public boolean isSatisfied(final Population population) {
         if (this.numGenerations < this.maxGenerations) {
             numGenerations++;
@@ -65,6 +69,7 @@ public class FixedGenerationCount implements StoppingCondition {
      * Returns the number of generations that have already passed.
      * @return the number of generations that have passed
      */
+    @Pure
     public int getNumGenerations() {
         return numGenerations;
     }

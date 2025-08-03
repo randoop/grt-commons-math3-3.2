@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.ode.nonstiff;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -174,6 +176,7 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
      * @param scalRelativeTolerance allowed relative error
      * @exception NumberIsTooSmallException if order is 1 or less
      */
+    @Impure
     public AdamsMoultonIntegrator(final int nSteps,
                                   final double minStep, final double maxStep,
                                   final double scalAbsoluteTolerance,
@@ -196,6 +199,7 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
      * @param vecRelativeTolerance allowed relative error
      * @exception IllegalArgumentException if order is 1 or less
      */
+    @Impure
     public AdamsMoultonIntegrator(final int nSteps,
                                   final double minStep, final double maxStep,
                                   final double[] vecAbsoluteTolerance,
@@ -207,6 +211,7 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
 
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void integrate(final ExpandableStatefulODE equations,final double t)
         throws NumberIsTooSmallException, DimensionMismatchException,
@@ -368,6 +373,7 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
          * @param scaled current scaled first derivative
          * @param state state to correct (will be overwritten after visit)
          */
+        @SideEffectFree
         public Corrector(final double[] previous, final double[] scaled, final double[] state) {
             this.previous = previous;
             this.scaled   = scaled;
@@ -376,12 +382,14 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void start(int rows, int columns,
                           int startRow, int endRow, int startColumn, int endColumn) {
             Arrays.fill(after, 0.0);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void visit(int row, int column, double value) {
             if ((row & 0x1) == 0) {
                 after[column] -= value;
@@ -399,6 +407,7 @@ public class AdamsMoultonIntegrator extends AdamsIntegrator {
          * @return the normalized correction, if greater than 1, the step
          * must be rejected
          */
+        @Impure
         public double end() {
 
             double error = 0;

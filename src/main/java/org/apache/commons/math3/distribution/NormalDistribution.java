@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.OutOfRangeException;
@@ -56,6 +58,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * Create a normal distribution with mean equal to zero and standard
      * deviation equal to one.
      */
+    @Impure
     public NormalDistribution() {
         this(0, 1);
     }
@@ -67,6 +70,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * @param sd Standard deviation for this distribution.
      * @throws NotStrictlyPositiveException if {@code sd <= 0}.
      */
+    @Impure
     public NormalDistribution(double mean, double sd)
         throws NotStrictlyPositiveException {
         this(mean, sd, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
@@ -82,6 +86,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code sd <= 0}.
      * @since 2.1
      */
+    @Impure
     public NormalDistribution(double mean, double sd, double inverseCumAccuracy)
         throws NotStrictlyPositiveException {
         this(new Well19937c(), mean, sd, inverseCumAccuracy);
@@ -97,6 +102,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * @throws NotStrictlyPositiveException if {@code sd <= 0}.
      * @since 3.1
      */
+    @Impure
     public NormalDistribution(RandomGenerator rng,
                               double mean,
                               double sd,
@@ -118,6 +124,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * @return the mean for this distribution.
      */
+    @Pure
     public double getMean() {
         return mean;
     }
@@ -127,11 +134,13 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * @return the standard deviation for this distribution.
      */
+    @Pure
     public double getStandardDeviation() {
         return standardDeviation;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         final double x0 = x - mean;
         final double x1 = x0 / standardDeviation;
@@ -145,6 +154,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * is returned, as in these cases the actual value is within
      * {@code Double.MIN_VALUE} of 0 or 1.
      */
+    @Impure
     public double cumulativeProbability(double x)  {
         final double dev = x - mean;
         if (FastMath.abs(dev) > 40 * standardDeviation) {
@@ -156,6 +166,7 @@ public class NormalDistribution extends AbstractRealDistribution {
     /** {@inheritDoc}
      * @since 3.2
      */
+    @Impure
     @Override
     public double inverseCumulativeProbability(final double p) throws OutOfRangeException {
         if (p < 0.0 || p > 1.0) {
@@ -169,6 +180,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * @deprecated See {@link RealDistribution#cumulativeProbability(double,double)}
      */
+    @Impure
     @Override@Deprecated
     public double cumulativeProbability(double x0, double x1)
         throws NumberIsTooLargeException {
@@ -176,6 +188,7 @@ public class NormalDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double probability(double x0,
                               double x1)
@@ -191,6 +204,7 @@ public class NormalDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -201,6 +215,8 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * For mean parameter {@code mu}, the mean is {@code mu}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         return getMean();
     }
@@ -210,6 +226,8 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * For standard deviation parameter {@code s}, the variance is {@code s^2}.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         final double s = getStandardDeviation();
         return s * s;
@@ -224,6 +242,7 @@ public class NormalDistribution extends AbstractRealDistribution {
      * @return lower bound of the support (always
      * {@code Double.NEGATIVE_INFINITY})
      */
+    @Pure
     public double getSupportLowerBound() {
         return Double.NEGATIVE_INFINITY;
     }
@@ -237,16 +256,19 @@ public class NormalDistribution extends AbstractRealDistribution {
      * @return upper bound of the support (always
      * {@code Double.POSITIVE_INFINITY})
      */
+    @Pure
     public double getSupportUpperBound() {
         return Double.POSITIVE_INFINITY;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -258,11 +280,13 @@ public class NormalDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double sample()  {
         return standardDeviation * random.nextGaussian() + mean;

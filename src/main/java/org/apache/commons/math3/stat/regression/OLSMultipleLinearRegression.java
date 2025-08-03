@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
 import org.apache.commons.math3.linear.LUDecomposition;
@@ -66,6 +67,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @throws MathIllegalArgumentException if the x and y array data are not
      *             compatible for the regression
      */
+    @Impure
     public void newSampleData(double[] y, double[][] x) throws MathIllegalArgumentException {
         validateSampleData(x, y);
         newYSampleData(y);
@@ -76,6 +78,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * {@inheritDoc}
      * <p>This implementation computes and caches the QR decomposition of the X matrix.</p>
      */
+    @Impure
     @Override
     public void newSampleData(double[] data, int nobs, int nvars) {
         super.newSampleData(data, nobs, nvars);
@@ -101,6 +104,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      *
      * @return the hat matrix
      */
+    @Impure
     public RealMatrix calculateHat() {
         // Create augmented identity matrix
         RealMatrix Q = qr.getQ();
@@ -139,6 +143,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @see #isNoIntercept()
      * @since 2.2
      */
+    @Impure
     public double calculateTotalSumOfSquares() throws MathIllegalArgumentException {
         if (isNoIntercept()) {
             return StatUtils.sumSq(getY().toArray());
@@ -153,6 +158,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @return residual sum of squares
      * @since 2.2
      */
+    @Impure
     public double calculateResidualSumOfSquares() {
         final RealVector residuals = calculateResiduals();
         // No advertised DME, args are valid
@@ -171,6 +177,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * not contain at least 3 observations
      * @since 2.2
      */
+    @Impure
     public double calculateRSquared() throws MathIllegalArgumentException {
         return 1 - calculateResidualSumOfSquares() / calculateTotalSumOfSquares();
     }
@@ -193,6 +200,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * @see #isNoIntercept()
      * @since 2.2
      */
+    @Impure
     public double calculateAdjustedRSquared() throws MathIllegalArgumentException {
         final double n = getX().getRowDimension();
         if (isNoIntercept()) {
@@ -208,6 +216,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      * <p>This implementation computes and caches the QR decomposition of the X matrix
      * once it is successfully loaded.</p>
      */
+    @Impure
     @Override
     protected void newXSampleData(double[][] x) {
         super.newXSampleData(x);
@@ -223,6 +232,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      *
      * @return beta
      */
+    @Impure
     @Override
     protected RealVector calculateBeta() {
         return qr.getSolver().solve(getY());
@@ -243,6 +253,7 @@ public class OLSMultipleLinearRegression extends AbstractMultipleLinearRegressio
      *
      * @return The beta variance-covariance matrix
      */
+    @Impure
     @Override
     protected RealMatrix calculateBetaVariance() {
         int p = getX().getColumnDimension();

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.regression;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.util.FastMath;
@@ -84,6 +87,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      *  Set the default constructor to private access
      *  to prevent inadvertent instantiation
      */
+    @Impure
     @SuppressWarnings("unused")
     private MillerUpdatingRegression() {
         this(-1, false, Double.NaN);
@@ -97,6 +101,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param errorTolerance  zero tolerance, how machine zero is determined
      * @throws ModelSpecificationException if {@code numberOfVariables is less than 1}
      */
+    @Impure
     public MillerUpdatingRegression(int numberOfVariables, boolean includeConstant, double errorTolerance)
     throws ModelSpecificationException {
         if (numberOfVariables < 1) {
@@ -136,6 +141,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param includeConstant include a constant automatically
      * @throws ModelSpecificationException if {@code numberOfVariables is less than 1}
      */
+    @Impure
     public MillerUpdatingRegression(int numberOfVariables, boolean includeConstant)
     throws ModelSpecificationException {
         this(numberOfVariables, includeConstant, Precision.EPSILON);
@@ -145,6 +151,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * A getter method which determines whether a constant is included.
      * @return true regression has an intercept, false no intercept
      */
+    @Pure
     public boolean hasIntercept() {
         return this.hasIntercept;
     }
@@ -153,6 +160,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * Gets the number of observations added to the regression model.
      * @return number of observations
      */
+    @Pure
     public long getN() {
         return this.nobs;
     }
@@ -164,6 +172,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @exception ModelSpecificationException if the length of {@code x} does not equal
      * the number of independent variables in the model
      */
+    @Impure
     public void addObservation(final double[] x, final double y)
     throws ModelSpecificationException {
 
@@ -191,6 +200,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @throws ModelSpecificationException if {@code x} is not rectangular, does not match
      * the length of {@code y} or does not contain sufficient data to estimate the model
      */
+    @Impure
     public void addObservations(double[][] x, double[] y) throws ModelSpecificationException {
         if ((x == null) || (y == null) || (x.length != y.length)) {
             throw new ModelSpecificationException(
@@ -226,6 +236,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param wi weight of the this observation (-1,1)
      * @param yi observation on the regressand
      */
+    @Impure
     private void include(final double[] x, final double wi, final double yi) {
         int nextr = 0;
         double w = wi;
@@ -291,6 +302,8 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param b - an addend
      * @return the sum of the a and b
      */
+    @Pure
+    @Impure
     private double smartAdd(double a, double b) {
         final double _a = FastMath.abs(a);
         final double _b = FastMath.abs(b);
@@ -313,6 +326,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * As the name suggests,  clear wipes the internals and reorders everything in the
      * canonical order.
      */
+    @Impure
     public void clear() {
         Arrays.fill(this.d, 0.0);
         Arrays.fill(this.rhs, 0.0);
@@ -337,6 +351,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
     /**
      * This sets up tolerances for singularity testing.
      */
+    @Impure
     private void tolset() {
         int pos;
         double total;
@@ -368,6 +383,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @throws ModelSpecificationException if {@code nreq} is less than 1
      * or greater than the number of independent variables
      */
+    @Impure
     private double[] regcf(int nreq) throws ModelSpecificationException {
         int nextr;
         if (nreq < 1) {
@@ -410,6 +426,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * The method which checks for singularities and then eliminates the offending
      * columns.
      */
+    @Impure
     private void singcheck() {
         int pos;
         for (int i = 0; i < nvars; i++) {
@@ -461,6 +478,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * ResidualSumOfSquares_FirstNvars-2,
      * ..., ResidualSumOfSquares_FirstVariable} </pre>
      */
+    @Impure
     private void ss() {
         double total = sserr;
         rss[nvars - 1] = sserr;
@@ -489,6 +507,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @return an array with the variance covariance of the included
      * regressors in lower triangular form
      */
+    @Impure
     private double[] cov(int nreq) {
         if (this.nobs <= nreq) {
             return null;
@@ -544,6 +563,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param nreq how many of the regressors to include (either in canonical
      * order, or in the current reordered state)
      */
+    @Impure
     private void inverse(double[] rinv, int nreq) {
         int pos = nreq * (nreq - 1) / 2 - 1;
         int pos1 = -1;
@@ -606,6 +626,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @return an array with the partial correlations of the remainder of
      * regressors with each other and the regressand, in lower triangular form
      */
+    @Impure
     public double[] getPartialCorrelations(int in) {
         final double[] output = new double[(nvars - in + 1) * (nvars - in) / 2];
         int pos;
@@ -684,6 +705,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param from initial position
      * @param to destination
      */
+    @Impure
     private void vmove(int from, int to) {
         double d1;
         double d2;
@@ -817,6 +839,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param pos1 where the list will be placed
      * @return -1 error, 0 everything ok
      */
+    @Impure
     private int reorderRegressors(int[] list, int pos1) {
         int next;
         int i;
@@ -850,6 +873,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @param  row_data returns the diagonal of the hat matrix for this observation
      * @return the diagonal element of the hatmatrix
      */
+    @Impure
     public double getDiagonalOfHatMatrix(double[] row_data) {
         double[] wk = new double[this.nvars];
         int pos;
@@ -891,6 +915,8 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      *
      * @return int[] with the current order of the regressors
      */
+    @SideEffectFree
+    @Impure
     public int[] getOrderOfRegressors(){
         return MathArrays.copyOf(vorder);
     }
@@ -902,6 +928,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * @exception  ModelSpecificationException - thrown if number of observations is
      * less than the number of variables
      */
+    @Impure
     public RegressionResults regress() throws ModelSpecificationException {
         return regress(this.nvars);
     }
@@ -916,6 +943,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * less than the number of variables or number of regressors requested
      * is greater than the regressors in the model
      */
+    @Impure
     public RegressionResults regress(int numberOfRegressors) throws ModelSpecificationException {
         if (this.nobs <= numberOfRegressors) {
            throw new ModelSpecificationException(
@@ -1002,6 +1030,7 @@ public class MillerUpdatingRegression implements UpdatingMultipleLinearRegressio
      * is greater than the regressors in the model or a regressor index in
      * regressor array does not exist
      */
+    @Impure
     public RegressionResults regress(int[] variablesToInclude) throws ModelSpecificationException {
         if (variablesToInclude.length > this.nvars) {
             throw new ModelSpecificationException(

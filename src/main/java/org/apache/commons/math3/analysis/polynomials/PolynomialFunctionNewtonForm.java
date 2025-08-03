@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.polynomials;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
 import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -76,6 +79,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * @throws DimensionMismatchException if the size difference between
      * {@code a} and {@code c} is not equal to 1.
      */
+    @Impure
     public PolynomialFunctionNewtonForm(double a[], double c[])
         throws NullArgumentException, NoDataException, DimensionMismatchException {
 
@@ -93,6 +97,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * @param z Point at which the function value is to be computed.
      * @return the function value.
      */
+    @Impure
     public double value(double z) {
        return evaluate(a, c, z);
     }
@@ -101,6 +106,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * {@inheritDoc}
      * @since 3.1
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t) {
         verifyInputArray(a, c);
 
@@ -119,6 +125,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      *
      * @return the degree of the polynomial
      */
+    @Pure
     public int degree() {
         return c.length;
     }
@@ -130,6 +137,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      *
      * @return a fresh copy of coefficients in Newton form formula
      */
+    @SideEffectFree
     public double[] getNewtonCoefficients() {
         double[] out = new double[a.length];
         System.arraycopy(a, 0, out, 0, a.length);
@@ -143,6 +151,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      *
      * @return a fresh copy of the centers array.
      */
+    @SideEffectFree
     public double[] getCenters() {
         double[] out = new double[c.length];
         System.arraycopy(c, 0, out, 0, c.length);
@@ -156,6 +165,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      *
      * @return a fresh copy of the coefficients array.
      */
+    @Impure
     public double[] getCoefficients() {
         if (!coefficientsComputed) {
             computeCoefficients();
@@ -179,6 +189,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * @throws DimensionMismatchException if the size difference between
      * {@code a} and {@code c} is not equal to 1.
      */
+    @Impure
     public static double evaluate(double a[], double c[], double z)
         throws NullArgumentException, DimensionMismatchException, NoDataException {
         verifyInputArray(a, c);
@@ -196,6 +207,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * Calculate the normal polynomial coefficients given the Newton form.
      * It also uses nested multiplication but takes O(N^2) time.
      */
+    @Impure
     protected void computeCoefficients() {
         final int n = degree();
 
@@ -230,6 +242,7 @@ public class PolynomialFunctionNewtonForm implements UnivariateDifferentiableFun
      * @see org.apache.commons.math3.analysis.interpolation.DividedDifferenceInterpolator#computeDividedDifference(double[],
      * double[])
      */
+    @Impure
     protected static void verifyInputArray(double a[], double c[])
         throws NullArgumentException, NoDataException, DimensionMismatchException {
         MathUtils.checkNotNull(a);

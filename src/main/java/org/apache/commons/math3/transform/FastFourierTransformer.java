@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 
@@ -112,6 +116,7 @@ public class FastFourierTransformer implements Serializable {
      * @param normalization the type of normalization to be applied to the
      * transformed data
      */
+    @SideEffectFree
     public FastFourierTransformer(final DftNormalization normalization) {
         this.normalization = normalization;
     }
@@ -126,6 +131,7 @@ public class FastFourierTransformer implements Serializable {
      * @param a the first array to be shuffled
      * @param b the second array to be shuffled
      */
+    @Impure
     private static void bitReversalShuffle2(double[] a, double[] b) {
         final int n = a.length;
         assert b.length == n;
@@ -160,6 +166,7 @@ public class FastFourierTransformer implements Serializable {
      * @param normalization the normalization to be applied
      * @param type the type of transform (forward, inverse) which resulted in the specified data
      */
+    @Impure
     private static void normalizeTransformedData(final double[][] dataRI,
         final DftNormalization normalization, final TransformType type) {
 
@@ -212,6 +219,7 @@ public class FastFourierTransformer implements Serializable {
      * @throws MathIllegalArgumentException if the number of data points is not
      *   a power of two
      */
+    @Impure
     public static void transformInPlace(final double[][] dataRI,
         final DftNormalization normalization, final TransformType type) {
 
@@ -367,6 +375,7 @@ public class FastFourierTransformer implements Serializable {
      * @return the complex transformed array
      * @throws MathIllegalArgumentException if the length of the data array is not a power of two
      */
+    @Impure
     public Complex[] transform(final double[] f, final TransformType type) {
         final double[][] dataRI = new double[][] {
             MathArrays.copyOf(f, f.length), new double[f.length]
@@ -394,6 +403,7 @@ public class FastFourierTransformer implements Serializable {
      * @throws MathIllegalArgumentException if the number of sample points
      *   {@code n} is not a power of two
      */
+    @Impure
     public Complex[] transform(final UnivariateFunction f,
                                final double min, final double max, final int n,
                                final TransformType type) {
@@ -410,6 +420,7 @@ public class FastFourierTransformer implements Serializable {
      * @return the complex transformed array
      * @throws MathIllegalArgumentException if the length of the data array is not a power of two
      */
+    @Impure
     public Complex[] transform(final Complex[] f, final TransformType type) {
         final double[][] dataRI = TransformUtils.createRealImaginaryArray(f);
 
@@ -433,6 +444,7 @@ public class FastFourierTransformer implements Serializable {
      * @throws IllegalArgumentException if any dimension is not a power of two
      * @deprecated see MATH-736
      */
+    @Impure
     @Deprecated
     public Object mdfft(Object mdca, TransformType type) {
         MultiDimensionalComplexMatrix mdcm = (MultiDimensionalComplexMatrix)
@@ -455,6 +467,7 @@ public class FastFourierTransformer implements Serializable {
      * @throws IllegalArgumentException if any dimension is not a power of two
      * @deprecated see MATH-736
      */
+    @Impure
     @Deprecated
     private void mdfft(MultiDimensionalComplexMatrix mdcm,
             TransformType type, int d, int[] subVector) {
@@ -517,6 +530,7 @@ public class FastFourierTransformer implements Serializable {
          * @param multiDimensionalComplexArray array containing the matrix
          * elements
          */
+        @Impure
         public MultiDimensionalComplexMatrix(
                 Object multiDimensionalComplexArray) {
 
@@ -552,6 +566,7 @@ public class FastFourierTransformer implements Serializable {
          * @return matrix element
          * @exception DimensionMismatchException if dimensions do not match
          */
+        @Deterministic
         public Complex get(int... vector)
                 throws DimensionMismatchException {
 
@@ -585,6 +600,7 @@ public class FastFourierTransformer implements Serializable {
          * @return the previous value
          * @exception DimensionMismatchException if dimensions do not match
          */
+        @Impure
         public Complex set(Complex magnitude, int... vector)
                 throws DimensionMismatchException {
 
@@ -618,6 +634,7 @@ public class FastFourierTransformer implements Serializable {
          *
          * @return size in all dimensions
          */
+        @SideEffectFree
         public int[] getDimensionSizes() {
             return dimensionSize.clone();
         }
@@ -627,11 +644,13 @@ public class FastFourierTransformer implements Serializable {
          *
          * @return underlying storage array
          */
+        @Pure
         public Object getArray() {
             return multiDimensionalComplexArray;
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public Object clone() {
             MultiDimensionalComplexMatrix mdcm =
@@ -646,6 +665,7 @@ public class FastFourierTransformer implements Serializable {
          *
          * @param mdcm array where to copy data
          */
+        @Impure
         private void clone(MultiDimensionalComplexMatrix mdcm) {
 
             int[] vector = new int[dimensionSize.length];

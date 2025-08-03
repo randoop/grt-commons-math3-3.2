@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.fitting;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 import java.util.Comparator;
 import org.apache.commons.math3.analysis.function.Gaussian;
@@ -60,6 +64,8 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
      *
      * @param optimizer Optimizer to use for the fitting.
      */
+    @SideEffectFree
+    @Impure
     public GaussianFitter(MultivariateVectorOptimizer optimizer) {
         super(optimizer);
     }
@@ -77,8 +83,10 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
      * observed points (in the same order as above).
      * @since 3.0
      */
+    @Impure
     public double[] fit(double[] initialGuess) {
         final Gaussian.Parametric f = new Gaussian.Parametric() {
+                @Impure
                 @Override
                 public double value(double x, double ... p) {
                     double v = Double.POSITIVE_INFINITY;
@@ -90,6 +98,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
                     return v;
                 }
 
+                @Impure
                 @Override
                 public double[] gradient(double x, double ... p) {
                     double[] v = { Double.POSITIVE_INFINITY,
@@ -113,6 +122,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
      * @return the parameters of the Gaussian function that best fits the
      * observed points (in the same order as above).
      */
+    @Impure
     public double[] fit() {
         final double[] guess = (new ParameterGuesser(getObservations())).guess();
         return fit(guess);
@@ -141,6 +151,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @throws NumberIsTooSmallException if there are less than 3
          * observations.
          */
+        @Impure
         public ParameterGuesser(WeightedObservedPoint[] observations) {
             if (observations == null) {
                 throw new NullArgumentException(LocalizedFormats.INPUT_ARRAY);
@@ -167,6 +178,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          *  <li>Standard deviation</li>
          * </ul>
          */
+        @Pure
         public double[] guess() {
             return new double[] { norm, mean, sigma };
         }
@@ -177,10 +189,13 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @param unsorted Input observations.
          * @return the input observations, sorted.
          */
+        @Impure
         private WeightedObservedPoint[] sortObservations(WeightedObservedPoint[] unsorted) {
             final WeightedObservedPoint[] observations = unsorted.clone();
             final Comparator<WeightedObservedPoint> cmp
                 = new Comparator<WeightedObservedPoint>() {
+                @Pure
+                @Impure
                 public int compare(WeightedObservedPoint p1,
                                    WeightedObservedPoint p2) {
                     if (p1 == null && p2 == null) {
@@ -225,6 +240,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @return the guessed parameters (normalization factor, mean and
          * sigma).
          */
+        @Impure
         private double[] basicGuess(WeightedObservedPoint[] points) {
             final int maxYIdx = findMaxY(points);
             final double n = points[maxYIdx].getY();
@@ -251,6 +267,8 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @param points Points to search.
          * @return the index in specified points array.
          */
+        @Pure
+        @Impure
         private int findMaxY(WeightedObservedPoint[] points) {
             int maxYIdx = 0;
             for (int i = 1; i < points.length; i++) {
@@ -275,6 +293,8 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @throws OutOfRangeException if specified {@code y} is not within the
          * range of the specified {@code points}.
          */
+        @Deterministic
+        @Impure
         private double interpolateXAtY(WeightedObservedPoint[] points,
                                        int startIdx,
                                        int idxStep,
@@ -312,6 +332,8 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @throws OutOfRangeException if specified {@code y} is not within the
          * range of the specified {@code points}.
          */
+        @Deterministic
+        @Impure
         private WeightedObservedPoint[] getInterpolationPointsForY(WeightedObservedPoint[] points,
                                                                    int startIdx,
                                                                    int idxStep,
@@ -352,6 +374,7 @@ public class GaussianFitter extends CurveFitter<Gaussian.Parametric> {
          * @return {@code true} if {@code value} is between {@code boundary1} and
          * {@code boundary2} (inclusive), {@code false} otherwise.
          */
+        @Pure
         private boolean isBetween(double value,
                                   double boundary1,
                                   double boundary2) {

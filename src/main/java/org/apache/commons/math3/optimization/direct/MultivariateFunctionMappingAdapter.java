@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.function.Logit;
@@ -96,6 +99,7 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
      * @exception DimensionMismatchException if lower and upper bounds are not
      * consistent, either according to dimension or to values
      */
+    @Impure
     public MultivariateFunctionMappingAdapter(final MultivariateFunction bounded,
                                                   final double[] lower, final double[] upper) {
 
@@ -140,6 +144,7 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
      * @param point unbounded value
      * @return bounded value
      */
+    @Impure
     public double[] unboundedToBounded(double[] point) {
 
         // map unbounded input point to bounded point
@@ -156,6 +161,7 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
      * @param point bounded value
      * @return unbounded value
      */
+    @Impure
     public double[] boundedToUnbounded(double[] point) {
 
         // map bounded input point to unbounded point
@@ -178,6 +184,7 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
      * @return underlying function value
      * @see #unboundedToBounded(double[])
      */
+    @Impure
     public double value(double[] point) {
         return bounded.value(unboundedToBounded(point));
     }
@@ -189,12 +196,14 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
          * @param y unbounded value
          * @return bounded value
          */
+        @Impure
         double unboundedToBounded(double y);
 
         /** Map a value from bounded to unbounded.
          * @param x bounded value
          * @return unbounded value
          */
+        @Impure
         double boundedToUnbounded(double x);
 
     }
@@ -204,15 +213,18 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
 
         /** Simple constructor.
          */
+        @SideEffectFree
         public NoBoundsMapper() {
         }
 
         /** {@inheritDoc} */
+        @Pure
         public double unboundedToBounded(final double y) {
             return y;
         }
 
         /** {@inheritDoc} */
+        @Pure
         public double boundedToUnbounded(final double x) {
             return x;
         }
@@ -228,16 +240,19 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
         /** Simple constructor.
          * @param lower lower bound
          */
+        @SideEffectFree
         public LowerBoundMapper(final double lower) {
             this.lower = lower;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return lower + FastMath.exp(y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return FastMath.log(x - lower);
         }
@@ -253,16 +268,19 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
         /** Simple constructor.
          * @param upper upper bound
          */
+        @SideEffectFree
         public UpperBoundMapper(final double upper) {
             this.upper = upper;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return upper - FastMath.exp(-y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return -FastMath.log(upper - x);
         }
@@ -282,17 +300,20 @@ public class MultivariateFunctionMappingAdapter implements MultivariateFunction 
          * @param lower lower bound
          * @param upper upper bound
          */
+        @Impure
         public LowerUpperBoundMapper(final double lower, final double upper) {
             boundingFunction   = new Sigmoid(lower, upper);
             unboundingFunction = new Logit(lower, upper);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double unboundedToBounded(final double y) {
             return boundingFunction.value(y);
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double boundedToUnbounded(final double x) {
             return unboundingFunction.value(x);
         }

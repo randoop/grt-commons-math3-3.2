@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Arrays;
 
 import org.apache.commons.math3.util.FastMath;
@@ -59,6 +61,7 @@ class TriDiagonalTransformer {
      * @param matrix Symmetrical matrix to transform.
      * @throws NonSquareMatrixException if the matrix is not square.
      */
+    @Impure
     public TriDiagonalTransformer(RealMatrix matrix) {
         if (!matrix.isSquare()) {
             throw new NonSquareMatrixException(matrix.getRowDimension(),
@@ -82,6 +85,7 @@ class TriDiagonalTransformer {
      * <p>Q is an orthogonal matrix, i.e. its transpose is also its inverse.</p>
      * @return the Q matrix
      */
+    @Impure
     public RealMatrix getQ() {
         if (cachedQ == null) {
             cachedQ = getQT().transpose();
@@ -94,6 +98,7 @@ class TriDiagonalTransformer {
      * <p>Q is an orthogonal matrix, i.e. its transpose is also its inverse.</p>
      * @return the Q matrix
      */
+    @Impure
     public RealMatrix getQT() {
         if (cachedQt == null) {
             final int m = householderVectors.length;
@@ -135,6 +140,7 @@ class TriDiagonalTransformer {
      * Returns the tridiagonal matrix T of the transform.
      * @return the T matrix
      */
+    @Impure
     public RealMatrix getT() {
         if (cachedT == null) {
             final int m = main.length;
@@ -161,6 +167,7 @@ class TriDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the main diagonal elements of the B matrix
      */
+    @Pure
     double[][] getHouseholderVectorsRef() {
         return householderVectors;
     }
@@ -171,6 +178,7 @@ class TriDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the main diagonal elements of the T matrix
      */
+    @Pure
     double[] getMainDiagonalRef() {
         return main;
     }
@@ -181,6 +189,7 @@ class TriDiagonalTransformer {
      * it returns directly a reference to its internal arrays, not a copy.</p>
      * @return the secondary diagonal elements of the T matrix
      */
+    @Pure
     double[] getSecondaryDiagonalRef() {
         return secondary;
     }
@@ -189,6 +198,7 @@ class TriDiagonalTransformer {
      * Transform original matrix to tridiagonal form.
      * <p>Transformation is done using Householder transforms.</p>
      */
+    @Impure
     private void transform() {
         final int m = householderVectors.length;
         final double[] z = new double[m];

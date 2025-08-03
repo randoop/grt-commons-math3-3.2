@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.Localizable;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -33,6 +34,7 @@ public class ConvergenceException extends MathIllegalStateException {
     /**
      * Construct the exception.
      */
+    @Impure
     public ConvergenceException() {
         this(LocalizedFormats.CONVERGENCE_FAILED);
     }
@@ -44,6 +46,7 @@ public class ConvergenceException extends MathIllegalStateException {
      * the error.
      * @param args Arguments.
      */
+    @Impure
     public ConvergenceException(Localizable pattern,
                                 Object ... args) {
         getContext().addMessage(pattern, args);

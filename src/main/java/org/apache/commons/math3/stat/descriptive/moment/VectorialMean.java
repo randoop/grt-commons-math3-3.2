@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -37,6 +39,7 @@ public class VectorialMean implements Serializable {
     /** Constructs a VectorialMean.
      * @param dimension vectors dimension
      */
+    @Impure
     public VectorialMean(int dimension) {
         means = new Mean[dimension];
         for (int i = 0; i < dimension; ++i) {
@@ -49,6 +52,7 @@ public class VectorialMean implements Serializable {
      * @param v vector to add
      * @throws DimensionMismatchException if the vector does not have the right dimension
      */
+    @Impure
     public void increment(double[] v) throws DimensionMismatchException {
         if (v.length != means.length) {
             throw new DimensionMismatchException(v.length, means.length);
@@ -62,6 +66,7 @@ public class VectorialMean implements Serializable {
      * Get the mean vector.
      * @return mean vector
      */
+    @Impure
     public double[] getResult() {
         double[] result = new double[means.length];
         for (int i = 0; i < result.length; ++i) {
@@ -74,11 +79,14 @@ public class VectorialMean implements Serializable {
      * Get the number of vectors in the sample.
      * @return number of vectors in the sample
      */
+    @Pure
+    @Impure
     public long getN() {
         return (means.length == 0) ? 0 : means[0].getN();
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -88,6 +96,7 @@ public class VectorialMean implements Serializable {
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

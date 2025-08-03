@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.analysis.solvers;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -44,6 +46,8 @@ package org.apache.commons.math3.analysis.solvers;
 public class IllinoisSolver extends BaseSecantSolver {
 
     /** Construct a solver with default accuracy (1e-6). */
+    @SideEffectFree
+    @Impure
     public IllinoisSolver() {
         super(DEFAULT_ABSOLUTE_ACCURACY, Method.ILLINOIS);
     }
@@ -53,6 +57,8 @@ public class IllinoisSolver extends BaseSecantSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public IllinoisSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy, Method.ILLINOIS);
     }
@@ -63,6 +69,8 @@ public class IllinoisSolver extends BaseSecantSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public IllinoisSolver(final double relativeAccuracy,
                           final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy, Method.ILLINOIS);
@@ -75,6 +83,8 @@ public class IllinoisSolver extends BaseSecantSolver {
      * @param absoluteAccuracy Absolute accuracy.
      * @param functionValueAccuracy Maximum function value error.
      */
+    @SideEffectFree
+    @Impure
     public IllinoisSolver(final double relativeAccuracy,
                           final double absoluteAccuracy,
                           final double functionValueAccuracy) {

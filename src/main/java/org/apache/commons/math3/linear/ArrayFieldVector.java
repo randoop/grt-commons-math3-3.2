@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -58,6 +61,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      *
      * @param field field to which the elements belong
      */
+    @Impure
     public ArrayFieldVector(final Field<T> field) {
         this(field, 0);
     }
@@ -68,6 +72,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param field Field to which the elements belong.
      * @param size Size of the vector.
      */
+    @Impure
     public ArrayFieldVector(Field<T> field, int size) {
         this.field = field;
         this.data  = MathArrays.buildArray(field, size);
@@ -79,6 +84,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param size Size of the vector.
      * @param preset All entries will be set with this value.
      */
+    @Impure
     public ArrayFieldVector(int size, T preset) {
         this(preset.getField(), size);
         Arrays.fill(data, preset);
@@ -96,6 +102,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws ZeroException if {@code d} is empty.
      * @see #ArrayFieldVector(Field, FieldElement[])
      */
+    @Impure
     public ArrayFieldVector(T[] d)
             throws NullArgumentException, ZeroException {
         MathUtils.checkNotNull(d);
@@ -115,6 +122,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #ArrayFieldVector(FieldElement[])
      */
+    @Impure
     public ArrayFieldVector(Field<T> field, T[] d)
             throws NullArgumentException {
         MathUtils.checkNotNull(d);
@@ -143,6 +151,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @see #ArrayFieldVector(FieldElement[])
      * @see #ArrayFieldVector(Field, FieldElement[], boolean)
      */
+    @Impure
     public ArrayFieldVector(T[] d, boolean copyArray)
             throws NullArgumentException, ZeroException {
         MathUtils.checkNotNull(d);
@@ -168,6 +177,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws NullArgumentException if {@code d} is {@code null}.
      * @see #ArrayFieldVector(FieldElement[], boolean)
      */
+    @Impure
     public ArrayFieldVector(Field<T> field, T[] d, boolean copyArray)
             throws NullArgumentException {
         MathUtils.checkNotNull(d);
@@ -185,6 +195,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws NumberIsTooLargeException if the size of {@code d} is less
      * than {@code pos + size}.
      */
+    @Impure
     public ArrayFieldVector(T[] d, int pos, int size)
             throws NullArgumentException, NumberIsTooLargeException {
         MathUtils.checkNotNull(d);
@@ -207,6 +218,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws NumberIsTooLargeException if the size of {@code d} is less
      * than {@code pos + size}.
      */
+    @Impure
     public ArrayFieldVector(Field<T> field, T[] d, int pos, int size)
             throws NullArgumentException, NumberIsTooLargeException {
         MathUtils.checkNotNull(d);
@@ -224,6 +236,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param v Vector to copy.
      * @throws NullArgumentException if {@code v} is {@code null}.
      */
+    @Impure
     public ArrayFieldVector(FieldVector<T> v)
             throws NullArgumentException {
         MathUtils.checkNotNull(v);
@@ -240,6 +253,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param v Vector to copy.
      * @throws NullArgumentException if {@code v} is {@code null}.
      */
+    @Impure
     public ArrayFieldVector(ArrayFieldVector<T> v)
             throws NullArgumentException {
         MathUtils.checkNotNull(v);
@@ -255,6 +269,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * a shallow copy
      * @throws NullArgumentException if {@code v} is {@code null}.
      */
+    @Impure
     public ArrayFieldVector(ArrayFieldVector<T> v, boolean deep)
             throws NullArgumentException {
         MathUtils.checkNotNull(v);
@@ -271,6 +286,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @deprecated as of 3.2, replaced by {@link #ArrayFieldVector(FieldVector, FieldVector)}
      */
+    @Impure
     @Deprecated
     public ArrayFieldVector(ArrayFieldVector<T> v1, ArrayFieldVector<T> v2)
             throws NullArgumentException {
@@ -286,6 +302,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @since 3.2
      */
+    @Impure
     public ArrayFieldVector(FieldVector<T> v1, FieldVector<T> v2)
             throws NullArgumentException {
         MathUtils.checkNotNull(v1);
@@ -309,6 +326,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @deprecated as of 3.2, replaced by {@link #ArrayFieldVector(FieldVector, FieldElement[])}
      */
+    @Impure
     @Deprecated
     public ArrayFieldVector(ArrayFieldVector<T> v1, T[] v2)
             throws NullArgumentException {
@@ -324,6 +342,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @since 3.2
      */
+    @Impure
     public ArrayFieldVector(FieldVector<T> v1, T[] v2)
             throws NullArgumentException {
         MathUtils.checkNotNull(v1);
@@ -345,6 +364,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @deprecated as of 3.2, replaced by {@link #ArrayFieldVector(FieldElement[], FieldVector)}
      */
+    @Impure
     @Deprecated
     public ArrayFieldVector(T[] v1, ArrayFieldVector<T> v2)
             throws NullArgumentException {
@@ -360,6 +380,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code null}.
      * @since 3.2
      */
+    @Impure
     public ArrayFieldVector(T[] v1, FieldVector<T> v2)
             throws NullArgumentException {
         MathUtils.checkNotNull(v1);
@@ -387,6 +408,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws ZeroException if both arrays are empty.
      * @see #ArrayFieldVector(Field, FieldElement[], FieldElement[])
      */
+    @Impure
     public ArrayFieldVector(T[] v1, T[] v2)
             throws NullArgumentException, ZeroException {
         MathUtils.checkNotNull(v1);
@@ -411,6 +433,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws ZeroException if both arrays are empty.
      * @see #ArrayFieldVector(FieldElement[], FieldElement[])
      */
+    @Impure
     public ArrayFieldVector(Field<T> field, T[] v1, T[] v2)
             throws NullArgumentException, ZeroException {
         MathUtils.checkNotNull(v1);
@@ -425,16 +448,19 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Pure
     public Field<T> getField() {
         return field;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> copy() {
         return new ArrayFieldVector<T>(this, true);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> add(FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -456,6 +482,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}
      */
+    @Impure
     public ArrayFieldVector<T> add(ArrayFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.data.length);
@@ -467,6 +494,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> subtract(FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -488,6 +516,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}
      */
+    @Impure
     public ArrayFieldVector<T> subtract(ArrayFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.data.length);
@@ -499,6 +528,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapAdd(T d) throws NullArgumentException {
         T[] out = MathArrays.buildArray(field, data.length);
         for (int i = 0; i < data.length; i++) {
@@ -508,6 +538,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapAddToSelf(T d) throws NullArgumentException {
         for (int i = 0; i < data.length; i++) {
             data[i] = data[i].add(d);
@@ -516,6 +547,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapSubtract(T d) throws NullArgumentException {
         T[] out = MathArrays.buildArray(field, data.length);
         for (int i = 0; i < data.length; i++) {
@@ -525,6 +557,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapSubtractToSelf(T d) throws NullArgumentException {
         for (int i = 0; i < data.length; i++) {
             data[i] = data[i].subtract(d);
@@ -533,6 +566,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapMultiply(T d) throws NullArgumentException {
         T[] out = MathArrays.buildArray(field, data.length);
         for (int i = 0; i < data.length; i++) {
@@ -542,6 +576,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapMultiplyToSelf(T d) throws NullArgumentException {
         for (int i = 0; i < data.length; i++) {
             data[i] = data[i].multiply(d);
@@ -550,6 +585,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapDivide(T d)
         throws NullArgumentException, MathArithmeticException {
         MathUtils.checkNotNull(d);
@@ -561,6 +597,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapDivideToSelf(T d)
         throws NullArgumentException, MathArithmeticException {
         MathUtils.checkNotNull(d);
@@ -571,6 +608,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapInv() throws MathArithmeticException {
         T[] out = MathArrays.buildArray(field, data.length);
         final T one = field.getOne();
@@ -585,6 +623,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> mapInvToSelf() throws MathArithmeticException {
         final T one = field.getOne();
         for (int i = 0; i < data.length; i++) {
@@ -598,6 +637,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> ebeMultiply(FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -619,6 +659,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}
      */
+    @Impure
     public ArrayFieldVector<T> ebeMultiply(ArrayFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.data.length);
@@ -630,6 +671,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> ebeDivide(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         try {
@@ -656,6 +698,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code this}
      * @throws MathArithmeticException if one entry of {@code v} is zero.
      */
+    @Impure
     public ArrayFieldVector<T> ebeDivide(ArrayFieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         checkVectorDimensions(v.data.length);
@@ -671,6 +714,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public T[] getData() {
         return data.clone();
     }
@@ -680,11 +724,13 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * <p>Does not make a fresh copy of the underlying data.</p>
      * @return array of entries
      */
+    @Pure
     public T[] getDataRef() {
         return data;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public T dotProduct(FieldVector<T> v)
         throws DimensionMismatchException {
         try {
@@ -706,6 +752,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws DimensionMismatchException if {@code v} is not the same size as
      * {@code this}
      */
+    @Impure
     public T dotProduct(ArrayFieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.data.length);
@@ -717,6 +764,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> projection(FieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         return v.mapMultiply(dotProduct(v).divide(v.dotProduct(v)));
@@ -729,12 +777,14 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * {@code this}
      * @throws MathArithmeticException if {@code v} is the null vector.
      */
+    @Impure
     public ArrayFieldVector<T> projection(ArrayFieldVector<T> v)
         throws DimensionMismatchException, MathArithmeticException {
         return (ArrayFieldVector<T>) v.mapMultiply(dotProduct(v).divide(v.dotProduct(v)));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldMatrix<T> outerProduct(FieldVector<T> v) {
         try {
             return outerProduct((ArrayFieldVector<T>) v);
@@ -756,6 +806,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param v vector with which outer product should be computed
      * @return the matrix outer product between instance and v
      */
+    @Impure
     public FieldMatrix<T> outerProduct(ArrayFieldVector<T> v) {
         final int m = data.length;
         final int n = v.data.length;
@@ -769,16 +820,19 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Pure
     public T getEntry(int index) {
         return data[index];
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getDimension() {
         return data.length;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> append(FieldVector<T> v) {
         try {
             return append((ArrayFieldVector<T>) v);
@@ -792,11 +846,13 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param v vector to append to this one.
      * @return a new vector
      */
+    @Impure
     public ArrayFieldVector<T> append(ArrayFieldVector<T> v) {
         return new ArrayFieldVector<T>(this, v);
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> append(T in) {
         final T[] out = MathArrays.buildArray(field, data.length + 1);
         System.arraycopy(data, 0, out, 0, data.length);
@@ -805,6 +861,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public FieldVector<T> getSubVector(int index, int n)
         throws OutOfRangeException, NotPositiveException {
         if (n < 0) {
@@ -821,6 +878,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setEntry(int index, T value) {
         try {
             data[index] = value;
@@ -830,6 +888,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void setSubVector(int index, FieldVector<T> v) throws OutOfRangeException {
         try {
             try {
@@ -852,6 +911,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param v vector containing the values to set.
      * @throws OutOfRangeException if the index is invalid.
      */
+    @Impure
     public void set(int index, ArrayFieldVector<T> v) throws OutOfRangeException {
         try {
             System.arraycopy(v.data, 0, data, index, v.data.length);
@@ -862,11 +922,13 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void set(T value) {
         Arrays.fill(data, value);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
     public T[] toArray(){
         return data.clone();
     }
@@ -877,6 +939,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @exception DimensionMismatchException if the vectors do not
      * have the same dimensions
      */
+    @Impure
     protected void checkVectorDimensions(FieldVector<T> v)
         throws DimensionMismatchException {
         checkVectorDimensions(v.getDimension());
@@ -889,6 +952,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @throws DimensionMismatchException if the dimension is not equal to the
      * size of {@code this} vector.
      */
+    @Impure
     protected void checkVectorDimensions(int n)
         throws DimensionMismatchException {
         if (data.length != n) {
@@ -903,6 +967,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @return {@code true} if two vector objects are equal, {@code false}
      * otherwise.
      */
+    @Impure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -936,6 +1001,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * <p>All NaN values have the same hash code.</p>
      * @return a hash code value for this object
      */
+    @Pure
     @Override
     public int hashCode() {
         int h = 3542;
@@ -951,6 +1017,7 @@ public class ArrayFieldVector<T extends FieldElement<T>> implements FieldVector<
      * @param index Index to check.
      * @exception OutOfRangeException if the index is not valid.
      */
+    @Impure
     private void checkIndex(final int index) throws OutOfRangeException {
         if (index < 0 || index >= getDimension()) {
             throw new OutOfRangeException(LocalizedFormats.INDEX,

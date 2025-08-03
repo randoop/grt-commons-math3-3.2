@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.Localizable;
 
@@ -40,6 +42,7 @@ public class OutOfRangeException extends MathIllegalNumberException {
      * @param lo Lower bound.
      * @param hi Higher bound.
      */
+    @Impure
     public OutOfRangeException(Number wrong,
                                Number lo,
                                Number hi) {
@@ -55,6 +58,7 @@ public class OutOfRangeException extends MathIllegalNumberException {
      * @param lo Lower bound.
      * @param hi Higher bound.
      */
+    @Impure
     public OutOfRangeException(Localizable specific,
                                Number wrong,
                                Number lo,
@@ -67,12 +71,14 @@ public class OutOfRangeException extends MathIllegalNumberException {
     /**
      * @return the lower bound.
      */
+    @Pure
     public Number getLo() {
         return lo;
     }
     /**
      * @return the higher bound.
      */
+    @Pure
     public Number getHi() {
         return hi;
     }

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 
@@ -45,6 +46,7 @@ public interface DecompositionSolver {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     RealVector solve(final RealVector b);
 
     /** Solve the linear equation A &times; X = B for matrices A.
@@ -57,12 +59,14 @@ public interface DecompositionSolver {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     RealMatrix solve(final RealMatrix b);
 
     /**
      * Check if the decomposed matrix is non-singular.
      * @return true if the decomposed matrix is non-singular.
      */
+    @Impure
     boolean isNonSingular();
 
     /** Get the inverse (or pseudo-inverse) of the decomposed matrix.
@@ -70,5 +74,6 @@ public interface DecompositionSolver {
      * @throws SingularMatrixException
      * if the decomposed matrix is singular.
      */
+    @Impure
     RealMatrix getInverse();
 }

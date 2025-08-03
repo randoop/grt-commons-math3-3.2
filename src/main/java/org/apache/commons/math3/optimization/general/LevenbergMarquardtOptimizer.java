@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 
 import org.apache.commons.math3.exception.ConvergenceException;
@@ -154,6 +156,8 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      *  <li>QR ranking threshold: {@link Precision#SAFE_MIN}</li>
      * </ul>
      */
+    @SideEffectFree
+    @Impure
     public LevenbergMarquardtOptimizer() {
         this(100, 1e-10, 1e-10, 1e-10, Precision.SAFE_MIN);
     }
@@ -173,6 +177,8 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      *
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     public LevenbergMarquardtOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         this(100, checker, 1e-10, 1e-10, 1e-10, Precision.SAFE_MIN);
     }
@@ -199,6 +205,8 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * decomposition, it is considered to be a zero vector and hence the rank
      * of the matrix is reduced.
      */
+    @SideEffectFree
+    @Impure
     public LevenbergMarquardtOptimizer(double initialStepBoundFactor,
                                        ConvergenceChecker<PointVectorValuePair> checker,
                                        double costRelativeTolerance,
@@ -231,6 +239,8 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * @param orthoTolerance Desired max cosine on the orthogonality between
      * the function vector and the columns of the Jacobian.
      */
+    @SideEffectFree
+    @Impure
     public LevenbergMarquardtOptimizer(double costRelativeTolerance,
                                        double parRelativeTolerance,
                                        double orthoTolerance) {
@@ -262,6 +272,8 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * decomposition, it is considered to be a zero vector and hence the rank
      * of the matrix is reduced.
      */
+    @SideEffectFree
+    @Impure
     public LevenbergMarquardtOptimizer(double initialStepBoundFactor,
                                        double costRelativeTolerance,
                                        double parRelativeTolerance,
@@ -276,6 +288,7 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointVectorValuePair doOptimize() {
         final int nR = getTarget().length; // Number of observed data.
@@ -552,6 +565,7 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * @param work2 work array
      * @param work3 work array
      */
+    @Impure
     private void determineLMParameter(double[] qy, double delta, double[] diag,
                                       double[] work1, double[] work2, double[] work3) {
         final int nC = weightedJacobian[0].length;
@@ -722,6 +736,7 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * @param lmDiag diagonal elements associated with lmDir
      * @param work work array
      */
+    @Impure
     private void determineLMDirection(double[] qy, double[] diag,
                                       double[] lmDiag, double[] work) {
 
@@ -847,6 +862,7 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      * @param jacobian Weighted Jacobian matrix at the current point.
      * @exception ConvergenceException if the decomposition cannot be performed
      */
+    @Impure
     private void qrDecomposition(RealMatrix jacobian) throws ConvergenceException {
         // Code in this class assumes that the weighted Jacobian is -(W^(1/2) J),
         // hence the multiplication by -1.
@@ -925,6 +941,7 @@ public class LevenbergMarquardtOptimizer extends AbstractLeastSquaresOptimizer {
      *
      * @param y vector to multiply (will be overwritten with the result)
      */
+    @Impure
     private void qTy(double[] y) {
         final int nR = weightedJacobian.length;
         final int nC = weightedJacobian[0].length;

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.analysis.solvers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.exception.NoBracketingException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -46,6 +48,8 @@ public class SecantSolver extends AbstractUnivariateSolver {
     protected static final double DEFAULT_ABSOLUTE_ACCURACY = 1e-6;
 
     /** Construct a solver with default accuracy (1e-6). */
+    @SideEffectFree
+    @Impure
     public SecantSolver() {
         super(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -55,6 +59,8 @@ public class SecantSolver extends AbstractUnivariateSolver {
      *
      * @param absoluteAccuracy absolute accuracy
      */
+    @SideEffectFree
+    @Impure
     public SecantSolver(final double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -65,12 +71,15 @@ public class SecantSolver extends AbstractUnivariateSolver {
      * @param relativeAccuracy relative accuracy
      * @param absoluteAccuracy absolute accuracy
      */
+    @SideEffectFree
+    @Impure
     public SecantSolver(final double relativeAccuracy,
                         final double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected final double doSolve()
         throws TooManyEvaluationsException,

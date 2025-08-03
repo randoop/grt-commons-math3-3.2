@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Comparator;
 
 import org.apache.commons.math3.analysis.MultivariateFunction;
@@ -97,6 +99,8 @@ public class SimplexOptimizer
      * checker}.
      * @deprecated See {@link SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public SimplexOptimizer() {
         this(new SimpleValueChecker());
@@ -105,6 +109,8 @@ public class SimplexOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     public SimplexOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -113,6 +119,8 @@ public class SimplexOptimizer
      * @param rel Relative threshold.
      * @param abs Absolute threshold.
      */
+    @SideEffectFree
+    @Impure
     public SimplexOptimizer(double rel, double abs) {
         this(new SimpleValueChecker(rel, abs));
     }
@@ -125,6 +133,7 @@ public class SimplexOptimizer
      * argument of the {@link #optimize(int,MultivariateFunction,GoalType,OptimizationData[])}
      * method.
      */
+    @Impure
     @Deprecated
     public void setSimplex(AbstractSimplex simplex) {
         parseOptimizationData(simplex);
@@ -144,6 +153,7 @@ public class SimplexOptimizer
      * @return the point/value pair giving the optimal value for objective
      * function.
      */
+    @Impure
     @Override
     protected PointValuePair optimizeInternal(int maxEval, MultivariateFunction f,
                                               GoalType goalType,
@@ -165,6 +175,7 @@ public class SimplexOptimizer
      *  <li>{@link AbstractSimplex}</li>
      * </ul>
      */
+    @Impure
     private void parseOptimizationData(OptimizationData... optData) {
         // The existing values (as set by the previous call) are reused if
         // not provided in the argument list.
@@ -177,6 +188,7 @@ public class SimplexOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         if (simplex == null) {
@@ -187,6 +199,7 @@ public class SimplexOptimizer
         // evaluations counter.
         final MultivariateFunction evalFunc
             = new MultivariateFunction() {
+                @Impure
                 public double value(double[] point) {
                     return computeObjectiveValue(point);
                 }
@@ -195,6 +208,7 @@ public class SimplexOptimizer
         final boolean isMinim = getGoalType() == GoalType.MINIMIZE;
         final Comparator<PointValuePair> comparator
             = new Comparator<PointValuePair>() {
+            @Impure
             public int compare(final PointValuePair o1,
                                final PointValuePair o2) {
                 final double v1 = o1.getValue();

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.descriptive.moment;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -76,6 +78,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * Create a FirstMoment instance
      */
+    @Impure
     public FirstMoment() {
         n = 0;
         m1 = Double.NaN;
@@ -90,6 +93,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
      * @param original the {@code FirstMoment} instance to copy
      * @throws NullArgumentException if original is null
      */
+     @Impure
      public FirstMoment(FirstMoment original) throws NullArgumentException {
          super();
          copy(original, this);
@@ -98,6 +102,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+     @Impure
      @Override
     public void increment(final double d) {
         if (n == 0) {
@@ -113,6 +118,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         m1 = Double.NaN;
@@ -124,6 +130,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return m1;
@@ -132,6 +139,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -139,6 +147,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public FirstMoment copy() {
         FirstMoment result = new FirstMoment();
@@ -155,6 +164,7 @@ class FirstMoment extends AbstractStorelessUnivariateStatistic
      * @param dest FirstMoment to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(FirstMoment source, FirstMoment dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

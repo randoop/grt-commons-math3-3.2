@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -62,6 +64,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedRealDistribution(final double[] singletons, final double[] probabilities)
     throws DimensionMismatchException, NotPositiveException, MathArithmeticException,
            NotFiniteNumberException, NotANumberException {
@@ -82,6 +85,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      * @throws NotANumberException if any of the probabilities are NaN.
      * @throws MathArithmeticException all of the probabilities are 0.
      */
+    @Impure
     public EnumeratedRealDistribution(final RandomGenerator rng,
                                     final double[] singletons, final double[] probabilities)
         throws DimensionMismatchException, NotPositiveException, MathArithmeticException,
@@ -103,6 +107,8 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
     /**
      * {@inheritDoc}
      */
+    @Pure
+    @Impure
     @Override
     public double probability(final double x) {
         return innerDistribution.probability(x);
@@ -117,6 +123,8 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      * @param x the point at which the PMF is evaluated
      * @return the value of the probability mass function at point {@code x}
      */
+    @Pure
+    @Impure
     public double density(final double x) {
         return probability(x);
     }
@@ -124,6 +132,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public double cumulativeProbability(final double x) {
         double probability = 0;
 
@@ -141,6 +150,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code sum(singletons[i] * probabilities[i])}
      */
+    @Impure
     public double getNumericalMean() {
         double mean = 0;
 
@@ -156,6 +166,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code sum((singletons[i] - mean) ^ 2 * probabilities[i])}
      */
+    @Impure
     public double getNumericalVariance() {
         double mean = 0;
         double meanOfSquares = 0;
@@ -175,6 +186,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return the lowest value with non-zero probability.
      */
+    @Impure
     public double getSupportLowerBound() {
         double min = Double.POSITIVE_INFINITY;
         for (final Pair<Double, Double> sample : innerDistribution.getPmf()) {
@@ -193,6 +205,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return the highest value with non-zero probability.
      */
+    @Impure
     public double getSupportUpperBound() {
         double max = Double.NEGATIVE_INFINITY;
         for (final Pair<Double, Double> sample : innerDistribution.getPmf()) {
@@ -211,6 +224,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return true;
     }
@@ -222,6 +236,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return true;
     }
@@ -233,6 +248,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }
@@ -240,6 +256,7 @@ public class EnumeratedRealDistribution extends AbstractRealDistribution {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public double sample() {
         return innerDistribution.sample();

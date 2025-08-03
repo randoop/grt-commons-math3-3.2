@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.math3.dfp;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /** Subclass of {@link Dfp} which hides the radix-10000 artifacts of the superclass.
  * This should give outward appearances of being a decimal number with DIGITS*4-3
@@ -29,6 +32,8 @@ public class DfpDec extends Dfp {
     /** Makes an instance with a value of zero.
      * @param factory factory linked to this instance
      */
+    @SideEffectFree
+    @Impure
     protected DfpDec(final DfpField factory) {
         super(factory);
     }
@@ -37,6 +42,7 @@ public class DfpDec extends Dfp {
      * @param factory factory linked to this instance
      * @param x value to convert to an instance
      */
+    @Impure
     protected DfpDec(final DfpField factory, byte x) {
         super(factory, x);
     }
@@ -45,6 +51,7 @@ public class DfpDec extends Dfp {
      * @param factory factory linked to this instance
      * @param x value to convert to an instance
      */
+    @Impure
     protected DfpDec(final DfpField factory, int x) {
         super(factory, x);
     }
@@ -53,6 +60,7 @@ public class DfpDec extends Dfp {
      * @param factory factory linked to this instance
      * @param x value to convert to an instance
      */
+    @Impure
     protected DfpDec(final DfpField factory, long x) {
         super(factory, x);
     }
@@ -61,6 +69,7 @@ public class DfpDec extends Dfp {
      * @param factory factory linked to this instance
      * @param x value to convert to an instance
      */
+    @Impure
     protected DfpDec(final DfpField factory, double x) {
         super(factory, x);
         round(0);
@@ -69,6 +78,7 @@ public class DfpDec extends Dfp {
     /** Copy constructor.
      * @param d instance to copy
      */
+    @Impure
     public DfpDec(final Dfp d) {
         super(d);
         round(0);
@@ -78,6 +88,7 @@ public class DfpDec extends Dfp {
      * @param factory factory linked to this instance
      * @param s string representation of the instance
      */
+    @Impure
     protected DfpDec(final DfpField factory, final String s) {
         super(factory, s);
         round(0);
@@ -89,41 +100,50 @@ public class DfpDec extends Dfp {
      * @param nans code of the value, must be one of {@link #INFINITE},
      * {@link #SNAN},  {@link #QNAN}
      */
+    @SideEffectFree
+    @Impure
     protected DfpDec(final DfpField factory, final byte sign, final byte nans) {
         super(factory, sign, nans);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public Dfp newInstance() {
         return new DfpDec(getField());
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final byte x) {
         return new DfpDec(getField(), x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final int x) {
         return new DfpDec(getField(), x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final long x) {
         return new DfpDec(getField(), x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final double x) {
         return new DfpDec(getField(), x);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final Dfp d) {
 
@@ -140,12 +160,15 @@ public class DfpDec extends Dfp {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp newInstance(final String s) {
         return new DfpDec(getField(), s);
     }
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     @Override
     public Dfp newInstance(final byte sign, final byte nans) {
         return new DfpDec(getField(), sign, nans);
@@ -156,11 +179,14 @@ public class DfpDec extends Dfp {
      * override this to return something less.
      * @return number of decimal digits this class is going to represent
      */
+    @Pure
+    @Impure
     protected int getDecimalDigits() {
         return getRadixDigits() * 4 - 3;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected int round(int in) {
 
@@ -289,6 +315,7 @@ public class DfpDec extends Dfp {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public Dfp nextAfter(Dfp x) {
 

@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -58,6 +60,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @throws NumberIsTooLargeException if the total number of entries of the
      * matrix is larger than {@code Integer.MAX_VALUE}.
      */
+    @Impure
     public OpenMapRealMatrix(int rowDimension, int columnDimension)
         throws NotStrictlyPositiveException, NumberIsTooLargeException {
         super(rowDimension, columnDimension);
@@ -76,6 +79,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      *
      * @param matrix matrix to copy.
      */
+    @Impure
     public OpenMapRealMatrix(OpenMapRealMatrix matrix) {
         this.rows = matrix.rows;
         this.columns = matrix.columns;
@@ -83,6 +87,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealMatrix copy() {
         return new OpenMapRealMatrix(this);
@@ -94,6 +99,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @throws NumberIsTooLargeException if the total number of entries of the
      * matrix is larger than {@code Integer.MAX_VALUE}.
      */
+    @Impure
     @Override
     public OpenMapRealMatrix createMatrix(int rowDimension, int columnDimension)
         throws NotStrictlyPositiveException, NumberIsTooLargeException {
@@ -101,6 +107,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getColumnDimension() {
         return columns;
@@ -114,6 +121,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public OpenMapRealMatrix add(OpenMapRealMatrix m)
         throws MatrixDimensionMismatchException {
 
@@ -132,6 +140,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public OpenMapRealMatrix subtract(final RealMatrix m)
         throws MatrixDimensionMismatchException {
@@ -150,6 +159,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @throws MatrixDimensionMismatchException if {@code m} is not the same
      * size as {@code this}.
      */
+    @Impure
     public OpenMapRealMatrix subtract(OpenMapRealMatrix m)
         throws MatrixDimensionMismatchException {
         MatrixUtils.checkAdditionCompatible(this, m);
@@ -172,6 +182,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * {@code OpenMapRealMatrix}, and the total number of entries of the product
      * is larger than {@code Integer.MAX_VALUE}.
      */
+    @Impure
     @Override
     public RealMatrix multiply(final RealMatrix m)
         throws DimensionMismatchException, NumberIsTooLargeException {
@@ -208,6 +219,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @throws NumberIsTooLargeException if the total number of entries of the
      * product is larger than {@code Integer.MAX_VALUE}.
      */
+    @Impure
     public OpenMapRealMatrix multiply(OpenMapRealMatrix m)
         throws DimensionMismatchException, NumberIsTooLargeException {
         // Safety check.
@@ -240,6 +252,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public double getEntry(int row, int column) throws OutOfRangeException {
         MatrixUtils.checkRowIndex(this, row);
@@ -248,12 +261,14 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int getRowDimension() {
         return rows;
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void setEntry(int row, int column, double value)
         throws OutOfRangeException {
@@ -267,6 +282,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void addToEntry(int row, int column, double increment)
         throws OutOfRangeException {
@@ -282,6 +298,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void multiplyEntry(int row, int column, double factor)
         throws OutOfRangeException {
@@ -302,6 +319,7 @@ public class OpenMapRealMatrix extends AbstractRealMatrix
      * @param column column index of the matrix element
      * @return key within the map to access the matrix element
      */
+    @Pure
     private int computeKey(int row, int column) {
         return row * columns + column;
     }

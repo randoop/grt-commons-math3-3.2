@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.function.Sqrt;
 import org.apache.commons.math3.util.MathArrays;
 
@@ -40,6 +42,7 @@ public class JacobiPreconditioner extends RealLinearOperator {
      * @param deep {@code true} if a deep copy of the above array should be
      * performed
      */
+    @Impure
     public JacobiPreconditioner(final double[] diag, final boolean deep) {
         this.diag = new ArrayRealVector(diag, deep);
     }
@@ -57,6 +60,7 @@ public class JacobiPreconditioner extends RealLinearOperator {
      * coefficients of the specified linear operator
      * @throws NonSquareOperatorException if {@code a} is not square
      */
+    @Impure
     public static JacobiPreconditioner create(final RealLinearOperator a)
         throws NonSquareOperatorException {
         final int n = a.getColumnDimension();
@@ -81,18 +85,23 @@ public class JacobiPreconditioner extends RealLinearOperator {
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     @Override
     public int getColumnDimension() {
         return diag.getDimension();
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     @Override
     public int getRowDimension() {
         return diag.getDimension();
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector operate(final RealVector x) {
         // Dimension check is carried out by ebeDivide
@@ -109,10 +118,12 @@ public class JacobiPreconditioner extends RealLinearOperator {
      * @return the square root of {@code this} preconditioner
      * @since 3.1
      */
+    @Impure
     public RealLinearOperator sqrt() {
         final RealVector sqrtDiag = diag.map(new Sqrt());
         return new RealLinearOperator() {
             /** {@inheritDoc} */
+            @Impure
             @Override
             public RealVector operate(final RealVector x) {
                 return new ArrayRealVector(MathArrays.ebeDivide(x.toArray(),
@@ -121,12 +132,14 @@ public class JacobiPreconditioner extends RealLinearOperator {
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public int getRowDimension() {
                 return sqrtDiag.getDimension();
             }
 
             /** {@inheritDoc} */
+            @Impure
             @Override
             public int getColumnDimension() {
                 return sqrtDiag.getDimension();

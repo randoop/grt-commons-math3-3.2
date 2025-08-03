@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.ExceptionContextProvider;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -37,6 +38,7 @@ public class MathParseException extends MathIllegalStateException
      * @param type Class of the object supposedly represented by the
      * {@code wrong} string.
      */
+    @Impure
     public MathParseException(String wrong,
                               int position,
                               Class<?> type) {
@@ -49,6 +51,7 @@ public class MathParseException extends MathIllegalStateException
      * @param position Index, in the {@code wrong} string, that caused the
      * parsing to fail.
      */
+    @Impure
     public MathParseException(String wrong,
                               int position) {
         getContext().addMessage(LocalizedFormats.CANNOT_PARSE,

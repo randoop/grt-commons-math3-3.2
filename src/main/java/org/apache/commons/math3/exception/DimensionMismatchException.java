@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.util.Localizable;
 
@@ -38,6 +40,7 @@ public class DimensionMismatchException extends MathIllegalNumberException {
      * @param wrong Wrong dimension.
      * @param expected Expected dimension.
      */
+    @Impure
     public DimensionMismatchException(Localizable specific,
                                       int wrong,
                                       int expected) {
@@ -51,6 +54,7 @@ public class DimensionMismatchException extends MathIllegalNumberException {
      * @param wrong Wrong dimension.
      * @param expected Expected dimension.
      */
+    @Impure
     public DimensionMismatchException(int wrong,
                                       int expected) {
         this(LocalizedFormats.DIMENSIONS_MISMATCH_SIMPLE, wrong, expected);
@@ -59,6 +63,7 @@ public class DimensionMismatchException extends MathIllegalNumberException {
     /**
      * @return the expected dimension.
      */
+    @Pure
     public int getDimension() {
         return dimension;
     }

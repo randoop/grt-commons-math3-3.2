@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.special.Gamma;
@@ -56,6 +59,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      * @param alpha First shape parameter (must be positive).
      * @param beta Second shape parameter (must be positive).
      */
+    @Impure
     public BetaDistribution(double alpha, double beta) {
         this(alpha, beta, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);
     }
@@ -70,6 +74,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      * {@link #DEFAULT_INVERSE_ABSOLUTE_ACCURACY}).
      * @since 2.1
      */
+    @Impure
     public BetaDistribution(double alpha, double beta, double inverseCumAccuracy) {
         this(new Well19937c(), alpha, beta, inverseCumAccuracy);
     }
@@ -85,6 +90,8 @@ public class BetaDistribution extends AbstractRealDistribution {
      * {@link #DEFAULT_INVERSE_ABSOLUTE_ACCURACY}).
      * @since 3.1
      */
+    @SideEffectFree
+    @Impure
     public BetaDistribution(RandomGenerator rng,
                             double alpha,
                             double beta,
@@ -102,6 +109,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      *
      * @return the first shape parameter.
      */
+    @Pure
     public double getAlpha() {
         return alpha;
     }
@@ -111,11 +119,13 @@ public class BetaDistribution extends AbstractRealDistribution {
      *
      * @return the second shape parameter.
      */
+    @Pure
     public double getBeta() {
         return beta;
     }
 
     /** Recompute the normalization factor. */
+    @Impure
     private void recomputeZ() {
         if (Double.isNaN(z)) {
             z = Gamma.logGamma(alpha) + Gamma.logGamma(beta) - Gamma.logGamma(alpha + beta);
@@ -123,6 +133,7 @@ public class BetaDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(double x) {
         recomputeZ();
         if (x < 0 || x > 1) {
@@ -145,6 +156,7 @@ public class BetaDistribution extends AbstractRealDistribution {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double cumulativeProbability(double x)  {
         if (x <= 0) {
             return 0;
@@ -162,6 +174,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      * @return the solver absolute accuracy.
      * @since 2.1
      */
+    @Pure
     @Override
     protected double getSolverAbsoluteAccuracy() {
         return solverAbsoluteAccuracy;
@@ -173,6 +186,8 @@ public class BetaDistribution extends AbstractRealDistribution {
      * For first shape parameter {@code alpha} and second shape parameter
      * {@code beta}, the mean is {@code alpha / (alpha + beta)}.
      */
+    @Pure
+    @Impure
     public double getNumericalMean() {
         final double a = getAlpha();
         return a / (a + getBeta());
@@ -185,6 +200,8 @@ public class BetaDistribution extends AbstractRealDistribution {
      * {@code beta}, the variance is
      * {@code (alpha * beta) / [(alpha + beta)^2 * (alpha + beta + 1)]}.
      */
+    @Pure
+    @Impure
     public double getNumericalVariance() {
         final double a = getAlpha();
         final double b = getBeta();
@@ -199,6 +216,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      *
      * @return lower bound of the support (always 0)
      */
+    @Pure
     public double getSupportLowerBound() {
         return 0;
     }
@@ -210,16 +228,19 @@ public class BetaDistribution extends AbstractRealDistribution {
      *
      * @return upper bound of the support (always 1)
      */
+    @Pure
     public double getSupportUpperBound() {
         return 1;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportLowerBoundInclusive() {
         return false;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public boolean isSupportUpperBoundInclusive() {
         return false;
     }
@@ -231,6 +252,7 @@ public class BetaDistribution extends AbstractRealDistribution {
      *
      * @return {@code true}
      */
+    @Pure
     public boolean isSupportConnected() {
         return true;
     }

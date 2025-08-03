@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.optimization;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Target of the optimization procedure.
@@ -36,6 +37,7 @@ public class Target implements OptimizationData {
     /**
      * @param observations Target values.
      */
+    @SideEffectFree
     public Target(double[] observations) {
         target = observations.clone();
     }
@@ -45,6 +47,7 @@ public class Target implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getTarget() {
         return target.clone();
     }

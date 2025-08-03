@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.optimization.BaseMultivariateOptimizer;
 import org.apache.commons.math3.optimization.BaseMultivariateSimpleBoundsOptimizer;
@@ -54,17 +56,22 @@ public abstract class BaseAbstractMultivariateSimpleBoundsOptimizer<FUNC extends
      * @see BaseAbstractMultivariateOptimizer#BaseAbstractMultivariateOptimizer()
      * @deprecated See {@link org.apache.commons.math3.optimization.SimpleValueChecker#SimpleValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     protected BaseAbstractMultivariateSimpleBoundsOptimizer() {}
 
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     protected BaseAbstractMultivariateSimpleBoundsOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public PointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                    double[] startPoint) {
@@ -73,6 +80,7 @@ public abstract class BaseAbstractMultivariateSimpleBoundsOptimizer<FUNC extends
     }
 
     /** {@inheritDoc} */
+    @Impure
     public PointValuePair optimize(int maxEval, FUNC f, GoalType goalType,
                                    double[] startPoint,
                                    double[] lower, double[] upper) {

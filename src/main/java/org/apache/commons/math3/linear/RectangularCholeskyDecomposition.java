@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.util.FastMath;
 
 /**
@@ -65,6 +67,7 @@ public class RectangularCholeskyDecomposition {
      * positive semidefinite.
      * @since 3.1
      */
+    @Impure
     public RectangularCholeskyDecomposition(RealMatrix matrix)
         throws NonPositiveDefiniteMatrixException {
         this(matrix, 0);
@@ -79,6 +82,7 @@ public class RectangularCholeskyDecomposition {
      * @exception NonPositiveDefiniteMatrixException if the matrix is not
      * positive semidefinite.
      */
+    @Impure
     public RectangularCholeskyDecomposition(RealMatrix matrix, double small)
         throws NonPositiveDefiniteMatrixException {
 
@@ -178,6 +182,7 @@ public class RectangularCholeskyDecomposition {
      * @return root of the square matrix
      * @see #getRank()
      */
+    @Pure
     public RealMatrix getRootMatrix() {
         return root;
     }
@@ -189,6 +194,7 @@ public class RectangularCholeskyDecomposition {
      * @return r of the square matrix.
      * @see #getRootMatrix()
      */
+    @Pure
     public int getRank() {
         return rank;
     }

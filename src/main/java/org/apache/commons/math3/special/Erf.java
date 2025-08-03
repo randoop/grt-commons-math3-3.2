@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.special;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.FastMath;
 
 /**
@@ -41,6 +43,7 @@ public class Erf {
     /**
      * Default constructor.  Prohibit instantiation.
      */
+    @SideEffectFree
     private Erf() {}
 
     /**
@@ -63,6 +66,7 @@ public class Erf {
      * if the algorithm fails to converge.
      * @see Gamma#regularizedGammaP(double, double, double, int)
      */
+    @Impure
     public static double erf(double x) {
         if (FastMath.abs(x) > 40) {
             return x > 0 ? 1 : -1;
@@ -94,6 +98,7 @@ public class Erf {
      * @see Gamma#regularizedGammaQ(double, double, double, int)
      * @since 2.2
      */
+    @Impure
     public static double erfc(double x) {
         if (FastMath.abs(x) > 40) {
             return x > 0 ? 0 : 2;
@@ -112,6 +117,7 @@ public class Erf {
      * @param x2 the second value
      * @return erf(x2) - erf(x1)
      */
+    @Impure
     public static double erf(double x1, double x2) {
         if(x1 > x2) {
             return -erf(x2, x1);
@@ -140,6 +146,7 @@ public class Erf {
      * @return t such that x = erf(t)
      * @since 3.2
      */
+    @Impure
     public static double erfInv(final double x) {
 
         // beware that the logarithm argument must be
@@ -236,6 +243,7 @@ public class Erf {
      * @return t such that x = erfc(t)
      * @since 3.2
      */
+    @Impure
     public static double erfcInv(final double x) {
         return erfInv(1 - x);
     }

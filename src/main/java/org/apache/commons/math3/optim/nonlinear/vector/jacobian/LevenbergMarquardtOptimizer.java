@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector.jacobian;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -160,6 +161,7 @@ public class LevenbergMarquardtOptimizer
      *  <li>QR ranking threshold: {@link Precision#SAFE_MIN}</li>
      * </ul>
      */
+    @Impure
     public LevenbergMarquardtOptimizer() {
         this(100, 1e-10, 1e-10, 1e-10, Precision.SAFE_MIN);
     }
@@ -179,6 +181,7 @@ public class LevenbergMarquardtOptimizer
      *
      * @param checker Convergence checker.
      */
+    @Impure
     public LevenbergMarquardtOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         this(100, checker, 1e-10, 1e-10, 1e-10, Precision.SAFE_MIN);
     }
@@ -205,6 +208,7 @@ public class LevenbergMarquardtOptimizer
      * decomposition, it is considered to be a zero vector and hence the rank
      * of the matrix is reduced.
      */
+    @Impure
     public LevenbergMarquardtOptimizer(double initialStepBoundFactor,
                                        ConvergenceChecker<PointVectorValuePair> checker,
                                        double costRelativeTolerance,
@@ -237,6 +241,7 @@ public class LevenbergMarquardtOptimizer
      * @param orthoTolerance Desired max cosine on the orthogonality between
      * the function vector and the columns of the Jacobian.
      */
+    @Impure
     public LevenbergMarquardtOptimizer(double costRelativeTolerance,
                                        double parRelativeTolerance,
                                        double orthoTolerance) {
@@ -268,6 +273,7 @@ public class LevenbergMarquardtOptimizer
      * decomposition, it is considered to be a zero vector and hence the rank
      * of the matrix is reduced.
      */
+    @Impure
     public LevenbergMarquardtOptimizer(double initialStepBoundFactor,
                                        double costRelativeTolerance,
                                        double parRelativeTolerance,
@@ -282,6 +288,7 @@ public class LevenbergMarquardtOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointVectorValuePair doOptimize() {
         checkParameters();
@@ -555,6 +562,7 @@ public class LevenbergMarquardtOptimizer
      * @param work2 work array
      * @param work3 work array
      */
+    @Impure
     private void determineLMParameter(double[] qy, double delta, double[] diag,
                                       double[] work1, double[] work2, double[] work3) {
         final int nC = weightedJacobian[0].length;
@@ -724,6 +732,7 @@ public class LevenbergMarquardtOptimizer
      * @param lmDiag diagonal elements associated with lmDir
      * @param work work array
      */
+    @Impure
     private void determineLMDirection(double[] qy, double[] diag,
                                       double[] lmDiag, double[] work) {
 
@@ -849,6 +858,7 @@ public class LevenbergMarquardtOptimizer
      * @param jacobian Weighted Jacobian matrix at the current point.
      * @exception ConvergenceException if the decomposition cannot be performed
      */
+    @Impure
     private void qrDecomposition(RealMatrix jacobian) throws ConvergenceException {
         // Code in this class assumes that the weighted Jacobian is -(W^(1/2) J),
         // hence the multiplication by -1.
@@ -927,6 +937,7 @@ public class LevenbergMarquardtOptimizer
      *
      * @param y vector to multiply (will be overwritten with the result)
      */
+    @Impure
     private void qTy(double[] y) {
         final int nR = weightedJacobian.length;
         final int nC = weightedJacobian[0].length;
@@ -948,6 +959,7 @@ public class LevenbergMarquardtOptimizer
      * @throws MathUnsupportedOperationException if bounds were passed to the
      * {@link #optimize(OptimizationData[]) optimize} method.
      */
+    @Impure
     private void checkParameters() {
         if (getLowerBound() != null ||
             getUpperBound() != null) {

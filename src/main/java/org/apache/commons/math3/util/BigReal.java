@@ -17,6 +17,9 @@
 package org.apache.commons.math3.util;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -60,6 +63,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a BigDecimal.
      * @param val value of the instance
      */
+    @SideEffectFree
     public BigReal(BigDecimal val) {
         d =  val;
     }
@@ -67,6 +71,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a BigInteger.
      * @param val value of the instance
      */
+    @Impure
     public BigReal(BigInteger val) {
         d = new BigDecimal(val);
     }
@@ -75,6 +80,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param unscaledVal unscaled value
      * @param scale scale to use
      */
+    @Impure
     public BigReal(BigInteger unscaledVal, int scale) {
         d = new BigDecimal(unscaledVal, scale);
     }
@@ -84,6 +90,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param scale scale to use
      * @param mc to used
      */
+    @Impure
     public BigReal(BigInteger unscaledVal, int scale, MathContext mc) {
         d = new BigDecimal(unscaledVal, scale, mc);
     }
@@ -92,6 +99,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param val value of the instance
      * @param mc context to use
      */
+    @Impure
     public BigReal(BigInteger val, MathContext mc) {
         d = new BigDecimal(val, mc);
     }
@@ -99,6 +107,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a characters representation.
      * @param in character representation of the value
      */
+    @Impure
     public BigReal(char[] in) {
         d = new BigDecimal(in);
     }
@@ -108,6 +117,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param offset offset of the first character to analyze
      * @param len length of the array slice to analyze
      */
+    @Impure
     public BigReal(char[] in, int offset, int len) {
         d = new BigDecimal(in, offset, len);
     }
@@ -118,6 +128,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param len length of the array slice to analyze
      * @param mc context to use
      */
+    @Impure
     public BigReal(char[] in, int offset, int len, MathContext mc) {
         d = new BigDecimal(in, offset, len, mc);
     }
@@ -126,6 +137,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param in character representation of the value
      * @param mc context to use
      */
+    @Impure
     public BigReal(char[] in, MathContext mc) {
         d = new BigDecimal(in, mc);
     }
@@ -133,6 +145,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a double.
      * @param val value of the instance
      */
+    @Impure
     public BigReal(double val) {
         d = new BigDecimal(val);
     }
@@ -141,6 +154,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param val value of the instance
      * @param mc context to use
      */
+    @Impure
     public BigReal(double val, MathContext mc) {
         d = new BigDecimal(val, mc);
     }
@@ -148,6 +162,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from an int.
      * @param val value of the instance
      */
+    @Impure
     public BigReal(int val) {
         d = new BigDecimal(val);
     }
@@ -156,6 +171,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param val value of the instance
      * @param mc context to use
      */
+    @Impure
     public BigReal(int val, MathContext mc) {
         d = new BigDecimal(val, mc);
     }
@@ -163,6 +179,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a long.
      * @param val value of the instance
      */
+    @Impure
     public BigReal(long val) {
         d = new BigDecimal(val);
     }
@@ -171,6 +188,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param val value of the instance
      * @param mc context to use
      */
+    @Impure
     public BigReal(long val, MathContext mc) {
         d = new BigDecimal(val, mc);
     }
@@ -178,6 +196,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Build an instance from a String representation.
      * @param val character representation of the value
      */
+    @Impure
     public BigReal(String val) {
         d = new BigDecimal(val);
     }
@@ -186,6 +205,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param val character representation of the value
      * @param mc context to use
      */
+    @Impure
     public BigReal(String val, MathContext mc)  {
         d = new BigDecimal(val, mc);
     }
@@ -196,6 +216,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @return the rounding mode.
      * @since 2.1
      */
+    @Pure
     public RoundingMode getRoundingMode() {
         return roundingMode;
     }
@@ -205,6 +226,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param roundingMode rounding mode for decimal divisions
      * @since 2.1
      */
+    @Impure
     public void setRoundingMode(RoundingMode roundingMode) {
         this.roundingMode = roundingMode;
     }
@@ -215,6 +237,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @return the scale
      * @since 2.1
      */
+    @Pure
     public int getScale() {
         return scale;
     }
@@ -224,21 +247,25 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      * @param scale scale for division operations
      * @since 2.1
      */
+    @Impure
     public void setScale(int scale) {
         this.scale = scale;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BigReal add(BigReal a) {
         return new BigReal(d.add(a.d));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BigReal subtract(BigReal a) {
         return new BigReal(d.subtract(a.d));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BigReal negate() {
         return new BigReal(d.negate());
     }
@@ -248,6 +275,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      *
      * @throws MathArithmeticException if {@code a} is zero
      */
+    @Impure
     public BigReal divide(BigReal a) throws MathArithmeticException {
         try {
             return new BigReal(d.divide(a.d, scale, roundingMode));
@@ -262,6 +290,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
      *
      * @throws MathArithmeticException if {@code this} is zero
      */
+    @Impure
     public BigReal reciprocal() throws MathArithmeticException {
         try {
             return new BigReal(BigDecimal.ONE.divide(d, scale, roundingMode));
@@ -272,16 +301,19 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BigReal multiply(BigReal a) {
         return new BigReal(d.multiply(a.d));
     }
 
     /** {@inheritDoc} */
+    @Impure
     public BigReal multiply(final int n) {
         return new BigReal(d.multiply(new BigDecimal(n)));
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int compareTo(BigReal a) {
         return d.compareTo(a.d);
     }
@@ -289,6 +321,7 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Get the double value corresponding to the instance.
      * @return double value corresponding to the instance
      */
+    @Pure
     public double doubleValue() {
         return d.doubleValue();
     }
@@ -296,11 +329,13 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     /** Get the BigDecimal value corresponding to the instance.
      * @return BigDecimal value corresponding to the instance
      */
+    @Pure
     public BigDecimal bigDecimalValue() {
         return d;
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object other) {
         if (this == other){
@@ -314,12 +349,15 @@ public class BigReal implements FieldElement<BigReal>, Comparable<BigReal>, Seri
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         return d.hashCode();
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public Field<BigReal> getField() {
         return BigRealField.getInstance();
     }

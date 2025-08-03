@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -56,6 +57,7 @@ public abstract class PreconditionedIterativeLinearSolver
      *
      * @param maxIterations the maximum number of iterations
      */
+    @Impure
     public PreconditionedIterativeLinearSolver(final int maxIterations) {
         super(maxIterations);
     }
@@ -66,6 +68,7 @@ public abstract class PreconditionedIterativeLinearSolver
      * @param manager the custom iteration manager
      * @throws NullArgumentException if {@code manager} is {@code null}
      */
+    @Impure
     public PreconditionedIterativeLinearSolver(final IterationManager manager)
         throws NullArgumentException {
         super(manager);
@@ -90,6 +93,7 @@ public abstract class PreconditionedIterativeLinearSolver
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public RealVector solve(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b, final RealVector x0)
         throws NullArgumentException, NonSquareOperatorException,
@@ -99,6 +103,7 @@ public abstract class PreconditionedIterativeLinearSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a, final RealVector b)
         throws NullArgumentException, NonSquareOperatorException,
@@ -110,6 +115,7 @@ public abstract class PreconditionedIterativeLinearSolver
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector solve(final RealLinearOperator a, final RealVector b,
                             final RealVector x0)
@@ -136,6 +142,7 @@ public abstract class PreconditionedIterativeLinearSolver
      * @throws DimensionMismatchException if {@code m}, {@code b} or
      * {@code x0} have dimensions inconsistent with {@code a}
      */
+    @Impure
     protected static void checkParameters(final RealLinearOperator a,
         final RealLinearOperator m, final RealVector b, final RealVector x0)
         throws NullArgumentException, NonSquareOperatorException,
@@ -171,6 +178,7 @@ public abstract class PreconditionedIterativeLinearSolver
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public RealVector solve(RealLinearOperator a, RealLinearOperator m,
         RealVector b) throws NullArgumentException, NonSquareOperatorException,
         DimensionMismatchException, MaxCountExceededException {
@@ -199,12 +207,14 @@ public abstract class PreconditionedIterativeLinearSolver
      * {@link org.apache.commons.math3.util.Incrementor.MaxCountExceededCallback callback}
      * has been set at construction of the {@link IterationManager}
      */
+    @Impure
     public abstract RealVector solveInPlace(RealLinearOperator a,
         RealLinearOperator m, RealVector b, RealVector x0) throws
         NullArgumentException, NonSquareOperatorException,
         DimensionMismatchException, MaxCountExceededException;
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public RealVector solveInPlace(final RealLinearOperator a,
         final RealVector b, final RealVector x0) throws

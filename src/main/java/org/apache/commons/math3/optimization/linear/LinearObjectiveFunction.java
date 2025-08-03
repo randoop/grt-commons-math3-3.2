@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -56,6 +59,7 @@ public class LinearObjectiveFunction implements Serializable {
      * @param coefficients The coefficients for the linear equation being optimized
      * @param constantTerm The constant term of the linear equation
      */
+    @Impure
     public LinearObjectiveFunction(double[] coefficients, double constantTerm) {
         this(new ArrayRealVector(coefficients), constantTerm);
     }
@@ -64,6 +68,7 @@ public class LinearObjectiveFunction implements Serializable {
      * @param coefficients The coefficients for the linear equation being optimized
      * @param constantTerm The constant term of the linear equation
      */
+    @SideEffectFree
     public LinearObjectiveFunction(RealVector coefficients, double constantTerm) {
         this.coefficients = coefficients;
         this.constantTerm = constantTerm;
@@ -73,6 +78,7 @@ public class LinearObjectiveFunction implements Serializable {
      * Get the coefficients of the linear equation being optimized.
      * @return coefficients of the linear equation being optimized
      */
+    @Pure
     public RealVector getCoefficients() {
         return coefficients;
     }
@@ -81,6 +87,7 @@ public class LinearObjectiveFunction implements Serializable {
      * Get the constant of the linear equation being optimized.
      * @return constant of the linear equation being optimized
      */
+    @Pure
     public double getConstantTerm() {
         return constantTerm;
     }
@@ -90,6 +97,7 @@ public class LinearObjectiveFunction implements Serializable {
      * @param point point at which linear equation must be evaluated
      * @return value of the linear equation at the current point
      */
+    @Impure
     public double getValue(final double[] point) {
         return coefficients.dotProduct(new ArrayRealVector(point, false)) + constantTerm;
     }
@@ -99,10 +107,12 @@ public class LinearObjectiveFunction implements Serializable {
      * @param point point at which linear equation must be evaluated
      * @return value of the linear equation at the current point
      */
+    @Impure
     public double getValue(final RealVector point) {
         return coefficients.dotProduct(point) + constantTerm;
     }
 
+    @Pure
     @Override
     public boolean equals(Object other) {
 
@@ -118,6 +128,7 @@ public class LinearObjectiveFunction implements Serializable {
       return false;
     }
 
+    @SideEffectFree
     @Override
     public int hashCode() {
         return Double.valueOf(constantTerm).hashCode() ^ coefficients.hashCode();
@@ -128,6 +139,7 @@ public class LinearObjectiveFunction implements Serializable {
      * @param oos stream where object should be written
      * @throws IOException if object cannot be written to stream
      */
+    @Impure
     private void writeObject(ObjectOutputStream oos)
         throws IOException {
         oos.defaultWriteObject();
@@ -140,6 +152,7 @@ public class LinearObjectiveFunction implements Serializable {
      * @throws ClassNotFoundException if a class in the stream cannot be found
      * @throws IOException if object cannot be read from the stream
      */
+    @Impure
     private void readObject(ObjectInputStream ois)
       throws ClassNotFoundException, IOException {
         ois.defaultReadObject();

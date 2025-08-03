@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 
@@ -35,6 +37,8 @@ public interface RealDistribution {
      * @param x the point at which the PMF is evaluated
      * @return the value of the probability mass function at point {@code x}
      */
+    @Pure
+    @Impure
     double probability(double x);
 
     /**
@@ -49,6 +53,7 @@ public interface RealDistribution {
      * @param x the point at which the PDF is evaluated
      * @return the value of the probability density function at point {@code x}
      */
+    @Impure
     double density(double x);
 
     /**
@@ -61,6 +66,7 @@ public interface RealDistribution {
      * @return the probability that a random variable with this
      * distribution takes a value less than or equal to {@code x}
      */
+    @Impure
     double cumulativeProbability(double x);
 
     /**
@@ -77,6 +83,7 @@ public interface RealDistribution {
      * @deprecated As of 3.1. In 4.0, this method will be renamed
      * {@code probability(double x0, double x1)}.
      */
+    @Impure
     @Deprecated
     double cumulativeProbability(double x0, double x1) throws NumberIsTooLargeException;
 
@@ -94,6 +101,7 @@ public interface RealDistribution {
      * (largest 0-quantile for {@code p = 0})
      * @throws OutOfRangeException if {@code p < 0} or {@code p > 1}
      */
+    @Impure
     double inverseCumulativeProbability(double p) throws OutOfRangeException;
 
     /**
@@ -102,6 +110,7 @@ public interface RealDistribution {
      *
      * @return the mean or {@code Double.NaN} if it is not defined
      */
+    @Impure
     double getNumericalMean();
 
     /**
@@ -112,6 +121,7 @@ public interface RealDistribution {
      * for certain cases in {@link TDistribution}) or {@code Double.NaN} if it
      * is not defined
      */
+    @Impure
     double getNumericalVariance();
 
     /**
@@ -123,6 +133,7 @@ public interface RealDistribution {
      * @return lower bound of the support (might be
      * {@code Double.NEGATIVE_INFINITY})
      */
+    @Impure
     double getSupportLowerBound();
 
     /**
@@ -134,6 +145,7 @@ public interface RealDistribution {
      * @return upper bound of the support (might be
      * {@code Double.POSITIVE_INFINITY})
      */
+    @Impure
     double getSupportUpperBound();
 
     /**
@@ -146,6 +158,7 @@ public interface RealDistribution {
      * function returns a non-NaN, non-infinite value there
      * @deprecated to be removed in 4.0
      */
+    @Pure
     boolean isSupportLowerBoundInclusive();
 
     /**
@@ -158,6 +171,7 @@ public interface RealDistribution {
      * function returns a non-NaN, non-infinite value there
      * @deprecated to be removed in 4.0
      */
+    @Pure
     boolean isSupportUpperBoundInclusive();
 
     /**
@@ -167,6 +181,7 @@ public interface RealDistribution {
      *
      * @return whether the support is connected or not
      */
+    @Pure
     boolean isSupportConnected();
 
     /**
@@ -174,6 +189,7 @@ public interface RealDistribution {
      *
      * @param seed the new seed
      */
+    @Impure
     void reseedRandomGenerator(long seed);
 
     /**
@@ -181,6 +197,7 @@ public interface RealDistribution {
      *
      * @return a random value.
      */
+    @Impure
     double sample();
 
     /**
@@ -191,5 +208,6 @@ public interface RealDistribution {
      * @throws org.apache.commons.math3.exception.NotStrictlyPositiveException
      * if {@code sampleSize} is not positive
      */
+    @Impure
     double[] sample(int sampleSize);
 }

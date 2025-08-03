@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.optim.nonlinear.vector.jacobian;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.commons.math3.exception.MathInternalError;
@@ -59,6 +60,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      *
      * @param checker Convergence checker.
      */
+    @Impure
     public GaussNewtonOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         this(true, checker);
     }
@@ -69,6 +71,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      * decomposition.
      * @param checker Convergence checker.
      */
+    @Impure
     public GaussNewtonOptimizer(final boolean useLU,
                                 ConvergenceChecker<PointVectorValuePair> checker) {
         super(checker);
@@ -76,6 +79,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public PointVectorValuePair doOptimize() {
         checkParameters();
@@ -171,6 +175,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
      * @throws MathUnsupportedOperationException if bounds were passed to the
      * {@link #optimize(OptimizationData[]) optimize} method.
      */
+    @Impure
     private void checkParameters() {
         if (getLowerBound() != null ||
             getUpperBound() != null) {

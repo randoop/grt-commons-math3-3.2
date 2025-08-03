@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
@@ -65,6 +67,7 @@ public class NonLinearConjugateGradientOptimizer
      * ConjugateGradientFormula#POLAK_RIBIERE}.
      * @deprecated See {@link SimpleValueChecker#SimpleValueChecker()}
      */
+    @Impure
     @Deprecated
     public NonLinearConjugateGradientOptimizer(final ConjugateGradientFormula updateFormula) {
         this(updateFormula,
@@ -80,6 +83,7 @@ public class NonLinearConjugateGradientOptimizer
      * ConjugateGradientFormula#POLAK_RIBIERE}.
      * @param checker Convergence checker.
      */
+    @Impure
     public NonLinearConjugateGradientOptimizer(final ConjugateGradientFormula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker) {
         this(updateFormula,
@@ -98,6 +102,7 @@ public class NonLinearConjugateGradientOptimizer
      * @param checker Convergence checker.
      * @param lineSearchSolver Solver to use during line search.
      */
+    @Impure
     public NonLinearConjugateGradientOptimizer(final ConjugateGradientFormula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker,
                                                final UnivariateSolver lineSearchSolver) {
@@ -115,6 +120,8 @@ public class NonLinearConjugateGradientOptimizer
      * @param lineSearchSolver Solver to use during line search.
      * @param preconditioner Preconditioner.
      */
+    @SideEffectFree
+    @Impure
     public NonLinearConjugateGradientOptimizer(final ConjugateGradientFormula updateFormula,
                                                ConvergenceChecker<PointValuePair> checker,
                                                final UnivariateSolver lineSearchSolver,
@@ -137,6 +144,7 @@ public class NonLinearConjugateGradientOptimizer
      * if a non-positive value is used, the initial step is reset to its
      * default value of 1.0
      */
+    @Impure
     public void setInitialStep(final double initialStep) {
         if (initialStep <= 0) {
             this.initialStep = 1.0;
@@ -146,6 +154,7 @@ public class NonLinearConjugateGradientOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         final ConvergenceChecker<PointValuePair> checker = getConvergenceChecker();
@@ -246,6 +255,7 @@ public class NonLinearConjugateGradientOptimizer
      * @return b such that f(a) and f(b) have opposite signs.
      * @throws MathIllegalStateException if no bracket can be found.
      */
+    @Impure
     private double findUpperBound(final UnivariateFunction f,
                                   final double a, final double h) {
         final double yA = f.value(a);
@@ -264,6 +274,7 @@ public class NonLinearConjugateGradientOptimizer
     public static class IdentityPreconditioner implements Preconditioner {
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public double[] precondition(double[] variables, double[] r) {
             return r.clone();
         }
@@ -285,11 +296,13 @@ public class NonLinearConjugateGradientOptimizer
         /** Simple constructor.
          * @param searchDirection search direction
          */
+        @SideEffectFree
         public LineSearchFunction(final double[] searchDirection) {
             this.searchDirection = searchDirection;
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double value(double x) {
             // current point in the search direction
             final double[] shiftedPoint = point.clone();

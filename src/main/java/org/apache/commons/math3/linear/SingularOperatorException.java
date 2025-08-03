@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 
@@ -33,6 +34,7 @@ public class SingularOperatorException
     /**
      * Creates a new instance of this class.
      */
+    @Impure
     public SingularOperatorException() {
         super(LocalizedFormats.SINGULAR_OPERATOR);
     }

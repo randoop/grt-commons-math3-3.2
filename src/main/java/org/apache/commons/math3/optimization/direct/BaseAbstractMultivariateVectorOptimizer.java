@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.Incrementor;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
@@ -69,6 +72,8 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * The convergence check is set to a {@link SimpleVectorValueChecker}.
      * @deprecated See {@link SimpleVectorValueChecker#SimpleVectorValueChecker()}
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     protected BaseAbstractMultivariateVectorOptimizer() {
         this(new SimpleVectorValueChecker());
@@ -76,21 +81,25 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
     protected BaseAbstractMultivariateVectorOptimizer(ConvergenceChecker<PointVectorValuePair> checker) {
         this.checker = checker;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaxEvaluations() {
         return evaluations.getMaximalCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
 
     /** {@inheritDoc} */
+    @Pure
     public ConvergenceChecker<PointVectorValuePair> getConvergenceChecker() {
         return checker;
     }
@@ -103,6 +112,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @throws TooManyEvaluationsException if the maximal number of evaluations is
      * exceeded.
      */
+    @Impure
     protected double[] computeObjectiveValue(double[] point) {
         try {
             evaluations.incrementCount();
@@ -118,6 +128,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * {@link #optimize(int,MultivariateVectorFunction,OptimizationData[])}
      * instead.
      */
+    @Impure
     @Deprecated
     public PointVectorValuePair optimize(int maxEval, FUNC f, double[] t, double[] w,
                                          double[] startPoint) {
@@ -144,6 +155,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      *
      * @since 3.1
      */
+    @Impure
     protected PointVectorValuePair optimize(int maxEval,
                                             FUNC f,
                                             OptimizationData... optData)
@@ -175,6 +187,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * {@link #optimizeInternal(int,MultivariateVectorFunction,OptimizationData[])}
      * instead.
      */
+    @Impure
     @Deprecated
     protected PointVectorValuePair optimizeInternal(final int maxEval, final FUNC f,
                                                     final double[] t, final double[] w,
@@ -222,6 +235,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      *
      * @since 3.1
      */
+    @Impure
     protected PointVectorValuePair optimizeInternal(int maxEval,
                                                     FUNC f,
                                                     OptimizationData... optData)
@@ -246,6 +260,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      *
      * @return the initial guess.
      */
+    @SideEffectFree
     public double[] getStartPoint() {
         return start.clone();
     }
@@ -256,6 +271,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @return the weight matrix.
      * @since 3.1
      */
+    @Impure
     public RealMatrix getWeight() {
         return weightMatrix.copy();
     }
@@ -266,6 +282,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @return the target values.
      * @since 3.1
      */
+    @SideEffectFree
     public double[] getTarget() {
         return target.clone();
     }
@@ -277,6 +294,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @return the objective vector function.
      * @since 3.1
      */
+    @Pure
     protected FUNC getObjectiveFunction() {
         return function;
     }
@@ -287,12 +305,14 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @return the point/value pair giving the optimal value for the
      * objective function.
      */
+    @Impure
     protected abstract PointVectorValuePair doOptimize();
 
     /**
      * @return a reference to the {@link #target array}.
      * @deprecated As of 3.1.
      */
+    @Pure
     @Deprecated
     protected double[] getTargetRef() {
         return target;
@@ -301,6 +321,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @return a reference to the {@link #weight array}.
      * @deprecated As of 3.1.
      */
+    @Pure
     @Deprecated
     protected double[] getWeightRef() {
         return weight;
@@ -316,6 +337,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      *
      * @since 3.1
      */
+    @Impure
     protected void setUp() {
         // XXX Temporary code until the new internal data is used everywhere.
         final int dim = target.length;
@@ -336,6 +358,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      *  <li>{@link InitialGuess}</li>
      * </ul>
      */
+    @Impure
     private void parseOptimizationData(OptimizationData... optData) {
         // The existing values (as set by the previous call) are reused if
         // not provided in the argument list.
@@ -361,6 +384,7 @@ public abstract class BaseAbstractMultivariateVectorOptimizer<FUNC extends Multi
      * @throws DimensionMismatchException if {@link #target} and
      * {@link #weightMatrix} have inconsistent dimensions.
      */
+    @Impure
     private void checkParameters() {
         if (target.length != weightMatrix.getColumnDimension()) {
             throw new DimensionMismatchException(target.length,

@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.complex;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,6 +88,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @param real Real part.
      */
+    @SideEffectFree
+    @Impure
     public Complex(double real) {
         this(real, 0.0);
     }
@@ -95,6 +100,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @param real Real part.
      * @param imaginary Imaginary part.
      */
+    @SideEffectFree
     public Complex(double real, double imaginary) {
         this.real = real;
         this.imaginary = imaginary;
@@ -112,6 +118,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return the absolute value.
      */
+    @Impure
     public double abs() {
         if (isNaN) {
             return Double.NaN;
@@ -153,6 +160,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this + addend}.
      * @throws NullArgumentException if {@code addend} is {@code null}.
      */
+    @Impure
     public Complex add(Complex addend) throws NullArgumentException {
         MathUtils.checkNotNull(addend);
         if (isNaN || addend.isNaN) {
@@ -171,6 +179,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this + addend}.
      * @see #add(Complex)
      */
+    @SideEffectFree
+    @Impure
     public Complex add(double addend) {
         if (isNaN || Double.isNaN(addend)) {
             return NaN;
@@ -193,6 +203,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return the conjugate of this Complex object.
      */
+    @SideEffectFree
+    @Impure
     public Complex conjugate() {
         if (isNaN) {
             return NaN;
@@ -243,6 +255,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this / divisor}.
      * @throws NullArgumentException if {@code divisor} is {@code null}.
      */
+    @Impure
     public Complex divide(Complex divisor)
         throws NullArgumentException {
         MathUtils.checkNotNull(divisor);
@@ -281,6 +294,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this / divisor}.
      * @see #divide(Complex)
      */
+    @SideEffectFree
+    @Impure
     public Complex divide(double divisor) {
         if (isNaN || Double.isNaN(divisor)) {
             return NaN;
@@ -296,6 +311,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public Complex reciprocal() {
         if (isNaN) {
             return NaN;
@@ -335,6 +351,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * {@code null}, not an instance of Complex, or not equal to this Complex
      * instance.
      */
+    @Pure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -358,6 +375,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return a hash code value for this object.
      */
+    @Impure
     @Override
     public int hashCode() {
         if (isNaN) {
@@ -372,6 +390,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return the imaginary part.
      */
+    @Pure
     public double getImaginary() {
         return imaginary;
     }
@@ -381,6 +400,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return the real part.
      */
+    @Pure
     public double getReal() {
         return real;
     }
@@ -392,6 +412,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return true if either or both parts of this complex number is
      * {@code NaN}; false otherwise.
      */
+    @Pure
     public boolean isNaN() {
         return isNaN;
     }
@@ -405,6 +426,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return true if one or both parts of this complex number are infinite
      * and neither part is {@code NaN}.
      */
+    @Pure
     public boolean isInfinite() {
         return isInfinite;
     }
@@ -433,6 +455,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this * factor}.
      * @throws NullArgumentException if {@code factor} is {@code null}.
      */
+    @Impure
     public Complex multiply(Complex factor)
         throws NullArgumentException {
         MathUtils.checkNotNull(factor);
@@ -458,6 +481,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this * factor}.
      * @see #multiply(Complex)
      */
+    @SideEffectFree
+    @Impure
     public Complex multiply(final int factor) {
         if (isNaN) {
             return NaN;
@@ -477,6 +502,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this * factor}.
      * @see #multiply(Complex)
      */
+    @SideEffectFree
+    @Impure
     public Complex multiply(double factor) {
         if (isNaN || Double.isNaN(factor)) {
             return NaN;
@@ -497,6 +524,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return {@code -this}.
      */
+    @SideEffectFree
+    @Impure
     public Complex negate() {
         if (isNaN) {
             return NaN;
@@ -523,6 +552,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this - subtrahend}.
      * @throws NullArgumentException if {@code subtrahend} is {@code null}.
      */
+    @Impure
     public Complex subtract(Complex subtrahend)
         throws NullArgumentException {
         MathUtils.checkNotNull(subtrahend);
@@ -542,6 +572,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return {@code this - subtrahend}.
      * @see #subtract(Complex)
      */
+    @SideEffectFree
+    @Impure
     public Complex subtract(double subtrahend) {
         if (isNaN || Double.isNaN(subtrahend)) {
             return NaN;
@@ -565,6 +597,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the inverse cosine of this complex number.
      * @since 1.2
      */
+    @Impure
     public Complex acos() {
         if (isNaN) {
             return NaN;
@@ -589,6 +622,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the inverse sine of this complex number.
      * @since 1.2
      */
+    @Impure
     public Complex asin() {
         if (isNaN) {
             return NaN;
@@ -613,6 +647,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the inverse tangent of this complex number
      * @since 1.2
      */
+    @Impure
     public Complex atan() {
         if (isNaN) {
             return NaN;
@@ -654,6 +689,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the cosine of this complex number.
      * @since 1.2
      */
+    @Impure
     public Complex cos() {
         if (isNaN) {
             return NaN;
@@ -694,6 +730,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the hyperbolic cosine of this complex number.
      * @since 1.2
      */
+    @Impure
     public Complex cosh() {
         if (isNaN) {
             return NaN;
@@ -735,6 +772,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return <code><i>e</i><sup>this</sup></code>.
      * @since 1.2
      */
+    @Impure
     public Complex exp() {
         if (isNaN) {
             return NaN;
@@ -780,6 +818,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * of {@code this}.
      * @since 1.2
      */
+    @Impure
     public Complex log() {
         if (isNaN) {
             return NaN;
@@ -809,6 +848,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @throws NullArgumentException if x is {@code null}.
      * @since 1.2
      */
+    @Impure
     public Complex pow(Complex x)
         throws NullArgumentException {
         MathUtils.checkNotNull(x);
@@ -822,6 +862,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return <code>this<sup>x</sup></code>.
      * @see #pow(Complex)
      */
+     @Impure
      public Complex pow(double x) {
         return this.log().multiply(x).exp();
     }
@@ -858,6 +899,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the sine of this complex number.
      * @since 1.2
      */
+    @Impure
     public Complex sin() {
         if (isNaN) {
             return NaN;
@@ -898,6 +940,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the hyperbolic sine of {@code this}.
      * @since 1.2
      */
+    @Impure
     public Complex sinh() {
         if (isNaN) {
             return NaN;
@@ -941,6 +984,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the square root of {@code this}.
      * @since 1.2
      */
+    @Impure
     public Complex sqrt() {
         if (isNaN) {
             return NaN;
@@ -976,6 +1020,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the square root of <code>1 - this<sup>2</sup></code>.
      * @since 1.2
      */
+    @Impure
     public Complex sqrt1z() {
         return createComplex(1.0, 0.0).subtract(this.multiply(this)).sqrt();
     }
@@ -1012,6 +1057,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the tangent of {@code this}.
      * @since 1.2
      */
+    @Impure
     public Complex tan() {
         if (isNaN || Double.isInfinite(real)) {
             return NaN;
@@ -1063,6 +1109,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return the hyperbolic tangent of {@code this}.
      * @since 1.2
      */
+    @Impure
     public Complex tanh() {
         if (isNaN || Double.isInfinite(imaginary)) {
             return NaN;
@@ -1100,6 +1147,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      *
      * @return the argument of {@code this}.
      */
+    @Impure
     public double getArgument() {
         return FastMath.atan2(getImaginary(), getReal());
     }
@@ -1126,6 +1174,7 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @throws NotPositiveException if {@code n <= 0}.
      * @since 2.0
      */
+    @Impure
     public List<Complex> nthRoot(int n) throws NotPositiveException {
 
         if (n <= 0) {
@@ -1171,6 +1220,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @since 1.2
      * @see #valueOf(double, double)
      */
+    @SideEffectFree
+    @Impure
     protected Complex createComplex(double realPart,
                                     double imaginaryPart) {
         return new Complex(realPart, imaginaryPart);
@@ -1183,6 +1234,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @param imaginaryPart Imaginary part.
      * @return a Complex instance.
      */
+    @SideEffectFree
+    @Impure
     public static Complex valueOf(double realPart,
                                   double imaginaryPart) {
         if (Double.isNaN(realPart) ||
@@ -1198,6 +1251,8 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @param realPart Real part.
      * @return a Complex instance.
      */
+    @SideEffectFree
+    @Impure
     public static Complex valueOf(double realPart) {
         if (Double.isNaN(realPart)) {
             return NaN;
@@ -1213,16 +1268,21 @@ public class Complex implements FieldElement<Complex>, Serializable  {
      * @return A Complex instance with all fields resolved.
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     protected final Object readResolve() {
         return createComplex(real, imaginary);
     }
 
     /** {@inheritDoc} */
+    @Pure
+    @Impure
     public ComplexField getField() {
         return ComplexField.getInstance();
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public String toString() {
         return "(" + real + ", " + imaginary + ")";

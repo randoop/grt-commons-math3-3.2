@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.descriptive.summary;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -55,6 +58,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * Create a Product instance
      */
+    @Impure
     public Product() {
         n = 0;
         value = 1;
@@ -67,6 +71,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
      * @param original the {@code Product} instance to copy
      * @throws NullArgumentException  if original is null
      */
+    @Impure
     public Product(Product original) throws NullArgumentException {
         copy(original, this);
     }
@@ -74,6 +79,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void increment(final double d) {
         value *= d;
@@ -83,6 +89,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public double getResult() {
         return value;
@@ -91,6 +98,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * {@inheritDoc}
      */
+    @Pure
     public long getN() {
         return n;
     }
@@ -98,6 +106,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public void clear() {
         value = 1;
@@ -118,6 +127,8 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
      * @throws MathIllegalArgumentException if the array is null or the array index
      *  parameters are not valid
      */
+    @Deterministic
+    @Impure
     @Override
     public double evaluate(final double[] values, final int begin, final int length)
     throws MathIllegalArgumentException {
@@ -159,6 +170,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights,
         final int begin, final int length) throws MathIllegalArgumentException {
         double product = Double.NaN;
@@ -194,6 +206,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
      * @throws MathIllegalArgumentException if the parameters are not valid
      * @since 2.1
      */
+    @Impure
     public double evaluate(final double[] values, final double[] weights)
     throws MathIllegalArgumentException {
         return evaluate(values, weights, 0, values.length);
@@ -203,6 +216,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public Product copy() {
         Product result = new Product();
@@ -219,6 +233,7 @@ public class Product extends AbstractStorelessUnivariateStatistic implements Ser
      * @param dest Product to copy to
      * @throws NullArgumentException if either source or dest is null
      */
+    @Impure
     public static void copy(Product source, Product dest)
         throws NullArgumentException {
         MathUtils.checkNotNull(source);

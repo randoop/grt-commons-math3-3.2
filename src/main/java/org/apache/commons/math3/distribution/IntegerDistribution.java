@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.OutOfRangeException;
 
@@ -34,6 +36,7 @@ public interface IntegerDistribution {
      * @param x the point at which the PMF is evaluated
      * @return the value of the probability mass function at {@code x}
      */
+    @Impure
     double probability(int x);
 
     /**
@@ -46,6 +49,7 @@ public interface IntegerDistribution {
      * @return the probability that a random variable with this
      * distribution takes a value less than or equal to {@code x}
      */
+    @Impure
     double cumulativeProbability(int x);
 
     /**
@@ -59,6 +63,7 @@ public interface IntegerDistribution {
      * excluding the lower and including the upper endpoint
      * @throws NumberIsTooLargeException if {@code x0 > x1}
      */
+    @Impure
     double cumulativeProbability(int x0, int x1) throws NumberIsTooLargeException;
 
     /**
@@ -77,6 +82,7 @@ public interface IntegerDistribution {
      * (largest 0-quantile for {@code p = 0})
      * @throws OutOfRangeException if {@code p < 0} or {@code p > 1}
      */
+    @Impure
     int inverseCumulativeProbability(double p) throws OutOfRangeException;
 
     /**
@@ -85,6 +91,7 @@ public interface IntegerDistribution {
      *
      * @return the mean or {@code Double.NaN} if it is not defined
      */
+    @Impure
     double getNumericalMean();
 
     /**
@@ -94,6 +101,7 @@ public interface IntegerDistribution {
      * @return the variance (possibly {@code Double.POSITIVE_INFINITY} or
      * {@code Double.NaN} if it is not defined)
      */
+    @Impure
     double getNumericalVariance();
 
     /**
@@ -105,6 +113,7 @@ public interface IntegerDistribution {
      * @return lower bound of the support ({@code Integer.MIN_VALUE}
      * for negative infinity)
      */
+    @Impure
     int getSupportLowerBound();
 
     /**
@@ -116,6 +125,7 @@ public interface IntegerDistribution {
      * @return upper bound of the support ({@code Integer.MAX_VALUE}
      * for positive infinity)
      */
+    @Impure
     int getSupportUpperBound();
 
     /**
@@ -125,6 +135,7 @@ public interface IntegerDistribution {
      *
      * @return whether the support is connected or not
      */
+    @Pure
     boolean isSupportConnected();
 
     /**
@@ -133,6 +144,7 @@ public interface IntegerDistribution {
      * @param seed the new seed
      * @since 3.0
      */
+    @Impure
     void reseedRandomGenerator(long seed);
 
     /**
@@ -141,6 +153,7 @@ public interface IntegerDistribution {
      * @return a random value
      * @since 3.0
      */
+    @Impure
     int sample();
 
     /**
@@ -152,5 +165,6 @@ public interface IntegerDistribution {
      * if {@code sampleSize} is not positive
      * @since 3.0
      */
+    @Impure
     int[] sample(int sampleSize);
 }

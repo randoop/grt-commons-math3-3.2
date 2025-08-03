@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.optim.univariate;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.optim.OptimizationData;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.OutOfRangeException;
@@ -43,6 +45,7 @@ public class SearchInterval implements OptimizationData {
      * @throws NumberIsTooLargeException if {@code lo >= hi}.
      * @throws OutOfRangeException if {@code init < lo} or {@code init > hi}.
      */
+    @Impure
     public SearchInterval(double lo,
                           double hi,
                           double init) {
@@ -64,6 +67,7 @@ public class SearchInterval implements OptimizationData {
      * @param hi Upper bound.
      * @throws NumberIsTooLargeException if {@code lo >= hi}.
      */
+    @Impure
     public SearchInterval(double lo,
                           double hi) {
         this(lo, hi, 0.5 * (lo + hi));
@@ -74,6 +78,7 @@ public class SearchInterval implements OptimizationData {
      *
      * @return the lower bound.
      */
+    @Pure
     public double getMin() {
         return lower;
     }
@@ -82,6 +87,7 @@ public class SearchInterval implements OptimizationData {
      *
      * @return the upper bound.
      */
+    @Pure
     public double getMax() {
         return upper;
     }
@@ -90,6 +96,7 @@ public class SearchInterval implements OptimizationData {
      *
      * @return the start value.
      */
+    @Pure
     public double getStartValue() {
         return start;
     }

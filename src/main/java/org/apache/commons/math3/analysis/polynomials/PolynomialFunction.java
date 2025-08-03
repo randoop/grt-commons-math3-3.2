@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.analysis.polynomials;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.util.Arrays;
 
@@ -64,6 +67,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @throws NullArgumentException if {@code c} is {@code null}.
      * @throws NoDataException if {@code c} is empty.
      */
+    @Impure
     public PolynomialFunction(double c[])
         throws NullArgumentException, NoDataException {
         super();
@@ -90,6 +94,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @return the value of the polynomial at the given point.
      * @see UnivariateFunction#value(double)
      */
+    @Impure
     public double value(double x) {
        return evaluate(coefficients, x);
     }
@@ -99,6 +104,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return the degree of the polynomial.
      */
+    @Pure
     public int degree() {
         return coefficients.length - 1;
     }
@@ -111,6 +117,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return a fresh copy of the coefficients array.
      */
+    @SideEffectFree
     public double[] getCoefficients() {
         return coefficients.clone();
     }
@@ -125,6 +132,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @throws NoDataException if {@code coefficients} is empty.
      * @throws NullArgumentException if {@code coefficients} is {@code null}.
      */
+    @Impure
     protected static double evaluate(double[] coefficients, double argument)
         throws NullArgumentException, NoDataException {
         MathUtils.checkNotNull(coefficients);
@@ -145,6 +153,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @throws NoDataException if {@code coefficients} is empty.
      * @throws NullArgumentException if {@code coefficients} is {@code null}.
      */
+    @Impure
     public DerivativeStructure value(final DerivativeStructure t)
         throws NullArgumentException, NoDataException {
         MathUtils.checkNotNull(coefficients);
@@ -166,6 +175,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @param p Polynomial to add.
      * @return a new polynomial which is the sum of the instance and {@code p}.
      */
+    @Impure
     public PolynomialFunction add(final PolynomialFunction p) {
         // identify the lowest degree polynomial
         final int lowLength  = FastMath.min(coefficients.length, p.coefficients.length);
@@ -191,6 +201,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @param p Polynomial to subtract.
      * @return a new polynomial which is the difference the instance minus {@code p}.
      */
+    @Impure
     public PolynomialFunction subtract(final PolynomialFunction p) {
         // identify the lowest degree polynomial
         int lowLength  = FastMath.min(coefficients.length, p.coefficients.length);
@@ -218,6 +229,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return a new polynomial.
      */
+    @Impure
     public PolynomialFunction negate() {
         double[] newCoefficients = new double[coefficients.length];
         for (int i = 0; i < coefficients.length; ++i) {
@@ -232,6 +244,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @param p Polynomial to multiply by.
      * @return a new polynomial.
      */
+    @Impure
     public PolynomialFunction multiply(final PolynomialFunction p) {
         double[] newCoefficients = new double[coefficients.length + p.coefficients.length - 1];
 
@@ -255,6 +268,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @throws NoDataException if {@code coefficients} is empty.
      * @throws NullArgumentException if {@code coefficients} is {@code null}.
      */
+    @Impure
     protected static double[] differentiate(double[] coefficients)
         throws NullArgumentException, NoDataException {
         MathUtils.checkNotNull(coefficients);
@@ -277,6 +291,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return the derivative polynomial.
      */
+    @Impure
     public PolynomialFunction polynomialDerivative() {
         return new PolynomialFunction(differentiate(coefficients));
     }
@@ -286,6 +301,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return the derivative function.
      */
+    @Impure
     public UnivariateFunction derivative() {
         return polynomialDerivative();
     }
@@ -305,6 +321,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      *
      * @return a string representation of the polynomial.
      */
+    @Impure
     @Override
     public String toString() {
         StringBuilder s = new StringBuilder();
@@ -353,6 +370,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      * @param coeff Coefficient.
      * @return a string representation of {@code coeff}.
      */
+    @SideEffectFree
     private static String toString(double coeff) {
         final String c = Double.toString(coeff);
         if (c.endsWith(".0")) {
@@ -363,6 +381,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -372,6 +391,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
     }
 
     /** {@inheritDoc} */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -394,6 +414,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
      */
     public static class Parametric implements ParametricUnivariateFunction {
         /** {@inheritDoc} */
+        @Impure
         public double[] gradient(double x, double ... parameters) {
             final double[] gradient = new double[parameters.length];
             double xn = 1.0;
@@ -405,6 +426,7 @@ public class PolynomialFunction implements UnivariateDifferentiableFunction, Dif
         }
 
         /** {@inheritDoc} */
+        @Impure
         public double value(final double x, final double ... parameters)
             throws NoDataException {
             return PolynomialFunction.evaluate(parameters, x);

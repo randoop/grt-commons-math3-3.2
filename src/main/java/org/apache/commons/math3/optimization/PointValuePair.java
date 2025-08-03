@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 
 import org.apache.commons.math3.util.Pair;
@@ -44,6 +46,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
      * a copy of the array, not the array passed as argument.
      * @param value Value of the objective function at the point.
      */
+    @Impure
     public PointValuePair(final double[] point,
                           final double value) {
         this(point, value, true);
@@ -57,6 +60,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
      * @param copyArray if {@code true}, the input array will be copied,
      * otherwise it will be referenced.
      */
+    @Impure
     public PointValuePair(final double[] point,
                           final double value,
                           final boolean copyArray) {
@@ -71,6 +75,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
      *
      * @return a copy of the stored point.
      */
+    @Impure
     public double[] getPoint() {
         final double[] p = getKey();
         return p == null ? null : p.clone();
@@ -81,6 +86,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
      *
      * @return a reference to the internal array storing the point.
      */
+    @Impure
     public double[] getPointRef() {
         return getKey();
     }
@@ -89,6 +95,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
      * Replace the instance with a data transfer object for serialization.
      * @return data transfer object that will be serialized
      */
+    @Impure
     private Object writeReplace() {
         return new DataTransferObject(getKey(), getValue());
     }
@@ -112,6 +119,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
          * @param point Point coordinates.
          * @param value Value of the objective function at the point.
          */
+        @SideEffectFree
         public DataTransferObject(final double[] point, final double value) {
             this.point = point.clone();
             this.value = value;
@@ -120,6 +128,7 @@ public class PointValuePair extends Pair<double[], Double> implements Serializab
         /** Replace the deserialized data transfer object with a {@link PointValuePair}.
          * @return replacement {@link PointValuePair}
          */
+        @Impure
         private Object readResolve() {
             return new PointValuePair(point, value, false);
         }

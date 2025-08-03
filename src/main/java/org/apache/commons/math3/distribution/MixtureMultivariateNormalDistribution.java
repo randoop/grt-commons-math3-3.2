@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -41,6 +42,7 @@ public class MixtureMultivariateNormalDistribution
      * @param means Mean vector for each component.
      * @param covariances Covariance matrix for each component.
      */
+    @Impure
     public MixtureMultivariateNormalDistribution(double[] weights,
                                                  double[][] means,
                                                  double[][][] covariances) {
@@ -53,6 +55,7 @@ public class MixtureMultivariateNormalDistribution
      *
      * @param components List of (weight, distribution) pairs from which to sample.
      */
+    @Impure
     public MixtureMultivariateNormalDistribution(List<Pair<Double, MultivariateNormalDistribution>> components) {
         super(components);
     }
@@ -67,6 +70,7 @@ public class MixtureMultivariateNormalDistribution
      * @throws DimensionMismatchException if not all components have the same
      * number of variables.
      */
+    @Impure
     public MixtureMultivariateNormalDistribution(RandomGenerator rng,
                                                  List<Pair<Double, MultivariateNormalDistribution>> components)
         throws NotPositiveException, DimensionMismatchException {
@@ -79,6 +83,7 @@ public class MixtureMultivariateNormalDistribution
      * @param covariances Covariance matrix for each component.
      * @return the list of components.
      */
+    @Impure
     private static List<Pair<Double, MultivariateNormalDistribution>> createComponents(double[] weights,
                                                                                        double[][] means,
                                                                                        double[][][] covariances) {

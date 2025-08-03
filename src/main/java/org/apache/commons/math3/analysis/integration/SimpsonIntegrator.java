@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NotStrictlyPositiveException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
@@ -54,6 +55,7 @@ public class SimpsonIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #SIMPSON_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public SimpsonIntegrator(final double relativeAccuracy,
                              final double absoluteAccuracy,
                              final int minimalIterationCount,
@@ -78,6 +80,7 @@ public class SimpsonIntegrator extends BaseAbstractUnivariateIntegrator {
      * @exception NumberIsTooLargeException if maximal number of iterations
      * is greater than {@link #SIMPSON_MAX_ITERATIONS_COUNT}
      */
+    @Impure
     public SimpsonIntegrator(final int minimalIterationCount,
                              final int maximalIterationCount)
         throws NotStrictlyPositiveException, NumberIsTooSmallException, NumberIsTooLargeException {
@@ -92,11 +95,13 @@ public class SimpsonIntegrator extends BaseAbstractUnivariateIntegrator {
      * Construct an integrator with default settings.
      * (max iteration count set to {@link #SIMPSON_MAX_ITERATIONS_COUNT})
      */
+    @Impure
     public SimpsonIntegrator() {
         super(DEFAULT_MIN_ITERATIONS_COUNT, SIMPSON_MAX_ITERATIONS_COUNT);
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected double doIntegrate()
         throws TooManyEvaluationsException, MaxCountExceededException {

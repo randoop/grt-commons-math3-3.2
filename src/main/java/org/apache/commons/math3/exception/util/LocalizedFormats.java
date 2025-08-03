@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.exception.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
@@ -367,16 +369,19 @@ public enum LocalizedFormats implements Localizable {
      * @param sourceFormat source English format to use when no
      * localized version is available
      */
+    @Impure
     private LocalizedFormats(final String sourceFormat) {
         this.sourceFormat = sourceFormat;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public String getSourceString() {
         return sourceFormat;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public String getLocalizedString(final Locale locale) {
         try {
             final String path = LocalizedFormats.class.getName().replaceAll("\\.", "/");

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.correlation;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -53,6 +56,7 @@ public class StorelessCovariance extends Covariance {
      *
      * @param dim the dimension of the square covariance matrix
      */
+    @Impure
     public StorelessCovariance(final int dim) {
         this(dim, true);
     }
@@ -66,6 +70,7 @@ public class StorelessCovariance extends Covariance {
      * for bias, i.e. n-1 in the denominator, otherwise there is no bias correction,
      * i.e. n in the denominator.
      */
+    @Impure
     public StorelessCovariance(final int dim, final boolean biasCorrected) {
         dimension = dim;
         covMatrix = new StorelessBivariateCovariance[dimension * (dimension + 1) / 2];
@@ -78,6 +83,7 @@ public class StorelessCovariance extends Covariance {
      *
      * @param biasCorrected if the covariance estimate shall be corrected for bias
      */
+    @Impure
     private void initializeMatrix(final boolean biasCorrected) {
         for(int i = 0; i < dimension; i++){
             for(int j = 0; j < dimension; j++){
@@ -95,6 +101,7 @@ public class StorelessCovariance extends Covariance {
      * @param j the column index
      * @return the corresponding index in the matrix array
      */
+    @Pure
     private int indexOf(final int i, final int j) {
         return j < i ? i * (i + 1) / 2 + j : j * (j + 1) / 2 + i;
     }
@@ -105,6 +112,8 @@ public class StorelessCovariance extends Covariance {
      * @param j the column index
      * @return the {@link StorelessBivariateCovariance} element at the given index
      */
+    @Pure
+    @Impure
     private StorelessBivariateCovariance getElement(final int i, final int j) {
         return covMatrix[indexOf(i, j)];
     }
@@ -115,6 +124,7 @@ public class StorelessCovariance extends Covariance {
      * @param j the column index
      * @param cov the {@link StorelessBivariateCovariance} element to be set
      */
+    @Impure
     private void setElement(final int i, final int j,
                             final StorelessBivariateCovariance cov) {
         covMatrix[indexOf(i, j)] = cov;
@@ -129,6 +139,8 @@ public class StorelessCovariance extends Covariance {
      * @throws NumberIsTooSmallException if the number of observations
      * in the cell is &lt; 2
      */
+    @Deterministic
+    @Impure
     public double getCovariance(final int xIndex,
                                 final int yIndex)
         throws NumberIsTooSmallException {
@@ -144,6 +156,7 @@ public class StorelessCovariance extends Covariance {
      * @throws DimensionMismatchException if the length of <code>rowData</code>
      * does not match with the covariance matrix
      */
+    @Impure
     public void increment(final double[] data)
         throws DimensionMismatchException {
 
@@ -167,6 +180,7 @@ public class StorelessCovariance extends Covariance {
      * @throws NumberIsTooSmallException if the number of observations
      * in a cell is &lt; 2
      */
+    @Impure
     @Override
     public RealMatrix getCovarianceMatrix() throws NumberIsTooSmallException {
         return MatrixUtils.createRealMatrix(getData());
@@ -179,6 +193,7 @@ public class StorelessCovariance extends Covariance {
      * @throws NumberIsTooSmallException if the number of observations
      * for a cell is &lt; 2
      */
+    @Impure
     public double[][] getData() throws NumberIsTooSmallException {
         final double[][] data = new double[dimension][dimension];
         for (int i = 0; i < dimension; i++) {
@@ -198,6 +213,7 @@ public class StorelessCovariance extends Covariance {
      * {@link MathUnsupportedOperationException}
      * @throws MathUnsupportedOperationException in all cases
      */
+    @Deterministic
     @Override
     public int getN()
         throws MathUnsupportedOperationException {

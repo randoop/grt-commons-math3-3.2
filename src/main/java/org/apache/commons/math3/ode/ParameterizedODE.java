@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.math3.ode;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /** Interface to compute by finite difference Jacobian matrix for some parameter
@@ -31,6 +34,8 @@ public interface ParameterizedODE extends Parameterizable {
      * @return parameter value
      * @exception UnknownParameterException if parameter is not supported
      */
+    @Deterministic
+    @Impure
     double getParameter(String name) throws UnknownParameterException;
 
     /** Set the value for a given parameter.
@@ -38,6 +43,7 @@ public interface ParameterizedODE extends Parameterizable {
      * @param value parameter value
      * @exception UnknownParameterException if parameter is not supported
      */
+    @SideEffectFree
     void setParameter(String name, double value) throws UnknownParameterException;
 
 }

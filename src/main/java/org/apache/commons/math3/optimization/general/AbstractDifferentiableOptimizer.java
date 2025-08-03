@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.optimization.general;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.MultivariateVectorFunction;
 import org.apache.commons.math3.analysis.differentiation.GradientFunction;
 import org.apache.commons.math3.analysis.differentiation.MultivariateDifferentiableFunction;
@@ -47,6 +49,8 @@ public abstract class AbstractDifferentiableOptimizer
     /**
      * @param checker Convergence checker.
      */
+    @SideEffectFree
+    @Impure
     protected AbstractDifferentiableOptimizer(ConvergenceChecker<PointValuePair> checker) {
         super(checker);
     }
@@ -57,6 +61,7 @@ public abstract class AbstractDifferentiableOptimizer
      * @param evaluationPoint Point at which the gradient must be evaluated.
      * @return the gradient at the specified point.
      */
+    @Impure
     protected double[] computeObjectiveGradient(final double[] evaluationPoint) {
         return gradient.value(evaluationPoint);
     }
@@ -68,6 +73,7 @@ public abstract class AbstractDifferentiableOptimizer
      * {@link #optimizeInternal(int,MultivariateDifferentiableFunction,GoalType,OptimizationData[])}
      * instead.
      */
+    @Impure
     @Override@Deprecated
     protected PointValuePair optimizeInternal(final int maxEval,
                                               final MultivariateDifferentiableFunction f,
@@ -77,6 +83,7 @@ public abstract class AbstractDifferentiableOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair optimizeInternal(final int maxEval,
                                               final MultivariateDifferentiableFunction f,

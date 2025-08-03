@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.linear;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Default implementation of the {@link RealMatrixPreservingVisitor} interface.
@@ -29,14 +31,17 @@ package org.apache.commons.math3.linear;
  */
 public class DefaultRealMatrixPreservingVisitor implements RealMatrixPreservingVisitor {
     /** {@inheritDoc} */
+    @Impure
     public void start(int rows, int columns,
                       int startRow, int endRow, int startColumn, int endColumn) {
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void visit(int row, int column, double value) {}
 
     /** {@inheritDoc} */
+    @Pure
     public double end() {
         return 0;
     }

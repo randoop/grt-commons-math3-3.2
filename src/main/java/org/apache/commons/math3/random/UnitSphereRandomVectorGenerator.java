@@ -17,6 +17,8 @@
 
 package org.apache.commons.math3.random;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.util.FastMath;
 
 
@@ -42,6 +44,7 @@ public class UnitSphereRandomVectorGenerator
      * @param dimension Space dimension.
      * @param rand RNG for the individual components of the vectors.
      */
+    @SideEffectFree
     public UnitSphereRandomVectorGenerator(final int dimension,
                                            final RandomGenerator rand) {
         this.dimension = dimension;
@@ -53,11 +56,13 @@ public class UnitSphereRandomVectorGenerator
      *
      * @param dimension Space dimension.
      */
+    @Impure
     public UnitSphereRandomVectorGenerator(final int dimension) {
         this(dimension, new MersenneTwister());
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] nextVector() {
         final double[] v = new double[dimension];
 

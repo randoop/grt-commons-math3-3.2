@@ -16,6 +16,7 @@
  */
 package org.apache.commons.math3.distribution;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 import java.util.ArrayList;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -48,6 +49,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
      *
      * @param components List of (weight, distribution) pairs from which to sample.
      */
+    @Impure
     public MixtureMultivariateRealDistribution(List<Pair<Double, T>> components) {
         this(new Well19937c(), components);
     }
@@ -62,6 +64,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
      * @throws DimensionMismatchException if not all components have the same
      * number of variables.
      */
+    @Impure
     public MixtureMultivariateRealDistribution(RandomGenerator rng,
                                                List<Pair<Double, T>> components) {
         super(rng, components.get(0).getSecond().getDimension());
@@ -96,6 +99,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double density(final double[] values) {
         double p = 0;
         for (int i = 0; i < weight.length; i++) {
@@ -105,6 +109,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double[] sample() {
         // Sampled values.
         double[] vals = null;
@@ -133,6 +138,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
     }
 
     /** {@inheritDoc} */
+    @Impure
     public void reseedRandomGenerator(long seed) {
         // Seed needs to be propagated to underlying components
         // in order to maintain consistency between runs.
@@ -150,6 +156,7 @@ public class MixtureMultivariateRealDistribution<T extends MultivariateRealDistr
      *
      * @return the component distributions and associated weights.
      */
+    @Impure
     public List<Pair<Double, T>> getComponents() {
         final List<Pair<Double, T>> list = new ArrayList<Pair<Double, T>>();
 

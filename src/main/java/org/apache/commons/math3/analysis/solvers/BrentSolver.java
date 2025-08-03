@@ -17,6 +17,8 @@
 package org.apache.commons.math3.analysis.solvers;
 
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.NoBracketingException;
 import org.apache.commons.math3.exception.TooManyEvaluationsException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
@@ -43,6 +45,8 @@ public class BrentSolver extends AbstractUnivariateSolver {
     /**
      * Construct a solver with default accuracy (1e-6).
      */
+    @SideEffectFree
+    @Impure
     public BrentSolver() {
         this(DEFAULT_ABSOLUTE_ACCURACY);
     }
@@ -51,6 +55,8 @@ public class BrentSolver extends AbstractUnivariateSolver {
      *
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public BrentSolver(double absoluteAccuracy) {
         super(absoluteAccuracy);
     }
@@ -60,6 +66,8 @@ public class BrentSolver extends AbstractUnivariateSolver {
      * @param relativeAccuracy Relative accuracy.
      * @param absoluteAccuracy Absolute accuracy.
      */
+    @SideEffectFree
+    @Impure
     public BrentSolver(double relativeAccuracy,
                        double absoluteAccuracy) {
         super(relativeAccuracy, absoluteAccuracy);
@@ -71,6 +79,8 @@ public class BrentSolver extends AbstractUnivariateSolver {
      * @param absoluteAccuracy Absolute accuracy.
      * @param functionValueAccuracy Function value accuracy.
      */
+    @SideEffectFree
+    @Impure
     public BrentSolver(double relativeAccuracy,
                        double absoluteAccuracy,
                        double functionValueAccuracy) {
@@ -80,6 +90,7 @@ public class BrentSolver extends AbstractUnivariateSolver {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     protected double doSolve()
         throws NoBracketingException,
@@ -139,6 +150,7 @@ public class BrentSolver extends AbstractUnivariateSolver {
      * @param fHi Function value at the higher bound of the search interval.
      * @return the value where the function is zero.
      */
+    @Impure
     private double brent(double lo, double hi,
                          double fLo, double fHi) {
         double a = lo;

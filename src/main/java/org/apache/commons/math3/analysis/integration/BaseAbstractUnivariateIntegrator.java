@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.integration;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -106,6 +108,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @exception NumberIsTooSmallException if maximal number of iterations
      * is lesser than or equal to the minimal number of iterations
      */
+    @Impure
     protected BaseAbstractUnivariateIntegrator(final double relativeAccuracy,
                                                final double absoluteAccuracy,
                                                final int minimalIterationCount,
@@ -137,6 +140,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @param relativeAccuracy relative accuracy of the result
      * @param absoluteAccuracy absolute accuracy of the result
      */
+    @Impure
     protected BaseAbstractUnivariateIntegrator(final double relativeAccuracy,
                                            final double absoluteAccuracy) {
         this(relativeAccuracy, absoluteAccuracy,
@@ -152,6 +156,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @exception NumberIsTooSmallException if maximal number of iterations
      * is lesser than or equal to the minimal number of iterations
      */
+    @Impure
     protected BaseAbstractUnivariateIntegrator(final int minimalIterationCount,
                                            final int maximalIterationCount)
         throws NotStrictlyPositiveException, NumberIsTooSmallException {
@@ -160,31 +165,37 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getRelativeAccuracy() {
         return relativeAccuracy;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public double getAbsoluteAccuracy() {
         return absoluteAccuracy;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public int getMinimalIterationCount() {
         return minimalIterationCount;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getMaximalIterationCount() {
         return iterations.getMaximalCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getEvaluations() {
         return evaluations.getCount();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public int getIterations() {
         return iterations.getCount();
     }
@@ -192,12 +203,14 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
     /**
      * @return the lower bound.
      */
+    @Pure
     protected double getMin() {
         return min;
     }
     /**
      * @return the upper bound.
      */
+    @Pure
     protected double getMax() {
         return max;
     }
@@ -210,6 +223,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @throws TooManyEvaluationsException if the maximal number of function
      * evaluations is exceeded.
      */
+    @Impure
     protected double computeObjectiveValue(final double point)
         throws TooManyEvaluationsException {
         try {
@@ -232,6 +246,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @throws NullArgumentException if {@code f} is {@code null}.
      * @throws MathIllegalArgumentException if {@code min >= max}.
      */
+    @Impure
     protected void setup(final int maxEval,
                          final UnivariateFunction f,
                          final double lower, final double upper)
@@ -252,6 +267,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double integrate(final int maxEval, final UnivariateFunction f,
                             final double lower, final double upper)
         throws TooManyEvaluationsException, MaxCountExceededException,
@@ -275,6 +291,7 @@ public abstract class BaseAbstractUnivariateIntegrator implements UnivariateInte
      * @throws MaxCountExceededException if the maximum iteration count is exceeded
      * or the integrator detects convergence problems otherwise
      */
+    @Impure
     protected abstract double doIntegrate()
         throws TooManyEvaluationsException, MaxCountExceededException;
 

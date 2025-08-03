@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -42,6 +45,7 @@ public class IterationManager {
      *
      * @param maxIterations the maximum number of iterations
      */
+    @Impure
     public IterationManager(final int maxIterations) {
         this.iterations = new Incrementor(maxIterations);
         this.listeners = new CopyOnWriteArrayList<IterationListener>();
@@ -56,6 +60,7 @@ public class IterationManager {
      * @throws org.apache.commons.math3.exception.NullArgumentException if {@code callBack} is {@code null}
      * @since 3.1
      */
+    @Impure
     public IterationManager(final int maxIterations,
                             final Incrementor.MaxCountExceededCallback callBack) {
         this.iterations = new Incrementor(maxIterations, callBack);
@@ -67,6 +72,7 @@ public class IterationManager {
      *
      * @param listener A {@code IterationListener} object.
      */
+    @Impure
     public void addIterationListener(final IterationListener listener) {
         listeners.add(listener);
     }
@@ -77,6 +83,8 @@ public class IterationManager {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
+    @Impure
     public void fireInitializationEvent(final IterationEvent e) {
         for (IterationListener l : listeners) {
             l.initializationPerformed(e);
@@ -89,6 +97,8 @@ public class IterationManager {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
+    @Impure
     public void fireIterationPerformedEvent(final IterationEvent e) {
         for (IterationListener l : listeners) {
             l.iterationPerformed(e);
@@ -101,6 +111,8 @@ public class IterationManager {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
+    @Impure
     public void fireIterationStartedEvent(final IterationEvent e) {
         for (IterationListener l : listeners) {
             l.iterationStarted(e);
@@ -113,6 +125,8 @@ public class IterationManager {
      *
      * @param e The {@link IterationEvent} object.
      */
+    @SideEffectFree
+    @Impure
     public void fireTerminationEvent(final IterationEvent e) {
         for (IterationListener l : listeners) {
             l.terminationPerformed(e);
@@ -125,6 +139,8 @@ public class IterationManager {
      *
      * @return the number of iterations.
      */
+    @Pure
+    @Impure
     public int getIterations() {
         return iterations.getCount();
     }
@@ -134,6 +150,8 @@ public class IterationManager {
      *
      * @return the maximum number of iterations.
      */
+    @Pure
+    @Impure
     public int getMaxIterations() {
         return iterations.getMaximalCount();
     }
@@ -146,6 +164,7 @@ public class IterationManager {
      * @throws MaxCountExceededException if the maximum number of iterations is
      * reached.
      */
+    @Impure
     public void incrementIterationCount()
         throws MaxCountExceededException {
         iterations.incrementCount();
@@ -159,6 +178,7 @@ public class IterationManager {
      *
      * @param listener The {@link IterationListener} to be removed.
      */
+    @Impure
     public void removeIterationListener(final IterationListener listener) {
         listeners.remove(listener);
     }
@@ -167,6 +187,7 @@ public class IterationManager {
      * Sets the iteration count to 0. This method must be called during the
      * initial phase.
      */
+    @Impure
     public void resetIterationCount() {
         iterations.resetCount();
     }

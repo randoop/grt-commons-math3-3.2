@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.optim.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -55,6 +58,7 @@ public class LinearObjectiveFunction
      * @param coefficients Coefficients for the linear equation being optimized.
      * @param constantTerm Constant term of the linear equation.
      */
+    @Impure
     public LinearObjectiveFunction(double[] coefficients, double constantTerm) {
         this(new ArrayRealVector(coefficients), constantTerm);
     }
@@ -63,6 +67,7 @@ public class LinearObjectiveFunction
      * @param coefficients Coefficients for the linear equation being optimized.
      * @param constantTerm Constant term of the linear equation.
      */
+    @SideEffectFree
     public LinearObjectiveFunction(RealVector coefficients, double constantTerm) {
         this.coefficients = coefficients;
         this.constantTerm = constantTerm;
@@ -73,6 +78,7 @@ public class LinearObjectiveFunction
      *
      * @return coefficients of the linear equation being optimized.
      */
+    @Pure
     public RealVector getCoefficients() {
         return coefficients;
     }
@@ -82,6 +88,7 @@ public class LinearObjectiveFunction
      *
      * @return constant of the linear equation being optimized.
      */
+    @Pure
     public double getConstantTerm() {
         return constantTerm;
     }
@@ -92,6 +99,7 @@ public class LinearObjectiveFunction
      * @param point Point at which linear equation must be evaluated.
      * @return the value of the linear equation at the current point.
      */
+    @Impure
     public double value(final double[] point) {
         return value(new ArrayRealVector(point, false));
     }
@@ -102,10 +110,12 @@ public class LinearObjectiveFunction
      * @param point Point at which linear equation must be evaluated.
      * @return the value of the linear equation at the current point.
      */
+    @Impure
     public double value(final RealVector point) {
         return coefficients.dotProduct(point) + constantTerm;
     }
 
+    @Pure
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -119,6 +129,7 @@ public class LinearObjectiveFunction
         return false;
     }
 
+    @SideEffectFree
     @Override
     public int hashCode() {
         return Double.valueOf(constantTerm).hashCode() ^ coefficients.hashCode();
@@ -129,6 +140,7 @@ public class LinearObjectiveFunction
      * @param oos stream where object should be written
      * @throws IOException if object cannot be written to stream
      */
+    @Impure
     private void writeObject(ObjectOutputStream oos)
         throws IOException {
         oos.defaultWriteObject();
@@ -141,6 +153,7 @@ public class LinearObjectiveFunction
      * @throws ClassNotFoundException if a class in the stream cannot be found
      * @throws IOException if object cannot be read from the stream
      */
+    @Impure
     private void readObject(ObjectInputStream ois)
       throws ClassNotFoundException, IOException {
         ois.defaultReadObject();

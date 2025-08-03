@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.genetics;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -38,6 +40,7 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
      * @param representation inner representation of the chromosome
      * @throws InvalidRepresentationException iff the <code>representation</code> can not represent a valid chromosome
      */
+    @Impure
     public AbstractListChromosome(final List<T> representation) throws InvalidRepresentationException {
         checkValidity(representation);
         this.representation = Collections.unmodifiableList(new ArrayList<T> (representation));
@@ -48,6 +51,7 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
      * @param representation inner representation of the chromosome
      * @throws InvalidRepresentationException iff the <code>representation</code> can not represent a valid chromosome
      */
+    @Impure
     public AbstractListChromosome(final T[] representation) throws InvalidRepresentationException {
         this(Arrays.asList(representation));
     }
@@ -58,12 +62,14 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
      * @param chromosomeRepresentation representation of the chromosome
      * @throws InvalidRepresentationException iff the <code>representation</code> can not represent a valid chromosome
      */
+    @Impure
     protected abstract void checkValidity(List<T> chromosomeRepresentation) throws InvalidRepresentationException;
 
     /**
      * Returns the (immutable) inner representation of the chromosome.
      * @return the representation of the chromosome
      */
+    @Pure
     protected List<T> getRepresentation() {
         return representation;
     }
@@ -72,6 +78,8 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
      * Returns the length of the chromosome.
      * @return the length of the chromosome
      */
+    @Pure
+    @Impure
     public int getLength() {
         return getRepresentation().size();
     }
@@ -86,8 +94,10 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
      * @param chromosomeRepresentation the inner array representation of the new chromosome.
      * @return new instance extended from FixedLengthChromosome with the given arrayRepresentation
      */
+    @Pure
     public abstract AbstractListChromosome<T> newFixedLengthChromosome(final List<T> chromosomeRepresentation);
 
+    @Impure
     @Override
     public String toString() {
         return String.format("(f=%s %s)", getFitness(), getRepresentation());

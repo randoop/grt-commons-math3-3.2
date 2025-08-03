@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.random;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /** This interface represents a random generator for whole vectors.
@@ -30,6 +31,7 @@ public interface RandomVectorGenerator {
     /** Generate a random vector.
      * @return a random vector as an array of double.
      */
+    @Impure
     double[] nextVector();
 
 }

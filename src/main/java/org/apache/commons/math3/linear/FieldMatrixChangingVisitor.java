@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.linear;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.FieldElement;
 
 /**
@@ -37,6 +40,7 @@ public interface FieldMatrixChangingVisitor<T extends FieldElement<?>> {
      * @param startColumn Initial column index
      * @param endColumn Final column index (inclusive)
      */
+    @SideEffectFree
     void start(int rows, int columns,
                int startRow, int endRow, int startColumn, int endColumn);
 
@@ -47,6 +51,7 @@ public interface FieldMatrixChangingVisitor<T extends FieldElement<?>> {
      * @param value current value of the entry
      * @return the new value to be set for the entry
      */
+    @Impure
     T visit(int row, int column, T value);
 
     /**
@@ -54,5 +59,6 @@ public interface FieldMatrixChangingVisitor<T extends FieldElement<?>> {
      * <p>This method is called once after all entries of the matrix have been visited.</p>
      * @return the value that the <code>walkInXxxOrder</code> must return
      */
+    @Pure
     T end();
 }

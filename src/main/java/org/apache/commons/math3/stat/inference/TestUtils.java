@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.stat.inference;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Collection;
 import org.apache.commons.math3.exception.ConvergenceException;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -53,6 +55,7 @@ public class TestUtils  {
     /**
      * Prevent instantiation.
      */
+    @SideEffectFree
     private TestUtils() {
         super();
     }
@@ -62,6 +65,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#homoscedasticT(double[], double[])
      */
+    @Impure
     public static double homoscedasticT(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException {
         return T_TEST.homoscedasticT(sample1, sample2);
@@ -70,6 +74,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#homoscedasticT(org.apache.commons.math3.stat.descriptive.StatisticalSummary, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double homoscedasticT(final StatisticalSummary sampleStats1,
                                         final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException {
@@ -79,6 +84,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#homoscedasticTTest(double[], double[], double)
      */
+    @Impure
     public static boolean homoscedasticTTest(final double[] sample1, final double[] sample2,
                                              final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -89,6 +95,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#homoscedasticTTest(double[], double[])
      */
+    @Impure
     public static double homoscedasticTTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException, MaxCountExceededException {
         return T_TEST.homoscedasticTTest(sample1, sample2);
@@ -97,6 +104,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#homoscedasticTTest(org.apache.commons.math3.stat.descriptive.StatisticalSummary, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double homoscedasticTTest(final StatisticalSummary sampleStats1,
                                             final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException, MaxCountExceededException {
@@ -106,6 +114,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#pairedT(double[], double[])
      */
+    @Impure
     public static double pairedT(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NoDataException,
         DimensionMismatchException, NumberIsTooSmallException {
@@ -115,6 +124,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#pairedTTest(double[], double[], double)
      */
+    @Impure
     public static boolean pairedTTest(final double[] sample1, final double[] sample2,
                                       final double alpha)
         throws NullArgumentException, NoDataException, DimensionMismatchException,
@@ -125,6 +135,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#pairedTTest(double[], double[])
      */
+    @Impure
     public static double pairedTTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NoDataException, DimensionMismatchException,
         NumberIsTooSmallException, MaxCountExceededException {
@@ -134,6 +145,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#t(double, double[])
      */
+    @Impure
     public static double t(final double mu, final double[] observed)
         throws NullArgumentException, NumberIsTooSmallException {
         return T_TEST.t(mu, observed);
@@ -142,6 +154,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#t(double, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double t(final double mu, final StatisticalSummary sampleStats)
         throws NullArgumentException, NumberIsTooSmallException {
         return T_TEST.t(mu, sampleStats);
@@ -150,6 +163,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#t(double[], double[])
      */
+    @Impure
     public static double t(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException {
         return T_TEST.t(sample1, sample2);
@@ -158,6 +172,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#t(org.apache.commons.math3.stat.descriptive.StatisticalSummary, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double t(final StatisticalSummary sampleStats1,
                            final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException {
@@ -167,6 +182,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double, double[], double)
      */
+    @Impure
     public static boolean tTest(final double mu, final double[] sample, final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
         OutOfRangeException, MaxCountExceededException {
@@ -176,6 +192,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double, double[])
      */
+    @Impure
     public static double tTest(final double mu, final double[] sample)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -185,6 +202,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double, org.apache.commons.math3.stat.descriptive.StatisticalSummary, double)
      */
+    @Impure
     public static boolean tTest(final double mu, final StatisticalSummary sampleStats,
                                 final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -195,6 +213,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double tTest(final double mu, final StatisticalSummary sampleStats)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -204,6 +223,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double[], double[], double)
      */
+    @Impure
     public static boolean tTest(final double[] sample1, final double[] sample2,
                                 final double alpha)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -214,6 +234,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(double[], double[])
      */
+    @Impure
     public static double tTest(final double[] sample1, final double[] sample2)
         throws NullArgumentException, NumberIsTooSmallException,
         MaxCountExceededException {
@@ -223,6 +244,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(org.apache.commons.math3.stat.descriptive.StatisticalSummary, org.apache.commons.math3.stat.descriptive.StatisticalSummary, double)
      */
+    @Impure
     public static boolean tTest(final StatisticalSummary sampleStats1,
                                 final StatisticalSummary sampleStats2,
                                 final double alpha)
@@ -234,6 +256,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.TTest#tTest(org.apache.commons.math3.stat.descriptive.StatisticalSummary, org.apache.commons.math3.stat.descriptive.StatisticalSummary)
      */
+    @Impure
     public static double tTest(final StatisticalSummary sampleStats1,
                                final StatisticalSummary sampleStats2)
         throws NullArgumentException, NumberIsTooSmallException,
@@ -244,6 +267,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquare(double[], long[])
      */
+    @Impure
     public static double chiSquare(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException {
@@ -253,6 +277,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquare(long[][])
      */
+    @Impure
     public static double chiSquare(final long[][] counts)
         throws NullArgumentException, NotPositiveException,
         DimensionMismatchException {
@@ -262,6 +287,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquareTest(double[], long[], double)
      */
+    @Impure
     public static boolean chiSquareTest(final double[] expected, final long[] observed,
                                         final double alpha)
         throws NotPositiveException, NotStrictlyPositiveException,
@@ -272,6 +298,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquareTest(double[], long[])
      */
+    @Impure
     public static double chiSquareTest(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException, MaxCountExceededException {
@@ -281,6 +308,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquareTest(long[][], double)
      */
+    @Impure
     public static boolean chiSquareTest(final long[][] counts, final double alpha)
         throws NullArgumentException, DimensionMismatchException,
         NotPositiveException, OutOfRangeException, MaxCountExceededException {
@@ -290,6 +318,7 @@ public class TestUtils  {
     /**
      * @see org.apache.commons.math3.stat.inference.ChiSquareTest#chiSquareTest(long[][])
      */
+    @Impure
     public static double chiSquareTest(final long[][] counts)
         throws NullArgumentException, DimensionMismatchException,
         NotPositiveException, MaxCountExceededException {
@@ -301,6 +330,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static double chiSquareDataSetsComparison(final long[] observed1,
                                                      final long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException {
@@ -312,6 +342,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static double chiSquareTestDataSetsComparison(final long[] observed1,
                                                          final long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException,
@@ -324,6 +355,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static boolean chiSquareTestDataSetsComparison(final long[] observed1,
                                                           final long[] observed2,
                                                           final double alpha)
@@ -337,6 +369,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static double oneWayAnovaFValue(final Collection<double[]> categoryData)
         throws NullArgumentException, DimensionMismatchException {
         return ONE_WAY_ANANOVA.anovaFValue(categoryData);
@@ -347,6 +380,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static double oneWayAnovaPValue(final Collection<double[]> categoryData)
         throws NullArgumentException, DimensionMismatchException,
         ConvergenceException, MaxCountExceededException {
@@ -358,6 +392,7 @@ public class TestUtils  {
      *
      * @since 1.2
      */
+    @Impure
     public static boolean oneWayAnovaTest(final Collection<double[]> categoryData,
                                           final double alpha)
         throws NullArgumentException, DimensionMismatchException,
@@ -369,6 +404,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#g(double[], long[])
      * @since 3.1
      */
+    @Impure
     public static double g(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException {
@@ -379,6 +415,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gTest( double[],  long[] )
      * @since 3.1
      */
+    @Impure
     public static double gTest(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException, MaxCountExceededException {
@@ -389,6 +426,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gTestIntrinsic(double[], long[] )
      * @since 3.1
      */
+    @Impure
     public static double gTestIntrinsic(final double[] expected, final long[] observed)
         throws NotPositiveException, NotStrictlyPositiveException,
         DimensionMismatchException, MaxCountExceededException {
@@ -399,6 +437,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gTest( double[],long[],double)
      * @since 3.1
      */
+    @Impure
     public static boolean gTest(final double[] expected, final long[] observed,
                                 final double alpha)
         throws NotPositiveException, NotStrictlyPositiveException,
@@ -410,6 +449,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gDataSetsComparison(long[], long[])
      * @since 3.1
      */
+    @Impure
     public static double gDataSetsComparison(final long[] observed1,
                                                   final long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException {
@@ -420,6 +460,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#rootLogLikelihoodRatio(long, long, long, long)
      * @since 3.1
      */
+    @Impure
     public static double rootLogLikelihoodRatio(final long k11, final long k12, final long k21, final long k22)
         throws DimensionMismatchException, NotPositiveException, ZeroException {
         return G_TEST.rootLogLikelihoodRatio(k11, k12, k21, k22);
@@ -430,6 +471,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gTestDataSetsComparison(long[], long[])
      * @since 3.1
      */
+    @Impure
     public static double gTestDataSetsComparison(final long[] observed1,
                                                         final long[] observed2)
         throws DimensionMismatchException, NotPositiveException, ZeroException,
@@ -441,6 +483,7 @@ public class TestUtils  {
      * @see org.apache.commons.math3.stat.inference.GTest#gTestDataSetsComparison(long[],long[],double)
      * @since 3.1
      */
+    @Impure
     public static boolean gTestDataSetsComparison(final long[] observed1,
                                                   final long[] observed2,
                                                   final double alpha)

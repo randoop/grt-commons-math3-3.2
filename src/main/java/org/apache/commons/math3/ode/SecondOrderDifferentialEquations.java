@@ -16,6 +16,8 @@
  */
 
 package org.apache.commons.math3.ode;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 
 
 /** This interface represents a second order differential equations set.
@@ -50,6 +52,7 @@ public interface SecondOrderDifferentialEquations {
     /** Get the dimension of the problem.
      * @return dimension of the problem
      */
+    @Pure
     int getDimension();
 
     /** Get the current time derivative of the state vector.
@@ -60,6 +63,7 @@ public interface SecondOrderDifferentialEquations {
      * @param yDDot placeholder array where to put the second time derivative
      * of the state vector
      */
+    @SideEffectFree
     void computeSecondDerivatives(double t, double[] y, double[] yDot, double[] yDDot);
 
 }

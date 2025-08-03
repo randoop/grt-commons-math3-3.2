@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.math.BigInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -47,6 +51,7 @@ public final class ArithmeticUtils {
     static final AtomicReference<long[][]> STIRLING_S2 = new AtomicReference<long[][]> (null);
 
     /** Private constructor. */
+    @SideEffectFree
     private ArithmeticUtils() {
         super();
     }
@@ -61,6 +66,7 @@ public final class ArithmeticUtils {
      * as an {@code int}.
      * @since 1.1
      */
+    @Deterministic
     public static int addAndCheck(int x, int y)
             throws MathArithmeticException {
         long s = (long)x + (long)y;
@@ -80,6 +86,7 @@ public final class ArithmeticUtils {
      *         long
      * @since 1.2
      */
+    @Impure
     public static long addAndCheck(long a, long b) throws MathArithmeticException {
         return ArithmeticUtils.addAndCheck(a, b, LocalizedFormats.OVERFLOW_IN_ADDITION);
     }
@@ -110,6 +117,7 @@ public final class ArithmeticUtils {
      * @throws MathArithmeticException if the result is too large to be
      * represented by a long integer.
      */
+    @Impure
     public static long binomialCoefficient(final int n, final int k)
         throws NotPositiveException, NumberIsTooLargeException, MathArithmeticException {
         ArithmeticUtils.checkBinomial(n, k);
@@ -191,6 +199,7 @@ public final class ArithmeticUtils {
      * @throws MathArithmeticException if the result is too large to be
      * represented by a long integer.
      */
+    @Impure
     public static double binomialCoefficientDouble(final int n, final int k)
         throws NotPositiveException, NumberIsTooLargeException, MathArithmeticException {
         ArithmeticUtils.checkBinomial(n, k);
@@ -236,6 +245,7 @@ public final class ArithmeticUtils {
      * @throws MathArithmeticException if the result is too large to be
      * represented by a long integer.
      */
+    @Impure
     public static double binomialCoefficientLog(final int n, final int k)
         throws NotPositiveException, NumberIsTooLargeException, MathArithmeticException {
         ArithmeticUtils.checkBinomial(n, k);
@@ -308,6 +318,7 @@ public final class ArithmeticUtils {
      * @throws MathArithmeticException if {@code n > 20}: The factorial value is too
      * large to fit in a {@code long}.
      */
+    @Deterministic
     public static long factorial(final int n) throws NotPositiveException, MathArithmeticException {
         if (n < 0) {
             throw new NotPositiveException(LocalizedFormats.FACTORIAL_NEGATIVE_PARAMETER,
@@ -332,6 +343,7 @@ public final class ArithmeticUtils {
      * @return {@code n!}
      * @throws NotPositiveException if {@code n < 0}.
      */
+    @Impure
     public static double factorialDouble(final int n) throws NotPositiveException {
         if (n < 0) {
             throw new NotPositiveException(LocalizedFormats.FACTORIAL_NEGATIVE_PARAMETER,
@@ -350,6 +362,7 @@ public final class ArithmeticUtils {
      * @return {@code n!}
      * @throws NotPositiveException if {@code n < 0}.
      */
+    @Impure
     public static double factorialLog(final int n) throws NotPositiveException {
         if (n < 0) {
             throw new NotPositiveException(LocalizedFormats.FACTORIAL_NEGATIVE_PARAMETER,
@@ -393,6 +406,8 @@ public final class ArithmeticUtils {
      * a non-negative {@code int} value.
      * @since 1.1
      */
+    @Deterministic
+    @Impure
     public static int gcd(int p,
                           int q)
         throws MathArithmeticException {
@@ -472,6 +487,7 @@ public final class ArithmeticUtils {
      * @param b Positive number.
      * @return the greatest common divisor.
      */
+    @Pure
     private static int gcdPositive(int a,
                                    int b) {
         if (a == 0) {
@@ -536,6 +552,8 @@ public final class ArithmeticUtils {
      * a non-negative {@code long} value.
      * @since 2.1
      */
+    @Deterministic
+    @Impure
     public static long gcd(final long p, final long q) throws MathArithmeticException {
         long u = p;
         long v = q;
@@ -616,6 +634,8 @@ public final class ArithmeticUtils {
      * a non-negative {@code int} value.
      * @since 1.1
      */
+    @Deterministic
+    @Impure
     public static int lcm(int a, int b) throws MathArithmeticException {
         if (a == 0 || b == 0){
             return 0;
@@ -650,6 +670,7 @@ public final class ArithmeticUtils {
      * as a non-negative {@code long} value.
      * @since 2.1
      */
+    @Impure
     public static long lcm(long a, long b) throws MathArithmeticException {
         if (a == 0 || b == 0){
             return 0;
@@ -672,6 +693,7 @@ public final class ArithmeticUtils {
      * represented as an {@code int}.
      * @since 1.1
      */
+    @Deterministic
     public static int mulAndCheck(int x, int y) throws MathArithmeticException {
         long m = ((long)x) * ((long)y);
         if (m < Integer.MIN_VALUE || m > Integer.MAX_VALUE) {
@@ -690,6 +712,7 @@ public final class ArithmeticUtils {
      * as a {@code long}.
      * @since 1.2
      */
+    @Impure
     public static long mulAndCheck(long a, long b) throws MathArithmeticException {
         long ret;
         if (a > b) {
@@ -744,6 +767,7 @@ public final class ArithmeticUtils {
      * as an {@code int}.
      * @since 1.1
      */
+    @Deterministic
     public static int subAndCheck(int x, int y) throws MathArithmeticException {
         long s = (long)x - (long)y;
         if (s < Integer.MIN_VALUE || s > Integer.MAX_VALUE) {
@@ -762,6 +786,7 @@ public final class ArithmeticUtils {
      * {@code long}.
      * @since 1.2
      */
+    @Impure
     public static long subAndCheck(long a, long b) throws MathArithmeticException {
         long ret;
         if (b == Long.MIN_VALUE) {
@@ -785,6 +810,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Deterministic
     public static int pow(final int k, int e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -811,6 +837,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Deterministic
     public static int pow(final int k, long e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -837,6 +864,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Deterministic
     public static long pow(final long k, int e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -863,6 +891,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Deterministic
     public static long pow(final long k, long e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -889,6 +918,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Impure
     public static BigInteger pow(final BigInteger k, int e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -905,6 +935,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Impure
     public static BigInteger pow(final BigInteger k, long e) throws NotPositiveException {
         if (e < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -932,6 +963,7 @@ public final class ArithmeticUtils {
      * @return k<sup>e</sup>
      * @throws NotPositiveException if {@code e < 0}.
      */
+    @Impure
     public static BigInteger pow(final BigInteger k, BigInteger e) throws NotPositiveException {
         if (e.compareTo(BigInteger.ZERO) < 0) {
             throw new NotPositiveException(LocalizedFormats.EXPONENT, e);
@@ -969,6 +1001,7 @@ public final class ArithmeticUtils {
      * k between 20 and n-2 (S(n,n-1) is handled specifically and does not overflow)
      * @since 3.1
      */
+    @Impure
     public static long stirlingS2(final int n, final int k)
         throws NotPositiveException, NumberIsTooLargeException, MathArithmeticException {
         if (k < 0) {
@@ -1047,6 +1080,7 @@ public final class ArithmeticUtils {
      * as a {@code long}.
      * @since 1.2
      */
+     @Impure
      private static long addAndCheck(long a, long b, Localizable pattern) throws MathArithmeticException {
         long ret;
         if (a > b) {
@@ -1090,6 +1124,7 @@ public final class ArithmeticUtils {
      * @throws NotPositiveException if {@code n < 0}.
      * @throws NumberIsTooLargeException if {@code k > n}.
      */
+    @Impure
     private static void checkBinomial(final int n, final int k) throws NumberIsTooLargeException, NotPositiveException {
         if (n < k) {
             throw new NumberIsTooLargeException(LocalizedFormats.BINOMIAL_INVALID_PARAMETERS_ORDER,
@@ -1106,6 +1141,7 @@ public final class ArithmeticUtils {
      * @param n the number to test
      * @return true if the argument is a power of two
      */
+    @Pure
     public static boolean isPowerOfTwo(long n) {
         return (n > 0) && ((n & (n - 1)) == 0);
     }

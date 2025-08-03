@@ -18,6 +18,8 @@
 
 package org.apache.commons.math3.optimization.direct;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.analysis.MultivariateFunction;
 import org.apache.commons.math3.exception.MathIllegalStateException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -208,6 +210,8 @@ public class BOBYQAOptimizer
      * {@code [n+2, (n+1)(n+2)/2]}.
      * Choices that exceed {@code 2n+1} are not recommended.
      */
+    @SideEffectFree
+    @Impure
     public BOBYQAOptimizer(int numberOfInterpolationPoints) {
         this(numberOfInterpolationPoints,
              DEFAULT_INITIAL_RADIUS,
@@ -222,6 +226,8 @@ public class BOBYQAOptimizer
      * @param initialTrustRegionRadius Initial trust region radius.
      * @param stoppingTrustRegionRadius Stopping trust region radius.
      */
+    @SideEffectFree
+    @Impure
     public BOBYQAOptimizer(int numberOfInterpolationPoints,
                            double initialTrustRegionRadius,
                            double stoppingTrustRegionRadius) {
@@ -232,6 +238,7 @@ public class BOBYQAOptimizer
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected PointValuePair doOptimize() {
         final double[] lowerBound = getLowerBound();
@@ -284,6 +291,7 @@ public class BOBYQAOptimizer
      * @param upperBound Upper bounds.
      * @return the value of the objective at the optimum.
      */
+    @Impure
     private double bobyqa(double[] lowerBound,
                           double[] upperBound) {
         printMethod(); // XXX
@@ -373,6 +381,7 @@ public class BOBYQAOptimizer
      * @param upperBound Upper bounds.
      * @return the value of the objective at the optimum.
      */
+    @Impure
     private double bobyqb(double[] lowerBound,
                           double[] upperBound) {
         printMethod(); // XXX
@@ -1255,6 +1264,7 @@ public class BOBYQAOptimizer
      * @param knew
      * @param adelt
      */
+    @Impure
     private double[] altmov(
             int knew,
             double adelt
@@ -1579,6 +1589,7 @@ public class BOBYQAOptimizer
      * @param lowerBound Lower bounds.
      * @param upperBound Upper bounds.
      */
+    @Impure
     private void prelim(double[] lowerBound,
                         double[] upperBound) {
         printMethod(); // XXX
@@ -1799,6 +1810,7 @@ public class BOBYQAOptimizer
      * @param hs
      * @param hred
      */
+    @Impure
     private double[] trsbox(
             double delta,
             ArrayRealVector gnew,
@@ -2289,6 +2301,7 @@ public class BOBYQAOptimizer
      * @param denom
      * @param knew
      */
+    @Impure
     private void update(
             double beta,
             double denom,
@@ -2376,6 +2389,7 @@ public class BOBYQAOptimizer
      * @param lowerBound Lower bounds (constraints) of the objective variables.
      * @param upperBound Upperer bounds (constraints) of the objective variables.
      */
+    @Impure
     private void setup(double[] lowerBound,
                        double[] upperBound) {
         printMethod(); // XXX
@@ -2432,6 +2446,7 @@ public class BOBYQAOptimizer
     }
 
     // XXX utility for figuring out call sequence.
+    @Impure
     private static String caller(int n) {
         final Throwable t = new Throwable();
         final StackTraceElement[] elements = t.getStackTrace();
@@ -2439,10 +2454,12 @@ public class BOBYQAOptimizer
         return e.getMethodName() + " (at line " + e.getLineNumber() + ")";
     }
     // XXX utility for figuring out call sequence.
+    @SideEffectFree
     private static void printState(int s) {
         //        System.out.println(caller(2) + ": state " + s);
     }
     // XXX utility for figuring out call sequence.
+    @SideEffectFree
     private static void printMethod() {
         //        System.out.println(caller(2));
     }
@@ -2457,6 +2474,7 @@ public class BOBYQAOptimizer
         private static final String PATH_IS_EXPLORED
             = "If this exception is thrown, just remove it from the code";
 
+        @Impure
         PathIsExploredException() {
             super(PATH_IS_EXPLORED + " " + BOBYQAOptimizer.caller(3));
         }

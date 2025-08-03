@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization;
 
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.linear.DiagonalMatrix;
 import org.apache.commons.math3.linear.NonSquareMatrixException;
@@ -40,6 +41,7 @@ public class Weight implements OptimizationData {
      *
      * @param weight List of the values of the diagonal.
      */
+    @Impure
     public Weight(double[] weight) {
         weightMatrix = new DiagonalMatrix(weight);
     }
@@ -49,6 +51,7 @@ public class Weight implements OptimizationData {
      * @throws NonSquareMatrixException if the argument is not
      * a square matrix.
      */
+    @Impure
     public Weight(RealMatrix weight) {
         if (weight.getColumnDimension() != weight.getRowDimension()) {
             throw new NonSquareMatrixException(weight.getColumnDimension(),
@@ -63,6 +66,7 @@ public class Weight implements OptimizationData {
      *
      * @return the initial guess.
      */
+    @Impure
     public RealMatrix getWeight() {
         return weightMatrix.copy();
     }

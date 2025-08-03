@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.optimization.linear;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,6 +51,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
     /**
      * Build a simplex solver with default settings.
      */
+    @Impure
     public SimplexSolver() {
         this(DEFAULT_EPSILON, DEFAULT_ULPS);
     }
@@ -59,6 +61,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
      * @param epsilon the amount of error to accept for algorithm convergence
      * @param maxUlps amount of error to accept in floating point comparisons
      */
+    @Impure
     public SimplexSolver(final double epsilon, final int maxUlps) {
         this.epsilon = epsilon;
         this.maxUlps = maxUlps;
@@ -69,6 +72,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
      * @param tableau simple tableau for the problem
      * @return column with the most negative coefficient
      */
+    @Impure
     private Integer getPivotColumn(SimplexTableau tableau) {
         double minValue = 0;
         Integer minPos = null;
@@ -90,6 +94,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
      * @param col the column to test the ratio of.  See {@link #getPivotColumn(SimplexTableau)}
      * @return row with the minimum ratio
      */
+    @Impure
     private Integer getPivotRow(SimplexTableau tableau, final int col) {
         // create a list of all the rows that tie for the lowest score in the minimum ratio test
         List<Integer> minRatioPositions = new ArrayList<Integer>();
@@ -166,6 +171,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
      * @throws MaxCountExceededException if the maximal iteration count has been exceeded
      * @throws UnboundedSolutionException if the model is found not to have a bounded solution
      */
+    @Impure
     protected void doIteration(final SimplexTableau tableau)
         throws MaxCountExceededException, UnboundedSolutionException {
 
@@ -197,6 +203,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
      * @throws UnboundedSolutionException if the model is found not to have a bounded solution
      * @throws NoFeasibleSolutionException if there is no feasible solution
      */
+    @Impure
     protected void solvePhase1(final SimplexTableau tableau)
         throws MaxCountExceededException, UnboundedSolutionException, NoFeasibleSolutionException {
 
@@ -216,6 +223,7 @@ public class SimplexSolver extends AbstractLinearOptimizer {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public PointValuePair doOptimize()
         throws MaxCountExceededException, UnboundedSolutionException, NoFeasibleSolutionException {

@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.math3.ml.clustering;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Interface for n-dimensional points that can be clustered together.
@@ -29,5 +30,6 @@ public interface Clusterable {
      *
      * @return the point array
      */
+    @Pure
     double[] getPoint();
 }

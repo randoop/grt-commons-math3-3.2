@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -59,6 +61,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
 
     /** Create an empty interpolator.
      */
+    @SideEffectFree
     public HermiteInterpolator() {
         this.abscissae      = new ArrayList<Double>();
         this.topDiagonal    = new ArrayList<double[]>();
@@ -84,6 +87,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @exception MathArithmeticException if the number of derivatives is larger
      * than 20, which prevents computation of a factorial
      */
+    @Impure
     public void addSamplePoint(final double x, final double[] ... value)
         throws ZeroException, MathArithmeticException {
 
@@ -127,6 +131,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @return interpolation polynomials array
      * @exception NoDataException if sample is empty
      */
+    @Impure
     public PolynomialFunction[] getPolynomials()
         throws NoDataException {
 
@@ -165,6 +170,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @return interpolated value
      * @exception NoDataException if sample is empty
      */
+    @Impure
     public double[] value(double x)
         throws NoDataException {
 
@@ -197,6 +203,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @return interpolated value
      * @exception NoDataException if sample is empty
      */
+    @Impure
     public DerivativeStructure[] value(final DerivativeStructure x)
         throws NoDataException {
 
@@ -223,6 +230,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @exception NoDataException if interpolation cannot be performed
      * because sample is empty
      */
+    @Impure
     private void checkInterpolation() throws NoDataException {
         if (abscissae.isEmpty()) {
             throw new NoDataException(LocalizedFormats.EMPTY_INTERPOLATION_SAMPLE);
@@ -233,6 +241,7 @@ public class HermiteInterpolator implements UnivariateDifferentiableVectorFuncti
      * @param c polynomials coefficients
      * @return polynomial
      */
+    @Impure
     private PolynomialFunction polynomial(double ... c) {
         return new PolynomialFunction(c);
     }

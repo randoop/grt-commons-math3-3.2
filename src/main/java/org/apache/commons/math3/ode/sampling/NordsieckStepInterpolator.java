@@ -17,6 +17,7 @@
 
 package org.apache.commons.math3.ode.sampling;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -71,6 +72,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * constructor is used only in order to delay the initialization in
      * some cases.
      */
+    @Impure
     public NordsieckStepInterpolator() {
     }
 
@@ -79,6 +81,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * copy: its arrays are separated from the original arrays of the
      * instance
      */
+    @Impure
     public NordsieckStepInterpolator(final NordsieckStepInterpolator interpolator) {
         super(interpolator);
         scalingH      = interpolator.scalingH;
@@ -95,6 +98,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected StepInterpolator doCopy() {
         return new NordsieckStepInterpolator(this);
@@ -109,6 +113,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * @param primaryMapper equations mapper for the primary equations set
      * @param secondaryMappers equations mappers for the secondary equations sets
      */
+    @Impure
     @Override
     public void reinitialize(final double[] y, final boolean forward,
                              final EquationsMapper primaryMapper,
@@ -127,6 +132,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * @param nordsieckVector reference to the integrator matrix holding the
      * nordsieck vector
      */
+    @Impure
     public void reinitialize(final double time, final double stepSize,
                              final double[] scaledDerivative,
                              final Array2DRowRealMatrix nordsieckVector) {
@@ -145,6 +151,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * this method has the side effect of rescaling this arrays in the caller too.</p>
      * @param stepSize new step size to use in the scaled and nordsieck arrays
      */
+    @Impure
     public void rescale(final double stepSize) {
 
         final double ratio = stepSize / scalingH;
@@ -178,6 +185,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
      * @see #getInterpolatedDerivatives()
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      */
+    @Impure
     public double[] getInterpolatedStateVariation() throws MaxCountExceededException {
         // compute and ignore interpolated state
         // to make sure state variation is computed as a side effect
@@ -186,6 +194,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     protected void computeInterpolatedStateAndDerivatives(final double theta, final double oneMinusThetaH) {
 
@@ -219,6 +228,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void writeExternal(final ObjectOutput out)
         throws IOException {
@@ -252,6 +262,7 @@ public class NordsieckStepInterpolator extends AbstractStepInterpolator {
     }
 
     /** {@inheritDoc} */
+    @Impure
     @Override
     public void readExternal(final ObjectInput in)
         throws IOException, ClassNotFoundException {

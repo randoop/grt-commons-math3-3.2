@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.geometry.Space;
 
 /** This class implements the dimension-independent parts of {@link SubHyperplane}.
@@ -46,6 +49,7 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
      * @param hyperplane underlying hyperplane
      * @param remainingRegion remaining region of the hyperplane
      */
+    @SideEffectFree
     protected AbstractSubHyperplane(final Hyperplane<S> hyperplane,
                                     final Region<T> remainingRegion) {
         this.hyperplane      = hyperplane;
@@ -57,10 +61,14 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
      * @param remaining remaining region of the hyperplane
      * @return a new sub-hyperplane
      */
+    @SideEffectFree
+    @Impure
     protected abstract AbstractSubHyperplane<S, T> buildNew(final Hyperplane<S> hyper,
                                                             final Region<T> remaining);
 
     /** {@inheritDoc} */
+    @SideEffectFree
+    @Impure
     public AbstractSubHyperplane<S, T> copySelf() {
         return buildNew(hyperplane, remainingRegion);
     }
@@ -68,6 +76,7 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
     /** Get the underlying hyperplane.
      * @return underlying hyperplane
      */
+    @Pure
     public Hyperplane<S> getHyperplane() {
         return hyperplane;
     }
@@ -79,16 +88,19 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
      * corresponding region is a convex 2D polygon.</p>
      * @return remaining region of the hyperplane
      */
+    @Pure
     public Region<T> getRemainingRegion() {
         return remainingRegion;
     }
 
     /** {@inheritDoc} */
+    @Impure
     public double getSize() {
         return remainingRegion.getSize();
     }
 
     /** {@inheritDoc} */
+    @Impure
     public AbstractSubHyperplane<S, T> reunite(final SubHyperplane<S> other) {
         @SuppressWarnings("unchecked")
         AbstractSubHyperplane<S, T> o = (AbstractSubHyperplane<S, T>) other;
@@ -106,6 +118,7 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
      * @param transform D-dimension transform to apply
      * @return the transformed instance
      */
+    @Impure
     public AbstractSubHyperplane<S, T> applyTransform(final Transform<S, T> transform) {
         final Hyperplane<S> tHyperplane = transform.apply(hyperplane);
         final BSPTree<T> tTree =
@@ -119,6 +132,7 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
      * @param transform transform to apply
      * @return a new tree
      */
+    @Impure
     private BSPTree<T> recurseTransform(final BSPTree<T> node,
                                         final Hyperplane<S> transformed,
                                         final Transform<S, T> transform) {
@@ -145,12 +159,15 @@ public abstract class AbstractSubHyperplane<S extends Space, T extends Space>
     }
 
     /** {@inheritDoc} */
+    @Impure
     public abstract Side side(Hyperplane<S> hyper);
 
     /** {@inheritDoc} */
+    @Impure
     public abstract SplitSubHyperplane<S> split(Hyperplane<S> hyper);
 
     /** {@inheritDoc} */
+    @Impure
     public boolean isEmpty() {
         return remainingRegion.isEmpty();
     }

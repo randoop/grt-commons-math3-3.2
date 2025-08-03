@@ -16,6 +16,8 @@
  */
 package org.apache.commons.math3.analysis.interpolation;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction;
 import org.apache.commons.math3.exception.DimensionMismatchException;
@@ -35,6 +37,7 @@ public class BicubicSplineInterpolator
     /**
      * {@inheritDoc}
      */
+    @Impure
     public BicubicSplineInterpolatingFunction interpolate(final double[] xval,
                                                           final double[] yval,
                                                           final double[][] fval)
@@ -129,6 +132,7 @@ public class BicubicSplineInterpolator
      * @param max Upper limit of the array.
      * @return the next index.
      */
+    @Pure
     private int nextIndex(int i, int max) {
         final int index = i + 1;
         return index < max ? index : index - 1;
@@ -141,6 +145,7 @@ public class BicubicSplineInterpolator
      * @param i Index.
      * @return the previous index.
      */
+    @Pure
     private int previousIndex(int i) {
         final int index = i - 1;
         return index >= 0 ? index : 0;

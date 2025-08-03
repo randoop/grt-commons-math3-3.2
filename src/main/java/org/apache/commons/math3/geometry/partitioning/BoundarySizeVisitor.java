@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.geometry.partitioning;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.geometry.Space;
 
 /** Visitor computing the boundary size.
@@ -30,16 +33,19 @@ class BoundarySizeVisitor<S extends Space> implements BSPTreeVisitor<S> {
 
     /** Simple constructor.
      */
+    @SideEffectFree
     public BoundarySizeVisitor() {
         boundarySize = 0;
     }
 
     /** {@inheritDoc}*/
+    @Pure
     public Order visitOrder(final BSPTree<S> node) {
         return Order.MINUS_SUB_PLUS;
     }
 
     /** {@inheritDoc}*/
+    @Impure
     public void visitInternalNode(final BSPTree<S> node) {
         @SuppressWarnings("unchecked")
         final BoundaryAttribute<S> attribute =
@@ -53,12 +59,14 @@ class BoundarySizeVisitor<S extends Space> implements BSPTreeVisitor<S> {
     }
 
     /** {@inheritDoc}*/
+    @SideEffectFree
     public void visitLeafNode(final BSPTree<S> node) {
     }
 
     /** Get the size of the boundary.
      * @return size of the boundary
      */
+    @Pure
     public double getSize() {
         return boundarySize;
     }

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
@@ -96,6 +99,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * Build an empty map with default size and using zero for missing entries.
      * @param field field to which the elements belong
      */
+    @Impure
     public OpenIntToFieldHashMap(final Field<T>field) {
         this(field, DEFAULT_EXPECTED_SIZE, field.getZero());
     }
@@ -105,6 +109,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param field field to which the elements belong
      * @param missingEntries value to return when a missing entry is fetched
      */
+    @Impure
     public OpenIntToFieldHashMap(final Field<T>field, final T missingEntries) {
         this(field,DEFAULT_EXPECTED_SIZE, missingEntries);
     }
@@ -114,6 +119,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param field field to which the elements belong
      * @param expectedSize expected number of elements in the map
      */
+    @Impure
     public OpenIntToFieldHashMap(final Field<T> field,final int expectedSize) {
         this(field,expectedSize, field.getZero());
     }
@@ -124,6 +130,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param expectedSize expected number of elements in the map
      * @param missingEntries value to return when a missing entry is fetched
      */
+    @Impure
     public OpenIntToFieldHashMap(final Field<T> field,final int expectedSize,
                                   final T missingEntries) {
         this.field = field;
@@ -139,6 +146,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * Copy constructor.
      * @param source map to copy
      */
+    @Impure
     public OpenIntToFieldHashMap(final OpenIntToFieldHashMap<T> source) {
         field = source.field;
         final int length = source.keys.length;
@@ -159,6 +167,8 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param expectedSize expected size of the map
      * @return capacity to use for the specified size
      */
+    @Pure
+    @Impure
     private static int computeCapacity(final int expectedSize) {
         if (expectedSize == 0) {
             return 1;
@@ -176,6 +186,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param i input value
      * @return smallest power of two greater than the input value
      */
+    @Pure
     private static int nextPowerOfTwo(final int i) {
         return Integer.highestOneBit(i) << 1;
     }
@@ -185,6 +196,8 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param key key associated with the data
      * @return data associated with the key
      */
+    @Pure
+    @Impure
     public T get(final int key) {
 
         final int hash  = hashOf(key);
@@ -215,6 +228,8 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param key key to check
      * @return true if a value is associated with key
      */
+    @Pure
+    @Impure
     public boolean containsKey(final int key) {
 
         final int hash  = hashOf(key);
@@ -247,6 +262,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * has been modified during iteration.</p>
      * @return iterator over the map elements
      */
+    @Impure
     public Iterator iterator() {
         return new Iterator();
     }
@@ -256,6 +272,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param hash initial hash
      * @return perturbed hash
      */
+    @Pure
     private static int perturb(final int hash) {
         return hash & 0x7fffffff;
     }
@@ -265,6 +282,8 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param key key to lookup
      * @return index at which key should be inserted
      */
+    @Pure
+    @Impure
     private int findInsertionIndex(final int key) {
         return findInsertionIndex(keys, states, key, mask);
     }
@@ -277,6 +296,8 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param mask bit mask for hash values
      * @return index at which key should be inserted
      */
+    @Pure
+    @Impure
     private static int findInsertionIndex(final int[] keys, final byte[] states,
                                           final int key, final int mask) {
         final int hash = hashOf(key);
@@ -332,6 +353,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param j previous probe
      * @return next probe
      */
+    @Pure
     private static int probe(final int perturb, final int j) {
         return (j << 2) + j + perturb + 1;
     }
@@ -341,6 +363,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param index initial index
      * @return changed index
      */
+    @Pure
     private static int changeIndexSign(final int index) {
         return -index - 1;
     }
@@ -349,6 +372,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * Get the number of elements stored in the map.
      * @return number of elements stored in the map
      */
+    @Pure
     public int size() {
         return size;
     }
@@ -359,6 +383,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param key key to which the value is associated
      * @return removed value
      */
+    @Impure
     public T remove(final int key) {
 
         final int hash  = hashOf(key);
@@ -391,6 +416,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param index index to check
      * @return true if an element is associated with key at index
      */
+    @Pure
     private boolean containsKey(final int key, final int index) {
         return (key != 0 || states[index] == FULL) && keys[index] == key;
     }
@@ -400,6 +426,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param index index of the element to remove
      * @return removed value
      */
+    @Impure
     private T doRemove(int index) {
         keys[index]   = 0;
         states[index] = REMOVED;
@@ -416,6 +443,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param value value to put in the map
      * @return previous value associated with the key
      */
+    @Impure
     public T put(final int key, final T value) {
         int index = findInsertionIndex(key);
         T previous = missingEntries;
@@ -442,6 +470,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
     /**
      * Grow the tables.
      */
+    @Impure
     private void growTable() {
 
         final int oldLength      = states.length;
@@ -475,6 +504,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * Check if tables should grow due to increased size.
      * @return true if  tables should grow
      */
+    @Pure
     private boolean shouldGrowTable() {
         return size > (mask + 1) * LOAD_FACTOR;
     }
@@ -484,6 +514,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param key key to hash
      * @return hash value of the key
      */
+    @Pure
     private static int hashOf(final int key) {
         final int h = key ^ ((key >>> 20) ^ (key >>> 12));
         return h ^ (h >>> 7) ^ (h >>> 4);
@@ -505,6 +536,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
         /**
          * Simple constructor.
          */
+        @Impure
         private Iterator() {
 
             // preserve the modification count of the map to detect concurrent modifications later
@@ -524,6 +556,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
          * Check if there is a next element in the map.
          * @return true if there is a next element
          */
+        @Pure
         public boolean hasNext() {
             return next >= 0;
         }
@@ -534,6 +567,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
          * @exception ConcurrentModificationException if the map is modified during iteration
          * @exception NoSuchElementException if there is no element left in the map
          */
+        @Deterministic
         public int key()
             throws ConcurrentModificationException, NoSuchElementException {
             if (referenceCount != count) {
@@ -551,6 +585,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
          * @exception ConcurrentModificationException if the map is modified during iteration
          * @exception NoSuchElementException if there is no element left in the map
          */
+        @Deterministic
         public T value()
             throws ConcurrentModificationException, NoSuchElementException {
             if (referenceCount != count) {
@@ -567,6 +602,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
          * @exception ConcurrentModificationException if the map is modified during iteration
          * @exception NoSuchElementException if there is no element left in the map
          */
+        @Impure
         public void advance()
             throws ConcurrentModificationException, NoSuchElementException {
 
@@ -600,6 +636,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @throws ClassNotFoundException if the class corresponding
      * to the serialized object cannot be found
      */
+    @Impure
     private void readObject(final ObjectInputStream stream)
         throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
@@ -610,6 +647,7 @@ public class OpenIntToFieldHashMap<T extends FieldElement<T>> implements Seriali
      * @param length size of the array to build
      * @return a new array
      */
+    @Impure
     @SuppressWarnings("unchecked") // field is of type T
     private T[] buildArray(final int length) {
         return (T[]) Array.newInstance(field.getRuntimeClass(), length);

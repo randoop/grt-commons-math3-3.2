@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.stat.correlation;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.distribution.TDistribution;
 import org.apache.commons.math3.exception.util.LocalizedFormats;
 import org.apache.commons.math3.exception.MathIllegalArgumentException;
@@ -52,6 +55,7 @@ public class PearsonsCorrelation {
     /**
      * Create a PearsonsCorrelation instance without data
      */
+    @SideEffectFree
     public PearsonsCorrelation() {
         super();
         correlationMatrix = null;
@@ -66,6 +70,7 @@ public class PearsonsCorrelation {
      * @throws IllegalArgumentException if the input data array is not
      * rectangular with at least two rows and two columns.
      */
+    @Impure
     public PearsonsCorrelation(double[][] data) {
         this(new BlockRealMatrix(data));
     }
@@ -76,6 +81,7 @@ public class PearsonsCorrelation {
      *
      * @param matrix matrix with columns representing variables to correlate
      */
+    @Impure
     public PearsonsCorrelation(RealMatrix matrix) {
         checkSufficientData(matrix);
         nObs = matrix.getRowDimension();
@@ -90,6 +96,7 @@ public class PearsonsCorrelation {
      *
      * @param covariance Covariance instance
      */
+    @Impure
     public PearsonsCorrelation(Covariance covariance) {
         RealMatrix covarianceMatrix = covariance.getCovarianceMatrix();
         if (covarianceMatrix == null) {
@@ -107,6 +114,7 @@ public class PearsonsCorrelation {
      * @param numberOfObservations the number of observations in the dataset used to compute
      * the covariance matrix
      */
+    @Impure
     public PearsonsCorrelation(RealMatrix covarianceMatrix, int numberOfObservations) {
         nObs = numberOfObservations;
         correlationMatrix = covarianceToCorrelation(covarianceMatrix);
@@ -118,6 +126,7 @@ public class PearsonsCorrelation {
      *
      * @return correlation matrix
      */
+    @Pure
     public RealMatrix getCorrelationMatrix() {
         return correlationMatrix;
     }
@@ -134,6 +143,7 @@ public class PearsonsCorrelation {
      *
      * @return matrix of correlation standard errors
      */
+    @Impure
     public RealMatrix getCorrelationStandardErrors() {
         int nVars = correlationMatrix.getColumnDimension();
         double[][] out = new double[nVars][nVars];
@@ -160,6 +170,7 @@ public class PearsonsCorrelation {
      * @throws org.apache.commons.math3.exception.MaxCountExceededException
      * if an error occurs estimating probabilities
      */
+    @Impure
     public RealMatrix getCorrelationPValues() {
         TDistribution tDistribution = new TDistribution(nObs - 2);
         int nVars = correlationMatrix.getColumnDimension();
@@ -186,6 +197,7 @@ public class PearsonsCorrelation {
      * @param matrix matrix with columns representing variables to correlate
      * @return correlation matrix
      */
+    @Impure
     public RealMatrix computeCorrelationMatrix(RealMatrix matrix) {
         int nVars = matrix.getColumnDimension();
         RealMatrix outMatrix = new BlockRealMatrix(nVars, nVars);
@@ -208,6 +220,7 @@ public class PearsonsCorrelation {
      * @param data matrix with columns representing variables to correlate
      * @return correlation matrix
      */
+    @Impure
     public RealMatrix computeCorrelationMatrix(double[][] data) {
        return computeCorrelationMatrix(new BlockRealMatrix(data));
     }
@@ -224,6 +237,7 @@ public class PearsonsCorrelation {
      * @throws DimensionMismatchException if the arrays lengths do not match
      * @throws MathIllegalArgumentException if there is insufficient data
      */
+    @Impure
     public double correlation(final double[] xArray, final double[] yArray) {
         SimpleRegression regression = new SimpleRegression();
         if (xArray.length != yArray.length) {
@@ -250,6 +264,7 @@ public class PearsonsCorrelation {
      * @param covarianceMatrix the covariance matrix
      * @return correlation matrix
      */
+    @Impure
     public RealMatrix covarianceToCorrelation(RealMatrix covarianceMatrix) {
         int nVars = covarianceMatrix.getColumnDimension();
         RealMatrix outMatrix = new BlockRealMatrix(nVars, nVars);
@@ -273,6 +288,7 @@ public class PearsonsCorrelation {
      * @param matrix matrix to check for sufficiency
      * @throws MathIllegalArgumentException if there is insufficient data
      */
+    @Impure
     private void checkSufficientData(final RealMatrix matrix) {
         int nRows = matrix.getRowDimension();
         int nCols = matrix.getColumnDimension();

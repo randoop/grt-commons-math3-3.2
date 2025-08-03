@@ -16,6 +16,10 @@
  */
 package org.apache.commons.math3.special;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
@@ -216,6 +220,7 @@ public class Gamma {
     /**
      * Default constructor.  Prohibit instantiation.
      */
+    @SideEffectFree
     private Gamma() {}
 
     /**
@@ -241,6 +246,7 @@ public class Gamma {
      * @return the value of {@code log(Gamma(x))}, {@code Double.NaN} if
      * {@code x <= 0.0}.
      */
+    @Impure
     public static double logGamma(double x) {
         double ret;
 
@@ -275,6 +281,7 @@ public class Gamma {
      * @return the regularized gamma function P(a, x).
      * @throws MaxCountExceededException if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedGammaP(double a, double x) {
         return regularizedGammaP(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);
     }
@@ -307,6 +314,7 @@ public class Gamma {
      * @return the regularized gamma function P(a, x)
      * @throws MaxCountExceededException if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedGammaP(double a,
                                            double x,
                                            double epsilon,
@@ -356,6 +364,7 @@ public class Gamma {
      * @return the regularized gamma function Q(a, x)
      * @throws MaxCountExceededException if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedGammaQ(double a, double x) {
         return regularizedGammaQ(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);
     }
@@ -385,6 +394,7 @@ public class Gamma {
      * @return the regularized gamma function P(a, x)
      * @throws MaxCountExceededException if the algorithm fails to converge.
      */
+    @Impure
     public static double regularizedGammaQ(final double a,
                                            double x,
                                            double epsilon,
@@ -403,11 +413,13 @@ public class Gamma {
             // create continued fraction
             ContinuedFraction cf = new ContinuedFraction() {
 
+                @Pure
                 @Override
                 protected double getA(int n, double x) {
                     return ((2.0 * n) + 1.0) - a + x;
                 }
 
+                @Pure
                 @Override
                 protected double getB(int n, double x) {
                     return n * (a - n);
@@ -442,6 +454,7 @@ public class Gamma {
      * @see <a href="http://www.uv.es/~bernardo/1976AppStatist.pdf">Bernardo&apos;s original article </a>
      * @since 2.0
      */
+    @Impure
     public static double digamma(double x) {
         if (x > 0 && x <= S_LIMIT) {
             // use method 5 from Bernardo AS103
@@ -472,6 +485,7 @@ public class Gamma {
      * @see Gamma#digamma(double)
      * @since 2.0
      */
+    @Impure
     public static double trigamma(double x) {
         if (x > 0 && x <= S_LIMIT) {
             return 1 / (x * x);
@@ -509,6 +523,7 @@ public class Gamma {
      * of the convergent Lanczos complex Gamma approximation</a>
      * @since 3.1
      */
+    @Pure
     public static double lanczos(final double x) {
         double sum = 0.0;
         for (int i = LANCZOS.length - 1; i > 0; --i) {
@@ -529,6 +544,7 @@ public class Gamma {
      * @throws NumberIsTooLargeException if {@code x > 1.5}
      * @since 3.1
      */
+    @Deterministic
     public static double invGamma1pm1(final double x) {
 
         if (x < -0.5) {
@@ -622,6 +638,7 @@ public class Gamma {
      * @throws NumberIsTooLargeException if {@code x > 1.5}.
      * @since 3.1
      */
+    @Impure
     public static double logGamma1p(final double x)
         throws NumberIsTooSmallException, NumberIsTooLargeException {
 
@@ -645,6 +662,7 @@ public class Gamma {
      * @return the value of {@code Gamma(x)}.
      * @since 3.1
      */
+    @Impure
     public static double gamma(final double x) {
 
         if ((x == FastMath.rint(x)) && (x <= 0.0)) {

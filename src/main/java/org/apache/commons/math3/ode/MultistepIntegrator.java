@@ -17,6 +17,9 @@
 
 package org.apache.commons.math3.ode;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.MaxCountExceededException;
 import org.apache.commons.math3.exception.NoBracketingException;
@@ -108,6 +111,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * @param scalRelativeTolerance allowed relative error
      * @exception NumberIsTooSmallException if number of steps is smaller than 2
      */
+    @Impure
     protected MultistepIntegrator(final String name, final int nSteps,
                                   final int order,
                                   final double minStep, final double maxStep,
@@ -156,6 +160,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * @param vecAbsoluteTolerance allowed absolute error
      * @param vecRelativeTolerance allowed relative error
      */
+    @Impure
     protected MultistepIntegrator(final String name, final int nSteps,
                                   final int order,
                                   final double minStep, final double maxStep,
@@ -180,6 +185,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * Get the starter integrator.
      * @return starter integrator
      */
+    @Pure
     public ODEIntegrator getStarterIntegrator() {
         return starter;
     }
@@ -191,6 +197,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * user configuration for these elements will be cleared before use.</p>
      * @param starterIntegrator starter integrator
      */
+    @Impure
     public void setStarterIntegrator(FirstOrderIntegrator starterIntegrator) {
         this.starter = starterIntegrator;
     }
@@ -213,6 +220,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * @exception MaxCountExceededException if the number of functions evaluations is exceeded
      * @exception NoBracketingException if the location of an event cannot be bracketed
      */
+    @Impure
     protected void start(final double t0, final double[] y0, final double t)
         throws DimensionMismatchException, NumberIsTooSmallException,
                MaxCountExceededException, NoBracketingException {
@@ -235,11 +243,14 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
                 starter.integrate(new FirstOrderDifferentialEquations() {
 
                     /** {@inheritDoc} */
+                    @Pure
+                    @Impure
                     public int getDimension() {
                         return getExpandable().getTotalDimension();
                     }
 
                     /** {@inheritDoc} */
+                    @Impure
                     public void computeDerivatives(double t, double[] y, double[] yDot) {
                         getExpandable().computeDerivatives(t, y, yDot);
                     }
@@ -268,6 +279,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * @return Nordieck vector at first step (h<sup>2</sup>/2 y''<sub>n</sub>,
      * h<sup>3</sup>/6 y'''<sub>n</sub> ... h<sup>k</sup>/k! y<sup>(k)</sup><sub>n</sub>)
      */
+    @Impure
     protected abstract Array2DRowRealMatrix initializeHighOrderDerivatives(final double h, final double[] t,
                                                                            final double[][] y,
                                                                            final double[][] yDot);
@@ -275,6 +287,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Get the minimal reduction factor for stepsize control.
      * @return minimal reduction factor
      */
+    @Pure
     public double getMinReduction() {
         return minReduction;
     }
@@ -282,6 +295,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Set the minimal reduction factor for stepsize control.
      * @param minReduction minimal reduction factor
      */
+    @Impure
     public void setMinReduction(final double minReduction) {
         this.minReduction = minReduction;
     }
@@ -289,6 +303,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Get the maximal growth factor for stepsize control.
      * @return maximal growth factor
      */
+    @Pure
     public double getMaxGrowth() {
         return maxGrowth;
     }
@@ -296,6 +311,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Set the maximal growth factor for stepsize control.
      * @param maxGrowth maximal growth factor
      */
+    @Impure
     public void setMaxGrowth(final double maxGrowth) {
         this.maxGrowth = maxGrowth;
     }
@@ -303,6 +319,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Get the safety factor for stepsize control.
      * @return safety factor
      */
+    @Pure
     public double getSafety() {
       return safety;
     }
@@ -310,6 +327,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
     /** Set the safety factor for stepsize control.
      * @param safety safety factor
      */
+    @Impure
     public void setSafety(final double safety) {
       this.safety = safety;
     }
@@ -318,6 +336,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
      * @param error normalized error of the current step
      * @return grow/shrink factor for next step
      */
+    @Impure
     protected double computeStepGrowShrinkFactor(final double error) {
         return FastMath.min(maxGrowth, FastMath.max(minReduction, safety * FastMath.pow(error, exp)));
     }
@@ -332,6 +351,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
          * @return Nordieck vector at first step (h<sup>2</sup>/2 y''<sub>n</sub>,
          * h<sup>3</sup>/6 y'''<sub>n</sub> ... h<sup>k</sup>/k! y<sup>(k)</sup><sub>n</sub>)
          */
+        @Pure
         Array2DRowRealMatrix initializeHighOrderDerivatives(final double h, final double[] t,
                                                             final double[][] y,
                                                             final double[][] yDot);
@@ -356,6 +376,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
          * @param nSteps number of steps of the multistep method (excluding the one being computed)
          * @param n problem dimension
          */
+        @SideEffectFree
         public NordsieckInitializer(final int nSteps, final int n) {
             this.count = 0;
             this.t     = new double[nSteps];
@@ -364,6 +385,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
         }
 
         /** {@inheritDoc} */
+        @Impure
         public void handleStep(StepInterpolator interpolator, boolean isLast)
             throws MaxCountExceededException {
 
@@ -425,6 +447,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         public void init(double t0, double[] y0, double time) {
             // nothing to do
         }
@@ -439,6 +462,7 @@ public abstract class MultistepIntegrator extends AdaptiveStepsizeIntegrator {
         private static final long serialVersionUID = -1914085471038046418L;
 
         /** Simple constructor. */
+        @SideEffectFree
         public InitializationCompletedMarkerException() {
             super((Throwable) null);
         }

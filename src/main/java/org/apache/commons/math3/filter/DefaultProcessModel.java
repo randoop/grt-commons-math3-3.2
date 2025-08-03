@@ -16,6 +16,9 @@
  */
 package org.apache.commons.math3.filter;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.exception.NoDataException;
 import org.apache.commons.math3.exception.NullArgumentException;
@@ -70,6 +73,7 @@ public class DefaultProcessModel implements ProcessModel {
      * @throws DimensionMismatchException
      *             if any of the input matrices is non-rectangular
      */
+    @Impure
     public DefaultProcessModel(final double[][] stateTransition,
                                final double[][] control,
                                final double[][] processNoise,
@@ -103,6 +107,7 @@ public class DefaultProcessModel implements ProcessModel {
      * @throws DimensionMismatchException
      *             if any of the input matrices is non-rectangular
      */
+    @Impure
     public DefaultProcessModel(final double[][] stateTransition,
                                final double[][] control,
                                final double[][] processNoise)
@@ -127,6 +132,7 @@ public class DefaultProcessModel implements ProcessModel {
      * @param initialErrorCovariance
      *            the initial error covariance matrix
      */
+    @SideEffectFree
     public DefaultProcessModel(final RealMatrix stateTransition,
                                final RealMatrix control,
                                final RealMatrix processNoise,
@@ -140,26 +146,31 @@ public class DefaultProcessModel implements ProcessModel {
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getStateTransitionMatrix() {
         return stateTransitionMatrix;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getControlMatrix() {
         return controlMatrix;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getProcessNoise() {
         return processNoiseCovMatrix;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealVector getInitialStateEstimate() {
         return initialStateEstimateVector;
     }
 
     /** {@inheritDoc} */
+    @Pure
     public RealMatrix getInitialErrorCovariance() {
         return initialErrorCovMatrix;
     }
